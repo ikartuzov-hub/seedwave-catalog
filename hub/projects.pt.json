@@ -543,29 +543,30 @@
     },
     {
       "id": "sport-creams",
-      "icon": "💪",
-      "category": "Lifestyle",
-      "name": "Cremes desportivos — cosmética natural para atletas",
-      "hook": "Uma linha de cremes e bálsamos naturais para atletas: recuperação, aquecimento, proteção da pele.",
-      "description": "Fórmulas próprias à base de ingredientes naturais. Recuperação muscular, aquecimento antes do esforço, proteção da pele.",
+      "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#D9783A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M36 70 L36 20 L64 20\"/><path d=\"M36 44 L58 44\"/><path d=\"M20 84 Q30 78 40 84 Q50 90 60 84 Q70 78 80 84\"/></svg>",
+      "category": "Saúde / Desporto",
+      "name": "FlowActive — cremes de recuperação desportiva Heat + Cold",
+      "hook": "Um sistema em par, de um profissional com mais de 23 anos de trabalho com atletas. Pronto para a primeira produção comercial.",
+      "description": "Heat antes do esforço, Cold depois. Fórmulas de base natural, fabricante confirmado em Espanha, canal de teste real — o centro de recuperação NORD em Cascais (500+ clientes, ~40% regressam). Ronda pre-seed aberta.",
       "sectors": [
         "Health",
-        "Beauty"
+        "Sports"
       ],
-      "stage": "idea",
-      "investment": "",
-      "lookingFor": "Investidor",
+      "stage": "launch",
+      "investment": "Pre-seed: primeira produção de 4 000 tubos + 10 000 saquetas, registo, arranque das vendas. Condições mediante pedido.",
+      "lookingFor": "Investidores privados · Parceiros estratégicos · Distribuidores · Atletas",
       "demoLink": "",
-      "moreLink": "https://seedwave.pt/sports-creams.html",
+      "moreLink": "https://seedwave.pt/flowactive/",
       "page": {
         "how": [
-          "Fórmulas próprias à base de ingredientes naturais — sem química desnecessária.",
-          "Três linhas: recuperação muscular após o treino, aquecimento antes do exercício, proteção da pele.",
-          "Lançamento através de um piloto numa comunidade desportiva, depois retalho e vendas online."
+          "Dois cremes: Heat aquece antes do esforço, Cold arrefece depois. Tubo de 100 ml + saqueta de teste de 5 ml.",
+          "Primeiras vendas aos clientes NORD, depois ginásios e treinadores na região de Lisboa, loja online e distribuição B2B na Europa.",
+          "Margem bruta de 78–85% antes de logística e marketing."
         ],
         "proofs": [
-          "Fase: ideia com fórmulas prontas.",
-          "Procuramos investidor para produzir o lote-piloto."
+          "Fórmula pronta e testada; avaliação de segurança concluída, CPNP antes do lançamento.",
+          "NORD: 64 mil € de faturação nos últimos 12 meses; 100 clientes prontos a comprar (intenções, não pré-encomendas pagas).",
+          "Fundador: Ivan Bezriadin, ex-atleta, mais de 18 000 clientes na carreira."
         ]
       }
     },

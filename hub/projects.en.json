@@ -543,29 +543,30 @@
     },
     {
       "id": "sport-creams",
-      "icon": "💪",
-      "category": "Lifestyle",
-      "name": "Sport creams — natural cosmetics for athletes",
-      "hook": "A line of natural creams and balms for athletes: recovery, warm-up, skin protection.",
-      "description": "Proprietary formulas based on natural ingredients. Muscle recovery, pre-workout warm-up, skin protection.",
+      "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#D9783A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M36 70 L36 20 L64 20\"/><path d=\"M36 44 L58 44\"/><path d=\"M20 84 Q30 78 40 84 Q50 90 60 84 Q70 78 80 84\"/></svg>",
+      "category": "Health / Sports",
+      "name": "FlowActive — Heat + Cold sports recovery creams",
+      "hook": "A paired system from a practitioner with 23+ years of work with athletes. Ready for the first commercial run.",
+      "description": "Heat before activity, Cold after. Natural-based formulas, a confirmed manufacturer in Spain, a live test channel — NORD recovery centre in Cascais (500+ clients, ~40% repeat). Pre-seed round open.",
       "sectors": [
         "Health",
-        "Beauty"
+        "Sports"
       ],
-      "stage": "idea",
-      "investment": "",
-      "lookingFor": "Investor",
+      "stage": "launch",
+      "investment": "Pre-seed: first run of 4,000 tubes + 10,000 sachets, registration, launch of sales. Terms on request.",
+      "lookingFor": "Private investors · Strategic partners · Distributors · Athletes",
       "demoLink": "",
-      "moreLink": "https://seedwave.pt/sports-creams.html",
+      "moreLink": "https://seedwave.pt/flowactive/",
       "page": {
         "how": [
-          "Proprietary formulas based on natural ingredients — no unnecessary chemistry.",
-          "Three lines: muscle recovery after training, warm-up before exercise, skin protection.",
-          "Launch via a pilot with a sports community, then retail and online sales."
+          "Two creams: Heat warms up before activity, Cold cools down after. 100 ml tube + 5 ml trial sachet.",
+          "First sales through NORD clients, then gyms and coaches around Lisbon, an online store and B2B distribution in Europe.",
+          "Gross margin 78–85% before logistics and marketing."
         ],
         "proofs": [
-          "Stage: an idea with ready formulas.",
-          "Looking for an investor to produce the pilot batch."
+          "Formula ready and tested; safety assessment done, CPNP before launch.",
+          "NORD: €64k revenue in the last 12 months; 100 clients ready to buy (intentions, not paid pre-orders).",
+          "Founder: Ivan Bezriadin, former athlete, 18,000+ clients in his career."
         ]
       }
     },

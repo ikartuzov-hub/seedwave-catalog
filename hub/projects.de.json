@@ -543,29 +543,30 @@
     },
     {
       "id": "sport-creams",
-      "icon": "💪",
-      "category": "Lifestyle",
-      "name": "Sport-Cremes — Naturkosmetik für Sportler",
-      "hook": "Eine Linie natürlicher Cremes und Balsame für Sportler: Regeneration, Aufwärmen, Hautschutz.",
-      "description": "Eigene Rezepturen auf Basis natürlicher Inhaltsstoffe. Muskelregeneration, Aufwärmen vor der Belastung, Hautschutz.",
+      "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#D9783A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M36 70 L36 20 L64 20\"/><path d=\"M36 44 L58 44\"/><path d=\"M20 84 Q30 78 40 84 Q50 90 60 84 Q70 78 80 84\"/></svg>",
+      "category": "Gesundheit / Sport",
+      "name": "FlowActive — Sport-Recovery-Cremes Heat + Cold",
+      "hook": "Ein Zweier-System von einem Praktiker mit über 23 Jahren Arbeit mit Athleten. Bereit für die erste kommerzielle Produktion.",
+      "description": "Heat vor der Belastung, Cold danach. Natürliche Basis, bestätigter Hersteller in Spanien, echter Testkanal — das Recovery-Zentrum NORD in Cascais (500+ Kunden, ~40% kommen wieder). Pre-Seed-Runde offen.",
       "sectors": [
         "Health",
-        "Beauty"
+        "Sports"
       ],
-      "stage": "idea",
-      "investment": "",
-      "lookingFor": "Investor",
+      "stage": "launch",
+      "investment": "Pre-Seed: erste Produktion von 4.000 Tuben + 10.000 Sachets, Registrierung, Verkaufsstart. Konditionen auf Anfrage.",
+      "lookingFor": "Private Investoren · Strategische Partner · Distributoren · Athleten",
       "demoLink": "",
-      "moreLink": "https://seedwave.pt/sports-creams.html",
+      "moreLink": "https://seedwave.pt/flowactive/",
       "page": {
         "how": [
-          "Eigene Rezepturen auf Basis natürlicher Inhaltsstoffe — ohne unnötige Chemie.",
-          "Drei Linien: Muskelregeneration nach dem Training, Aufwärmen vor der Belastung, Hautschutz.",
-          "Start über einen Piloten in einer Sport-Community, danach Einzelhandel und Online-Verkauf."
+          "Zwei Cremes: Heat wärmt vor der Belastung, Cold kühlt danach. 100-ml-Tube + 5-ml-Probesachet.",
+          "Erste Verkäufe an NORD-Kunden, dann Studios und Trainer im Großraum Lissabon, Webshop und B2B-Vertrieb in Europa.",
+          "Bruttomarge 78–85% vor Logistik und Marketing."
         ],
         "proofs": [
-          "Phase: Idee mit fertigen Rezepturen.",
-          "Gesucht: Investor für die Produktion der Pilotcharge."
+          "Rezeptur fertig und getestet; Sicherheitsbewertung abgeschlossen, CPNP vor dem Start.",
+          "NORD: 64 Tsd. € Umsatz in 12 Monaten; 100 kaufbereite Kunden (Absichten, keine bezahlten Vorbestellungen).",
+          "Gründer: Ivan Bezriadin, ehemaliger Athlet, über 18.000 Kunden in seiner Laufbahn."
         ]
       }
     },
