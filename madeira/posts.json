@@ -351,6 +351,82 @@
      }
     }
    ]
+  },
+  {
+   "id": "vernulsya",
+   "date": "2026-12-02",
+   "ru": {
+    "place": "Фуншал",
+    "title": "Вернулся",
+    "lead": "Две недели в Чехии — и я снова дома. Остров встретил по-своему: над горами дождь и туман, а через пару часов над океаном солнце и серебряная дорожка до горизонта. Здесь погода на горе и погода у моря живут каждая своей жизнью и никогда не спорят.",
+    "body": "Фуншал начал наряжаться. В магазинах стоят ёлки и целые стены красных и жёлтых «рождественских звёзд». В холлах выросли вертепы: крошечные фигурки, солома, огоньки и звёздное небо над пещерой. Мадейрцы называют их лапиньяш, и у каждой семьи свой. А сегодня вечером город официально зажжёт огни — весь амфитеатр от набережной до гор.\n\nИз Лазней я привёз больше, чем ожидал: страницы книги и одну историю, которая выросла сама. О ней — позже.\n\nА в следующей записи — Введение в книгу."
+   },
+   "pt": {
+    "place": "Funchal",
+    "title": "Voltei",
+    "lead": "Duas semanas na Chéquia — e estou de novo em casa. A ilha recebeu-me à sua maneira: chuva e nevoeiro sobre as montanhas e, poucas horas depois, sol sobre o oceano e um caminho de prata até ao horizonte. Aqui, o tempo da serra e o tempo do mar vivem cada um a sua vida e nunca discutem.",
+    "body": "O Funchal começou a enfeitar-se. Nas lojas há árvores de Natal e paredes inteiras de flores-do-Natal vermelhas e amarelas. Nos átrios apareceram presépios: figurinhas minúsculas, palha, luzinhas e um céu estrelado sobre a gruta. Os madeirenses chamam-lhes lapinhas, e cada família tem a sua. E esta noite a cidade acende oficialmente as luzes — todo o anfiteatro, da marginal até às serras.\n\nDe Mariánské Lázně trouxe mais do que esperava: páginas do livro e uma história que cresceu sozinha. Falarei dela mais tarde.\n\nNa próxima entrada — a Introdução ao livro."
+   },
+   "en": {
+    "place": "Funchal",
+    "title": "Back home",
+    "lead": "Two weeks in Czechia — and I'm home again. The island welcomed me in its own way: rain and mist over the mountains, and a couple of hours later sunshine over the ocean with a silver path to the horizon. Here the weather on the mountain and the weather by the sea each live their own life and never argue.",
+    "body": "Funchal has started dressing up. Shops are full of Christmas trees and whole walls of red and yellow poinsettias. Nativity scenes have appeared in lobbies: tiny figures, straw, little lights and a starry sky above the cave. Madeirans call them lapinhas, and every family has its own. And tonight the city officially switches on its lights — the whole amphitheatre, from the seafront up to the mountains.\n\nI brought back more from Mariánské Lázně than I expected: pages of the book and a story that grew all by itself. More about it later.\n\nAnd in the next entry — the Introduction to the book."
+   },
+   "es": {
+    "place": "Funchal",
+    "title": "He vuelto",
+    "lead": "Dos semanas en Chequia — y vuelvo a estar en casa. La isla me recibió a su manera: lluvia y niebla sobre las montañas y, un par de horas después, sol sobre el océano y un camino de plata hasta el horizonte. Aquí el tiempo de la montaña y el del mar viven cada uno su vida y nunca discuten.",
+    "body": "Funchal ha empezado a vestirse de fiesta. En las tiendas hay abetos y paredes enteras de flores de Pascua rojas y amarillas. En los vestíbulos han aparecido belenes: figuritas diminutas, paja, lucecitas y un cielo estrellado sobre la cueva. Los madeirenses los llaman lapinhas, y cada familia tiene el suyo. Y esta noche la ciudad enciende oficialmente sus luces — todo el anfiteatro, del paseo marítimo a las montañas.\n\nDe Mariánské Lázně traje más de lo que esperaba: páginas del libro y una historia que creció sola. Hablaré de ella más adelante.\n\nY en la próxima entrada — la Introducción al libro."
+   },
+   "de": {
+    "place": "Funchal",
+    "title": "Wieder zu Hause",
+    "lead": "Zwei Wochen in Tschechien — und ich bin wieder zu Hause. Die Insel hat mich auf ihre Art empfangen: Regen und Nebel über den Bergen, und ein paar Stunden später Sonne über dem Ozean und ein silberner Pfad bis zum Horizont. Hier leben das Wetter am Berg und das Wetter am Meer jedes sein eigenes Leben und streiten nie.",
+    "body": "Funchal hat begonnen, sich zu schmücken. In den Geschäften stehen Tannenbäume und ganze Wände aus roten und gelben Weihnachtssternen. In den Foyers sind Krippen aufgetaucht: winzige Figuren, Stroh, Lichter und ein Sternenhimmel über der Grotte. Die Madeirer nennen sie Lapinhas, und jede Familie hat ihre eigene. Und heute Abend schaltet die Stadt offiziell ihre Lichter ein — das ganze Amphitheater, von der Uferpromenade bis hinauf in die Berge.\n\nAus Marienbad habe ich mehr mitgebracht als erwartet: Seiten des Buches und eine Geschichte, die ganz von selbst gewachsen ist. Davon später.\n\nUnd im nächsten Eintrag — die Einleitung zum Buch."
+   },
+   "photos": [
+    {
+     "src": "img/2026-12-02-1-vertep.jpg",
+     "alt": {
+      "ru": "Мадейрский вертеп-лапинья: фигурки, солома и звёздное небо из огоньков",
+      "pt": "Lapinha madeirense: figurinhas, palha e um céu de luzinhas",
+      "en": "A Madeiran lapinha: tiny figures, straw and a sky of little lights",
+      "es": "Una lapinha madeirense: figuritas, paja y un cielo de lucecitas",
+      "de": "Eine madeirische Lapinha: kleine Figuren, Stroh und ein Himmel aus Lichtern"
+     }
+    },
+    {
+     "src": "img/2026-12-02-2-yolki.jpg",
+     "alt": {
+      "ru": "Ёлки и красные и жёлтые «рождественские звёзды» в магазине",
+      "pt": "Árvores de Natal e flores-do-Natal vermelhas e amarelas numa loja",
+      "en": "Christmas trees and red and yellow poinsettias in a shop",
+      "es": "Abetos y flores de Pascua rojas y amarillas en una tienda",
+      "de": "Tannenbäume und rote und gelbe Weihnachtssterne in einem Geschäft"
+     }
+    },
+    {
+     "src": "img/2026-12-02-3-dozhd-gory.jpg",
+     "alt": {
+      "ru": "Дождь и туман над горами, внизу банановые террасы",
+      "pt": "Chuva e nevoeiro sobre as serras, em baixo socalcos de bananeiras",
+      "en": "Rain and mist over the mountains, banana terraces below",
+      "es": "Lluvia y niebla sobre las montañas, abajo bancales de plataneras",
+      "de": "Regen und Nebel über den Bergen, unten Bananenterrassen"
+     }
+    },
+    {
+     "src": "img/2026-12-02-4-solnce-okean.jpg",
+     "alt": {
+      "ru": "Солнце над океаном и серебряная дорожка до горизонта",
+      "pt": "Sol sobre o oceano e um caminho de prata até ao horizonte",
+      "en": "Sun over the ocean and a silver path to the horizon",
+      "es": "Sol sobre el océano y un camino de plata hasta el horizonte",
+      "de": "Sonne über dem Ozean und ein silberner Pfad bis zum Horizont"
+     }
+    }
+   ]
   }
  ]
 }
