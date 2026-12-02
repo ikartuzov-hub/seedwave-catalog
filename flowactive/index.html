@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowActive — Heat + Cold sports recovery creams · SeedWave</title>
+<meta name="description" content="FlowActive — a paired Heat + Cold system of sports recovery creams from Cascais, Portugal. Ready for the first commercial run; pre-seed round open.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FlowActive — Heat + Cold sports recovery creams">
+<meta property="og:description" content="Built from 23+ years with athletes. Live test channel: NORD, Cascais. Pre-seed round open · SeedWave Platform.">
+<meta property="og:image" content="https://seedwave.pt/flowactive/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="photo.jpg">
+<meta name="theme-color" content="#0E0E10">
+<style>
+:root{--bg:#0E0E10;--card:#1B1B1F;--card2:#141417;--line:#2F2F35;--tx:#FFF;--tx2:#D2D2D8;--tx3:#9C9CA5;--tx4:#6F6F78;--acc:#E8925A;--acc-deep:#3A2518;--acc-btn:#D9783A;--on-acc:#1A0D04;--heat:#F0874A;--cold:#7FB8E6;--cold-deep:#16283A}
+html[data-theme="light"]{--bg:#F7F4F1;--card:#FFF;--card2:#EFE9E3;--line:#E2D8CF;--tx:#1A1410;--tx2:#4A3F37;--tx3:#7A6C61;--tx4:#A39588;--acc:#B85F25;--acc-deep:#F6E3D5;--acc-btn:#C9692D;--on-acc:#FFF;--heat:#C9692D;--cold:#2E7DB8;--cold-deep:#E1EEF8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:16px 18px 64px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+.wm{font-weight:800;letter-spacing:.06em;font-size:16px}.wm b{color:var(--acc)}
+.spacer{flex:1}
+.chip{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;border:.5px solid var(--line);color:var(--tx3);font-size:12px;background:var(--card);cursor:pointer;font-family:inherit}
+.langmenu{position:absolute;top:44px;right:0;background:var(--card);border:.5px solid var(--line);border-radius:12px;padding:6px;min-width:140px;display:none;z-index:10;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.langmenu.open{display:block}
+.langmenu button{display:block;width:100%;text-align:left;background:none;border:none;color:var(--tx2);font-family:inherit;font-size:14px;padding:9px 12px;border-radius:8px;cursor:pointer}
+.langmenu button.active,.langmenu button:hover{background:var(--card2);color:var(--tx)}
+.banner{width:100%;border-radius:16px;display:block;aspect-ratio:1400/349;object-fit:cover;margin-bottom:22px;border:.5px solid var(--line)}
+.tag{font-size:13px;color:var(--tx3);margin-bottom:8px}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:0 0 14px;font-weight:750;text-wrap:balance}
+h1 .h{color:var(--heat)}h1 .c{color:var(--cold)}
+.sub{font-size:16.5px;color:var(--tx2);margin:0 0 16px;max-width:640px}
+.badge{display:inline-block;background:var(--acc-deep);color:var(--acc);font-size:13px;font-weight:650;padding:6px 13px;border-radius:11px;margin-bottom:22px}
+.cta{display:block;background:var(--acc-btn);border-radius:13px;padding:16px;text-align:center;color:var(--on-acc);font-size:16px;font-weight:650;text-decoration:none}
+.cta2{display:flex;gap:8px;margin-top:8px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--card);border:.5px solid var(--line);border-radius:12px;padding:13px;color:var(--tx2);font-size:14px;text-decoration:none;font-family:inherit;cursor:pointer;min-height:48px}
+.btn.wa{background:#25D366;border-color:#25D366;color:#04220F;font-weight:650}
+.btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:30px 0 6px}
+.st{background:var(--card);border:.5px solid var(--line);border-radius:14px;padding:14px 12px}
+.st b{display:block;font-size:clamp(20px,4.6vw,28px);line-height:1.1;color:var(--acc);white-space:nowrap}
+.st span{display:block;font-size:12.5px;color:var(--tx3);margin-top:6px;line-height:1.35}
+h2{font-size:21px;margin:38px 0 12px;line-height:1.2}
+p{margin:0 0 10px;color:var(--tx2)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.box{background:var(--card);border:.5px solid var(--line);border-radius:14px;padding:16px}
+.box h3{margin:0 0 6px;font-size:15px}
+.box p{margin:0;font-size:14.5px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cr{border-radius:16px;padding:18px;border:.5px solid var(--line)}
+.cr.h{background:var(--acc-deep)}.cr.c{background:var(--cold-deep)}
+.cr .n{font-size:24px;font-weight:800;letter-spacing:.04em}
+.cr.h .n{color:var(--heat)}.cr.c .n{color:var(--cold)}
+.cr .d{font-size:14.5px;color:var(--tx2);margin:4px 0 10px}
+.cr .p{font-size:13px;color:var(--tx3)}
+.note{font-size:13.5px;color:var(--tx3);margin-top:10px}
+ul.chk{list-style:none;padding:0;margin:0}
+ul.chk li{padding:9px 0 9px 28px;position:relative;border-bottom:.5px solid var(--line);color:var(--tx2);font-size:15px}
+ul.chk li:before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
+ul.chk li em{font-style:normal;color:var(--tx3);font-size:13px}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:ph}
+.ph{background:var(--card);border:.5px solid var(--line);border-radius:14px;padding:14px;position:relative}
+.ph:first-child{border-color:var(--acc)}
+.ph i{font-style:normal;font-size:11px;color:var(--acc);font-weight:700;letter-spacing:.06em}
+.ph b{display:block;font-size:15px;margin:4px 0}
+.ph span{font-size:13px;color:var(--tx3);line-height:1.4;display:block}
+.raise{background:var(--card);border:1px solid var(--acc);border-radius:18px;padding:20px;margin-top:38px}
+.raise h2{margin-top:0}
+.look{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.look span{background:var(--card2);border:.5px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13.5px;color:var(--tx2)}
+.founder{display:flex;gap:16px;align-items:center;text-decoration:none;color:inherit;background:var(--card);border:.5px solid var(--line);border-radius:16px;padding:16px}
+.founder img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);flex:none}
+.founder .nm{font-size:17px;font-weight:650}
+.founder .bio{font-size:14px;color:var(--tx2);margin-top:2px}
+.founder .go{font-size:13.5px;color:var(--acc);margin-top:6px;font-weight:600}
+.plat{font-size:13px;color:var(--tx3);text-align:center;margin-top:34px}
+.plat a{color:var(--tx2)}
+.foot{text-align:center;padding-top:16px;margin-top:14px;border-top:.5px solid var(--line)}
+.fl{color:var(--tx4);font-size:15px;line-height:1.8}
+.fl a{color:var(--tx3);text-decoration:underline;text-underline-offset:3px;padding:4px 2px}
+@media(max-width:640px){.stats,.road{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){.pair{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){.cr.h{animation:warm 4s ease-in-out infinite}.cr.c{animation:cool 4s ease-in-out infinite}@keyframes warm{50%{box-shadow:0 0 28px -6px var(--heat)}}@keyframes cool{0%,100%{box-shadow:0 0 28px -6px var(--cold)}50%{box-shadow:none}}}
+</style>
+<link rel="canonical" href="https://seedwave.pt/flowactive/">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="wm">FLOW<b>ACTIVE</b></div>
+    <div class="spacer"></div>
+    <div style="position:relative">
+      <button class="chip" id="langBtn" aria-haspopup="true" aria-expanded="false">EN</button>
+      <div class="langmenu" id="langMenu" role="menu">
+        <button role="menuitem" data-l="pt">Português</button>
+        <button role="menuitem" data-l="en">English</button>
+        <button role="menuitem" data-l="ru">Русский</button>
+        <button role="menuitem" data-l="es">Español</button>
+        <button role="menuitem" data-l="de">Deutsch</button>
+      </div>
+    </div>
+    <button class="chip" id="themeBtn" aria-label="Theme">☾</button>
+  </div>
+
+  <img class="banner" src="banner.jpg" alt="Ivan Bezriadin — Founder of FlowActive">
+
+  <div class="tag" data-t="tag"></div>
+  <h1><span class="h">Heat</span> + <span class="c">Cold</span> <span data-t="h1"></span></h1>
+  <p class="sub" data-t="sub"></p>
+  <span class="badge" data-t="stage"></span>
+
+  <a class="cta" id="cta" href="mailto:ivan.rhmc@gmail.com" data-t="cta"></a>
+  <div class="cta2">
+    <a class="btn wa" href="https://wa.me/351928123957" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/></svg>WhatsApp</a>
+    <button class="btn" id="shareBtn"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5"/></svg><span data-t="share"></span></button>
+  </div>
+
+  <div class="stats">
+    <div class="st"><b>23+</b><span data-t="s1"></span></div>
+    <div class="st"><b>18 000+</b><span data-t="s2"></span></div>
+    <div class="st"><b>500+</b><span data-t="s3"></span></div>
+    <div class="st"><b data-t="s4v"></b><span data-t="s4"></span></div>
+  </div>
+
+  <div class="two" style="margin-top:22px">
+    <div class="box"><h3 data-t="probT"></h3><p data-t="prob"></p></div>
+    <div class="box"><h3 data-t="appT"></h3><p data-t="app"></p></div>
+  </div>
+
+  <h2 data-t="prodT"></h2>
+  <div class="pair">
+    <div class="cr h"><div class="n">HEAT</div><div class="d" data-t="heat"></div><div class="p" data-t="pack"></div></div>
+    <div class="cr c"><div class="n">COLD</div><div class="d" data-t="cold"></div><div class="p" data-t="pack"></div></div>
+  </div>
+  <p class="note" data-t="prodNote"></p>
+
+  <h2 data-t="whereT"></h2>
+  <ul class="chk" id="where"></ul>
+
+  <h2 data-t="gtmT"></h2>
+  <div class="road" id="road"></div>
+  <p class="note" data-t="prove"></p>
+
+  <h2 data-t="mktT"></h2>
+  <p data-t="mkt"></p>
+
+  <div class="raise">
+    <h2 data-t="raiseT"></h2>
+    <p data-t="raise"></p>
+    <ul class="chk" id="use"></ul>
+    <p class="note" data-t="terms"></p>
+    <div class="look" id="look"></div>
+  </div>
+
+  <h2 data-t="founderT"></h2>
+  <a class="founder" href="ivan/">
+    <img src="photo.jpg" alt="Ivan Bezriadin">
+    <div><div class="nm">Ivan Bezriadin</div><div class="bio" data-t="bio"></div><div class="go" data-t="card"></div></div>
+  </a>
+
+  <div class="plat"><span data-t="plat"></span> · <a href="https://seedwave.pt/hub/?lang=en" data-t="hub"></a></div>
+  <div class="foot">
+    <div class="fl">© <span id="yr">2026</span> <a href="https://seedwave.pt/hub/?lang=en">SeedWave</a> · <a data-mad href="https://seedwave.pt/madeira/?lang=en&amp;utm_source=flowactive&amp;utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/" target="_blank" rel="noopener">Igor Kartuzov</a></div>
+  </div>
+</div>
+<script>
+{
+const L={
+en:{tag:"Sports recovery · Health · Cascais, Portugal",h1:"sports recovery creams",sub:"A paired system from a practitioner with 23+ years of hands-on work with athletes — Heat before activity, Cold after. Backed by NORD, a working recovery centre in Cascais.",stage:"Ready for the first commercial run · pre-seed round open",cta:"Request the investor deck",share:"Share",s1:"years in sports recovery",s2:"clients in the founder's career",s3:"NORD clients, ~40% repeat",s4v:"2027",s4:"market launch planned for spring",probT:"The problem",prob:"Recovery is reactive. Care ends at the treatment-room door, and generic products give no professional guidance.",appT:"Our approach",app:"Professional treatment → guided home use → a repeatable recovery habit people follow on their own.",prodT:"The product system",heat:"Before activity · warming",cold:"After activity · cooling",pack:"100 ml tube + 5 ml trial sachet",prodNote:"Natural-based formulations · safety assessment done, CPNP registration before launch · gross margin 78–85% (before logistics and marketing). Sachets drive sampling and conversion.",whereT:"Where we are",where:["Formula ready and tested","Licensed manufacturing partner in Spain confirmed","Safety assessment done; CPNP registration before launch","NORD: 2+ years, €64k revenue in the last 12 months — the live test channel","100 NORD clients ready to buy <em>— purchase intentions, not paid pre-orders</em>"],gtmT:"Go-to-market",road:[["NORD clients","Sampling, first sales"],["Lisbon area","Gyms, clubs, coaches"],["Online D2C","Web store, bundles"],["Portugal → Europe","B2B distribution"]],phase:"PHASE",prove:"The first production run will prove: repeat purchase rate · acquisition cost · sales velocity · D2C vs B2B channel performance.",mktT:"Market",mkt:"Portugal, Spain, France → Europe. The European market for sports ointments and creams is estimated at €350–500 M (founder's estimate).",raiseT:"Looking for investment",raise:"An investor or a group of investors for the pre-seed round. Funds go to:",use:["First commercial run: 4,000 tubes + 10,000 sachets","Completing registration","Launching sales"],terms:"Investment terms and the full deck — on request.",look:["Private investors","Strategic partners","Distributors","Athletes"],founderT:"The founder",bio:"Former athlete, sports recovery and rehabilitation specialist. Founder of NORD Recovery Group, Cascais.",card:"Contact card →",plat:"Project on the SeedWave Platform",hub:"More projects",subj:"FlowActive — investor deck request",body:"Hi Ivan,\n\nI found FlowActive on the SeedWave platform and would like to receive the investor deck.\n\nThank you!",copied:"Link copied"},
+pt:{tag:"Recuperação desportiva · Saúde · Cascais, Portugal",h1:"cremes de recuperação desportiva",sub:"Um sistema em par, criado por um profissional com mais de 23 anos de trabalho prático com atletas — Heat antes do esforço, Cold depois. Com o apoio do NORD, um centro de recuperação em funcionamento em Cascais.",stage:"Pronto para a primeira produção comercial · ronda pre-seed aberta",cta:"Pedir a apresentação para investidores",share:"Partilhar",s1:"anos em recuperação desportiva",s2:"clientes na carreira do fundador",s3:"clientes NORD, ~40% regressam",s4v:"2027",s4:"lançamento previsto na primavera",probT:"O problema",prob:"A recuperação é reativa. O cuidado acaba à porta da sala de tratamento, e os produtos genéricos não trazem orientação profissional.",appT:"A nossa abordagem",app:"Tratamento profissional → uso orientado em casa → um hábito de recuperação que a pessoa repete sozinha.",prodT:"O sistema de produto",heat:"Antes do esforço · aquece",cold:"Depois do esforço · arrefece",pack:"Tubo de 100 ml + saqueta de teste de 5 ml",prodNote:"Formulações de base natural · avaliação de segurança concluída, registo CPNP antes do lançamento · margem bruta 78–85% (antes de logística e marketing). As saquetas geram experimentação e conversão.",whereT:"Onde estamos",where:["Fórmula pronta e testada","Parceiro de produção licenciado em Espanha confirmado","Avaliação de segurança concluída; registo CPNP antes do lançamento","NORD: mais de 2 anos, 64 mil € de faturação nos últimos 12 meses — o canal de teste ao vivo","100 clientes NORD prontos a comprar <em>— intenções de compra, não pré-encomendas pagas</em>"],gtmT:"Entrada no mercado",road:[["Clientes NORD","Amostras, primeiras vendas"],["Região de Lisboa","Ginásios, clubes, treinadores"],["Online D2C","Loja online, packs"],["Portugal → Europa","Distribuição B2B"]],phase:"FASE",prove:"A primeira produção vai provar: taxa de recompra · custo de aquisição · velocidade de vendas · desempenho D2C vs B2B.",mktT:"Mercado",mkt:"Portugal, Espanha, França → Europa. O mercado europeu de pomadas e cremes desportivos está estimado em 350–500 M € (estimativa do fundador).",raiseT:"Procuramos investimento",raise:"Um investidor ou grupo de investidores para a ronda pre-seed. Os fundos destinam-se a:",use:["Primeira produção comercial: 4 000 tubos + 10 000 saquetas","Concluir o registo","Arrancar com as vendas"],terms:"Condições de investimento e apresentação completa — mediante pedido.",look:["Investidores privados","Parceiros estratégicos","Distribuidores","Atletas"],founderT:"O fundador",bio:"Ex-atleta, especialista em recuperação e reabilitação desportiva. Fundador do NORD Recovery Group, Cascais.",card:"Cartão de contacto →",plat:"Projeto na plataforma SeedWave",hub:"Mais projetos",subj:"FlowActive — pedido de apresentação",body:"Olá Ivan,\n\nVi o FlowActive na plataforma SeedWave e gostaria de receber a apresentação para investidores.\n\nObrigado!",copied:"Ligação copiada"},
+ru:{tag:"Спортивное восстановление · Здоровье · Кашкайш, Португалия",h1:"кремы для спортивного восстановления",sub:"Парная система от практика с 23+ годами работы со спортсменами: Heat — перед нагрузкой, Cold — после. Опора — NORD, действующий центр восстановления в Кашкайше.",stage:"Готов к первому коммерческому выпуску · открыт пре-сид раунд",cta:"Запросить презентацию для инвесторов",share:"Переслать",s1:"лет в спортивном восстановлении",s2:"клиентов за карьеру основателя",s3:"клиентов NORD, ~40% повторных",s4v:"2027",s4:"выход на рынок — весной",probT:"Проблема",prob:"Восстановление реактивно: забота заканчивается у двери процедурного кабинета, а обычные средства не дают профессионального сопровождения.",appT:"Наш подход",app:"Профессиональная процедура → использование дома по инструкции специалиста → привычка восстановления, которую человек повторяет сам.",prodT:"Продуктовая система",heat:"Перед нагрузкой · разогрев",cold:"После нагрузки · охлаждение",pack:"Туба 100 мл + пробник 5 мл",prodNote:"Натуральная основа · оценка безопасности пройдена, регистрация в CPNP — до запуска · валовая маржа 78–85% (до логистики и маркетинга). Пробники запускают знакомство с продуктом и конверсию.",whereT:"Где мы сейчас",where:["Формула готова и протестирована","Лицензированный производитель в Испании подтверждён","Оценка безопасности пройдена; регистрация в CPNP — до запуска","NORD: 2+ года, €64k выручки за последние 12 месяцев — живой тестовый канал","100 клиентов NORD готовы купить <em>— намерения, не оплаченные предзаказы</em>"],gtmT:"Выход на рынок",road:[["Клиенты NORD","Пробники, первые продажи"],["Район Лиссабона","Залы, клубы, тренеры"],["Онлайн D2C","Интернет-магазин, наборы"],["Португалия → Европа","B2B-дистрибуция"]],phase:"ЭТАП",prove:"Первый выпуск покажет: долю повторных покупок · стоимость привлечения · скорость продаж · сравнение каналов D2C и B2B.",mktT:"Рынок",mkt:"Португалия, Испания, Франция → Европа. Рынок спортивных мазей и кремов в Европе — €350–500 млн (оценка основателя).",raiseT:"Ищем инвестиции",raise:"Инвестора или группу инвесторов на пре-сид раунд. Средства — на:",use:["Первый коммерческий выпуск: 4 000 туб + 10 000 пробников","Завершение регистрации","Запуск продаж"],terms:"Условия и полная презентация — по запросу.",look:["Частные инвесторы","Стратегические партнёры","Дистрибьюторы","Спортсмены"],founderT:"Основатель",bio:"Бывший спортсмен, специалист по спортивному восстановлению и реабилитации. Основатель NORD Recovery Group, Кашкайш.",card:"Карточка контакта →",plat:"Проект на Платформе SeedWave",hub:"Другие проекты",subj:"FlowActive — запрос презентации",body:"Иван, здравствуйте!\n\nУвидел FlowActive на платформе SeedWave — пришлите, пожалуйста, презентацию для инвесторов.\n\nСпасибо!",copied:"Ссылка скопирована"},
+es:{tag:"Recuperación deportiva · Salud · Cascais, Portugal",h1:"cremas de recuperación deportiva",sub:"Un sistema en pareja creado por un profesional con más de 23 años de trabajo práctico con atletas: Heat antes del esfuerzo, Cold después. Con el respaldo de NORD, un centro de recuperación en funcionamiento en Cascais.",stage:"Listo para la primera producción comercial · ronda pre-seed abierta",cta:"Solicitar la presentación para inversores",share:"Compartir",s1:"años en recuperación deportiva",s2:"clientes en la carrera del fundador",s3:"clientes de NORD, ~40% repiten",s4v:"2027",s4:"lanzamiento previsto en primavera",probT:"El problema",prob:"La recuperación es reactiva. El cuidado termina en la puerta de la sala de tratamiento, y los productos genéricos no ofrecen orientación profesional.",appT:"Nuestro enfoque",app:"Tratamiento profesional → uso guiado en casa → un hábito de recuperación que la persona repite por su cuenta.",prodT:"El sistema de producto",heat:"Antes del esfuerzo · calor",cold:"Después del esfuerzo · frío",pack:"Tubo de 100 ml + sobre de prueba de 5 ml",prodNote:"Fórmulas de base natural · evaluación de seguridad completada, registro CPNP antes del lanzamiento · margen bruto 78–85% (antes de logística y marketing). Los sobres impulsan la prueba y la conversión.",whereT:"Dónde estamos",where:["Fórmula lista y probada","Socio de fabricación con licencia en España confirmado","Evaluación de seguridad completada; registro CPNP antes del lanzamiento","NORD: más de 2 años, 64 mil € de facturación en los últimos 12 meses — el canal de prueba real","100 clientes de NORD listos para comprar <em>— intenciones de compra, no prepedidos pagados</em>"],gtmT:"Salida al mercado",road:[["Clientes NORD","Muestras, primeras ventas"],["Área de Lisboa","Gimnasios, clubes, entrenadores"],["Online D2C","Tienda online, packs"],["Portugal → Europa","Distribución B2B"]],phase:"FASE",prove:"La primera producción demostrará: tasa de recompra · coste de adquisición · velocidad de ventas · rendimiento D2C frente a B2B.",mktT:"Mercado",mkt:"Portugal, España, Francia → Europa. El mercado europeo de pomadas y cremas deportivas se estima en 350–500 M € (estimación del fundador).",raiseT:"Buscamos inversión",raise:"Un inversor o grupo de inversores para la ronda pre-seed. Los fondos se destinan a:",use:["Primera producción comercial: 4 000 tubos + 10 000 sobres","Completar el registro","Lanzar las ventas"],terms:"Condiciones de inversión y presentación completa — bajo solicitud.",look:["Inversores privados","Socios estratégicos","Distribuidores","Atletas"],founderT:"El fundador",bio:"Ex deportista, especialista en recuperación y rehabilitación deportiva. Fundador de NORD Recovery Group, Cascais.",card:"Tarjeta de contacto →",plat:"Proyecto en la plataforma SeedWave",hub:"Más proyectos",subj:"FlowActive — solicitud de presentación",body:"Hola Ivan:\n\nVi FlowActive en la plataforma SeedWave y me gustaría recibir la presentación para inversores.\n\n¡Gracias!",copied:"Enlace copiado"},
+de:{tag:"Sport-Recovery · Gesundheit · Cascais, Portugal",h1:"Sport-Recovery-Cremes",sub:"Ein Zweier-System von einem Praktiker mit über 23 Jahren Arbeit mit Athleten: Heat vor der Belastung, Cold danach. Gestützt auf NORD, ein laufendes Recovery-Zentrum in Cascais.",stage:"Bereit für die erste kommerzielle Produktion · Pre-Seed-Runde offen",cta:"Investorenpräsentation anfordern",share:"Teilen",s1:"Jahre in Sport-Recovery",s2:"Kunden in der Laufbahn des Gründers",s3:"NORD-Kunden, ~40% kommen wieder",s4v:"2027",s4:"Markteinführung im Frühjahr geplant",probT:"Das Problem",prob:"Recovery ist reaktiv. Die Betreuung endet an der Tür des Behandlungsraums, und Standardprodukte bieten keine fachliche Anleitung.",appT:"Unser Ansatz",app:"Professionelle Behandlung → angeleitete Anwendung zu Hause → eine Recovery-Gewohnheit, die man selbst beibehält.",prodT:"Das Produktsystem",heat:"Vor der Belastung · wärmend",cold:"Nach der Belastung · kühlend",pack:"100-ml-Tube + 5-ml-Probesachet",prodNote:"Formulierungen auf natürlicher Basis · Sicherheitsbewertung abgeschlossen, CPNP-Registrierung vor dem Start · Bruttomarge 78–85% (vor Logistik und Marketing). Sachets treiben Probieren und Conversion.",whereT:"Wo wir stehen",where:["Rezeptur fertig und getestet","Lizenzierter Produktionspartner in Spanien bestätigt","Sicherheitsbewertung abgeschlossen; CPNP-Registrierung vor dem Start","NORD: über 2 Jahre, 64 Tsd. € Umsatz in den letzten 12 Monaten — der Live-Testkanal","100 NORD-Kunden kaufbereit <em>— Kaufabsichten, keine bezahlten Vorbestellungen</em>"],gtmT:"Markteintritt",road:[["NORD-Kunden","Proben, erste Verkäufe"],["Großraum Lissabon","Studios, Vereine, Trainer"],["Online D2C","Webshop, Sets"],["Portugal → Europa","B2B-Vertrieb"]],phase:"PHASE",prove:"Die erste Produktion zeigt: Wiederkaufrate · Akquisitionskosten · Verkaufstempo · D2C vs. B2B im Vergleich.",mktT:"Markt",mkt:"Portugal, Spanien, Frankreich → Europa. Der europäische Markt für Sportsalben und -cremes wird auf 350–500 Mio. € geschätzt (Schätzung des Gründers).",raiseT:"Wir suchen Investoren",raise:"Einen Investor oder eine Investorengruppe für die Pre-Seed-Runde. Die Mittel fließen in:",use:["Erste kommerzielle Produktion: 4.000 Tuben + 10.000 Sachets","Abschluss der Registrierung","Verkaufsstart"],terms:"Konditionen und vollständige Präsentation — auf Anfrage.",look:["Private Investoren","Strategische Partner","Distributoren","Athleten"],founderT:"Der Gründer",bio:"Ehemaliger Athlet, Spezialist für Sport-Recovery und Rehabilitation. Gründer der NORD Recovery Group, Cascais.",card:"Kontaktkarte →",plat:"Projekt auf der SeedWave-Plattform",hub:"Weitere Projekte",subj:"FlowActive — Anfrage Investorenpräsentation",body:"Hallo Ivan,\n\nich habe FlowActive auf der SeedWave-Plattform gesehen und würde gern die Investorenpräsentation erhalten.\n\nVielen Dank!",copied:"Link kopiert"}
+};
+const ORDER=["pt","en","ru","es","de"];
+const P=new URLSearchParams(location.search);
+let lang=P.get("lang");
+if(!ORDER.includes(lang)){let s=null;try{s=localStorage.getItem("fa-lang")}catch(e){}lang=ORDER.includes(s)?s:null;}
+if(!lang){const n=(navigator.language||"en").slice(0,2).toLowerCase();lang=ORDER.includes(n)?n:"en";}
+document.getElementById("yr").textContent=new Date().getFullYear();
+const $=id=>document.getElementById(id);
+function render(){
+  const T=L[lang];document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=T[el.dataset.t];if(typeof v==="string")el.textContent=v;});
+  $("where").innerHTML=T.where.map(x=>"<li>"+x+"</li>").join("");
+  $("use").innerHTML=T.use.map(x=>"<li>"+x+"</li>").join("");
+  $("look").innerHTML=T.look.map(x=>"<span>"+x+"</span>").join("");
+  $("road").innerHTML=T.road.map((r,i)=>'<div class="ph"><i>'+T.phase+" "+(i+1)+"</i><b>"+r[0]+"</b><span>"+r[1]+"</span></div>").join("");
+  $("cta").href="mailto:ivan.rhmc@gmail.com?subject="+encodeURIComponent(T.subj)+"&body="+encodeURIComponent(T.body);
+  $("langBtn").textContent=lang.toUpperCase();
+  document.querySelectorAll("#langMenu button").forEach(b=>b.classList.toggle("active",b.dataset.l===lang));
+  document.querySelectorAll("a[href*='seedwave.pt']").forEach(a=>{a.href=a.href.replace(/lang=[a-z]{2}/,"lang="+lang)});
+  document.querySelector("a.founder").href="ivan/?lang="+lang;
+}
+function setLang(l){lang=l;try{localStorage.setItem("fa-lang",l)}catch(e){}const u=new URL(location.href);u.searchParams.set("lang",lang);try{history.replaceState(null,"",u)}catch(e){}render();}
+const lb=$("langBtn"),lm=$("langMenu");
+lb.onclick=e=>{e.stopPropagation();lb.setAttribute("aria-expanded",lm.classList.toggle("open"));};
+lm.querySelectorAll("button").forEach(b=>b.onclick=()=>{setLang(b.dataset.l);lm.classList.remove("open");});
+document.addEventListener("click",()=>lm.classList.remove("open"));
+let theme=P.get("theme");if(theme!=="light"&&theme!=="dark"){theme="dark";try{theme=localStorage.getItem("fa-theme")||"dark"}catch(e){}}
+function aT(){document.documentElement.dataset.theme=theme;$("themeBtn").textContent=theme==="dark"?"☾":"☀";try{localStorage.setItem("fa-theme",theme)}catch(e){}}
+$("themeBtn").onclick=()=>{theme=theme==="dark"?"light":"dark";aT();};
+$("shareBtn").onclick=async()=>{
+  const u=new URL(location.href);u.searchParams.set("lang",lang);
+  if(navigator.share){try{await navigator.share({title:"FlowActive — Heat + Cold",text:L[lang].sub,url:u.toString()})}catch(e){}}
+  else{try{await navigator.clipboard.writeText(u.toString());const s=$("shareBtn").querySelector("span");s.textContent=L[lang].copied;setTimeout(render,1600)}catch(e){}}
+};
+aT();render();
+}
+</script>
+<script defer src="https://seedwave.pt/nav/sw.js"></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a509477310442638b80e4b22319b89b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
