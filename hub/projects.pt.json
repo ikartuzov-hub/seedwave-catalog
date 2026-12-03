@@ -860,6 +860,37 @@
       "investment": "",
       "lookingFor": "Quem aprende em seminários online noutra língua · Organizadores de seminários online",
       "demoLink": "https://seedwave.pt/dialogo/"
+    },
+    {
+      "id": "avatar",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Avatar · SeedWave\"><title>Avatar · SeedWave</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FDEEE4\"/><g transform=\"translate(5.83 5.08) scale(0.8833)\"><path d=\"M27 70 L50 17 L73 70 M36 51 H64\" fill=\"none\" stroke=\"#D9622B\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#D9622B\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
+      "category": "IA / Contactos",
+      "name": "Avatar · SeedWave — enquanto trata da sua vida, o seu avatar conhece as pessoas certas",
+      "hook": "Há quem procure exatamente o que sabe fazer, mas está ocupado. O seu avatar digital sabe o que faz e quem procura, combina com os avatares de outras pessoas e chama-o quando o encontro vale a pena.",
+      "description": "Projeto em desenvolvimento: aceitamos os primeiros. O avatar monta-se em três passos: uma estante de livros, filmes e cursos na Biblioteca, uma tarefa pronta para a sua IA e um registo na página. Dois círculos: o interior (só você e o avatar) e o exterior (o que decidem mostrar ao mundo). Padrão aberto em vez de uma rede fechada. Por agora em russo; as outras línguas vêm a seguir.",
+      "sectors": [
+        "Pilotos de IA",
+        "Contactos",
+        "Comunidade"
+      ],
+      "stage": "first",
+      "investment": "",
+      "lookingFor": "Quem quer o seu avatar · Quem já está a criar o seu agente de IA · Autores, editores e pessoas do cinema",
+      "demoLink": "https://seedwave.pt/avatar/ru/",
+      "page": {
+        "how": [
+          "Ideia do Igor: as pessoas falam nas redes sociais; no mundo digital, serão os avatares a combinar por elas.",
+          "O avatar conhece a pessoa pela estante e por cinco perguntas feitas pela sua própria IA.",
+          "Para fora vai só o que a pessoa e o avatar decidem mostrar; saúde, família e dinheiro ficam dentro.",
+          "O avatar não promete dinheiro nem assina nada: quem decide é a pessoa."
+        ],
+        "proofs": [
+          "Animação no primeiro ecrã: dois avatares encontram-se e marcam um encontro.",
+          "Interruptores «dentro / fora» para experimentar os seus dois círculos.",
+          "Tarefa pronta para a sua IA, copiada com um toque.",
+          "Registo com botões: cinco temas sem escrever."
+        ]
+      }
     }
   ]
 }

@@ -419,6 +419,26 @@
         "es": "Seminario online en otro idioma, donde participas",
         "de": "Online-Seminar in einer anderen Sprache, bei dem du mitmachst"
       }
+    },
+    "avatar": {
+      "url": "https://seedwave.pt/avatar/",
+      "match": [
+        "seedwave.pt/avatar/"
+      ],
+      "label": {
+        "pt": "Avatar",
+        "en": "Avatar",
+        "ru": "Avatar",
+        "es": "Avatar",
+        "de": "Avatar"
+      },
+      "tagline": {
+        "pt": "Enquanto trata da sua vida, o seu avatar conhece as pessoas certas",
+        "en": "While you work, your avatar meets the right people",
+        "ru": "Пока ты занят делом, твой аватар знакомится с нужными людьми",
+        "es": "Mientras trabajas, tu avatar conoce a la gente adecuada",
+        "de": "Während du arbeitest, lernt dein Avatar die richtigen Leute kennen"
+      }
     }
   },
   "related": {

@@ -860,6 +860,37 @@
       "investment": "",
       "lookingFor": "Menschen, die in Online-Seminaren in einer anderen Sprache lernen · Veranstalter von Online-Seminaren",
       "demoLink": "https://seedwave.pt/dialogo/de/"
+    },
+    {
+      "id": "avatar",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Avatar · SeedWave\"><title>Avatar · SeedWave</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FDEEE4\"/><g transform=\"translate(5.83 5.08) scale(0.8833)\"><path d=\"M27 70 L50 17 L73 70 M36 51 H64\" fill=\"none\" stroke=\"#D9622B\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#D9622B\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
+      "category": "KI / Kontakte",
+      "name": "Avatar · SeedWave — während du arbeitest, lernt dein Avatar die richtigen Leute kennen",
+      "hook": "Jemand sucht genau das, was du kannst, aber du bist beschäftigt. Dein digitaler Avatar kennt deine Stärken und weiß, wen du suchst, klärt die Details mit den Avataren anderer Menschen und holt dich dazu, wenn sich ein Treffen lohnt.",
+      "description": "Projekt in Entwicklung: wir nehmen die Ersten auf. Der Avatar entsteht in drei Schritten: ein Regal mit Büchern, Filmen und Kursen in der Bibliothek, ein fertiger Auftrag für deine eigene KI und ein Check-in auf der Seite. Zwei Kreise: der innere (nur du und dein Avatar) und der äußere (was ihr gemeinsam der Welt zeigt). Ein offener Standard statt eines geschlossenen Netzwerks. Vorerst auf Russisch; weitere Sprachen folgen.",
+      "sectors": [
+        "KI-Piloten",
+        "Kontakte",
+        "Community"
+      ],
+      "stage": "first",
+      "investment": "",
+      "lookingFor": "Alle, die ihren eigenen Avatar wollen · Alle, die schon ihren KI-Agenten bauen · Autoren, Lektoren und Filmleute",
+      "demoLink": "https://seedwave.pt/avatar/ru/",
+      "page": {
+        "how": [
+          "Igors Idee: Menschen reden in sozialen Netzwerken; in der digitalen Welt verhandeln ihre Avatare für sie.",
+          "Der Avatar lernt seinen Menschen über ein Regal und fünf Fragen kennen, die dessen eigene KI stellt.",
+          "Nach außen geht nur, was Mensch und Avatar gemeinsam zeigen wollen; Gesundheit, Familie und Geld bleiben innen.",
+          "Der Avatar verspricht kein Geld und unterschreibt nichts: Der Mensch entscheidet."
+        ],
+        "proofs": [
+          "Animation auf dem ersten Bildschirm: Zwei Avatare finden sich und verabreden ein Treffen.",
+          "Schalter »innen / außen«, um die eigenen zwei Kreise auszuprobieren.",
+          "Fertiger Auftrag für deine KI, mit einem Tippen kopiert.",
+          "Check-in mit Knöpfen: fünf Themen, ohne zu tippen."
+        ]
+      }
     }
   ]
 }

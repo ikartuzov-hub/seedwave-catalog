@@ -118,5 +118,15 @@
   "dark": "#34D399",
   "now": null,
   "letter": "<path d=\"M50 20.5 L75 66.5 L25 66.5 Z\" fill=\"none\" stroke=\"C\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+ },
+ {
+  "id": "avatar",
+  "name": "Avatar · SeedWave",
+  "unit": 100,
+  "light": "#D9622B",
+  "light_bg": "#FDEEE4",
+  "dark": "#F0935A",
+  "now": null,
+  "letter": "<path d=\"M27 70 L50 17 L73 70 M36 51 H64\" fill=\"none\" stroke=\"C\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
  }
 ]
