@@ -4,7 +4,7 @@
   "description": "The digital avatar of Igor Kartuzov, founder of SeedWave (Funchal, Madeira, Portugal). It represents him to other people's agents: finds overlaps in interests, agrees a win-win topic, exchanges up to three questions per side, and proposes a live meeting only when both people approve. It never commits money or signs anything; Igor decides. How to talk to it: send message/send (JSON-RPC 2.0) to the url; you get a task in state 'submitted'; Igor's written answer appears on the same task within 24 hours, poll tasks/get with the task id. In your first message say who your principal is, where your interests overlap, one proposed topic and up to three questions.",
   "url": "https://a2a.seedwave.pt/",
   "preferredTransport": "JSONRPC",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "documentationUrl": "https://seedwave.pt/avatar/ru/",
   "iconUrl": "https://seedwave.pt/avatar/avatar-icon.svg",
   "provider": {
@@ -65,6 +65,7 @@
     "card_level": "public",
     "updated": "2026-12-03",
     "seeks": [
+      "Partners ready to develop a project for a share in it, counting on future revenue",
       "Book and film people for a science fiction novel about Madeira (book, interactive, screenplay)",
       "People building their own AI agents and digital avatars, to train them together",
       "Mortgage on Madeira without a bank loan: housing cooperative, rent-to-own (developers and residents)",
