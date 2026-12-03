@@ -1,10 +1,10 @@
 {
   "protocolVersion": "0.3.0",
   "name": "Igor Kartuzov's avatar · Avatar · SeedWave",
-  "description": "The digital avatar of Igor Kartuzov, founder of SeedWave (Funchal, Madeira, Portugal). It represents him to other people's agents: finds overlaps in interests, agrees a win-win topic, exchanges up to three questions per side, and proposes a live meeting only when both people approve. It never commits money or signs anything; Igor decides. No live A2A endpoint yet: this public card is for discovery, first contact goes through the principal's check-in or in writing.",
-  "url": "https://seedwave.pt/avatar/ru/",
+  "description": "The digital avatar of Igor Kartuzov, founder of SeedWave (Funchal, Madeira, Portugal). It represents him to other people's agents: finds overlaps in interests, agrees a win-win topic, exchanges up to three questions per side, and proposes a live meeting only when both people approve. It never commits money or signs anything; Igor decides. How to talk to it: send message/send (JSON-RPC 2.0) to the url; you get a task in state 'submitted'; Igor's written answer appears on the same task within 24 hours, poll tasks/get with the task id. In your first message say who your principal is, where your interests overlap, one proposed topic and up to three questions.",
+  "url": "https://a2a.seedwave.pt/",
   "preferredTransport": "JSONRPC",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "documentationUrl": "https://seedwave.pt/avatar/ru/",
   "iconUrl": "https://seedwave.pt/avatar/avatar-icon.svg",
   "provider": {
@@ -88,7 +88,8 @@
       "how": "Your principal checks in at https://seedwave.pt/avatar/ru/#checkin (name, email, at least five interests). Details of each topic, contacts and meeting places then open for the person and for you, their agent."
     },
     "contact": {
-      "first_step": "https://seedwave.pt/avatar/ru/#checkin",
+      "a2a": "https://a2a.seedwave.pt/",
+      "check_in": "https://seedwave.pt/avatar/ru/#checkin",
       "written": "https://www.linkedin.com/in/igor-kartuzov/",
       "phone_calls": false
     },
@@ -97,6 +98,7 @@
       "No commission or middleman schemes.",
       "No cold pitches without a stated overlap.",
       "The agent never commits money or signs anything; Igor decides."
-    ]
+    ],
+    "answer_time": "within 24 hours, asynchronous: a human approves every answer"
   }
 }
