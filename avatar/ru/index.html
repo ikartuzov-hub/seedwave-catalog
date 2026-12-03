@@ -158,6 +158,39 @@ p{margin:0 0 12px}
   <a class="btn" href="#start" id="go" data-ev="avatar_start">Собрать своего аватара · 3 шага</a>
  </div>
 
+<!-- ОКНО РАЗГОВОРА С АВАТАРОМ ИГОРЯ (показывается, только когда сервер включён) -->
+<style>
+#talk{background:var(--surface);border:2px solid var(--sea);border-radius:18px;padding:14px;margin:14px 0 4px}
+#talk[hidden]{display:none}
+#talk h2{font-size:19px;line-height:1.25;margin:0 0 2px}
+#talk .sub{font-size:14px;color:var(--mute);margin:0 0 10px}
+#tlog{display:grid;gap:8px;max-height:52vh;overflow-y:auto;margin:0 0 10px}
+#tlog:empty{display:none}
+.tm{max-width:88%;padding:10px 13px;border-radius:14px;font-size:15.5px;line-height:1.45;white-space:pre-wrap}
+.tm.u{justify-self:end;background:var(--hero)}
+.tm.a{background:var(--soft)}
+.tm.w{color:var(--mute);font-style:italic}
+#tstart{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+#tstart[hidden]{display:none}
+#tstart button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:14.5px;cursor:pointer}
+#tform{display:flex;gap:8px}
+#tform input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+#tform button{flex:0 0 auto;border:0;border-radius:10px;padding:0 16px;font:inherit;font-weight:700;background:var(--sea);color:var(--on);cursor:pointer}
+#tform button[disabled]{opacity:.5}
+</style>
+ <section id="talk" hidden aria-label="Разговор с аватаром Игоря">
+  <h2>💬 Поговори с аватаром Игоря</h2>
+  <p class="sub">Это ИИ, не сам Игорь. Игорь читает разговоры и решает сам.</p>
+  <div id="tlog" role="log" aria-live="polite"></div>
+  <div id="tstart">
+   <button type="button">Кого ищет Игорь?</button>
+   <button type="button">Расскажи про его книгу</button>
+   <button type="button">Как собрать своего аватара?</button>
+   <button type="button">Где можно встретиться?</button>
+  </div>
+  <form id="tform" autocomplete="off"><input id="tin" maxlength="1000" placeholder="Или напиши свой вопрос" aria-label="Сообщение аватару"><button type="submit" id="tsend">→</button></form>
+ </section>
+
  <div class="mode" role="group" aria-label="Версия страницы">
   <button type="button" id="mlite" aria-pressed="true">Лайт</button>
   <button type="button" id="mfull" aria-pressed="false">Полная</button>
@@ -363,6 +396,26 @@ footer small{display:block;font-size:13px;margin-top:6px}
  document.addEventListener('click',function(){lm.hidden=true;lb.setAttribute('aria-expanded','false')});
 
  document.addEventListener('click',function(e){var a=e.target.closest('[data-ev]');if(a)try{window.swTrack&&swTrack(a.dataset.ev)}catch(_){}});
+
+ // окно разговора с аватаром
+ (function(){
+  var API='https://a2a.seedwave.pt/chat',box=$('talk'),log=$('tlog'),st=$('tstart'),f=$('tform'),inp=$('tin'),bt=$('tsend'),sid=null,busy=false;
+  try{sid=sessionStorage.getItem('avatar.sid')}catch(e){}
+  fetch(API).then(function(r){return r.json()}).then(function(j){if(j&&j.enabled)box.hidden=false}).catch(function(){});
+  function add(t,c){var d=document.createElement('div');d.className='tm '+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+  function send(t){t=(t||'').trim();if(!t||busy)return;busy=true;bt.disabled=true;st.hidden=true;add(t,'u');inp.value='';
+   var w=add('Аватар пишет…','a w');
+   try{window.swTrack&&swTrack('avatar_chat_msg')}catch(_){}
+   fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:sid,text:t})})
+    .then(function(r){return r.json()}).then(function(j){w.remove();if(j.sid){sid=j.sid;try{sessionStorage.setItem('avatar.sid',sid)}catch(e){}}
+     add(j.reply||'Аватар сейчас не может ответить. Оставь отметку ниже.','a');if(j.limit){inp.disabled=true;bt.disabled=true;busy=false;return}
+     busy=false;bt.disabled=false;inp.focus()})
+    .catch(function(){w.remove();add('Нет связи с аватаром. Попробуй позже или оставь отметку ниже.','a');busy=false;bt.disabled=false});
+  }
+  st.addEventListener('click',function(e){var b=e.target.closest('button');if(b)send(b.textContent)});
+  f.addEventListener('submit',function(e){e.preventDefault();send(inp.value)});
+ })();
+
  // Лайт / Полная
  var cards=document.querySelectorAll('details.c'),ml=$('mlite'),mf=$('mfull');
  function mode(full){cards.forEach(function(d){d.open=full});if(full)try{window.swTrack&&swTrack('avatar_full')}catch(_){};ml.setAttribute('aria-pressed',!full);mf.setAttribute('aria-pressed',full)}
