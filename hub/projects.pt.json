@@ -863,7 +863,7 @@
     },
     {
       "id": "avatar",
-      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Avatar · SeedWave\"><title>Avatar · SeedWave</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FDEEE4\"/><g transform=\"translate(5.83 5.08) scale(0.8833)\"><path d=\"M27 70 L50 17 L73 70 M36 51 H64\" fill=\"none\" stroke=\"#D9622B\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#D9622B\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Avatar · SeedWave\"><title>Avatar · SeedWave</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FDEEE4\"/><g transform=\"translate(5.83 5.08) scale(0.8833)\"><path d=\"M29 63 L50 17 L71 63 M38 46 H62\" fill=\"none\" stroke=\"#D9622B\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#D9622B\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
       "category": "IA / Contactos",
       "name": "Avatar · SeedWave — enquanto trata da sua vida, o seu avatar conhece as pessoas certas",
       "hook": "Há quem procure exatamente o que sabe fazer, mas está ocupado. O seu avatar digital sabe o que faz e quem procura, combina com os avatares de outras pessoas e chama-o quando o encontro vale a pena.",

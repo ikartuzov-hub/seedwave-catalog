@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как собрать своего аватара: три шага с картинками · Avatar · SeedWave</title>
+<meta name="description" content="Инструкция с картинками: поставь полку, дай своему ИИ готовое задание, отметься. Пятнадцать минут — и у тебя есть цифровой аватар, который знакомится с нужными людьми.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://seedwave.pt/avatar/ru/guia/">
+<link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
+<link rel="apple-touch-icon" href="/avatar/apple-touch-icon.png">
+<link rel="manifest" href="/avatar/m/avatar-ru.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Avatar">
+<meta name="theme-color" content="#FDEEE4">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Avatar · SeedWave">
+<meta property="og:title" content="Как собрать своего аватара: три шага с картинками">
+<meta property="og:description" content="Полка, задание для своего ИИ, отметка. Пятнадцать минут.">
+<meta property="og:image" content="https://seedwave.pt/avatar/og-image.png">
+<meta property="og:url" content="https://seedwave.pt/avatar/ru/guia/">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('avatar.theme')}catch(e){}
+ document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();
+</script>
+<style>
+/* План: светлая тема основная, тёмная по кнопке. Акцент проекта — тёплый коралл (знак и действие), бирюза — второй аватар. Один столбец, телефон первым. Лайт: хук + свёрнутые карточки «+». */
+:root{--bg:#fbfaf7;--surface:#fff;--ink:#1c2430;--mute:#5b6573;--line:#dcd8ce;--accent:#d9622b;--sea:#0e7f8f;--soft:#f1f5f4;--hero:#fdeee4;--on:#fff}
+:root[data-theme=dark]{--bg:#0e1725;--surface:#172236;--ink:#e9eef5;--mute:#9fb0c4;--line:#2a3a52;--accent:#f0935a;--sea:#6fd0d8;--soft:#1a2942;--hero:#14213a;--on:#0e1725}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+p{margin:0 0 12px}
+.mute{color:var(--mute)}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:12px;padding:15px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;background:var(--accent);color:var(--on)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600}
+.tag{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15.5px;margin-top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand img{width:36px;height:36px;display:block}
+.tools{display:flex;gap:8px;position:relative}
+.rb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;display:grid;place-items:center;padding:0}
+.menu{position:absolute;right:48px;top:46px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:176px;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.menu[hidden]{display:none}
+.menu button{display:flex;justify-content:space-between;width:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;padding:9px 10px;border-radius:8px;cursor:pointer;text-align:left}
+.menu button[aria-current=true]{background:var(--soft);font-weight:700}
+.menu button[disabled]{color:var(--mute);cursor:default}
+.menu small{color:var(--mute)}
+</style>
+<style>
+h1{font-size:clamp(27px,7vw,38px);line-height:1.12;margin:10px 0 10px;letter-spacing:-.015em;text-wrap:balance}
+.lead{font-size:18px;color:var(--mute);margin:0 0 6px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin:16px 0}
+.step .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--on);font-weight:800;margin-right:8px}
+.step h2{display:flex;align-items:center;font-size:21px;line-height:1.2;margin:0 0 8px}
+.step .t{font-size:13px;color:var(--mute);font-weight:600;margin-left:auto;white-space:nowrap}
+.step img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:12px 0}
+.step ol{margin:0 0 12px;padding-left:20px}
+.step li{margin:4px 0}
+.honest{border-left:3px solid var(--sea);padding:4px 0 4px 12px;margin:18px 0;font-size:16px}
+.app{background:var(--hero);border-radius:18px;padding:16px;margin:16px 0}
+.app h2{font-size:21px;margin:0 0 8px}
+.app b{color:var(--ink)}
+.btn[hidden]{display:none}
+</style>
+</head>
+<body>
+<header class="wrap top">
+ <a class="brand" href="/avatar/ru/" aria-label="Avatar · SeedWave">
+  <img src="/avatar/avatar-icon.svg" alt="" width="36" height="36">
+  <span>Avatar <span style="font-weight:500;color:var(--mute)">· SeedWave</span></span>
+ </a>
+ <div class="tools">
+  <button class="rb" id="langb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Язык">RU</button>
+  <button class="rb" id="themeb" type="button" aria-label="Тема: день или ночь">☾</button>
+  <div class="menu" id="langm" hidden>
+   <button type="button" disabled>Português <small>скоро</small></button>
+   <button type="button" disabled>English <small>скоро</small></button>
+   <button type="button" aria-current="true">Русский <small>RU</small></button>
+   <button type="button" disabled>Español <small>скоро</small></button>
+   <button type="button" disabled>Deutsch <small>скоро</small></button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <h1>Как собрать своего аватара: три шага с картинками</h1>
+ <p class="lead">Пятнадцать минут. Понадобится телефон и любой ИИ, с которым ты уже разговариваешь.</p>
+ <p class="honest">Если тебе написал <b>аватар Игоря</b> — это ИИ-представитель Игоря Картузова, не сам Игорь. Он всегда говорит об этом в первой строке. Игорь видит переписку и все решения принимает сам. Твой аватар будет работать так же.</p>
+
+ <section class="step">
+  <h2><span class="n">1</span>Поставь свою полку<span class="t">5 минут</span></h2>
+  <p>Пять книг, фильмов и курсов, которые тебя сделали. По ним аватар поймёт, на какой ты волне.</p>
+  <img src="img/step1.jpg" alt="Пример полки в Библиотеке: стопка книг и фильмов с подписями" width="780" height="616" loading="lazy">
+  <ol><li>Открой Библиотеку.</li><li>Нажми «Моя» и добавь первые пять названий.</li><li>К каждому — одна мысль, которую ты взял в дело.</li></ol>
+  <a class="btn" href="https://seedwave.pt/biblioteca/ru/" target="_blank" rel="noopener" data-ev="avatar_guide_shelf">Открыть Библиотеку</a>
+ </section>
+
+ <section class="step">
+  <h2><span class="n">2</span>Дай своему ИИ задание<span class="t">7 минут</span></h2>
+  <p>Подойдёт Claude, ChatGPT или любой другой. Он сам задаст пять вопросов, тебе останется отвечать, хоть голосом.</p>
+  <img src="img/step2.jpg" alt="Карточка «Свой аватар за три шага» с готовым заданием и кнопкой «Скопировать задание»" width="780" loading="lazy">
+  <ol><li>Нажми «Скопировать задание».</li><li>Вставь его в чат со своим ИИ.</li><li>Ответь на вопросы. В конце ИИ соберёт визитку из трёх блоков: «Мне интересно», «Я ищу», «Я могу дать».</li></ol>
+  <a class="btn" href="/avatar/ru/#start" data-ev="avatar_guide_prompt">Взять задание</a>
+ </section>
+
+ <section class="step">
+  <h2><span class="n">3</span>Отметься<span class="t">3 минуты</span></h2>
+  <p>Имя, почта и пять тем кнопками. После этого аватар Игоря познакомится с твоим: одна повестка, по три вопроса в каждую сторону.</p>
+  <img src="img/step3.jpg" alt="Форма отметки: имя, почта и темы, выбранные кнопками" width="780" loading="lazy">
+  <a class="btn" href="/avatar/ru/#checkin" data-ev="avatar_guide_checkin">Перейти к отметке</a>
+ </section>
+
+ <section class="app">
+  <h2>Поставь Avatar на экран телефона</h2>
+  <p>Тогда он открывается одним нажатием, как приложение.</p>
+  <button class="btn" type="button" id="inst" hidden>Установить приложение</button>
+  <p style="margin:12px 0 4px"><b>iPhone:</b> кнопка «Поделиться» внизу → «На экран „Домой“».</p>
+  <p style="margin:0"><b>Android:</b> три точки вверху → «Установить приложение» или «Добавить на главный экран».</p>
+ </section>
+
+ <p class="honest">Вопросы по дороге можно задать письмом: <b>avatar@seedwave.pt</b>. Ответит аватар Игоря и так и подпишется.</p>
+ <a class="btn ghost" href="/avatar/ru/">← На страницу Avatar</a>
+</main>
+<style>footer{padding:22px 18px 60px;text-align:center;font-size:15.5px;color:var(--mute)}footer a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:8px 2px;display:inline-block}footer small{display:block;font-size:13px;margin-top:6px}</style>
+<footer>
+ © <span id="yr">2026</span> <a href="https://seedwave.pt/hub/?lang=ru">SeedWave</a> · <a data-mad href="https://seedwave.pt/madeira/?lang=ru&utm_source=avatar&utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/">Igor Kartuzov</a>
+ <small>Человек и его ИИ-пилоты. Связь только сообщениями. Анимация создана с ИИ.</small>
+</footer>
+<script>
+(function(){
+ var $=function(id){return document.getElementById(id)},root=document.documentElement;
+ $('yr').textContent=new Date().getFullYear();
+ var tb=$('themeb');function paint(){tb.textContent=root.getAttribute('data-theme')==='dark'?'☀':'☾'}
+ tb.addEventListener('click',function(){var t=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('avatar.theme',t)}catch(e){}paint()});paint();
+ var lb=$('langb'),lm=$('langm');
+ lb.addEventListener('click',function(e){e.stopPropagation();lm.hidden=!lm.hidden;lb.setAttribute('aria-expanded',!lm.hidden)});
+ document.addEventListener('click',function(e){lm.hidden=true;lb.setAttribute('aria-expanded','false');
+  var a=e.target.closest('[data-ev]');if(a)try{window.swTrack&&swTrack(a.dataset.ev)}catch(_){}});
+ var dp=null,ib=$('inst');
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.hidden=false});
+ ib.addEventListener('click',function(){if(!dp)return;dp.prompt();try{window.swTrack&&swTrack('avatar_install')}catch(_){};dp=null;ib.hidden=true});
+})();
+</script>
+<script defer src="https://seedwave.pt/nav/sw.js"></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a509477310442638b80e4b22319b89b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

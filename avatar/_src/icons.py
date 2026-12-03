@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ACCENT, LIGHT_BG, INK, SEA = "#D9622B", "#FDEEE4", "#1C2430", "#0E7F8F"
-LETTER = "M27 70 L50 17 L73 70 M36 51 H64"
+LETTER = "M29 63 L50 17 L71 63 M38 46 H62"
 WAVE = "M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80"
 
 

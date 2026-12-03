@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <!-- Avatar · SeedWave · стандарт значков SeedWave v2 (17.11.2026): буква + единая волна -->
   <rect width="100" height="100" rx="22" fill="#0E1725"/>
-  <g transform="translate(5.83 5.08) scale(0.8833)"><path d="M27 70 L50 17 L73 70 M36 51 H64" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g transform="translate(0.00 3.50) scale(1.0000)"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
   <path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round"/>
 </svg>
