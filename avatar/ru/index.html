@@ -12,6 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
 <link rel="apple-touch-icon" href="/avatar/apple-touch-icon.png">
 <link rel="manifest" href="/avatar/m/avatar-ru.webmanifest">
+<link rel="alternate" type="application/json" title="A2A agent card" href="/.well-known/agent-card.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#FDEEE4">
 <meta property="og:image" content="https://seedwave.pt/avatar/og-image.png">
@@ -38,7 +39,7 @@
 </script>
 <script type="application/json" id="agent-card">
 {
- "card_type": "human-principal-card", "level": "public", "version": "0.4", "updated": "2026-12-03",
+ "card_type": "human-principal-card", "level": "public", "version": "0.4", "updated": "2026-12-03", "a2a_card": "https://seedwave.pt/.well-known/agent-card.json",
  "name": "Igor Kartuzov", "location": "Funchal, Madeira, Portugal",
  "provider": {"organization": "SeedWave", "url": "https://seedwave.pt"},
  "seeks_titles": [
@@ -116,6 +117,7 @@ p{margin:0 0 12px}
 .hero svg{display:block;width:100%;height:auto;margin:2px 0 0}
 .hero h1{font-size:clamp(27px,7.2vw,40px);line-height:1.1;margin:6px 0 10px;letter-spacing:-.015em;text-wrap:balance}
 .hero p{font-size:17.5px;margin:0 0 16px}
+.hero p.open{display:flex;gap:8px;font-size:15px;line-height:1.45;color:var(--mute);border-left:3px solid var(--sea);padding:2px 0 2px 10px;margin:-4px 0 16px}
 .ring{transform-box:fill-box;transform-origin:center;animation:ring 3s ease-out infinite}
 .ring.b{animation-delay:1.5s}
 @keyframes ring{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.1);opacity:0}}
@@ -151,6 +153,7 @@ p{margin:0 0 12px}
   </svg>
   <h1>Пока ты занят своим делом, твой аватар знакомится с нужными людьми</h1>
   <p>Он знает, что ты умеешь и кого ищешь. Договаривается о деле с аватарами других людей и зовёт тебя, когда встреча того стоит.</p>
+  <p class="open"><span aria-hidden="true">🌐</span> Мессенджеры встраивают агента в свои стены. Твой аватар живёт в открытом интернете — его понимает любой агент.</p>
   <a class="btn" href="#start" id="go" data-ev="avatar_start">Собрать своего аватара · 3 шага</a>
  </div>
 

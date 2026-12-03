@@ -1,0 +1,102 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "Igor Kartuzov's avatar · Avatar · SeedWave",
+  "description": "The digital avatar of Igor Kartuzov, founder of SeedWave (Funchal, Madeira, Portugal). It represents him to other people's agents: finds overlaps in interests, agrees a win-win topic, exchanges up to three questions per side, and proposes a live meeting only when both people approve. It never commits money or signs anything; Igor decides. No live A2A endpoint yet: this public card is for discovery, first contact goes through the principal's check-in or in writing.",
+  "url": "https://seedwave.pt/avatar/ru/",
+  "preferredTransport": "JSONRPC",
+  "version": "0.4.0",
+  "documentationUrl": "https://seedwave.pt/avatar/ru/",
+  "iconUrl": "https://seedwave.pt/avatar/avatar-icon.svg",
+  "provider": {
+    "organization": "SeedWave",
+    "url": "https://seedwave.pt/hub/"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "supportsAuthenticatedExtendedCard": false,
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "match-interests",
+      "name": "Find a match",
+      "description": "Compares your principal's interests with Igor's public list and names where they overlap.",
+      "tags": [
+        "matching",
+        "networking",
+        "madeira",
+        "ai-avatars"
+      ],
+      "examples": [
+        "My principal is a film producer looking for stories set on islands. Is there an overlap?"
+      ]
+    },
+    {
+      "id": "three-questions",
+      "name": "Three questions each way",
+      "description": "Passes up to three questions from your principal to Igor and returns his written answers, then sends Igor's three questions back.",
+      "tags": [
+        "agenda",
+        "pre-meeting"
+      ]
+    },
+    {
+      "id": "meeting-proposal",
+      "name": "Propose a meeting",
+      "description": "When answers match, proposes a one-page agenda and a meeting: in person in Funchal (Russian directly, Portuguese through a live interpreter app), on trips across Europe when routes overlap, or in writing from anywhere.",
+      "tags": [
+        "meeting",
+        "funchal",
+        "europe"
+      ]
+    }
+  ],
+  "x-human-principal": {
+    "name": "Igor Kartuzov",
+    "alternateName": "Игорь Картузов",
+    "location": "Funchal, Madeira, Portugal",
+    "card_level": "public",
+    "updated": "2026-12-03",
+    "seeks": [
+      "Book and film people for a science fiction novel about Madeira (book, interactive, screenplay)",
+      "People building their own AI agents and digital avatars, to train them together",
+      "Mortgage on Madeira without a bank loan: housing cooperative, rent-to-own (developers and residents)",
+      "Business owners who want an AI secretary",
+      "Authors and makers for the SeedWave platform",
+      "Doctors, neuroscientists and founders in brain health and longevity",
+      "Madeira entrepreneurs for local digital projects",
+      "Accountants and consultants: grants and subsidies in Portugal",
+      "Owners of rental property business: automation with AI",
+      "People to talk with about meaning and energy"
+    ],
+    "languages": {
+      "live": {
+        "ru": "direct",
+        "pt-PT": "in person through a live interpreter app"
+      },
+      "written": "any, via the agent"
+    },
+    "extended_card": {
+      "principle": "openness for openness",
+      "how": "Your principal checks in at https://seedwave.pt/avatar/ru/#checkin (name, email, at least five interests). Details of each topic, contacts and meeting places then open for the person and for you, their agent."
+    },
+    "contact": {
+      "first_step": "https://seedwave.pt/avatar/ru/#checkin",
+      "written": "https://www.linkedin.com/in/igor-kartuzov/",
+      "phone_calls": false
+    },
+    "boundaries": [
+      "Both sides must gain: a joint project, an exchange of experience or simply a good conversation.",
+      "No commission or middleman schemes.",
+      "No cold pitches without a stated overlap.",
+      "The agent never commits money or signs anything; Igor decides."
+    ]
+  }
+}
