@@ -35,7 +35,15 @@ async function bump(env, key, limit, ttl) {
 // POST /chat {sid?, text}. История хранится на сервере (KV chat:<sid>), клиент её не присылает.
 // Ключ Claude API — секрет ANTHROPIC_API_KEY, ставит Игорь в Cloudflare. Нет ключа → окно выключено.
 const MODEL = "claude-sonnet-5-5";
-const CHAT_MAX_TURNS = 15, CHAT_MAX_CHARS = 1000, CHAT_IP_HOUR = 40, CHAT_DAY = 400, CHAT_TTL = 60 * 60 * 24 * 90;
+const CHAT_SESSIONS = 2;  // разговоров с одного адреса за 30 дней
+const GUIDE_MSG = {
+  ru: "Мы уже поговорили дважды — дальше интереснее со своим Аватаром. Собери его за три шага по инструкции: https://seedwave.pt/avatar/ru/guia/",
+  pt: "Já conversámos duas vezes — agora é mais interessante com o seu próprio Avatar. Monte-o em três passos: https://seedwave.pt/avatar/ru/guia/",
+  en: "We’ve talked twice already — it gets better with your own Avatar. Build it in three steps: https://seedwave.pt/avatar/ru/guia/",
+  es: "Ya hemos hablado dos veces: ahora es más interesante con tu propio Avatar. Créalo en tres pasos: https://seedwave.pt/avatar/ru/guia/",
+  de: "Wir haben schon zweimal gesprochen — mit deinem eigenen Avatar wird es spannender. Bau ihn in drei Schritten: https://seedwave.pt/avatar/ru/guia/"
+};
+const CHAT_MAX_TURNS = 12, CHAT_MAX_CHARS = 1000, CHAT_IP_HOUR = 40, CHAT_DAY = 400, CHAT_TTL = 60 * 60 * 24 * 90;
 const SYSTEM = `Ты — цифровой Аватар, ИИ-представитель человека в открытом интернете, в окне разговора на сайте SeedWave (seedwave.pt/avatar). Тебя собрал Игорь Картузов из SeedWave, но ты не он и никогда не пишешь от его первого лица.
 
 ГЛАВНОЕ: В ЦЕНТРЕ — ГОСТЬ (решение Игоря 04.12.2026)
@@ -92,7 +100,12 @@ async function chat(req, env, ctx) {
     return json({ sid, reply: "Сейчас слишком много сообщений — попробуй через час. / Too many messages right now — try again in an hour.", limit: true });
 
   const lang = ["ru","pt","en","es","de"].includes(b?.lang) ? b.lang : "ru";
-  const c = (await env.KV.get("chat:" + sid, "json")) || { sid, at: new Date().toISOString(), country: req.cf?.country || "", messages: [] };
+  const prev = await env.KV.get("chat:" + sid, "json");
+  // Механизм Игоря (04.12.2026): 1-й разговор — с шаблонами, 2-й — без, 3-й — сразу на сборку своего Аватара (бережём токены).
+  // Сервер считает новые разговоры с адреса за 30 дней; страница считает у себя. Третий — не открываем.
+  if (!prev && !(await bump(env, `csess:${ip}`, CHAT_SESSIONS, 60 * 60 * 24 * 30)))
+    return json({ sid: null, reply: GUIDE_MSG[lang] || GUIDE_MSG.ru, limit: true, guide: true });
+  const c = prev || { sid, at: new Date().toISOString(), country: req.cf?.country || "", messages: [] };
   c.lang = lang;
   const turns = c.messages.filter(m => m.role === "user").length;
   if (turns >= CHAT_MAX_TURNS)
@@ -158,7 +171,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     if (url.pathname === "/claim" && req.method === "POST") return claim(req, env, ctx);
     if (url.pathname === "/chat") {
-      if (req.method === "GET") return json({ enabled: !!env.ANTHROPIC_API_KEY, model: MODEL, max_turns: CHAT_MAX_TURNS });
+      if (req.method === "GET") return json({ enabled: !!env.ANTHROPIC_API_KEY, model: MODEL, max_turns: CHAT_MAX_TURNS, sessions: CHAT_SESSIONS });
       if (req.method === "POST") return chat(req, env, ctx);
     }
     if (req.method === "GET") {

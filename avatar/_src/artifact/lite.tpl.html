@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatar · SeedWave — Лайт</title>
+<style>
+/* Лайт: как ChatGPT / Claude — чат в центре, слева панель разделов-пояснений. Цвета и знак — принятая страница Avatar v0.5. */
+:root{--bg:#fbfaf7;--surface:#fff;--side:#f4f1ea;--ink:#1c2430;--mute:#5b6573;--line:#dcd8ce;--accent:#d9622b;--sea:#0e7f8f;--soft:#f1f5f4;--hero:#fdeee4;--on:#fff}
+:root[data-theme=dark]{--bg:#0e1725;--surface:#172236;--side:#111c2e;--ink:#e9eef5;--mute:#9fb0c4;--line:#2a3a52;--accent:#f0935a;--sea:#6fd0d8;--soft:#1a2942;--hero:#14213a;--on:#0e1725}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.app{display:grid;grid-template-columns:280px 1fr;height:100dvh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="fresh">
+
+<!-- ЛЕВАЯ ПАНЕЛЬ: разделы-пояснения -->
+<style>
+.side{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.sbrand{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 14px;font-weight:800;font-size:18px}
+.sbrand svg{width:32px;height:32px;flex:none}
+.sbrand span span{font-weight:500;color:var(--mute)}
+.newc{margin:4px 12px 10px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600;min-height:44px}
+.snav{flex:1;overflow-y:auto;padding:0 8px 8px}
+.slab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:10px 8px 6px;font-weight:700}
+.it{border-radius:10px}
+.it>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px;min-height:44px;cursor:pointer;border-radius:10px;font-size:15px}
+.it>summary::-webkit-details-marker{display:none}
+.it>summary:hover,.it[open]>summary{background:var(--surface)}
+.it .tx{padding:4px 10px 12px 38px;font-size:14px;line-height:1.5;color:var(--mute)}
+.it .tx b{color:var(--ink)}
+.it .tx a{color:var(--accent);font-weight:700}
+.sact{display:block;width:100%;margin-top:8px;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:8px;padding:8px 10px;cursor:pointer;font-weight:700;font-size:14px;text-align:left;min-height:40px}
+.secs details{margin:4px 0}.secs summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:32px;display:flex;align-items:center}
+.secs ul{margin:4px 0 6px;padding-left:16px}.secs li{margin:2px 0}
+.sfoot{border-top:1px solid var(--line);padding:10px 12px;font-size:12px;color:var(--mute);white-space:nowrap;text-align:center}
+.stools{margin-left:auto;display:flex;gap:6px;position:relative}
+.menu{position:absolute;right:0;top:42px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:170px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.menu[hidden]{display:none}
+.menu button{display:flex;justify-content:space-between;width:100%;border:0;background:none;color:var(--ink);padding:9px 10px;border-radius:8px;cursor:pointer;font-size:15px;text-align:left}
+.menu button[aria-current=true]{background:var(--soft);font-weight:700}
+.menu small{color:var(--mute)}
+.sfoot a{color:var(--mute)}
+.rb{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;display:grid;place-items:center;flex:none}
+</style>
+<div class="app">
+<aside class="side" id="side" aria-label="Разделы">
+ <div class="sbrand">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#FDEEE4"/><g transform="translate(7.55 5.54) scale(0.8491)"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#D9622B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#D9622B" stroke-width="7" stroke-linecap="round"/></svg>
+  <span>Avatar</span>
+  <div class="stools"><button class="rb langb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Язык">RU</button><div class="menu" hidden></div><button class="rb themeb" type="button" aria-label="Тема: день или ночь">☾</button></div>
+ </div>
+ <button class="newc" type="button" id="newc">✎ <span data-t="newc">Новый разговор</span></button>
+ <nav class="snav">
+  <div class="slab" data-t="side_lab">Пояснения</div>
+  <details class="it" name="s"><summary>❔ <span data-t="s_what">Что такое Аватар</span></summary><div class="tx" data-t="s_what_tx"></div></details>
+  <details class="it" name="s"><summary>🔓 <span data-t="s_open">Открытость</span></summary><div class="tx"><div data-h="s_open_tx"></div><button class="sact" type="button" data-qk="s_open_q"><span data-t="s_open_btn"></span> →</button></div></details>
+  <details class="it" name="s"><summary>📚 <span data-t="s_shelf">Полка в Библиотеке</span></summary><div class="tx"><b data-t="expl"></b><button class="sact" type="button" data-qk="p4" data-gift="1"><span data-t="s_shelf_btn"></span> →</button><a id="libLink" href="https://seedwave.pt/biblioteca/ru/" target="_blank" rel="noopener"><span data-t="s_shelf_open"></span> ↗</a><div class="secs" id="secs"><div class="slab" style="padding-left:0" data-t="s_shelf_example"></div></div></div></details>
+  <details class="it" name="s" id="handIt"><summary>🎁 <span data-t="s_hand"></span></summary><div class="tx"><span data-t="s_hand_tx"></span><button class="sact" type="button" id="openHand"><span data-t="s_hand_btn"></span> →</button></div></details>
+  <details class="it" name="s"><summary>🧭 <span data-t="s_build"></span></summary><div class="tx"><span data-t="s_build_tx"></span><br><a href="https://seedwave.pt/avatar/ru/guia/" target="_blank" rel="noopener"><span data-t="s_build_guide"></span> ↗</a><span data-h="guide_note"></span> · <a id="aboutLink" href="https://seedwave.pt/avatar/ru/chat/" target="_blank" rel="noopener"><span data-t="s_build_about"></span> ↗</a></div></details>
+ </nav>
+ <div class="sfoot">
+  <span>© <span id="yr">2026</span> <a href="https://seedwave.pt/hub/?lang=ru" target="_blank" rel="noopener">SeedWave</a> · <a href="https://seedwave.pt/madeira/?lang=ru&utm_source=avatar&utm_medium=lite" target="_blank" rel="noopener">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/" target="_blank" rel="noopener">Igor Kartuzov</a></span>
+ </div>
+</aside>
+
+<!-- ЧАТ -->
+<style>
+.main{display:flex;flex-direction:column;height:100dvh;position:relative}
+.mtop{display:none;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.mtop button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;cursor:pointer}
+.mtop b{font-size:16px}
+.scroll{flex:1;overflow-y:auto}
+.col{max-width:720px;margin:0 auto;padding:18px 16px}
+.empty{min-height:58dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+.empty svg{width:64px;height:64px}
+.empty h1{font-size:clamp(26px,5vw,34px);line-height:1.15;margin:4px 0 0;text-wrap:balance}
+.empty p{margin:0;color:var(--mute);max-width:460px}
+body:not(.fresh) .empty{display:none}
+#tlog{display:grid;gap:14px}
+.tm{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.tm.u{justify-self:end;max-width:85%;background:var(--hero);padding:10px 14px;border-radius:18px}
+.tm.a{display:grid;grid-template-columns:28px 1fr;gap:10px}
+.tm.a::before{content:"";width:28px;height:28px;border-radius:8px;background:#FDEEE4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='translate(7.55 5.54) scale(0.8491)'%3E%3Cpath d='M29 63 L50 17 L71 63 M38 46 H62' fill='none' stroke='%23D9622B' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cpath d='M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80' fill='none' stroke='%23D9622B' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E") center/80% no-repeat}
+.tm.w{color:var(--mute);font-style:italic}
+.tm a{color:var(--accent);font-weight:700;text-underline-offset:3px}
+.hand{border:2px solid var(--accent);border-radius:16px;padding:14px;background:var(--surface)}
+.hand b{display:block;font-size:17px;margin-bottom:4px}
+.hand input[type=text]{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px;margin:8px 0}
+.hand label{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;margin:4px 0 10px;cursor:pointer}
+.hand label input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+.hand .go{width:100%;border:0;border-radius:10px;padding:12px;background:var(--accent);color:var(--on);font-weight:700;cursor:pointer;min-height:46px}
+.hand small{display:block;color:var(--mute);margin-top:8px}
+.hand .done{font-weight:700;color:var(--sea);margin-top:8px}
+</style>
+<main class="main">
+ <div class="mtop"><button type="button" id="menu" aria-label="Разделы">☰</button><b>Avatar</b><div class="stools"><button class="rb langb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Язык">RU</button><div class="menu" hidden></div><button class="rb themeb" type="button" aria-label="Тема: день или ночь">☾</button></div></div>
+ <div class="scroll" id="scroll"><div class="col">
+  <div class="empty">
+   <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#FDEEE4"/><g transform="translate(7.55 5.54) scale(0.8491)"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#D9622B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#D9622B" stroke-width="7" stroke-linecap="round"/></svg>
+   <h1 data-t="h1">Поговори с цифровым Аватаром</h1>
+   <p data-t="sub">Спроси что угодно — и примерь такого себе.</p>
+  </div>
+  <div id="tlog" role="log" aria-live="polite"></div>
+ </div></div>
+
+<!-- ПОЛЕ ВВОДА + СТАРТОВЫЕ КНОПКИ -->
+<style>
+.dock{padding:8px 16px 14px;background:linear-gradient(transparent,var(--bg) 30%)}
+.dock .col{padding:0}
+.box{display:flex;align-items:flex-end;gap:8px;border:2px solid var(--accent);background:var(--surface);border-radius:22px;padding:8px 8px 8px 16px;box-shadow:0 6px 24px color-mix(in srgb,var(--accent) 14%,transparent)}
+.box textarea{flex:1;border:0;background:transparent;color:var(--ink);resize:none;font-size:17px;line-height:1.45;max-height:160px;padding:8px 0;outline:none}
+.box button{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--on);font-size:20px;font-weight:800;cursor:pointer;flex:none}
+.box button[disabled]{opacity:.45}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 2px}
+.pills button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14.5px;cursor:pointer;min-height:40px}
+.pills button.gift{color:var(--accent);border-color:var(--accent);font-weight:700}
+body:not(.fresh) .pills{display:none}
+.hint{text-align:center;font-size:12.5px;color:var(--mute);margin-top:8px}
+#off{display:none;text-align:center;font-size:14px;color:var(--accent);margin-top:8px}
+@keyframes blink{0%,100%{border-color:var(--line);box-shadow:0 0 0 0 transparent}50%{border-color:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 25%,transparent)}}
+@keyframes glow{0%,100%{box-shadow:0 6px 24px color-mix(in srgb,var(--accent) 12%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 22%,transparent)}}
+body.fresh .pills button{animation:blink 2.2s ease-in-out infinite}
+body.fresh .pills button:nth-child(2){animation-delay:.35s}body.fresh .pills button:nth-child(3){animation-delay:.7s}body.fresh .pills button:nth-child(4){animation-delay:1.05s}
+body.fresh .box{animation:glow 2.2s ease-in-out infinite}
+@media (max-width:860px){
+ .app{grid-template-columns:1fr}
+ .side{position:fixed;inset:0 auto 0 0;width:min(84vw,310px);z-index:20;transform:translateX(-100%);transition:transform .28s ease,visibility .28s;visibility:hidden}
+ body.nav .side{transform:none;visibility:visible}
+ .main{transition:transform .28s ease}
+ body.nav .main{transform:translateX(min(84vw,310px))}
+ body.nav{overflow:hidden}
+ .mtop{display:flex}
+ .shade{display:none;position:fixed;inset:0 0 0 min(84vw,310px);background:rgba(0,0,0,.18);z-index:15}
+ body.nav .shade{display:block}
+}
+</style>
+ <div class="dock"><div class="col">
+  <form class="box" id="tform" autocomplete="off"><textarea id="tin" rows="1" maxlength="1000" placeholder="Спроси Аватара о чём угодно…" aria-label="Сообщение Аватару" data-ph="ph"></textarea><button type="submit" id="tsend" aria-label="Отправить">↑</button></form>
+  <div class="pills" id="pills">
+   <button type="button" data-t="p1">Что ты вообще такое?</button>
+   <button type="button" data-t="p2">Что ты расскажешь, а что — никогда?</button>
+   <button type="button" data-t="p3">Как мне собрать своего Аватара?</button>
+   <button type="button" class="gift" data-t="p4" data-gift="1">Собери мою полку в Библиотеке</button>
+  </div>
+  <div id="off" data-t="off_art">Открой эту страницу в Claude, войдя в аккаунт, — тогда Аватар ответит.</div>
+  <div class="hint" data-t="hint_art">Это ИИ. Разговор идёт на твоём Claude — бесплатно, без регистраций.</div>
+ </div></div>
+</main>
+<div class="shade" id="shade"></div>
+</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>{
+const D=JSON.parse(document.getElementById('data').textContent),U=D.ui,LANGS=['pt','en','ru','es','de'],NAMES={pt:'Português',en:'English',ru:'Русский',es:'Español',de:'Deutsch'};
+const $=id=>document.getElementById(id),root=document.documentElement,B=document.body;
+let LANG=null;try{LANG=localStorage.getItem('avatar.lang')}catch(e){}
+if(!LANGS.includes(LANG)){LANG=(navigator.language||'ru').slice(0,2).toLowerCase();if(!LANGS.includes(LANG))LANG='ru'}
+let L=U[LANG];
+$('yr').textContent=new Date().getFullYear();
+const tbs=document.querySelectorAll('.themeb');const paint=()=>{for(const b of tbs)b.textContent=root.getAttribute('data-theme')==='dark'?'☀':'☾'};
+for(const b of tbs)b.addEventListener('click',()=>{root.setAttribute('data-theme',root.getAttribute('data-theme')==='dark'?'light':'dark');paint()});paint();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IG='https://seedwave.pt/biblioteca/igor/ru/';
+const row=(t,url)=>`<li>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}</li>`;
+// язык: тексты, меню, ссылки
+function apply(){
+  L=U[LANG];root.lang=LANG;
+  for(const el of document.querySelectorAll('[data-t]'))el.textContent=L[el.dataset.t];
+  for(const el of document.querySelectorAll('[data-h]'))el.innerHTML=L[el.dataset.h];   // свои размеченные строки словаря
+  for(const el of document.querySelectorAll('[data-ph]')){el.placeholder=L[el.dataset.ph];el.setAttribute('aria-label',L[el.dataset.ph])}
+  for(const el of document.querySelectorAll('[data-gift]'))if(el.tagName==='BUTTON'&&el.dataset.t)el.textContent='🎁 '+L.p4;
+  for(const b of document.querySelectorAll('.langb'))b.textContent=LANG.toUpperCase();
+  for(const m of document.querySelectorAll('.menu'))m.innerHTML=LANGS.map(l=>`<button type="button" data-l="${l}"${l===LANG?' aria-current="true"':''}>${NAMES[l]} <small>${l.toUpperCase()}</small></button>`).join('');
+  $('libLink').href='https://seedwave.pt/biblioteca/'+(LANG==='pt'?'':LANG+'/');
+  $('aboutLink').href='https://seedwave.pt/avatar/'+LANG+'/chat/';
+  const on=D.shelf;
+  const SECS=[[L.books,on.filter(s=>s.type==='book').map(s=>row(s.t,s.url))],[L.films,on.filter(s=>s.type==='film'||s.type==='series').map(s=>row(s.t,s.url))],[L.yt,on.filter(s=>s.type==='video').map(s=>row(s.t,s.url))],[L.learn,[...D.learn.map(l=>row(LANG==='ru'?l.t:(l.t_en||l.t),l.url)),...on.filter(s=>s.type==='other'&&s.learn).map(s=>row(s.t,s.url))]]].filter(x=>x[1].length);
+  if(LANG==='ru')SECS.unshift(['📰 Новости',D.news.map(n=>row(n.t,IG+'#n-'+n.id))]);
+  const box=$('secs');box.innerHTML=`<div class="slab" style="padding-left:0">${esc(L.s_shelf_example)}</div>`+SECS.map(([h,li])=>`<details><summary>${esc(h)} · ${li.length}</summary><ul>${li.join('')}</ul></details>`).join('')+`<a href="${IG}" target="_blank" rel="noopener">${esc(L.all)} ↗</a>`;
+  if(!started&&hist.length===1)hist[0].content=L.hello;
+}
+for(const b of document.querySelectorAll('.langb'))b.addEventListener('click',e=>{e.stopPropagation();const m=b.nextElementSibling;m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))});
+document.addEventListener('click',e=>{const x=e.target.closest('.menu button[data-l]');if(x){LANG=x.dataset.l;try{localStorage.setItem('avatar.lang',LANG)}catch(_){}apply()}for(const m of document.querySelectorAll('.menu'))m.hidden=true});
+// меню на телефоне
+const nav=v=>B.classList.toggle('nav',v);
+$('menu').addEventListener('click',()=>nav(true));$('shade').addEventListener('click',()=>nav(false));
+let sx=null,sy=null;
+document.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+document.addEventListener('touchend',e=>{if(sx===null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);
+ if(dy<60){if(dx<-50&&B.classList.contains('nav'))nav(false);else if(dx>60&&sx<40&&!B.classList.contains('nav'))nav(true)}sx=null},{passive:true});
+for(const a of document.querySelectorAll('.side a'))a.addEventListener('click',()=>nav(false));
+// разговор
+let hist=[{role:'assistant',content:''}],sample=null,db=null,user=null,busy=false,started=false,endShown=false;
+apply();
+const shelfTxt=D.shelf.map(s=>`- ${s.t}${s.orig?` (${s.orig})`:''}, ${s.type}${s.gave?`; дала: ${s.gave}`:''}${s.why?`; зачем взял: ${s.why}`:''}`).join('\n');
+const rules=()=>D.rules+`\n\nПОЛКА АВТОРА (открытая часть)\n`+shelfTxt+'\n\n'+D.extra+`\n\nЯЗЫК ИНТЕРФЕЙСА: ${NAMES[LANG]}. Отвечай на языке гостя; если неясно — на языке интерфейса. Кнопку карточки в чате называй так, как она подписана на этом языке: «🎁 ${U[LANG].s_hand}».`;
+const log=$('tlog'),sc=$('scroll');
+function fill(d,t){d.textContent='';const box=document.createElement('div');String(t).split(/(https:\/\/[^\s<>"')»]+)/).forEach((part,i)=>{if(i%2){const u=part.replace(/[.,;:!?]+$/,''),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=u.replace(/^https:\/\//,'').replace(/\/$/,'');box.appendChild(a);if(u!==part)box.appendChild(document.createTextNode(part.slice(u.length)))}else if(part)box.appendChild(document.createTextNode(part))});d.appendChild(box)}
+function add(t,c){const d=document.createElement('div');d.className='tm '+c;fill(d,t);log.appendChild(d);sc.scrollTop=sc.scrollHeight;return d}
+function lock(v){busy=v;for(const b of document.querySelectorAll('#tsend,.pills button,.sact'))b.disabled=v}
+function start(){if(started)return;started=true;B.classList.remove('fresh');hist[0].content=L.hello;add(L.hello,'a')}
+$('tin').addEventListener('focus',()=>B.classList.remove('fresh'));
+// финал: «поболтать или поработать?» (вариант 1 Игоря)
+function endCard(){
+  if(endShown)return;endShown=true;
+  const c=document.createElement('div');c.className='hand';
+  c.innerHTML='<b></b><p style="margin:0 0 10px"></p><a class="go" style="display:block;text-align:center;text-decoration:none;line-height:22px" href="https://seedwave.pt/avatar/ru/guia/" target="_blank" rel="noopener"></a>';
+  c.querySelector('b').textContent='🧭 '+L.end_h;c.querySelector('p').textContent=L.end_t+(L.guide_note_t?' '+L.guide_note_t:'');c.querySelector('a').textContent=L.end_btn+' →';
+  log.appendChild(c);sc.scrollTop=sc.scrollHeight;
+}
+async function ask(text){
+  text=(text||'').trim();if(busy||!text)return;nav(false);
+  if(!sample){$('off').style.display='block';return}
+  start();add(text,'u');hist.push({role:'user',content:text});lock(true);
+  const w=add(L.writing,'a w');
+  const n=hist.filter(m=>m.role==='user').length;
+  if(n>12){w.remove();endCard();lock(false);return}
+  const input=[{role:'user',content:rules()+'\n\nДалее — разговор. Отвечай только как Аватар, на последнее сообщение гостя.'},{role:'assistant',content:'Понял правила. Жду гостя.'},...hist];
+  try{const r=await sample(input,{cache:false,onText:({text})=>{w.className='tm a';fill(w,text);sc.scrollTop=sc.scrollHeight}});w.className='tm a';fill(w,r.text);hist.push({role:'assistant',content:r.text});
+    if(r.text.includes(L.s_hand)||/Забери свою полку|Полка готова/i.test(r.text))handCard();
+    if(n>=10)endCard()}
+  catch(e){w.className='tm a';fill(w,L.err);hist.pop();if(e&&e.code==='not_granted')$('off').style.display='block'}
+  lock(false);
+}
+const tin=$('tin');
+tin.addEventListener('input',()=>{tin.style.height='auto';tin.style.height=Math.min(tin.scrollHeight,160)+'px'});
+tin.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('tform').requestSubmit()}});
+$('tform').addEventListener('submit',e=>{e.preventDefault();const t=tin.value;tin.value='';tin.style.height='auto';ask(t)});
+$('pills').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+for(const b of document.querySelectorAll('.sact[data-qk]'))b.addEventListener('click',()=>ask((b.dataset.gift?'🎁 ':'')+L[b.dataset.qk]));
+$('newc').addEventListener('click',()=>{hist=[{role:'assistant',content:L.hello}];log.textContent='';started=false;endShown=false;B.classList.add('fresh');nav(false)});
+// «Забрать полку» — карточка прямо в чате
+function handCard(){
+  if(log.querySelector('.hand:not(.endc)')&&log.querySelector('.hand input'))return;
+  const c=document.createElement('div');c.className='hand';
+  c.innerHTML='<b></b><span></span><input type="text"><label><input type="checkbox"> <span></span></label><button class="go" type="button"></button><div class="done" role="status"></div><small></small>';
+  c.querySelector('b').textContent='🎁 '+L.s_hand;c.querySelector(':scope>span').textContent=L.hand_tx;
+  const inp=c.querySelector('input[type=text]');inp.placeholder=L.hand_ph;inp.setAttribute('aria-label',L.hand_ph);
+  c.querySelector('label span').textContent=L.hand_chk;c.querySelector('.go').textContent=L.hand_go;c.querySelector('small').textContent=L.hand_small_art;
+  log.appendChild(c);sc.scrollTop=sc.scrollHeight;
+  const chk=c.querySelector('input[type=checkbox]'),go=c.querySelector('.go'),dn=c.querySelector('.done');
+  go.addEventListener('click',async()=>{
+    const who=inp.value.trim();if(!who){inp.focus();return}
+    if(!db||!user||!sample){dn.textContent=L.off_art;return}
+    go.disabled=true;dn.textContent='…';
+    try{
+      const meet=chk.checked,conv=hist.map(m=>(m.role==='user'?'Гость: ':'Аватар: ')+m.content).join('\n');
+      const q=meet?'Сделай по-русски: блок «ПОЛКА» — дословный список собранной полки гостя (название — что дала), если её собрали; затем блок «ИТОГ» до 100 слов: кто гость, что ему интересно, его вопросы к автору Аватара. Только факты из разговора.'
+                  :'Выпиши по-русски только блок «ПОЛКА» — дословный список собранной полки гостя (название — что дала). Если полку не собрали — напиши «полка не собрана». Больше ничего.';
+      const sum=await sample(q+'\n\nРАЗГОВОР:\n'+conv.slice(-12000),{cache:false});
+      await db.doc('notes/'+await user.id()).set({who:who.slice(0,200),meet,lang:LANG,summary:String(sum.text).slice(0,5000),turns:hist.filter(m=>m.role==='user').length,at:new Date().toLocaleString('ru-RU'),v:'lite'});
+      dn.textContent=meet?L.hand_ok_meet:L.hand_ok;
+    }catch(e){dn.textContent=L.hand_err;go.disabled=false}
+  });
+}
+$('openHand').addEventListener('click',()=>{nav(false);start();handCard()});
+const t=setTimeout(()=>{if(!sample)$('off').style.display='block'},10000);
+claude.use('sample').then(s=>{sample=s;if(s){clearTimeout(t);$('off').style.display='none'}});
+claude.use('db').then(x=>{db=x});
+claude.use('user').then(x=>{user=x});
+}</script>
+</body>
+</html>

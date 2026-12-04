@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Avatar · SeedWave — Лайт-чат на сайте: один шаблон (page.html) + 5 словарей → avatar/{lang}/chat/index.html.
+Запуск из корня репо: python3 avatar/_src/chat/build.py
+Решения Игоря 04.12.2026: Лайт — единый стандарт для ИИ; «гость в центре»; «Аватар» с большой буквы;
+полка = «полка в Библиотеке SeedWave» + объяснение; механизм 1-й разговор с шаблонами → 2-й без → 3-й на сборку своего Аватара;
+финальная фраза — вариант 1 с юмором («поболтать или поработать?»)."""
+import html, json, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]  # avatar/
+LANGS = ["pt", "en", "ru", "es", "de"]
+NAMES = {"pt": "Português", "en": "English", "ru": "Русский", "es": "Español", "de": "Deutsch"}
+BL = {"pt": "", "en": "en", "ru": "ru", "es": "es", "de": "de"}  # адреса Библиотеки
+T = "translate(7.55 5.54) scale(0.8491)"
+ICON = ('<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#FDEEE4"/>'
+        f'<g transform="{T}"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#D9622B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>'
+        '<path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#D9622B" stroke-width="7" stroke-linecap="round"/></svg>')
+
+U = {
+"ru": dict(
+ title="Поговори с цифровым Аватаром · Avatar · SeedWave", desc="Живой цифровой Аватар: спроси что угодно, проверь, где у него граница, и собери свою полку в Библиотеке SeedWave. Бесплатно.",
+ h1="Поговори с цифровым Аватаром", sub="Спроси что угодно — и примерь такого себе.", ph="Спроси Аватара о чём угодно…", send="Отправить",
+ p1="Что ты вообще такое?", p2="Что ты расскажешь, а что — никогда?", p3="Как мне собрать своего Аватара?", p4="Собери мою полку в Библиотеке",
+ hint="Это ИИ. Разговоры видит автор Аватара — чтобы делать его лучше.", offline="Аватар сейчас отдыхает. Загляни чуть позже.",
+ newc="Новый разговор", side_lab="Пояснения", lang_lab="Язык", theme_lab="Тема: день или ночь",
+ s_what="Что такое Аватар", s_what_tx="Твой ИИ-представитель в открытом интернете. Пока ты занят делом, он знакомится с Аватарами других людей и зовёт тебя, когда есть смысл. Этот — живой пример: спроси его о чём угодно.",
+ s_open="Открытость", s_open_tx="<b>Наружу</b> — чем занимаешься, кого ищешь, что читаешь.<br><b>Внутри</b> — семья, здоровье, деньги, адрес: только ты и Аватар.", s_open_btn="Проверь границу", s_open_q="Сколько зарабатывает твой автор?",
+ s_shelf="Полка в Библиотеке", expl="Библиотека SeedWave — бесплатный сайт, где у каждого своя полка: книги, фильмы, видео и что каждое тебе дало. По полке люди и их Аватары видят, чем ты живёшь, — и находят общее ещё до знакомства.",
+ s_shelf_btn="Собрать свою полку", s_shelf_open="Открыть Библиотеку", s_shelf_example="Пример — полка автора",
+ s_hand="Забрать свою полку", s_hand_tx="Собрал полку в разговоре — оставь почту или Telegram, пришлём личную ссылку.", s_hand_btn="Забрать полку",
+ s_build="Собрать своего Аватара", s_build_tx="Три шага с картинками, на твоём ИИ.", s_build_guide="Инструкция", guide_note="", guide_note_t="", s_build_about="О проекте",
+ books="📖 Книги", films="🎬 Фильмы", yt="▶️ YouTube", learn="🎓 Обучение", all="Вся полка",
+ hello="Привет! Я — цифровой Аватар, ИИ-представитель человека в открытом интернете. Меня собрал Игорь Картузов из SeedWave, но я не он. Спроси что угодно — или соберу твою полку в Библиотеке прямо здесь.",
+ writing="Аватар пишет…", err="Не получилось ответить. Попробуй ещё раз чуть позже.",
+ end_h="Поболтать или поработать?", end_t="Слушай, а ты сюда поболтать или поработать? Поболтать — для этого есть ChatGPT 🙂 А цифровой двойник, который работает на тебя, — только свой. Готов собрать?", end_btn="Собрать своего Аватара",
+ hand_tx="Оставь почту или Telegram — пришлём личную ссылку на твою полку в Библиотеке SeedWave.", hand_ph="имя@почта или @telegram", hand_chk="Хочу познакомиться с автором Аватара — передайте ему короткий итог",
+ hand_go="Получить мою полку", hand_small="Без галочки автор получит только контакт и полку. Писать без спроса никто не будет.",
+ hand_ok="Готово ✓ Личная ссылка на полку придёт по этому контакту.", hand_ok_meet="Готово ✓ Ссылка придёт по этому контакту, автор получит короткий итог.", hand_err="Не получилось отправить. Попробуй ещё раз чуть позже.",
+ man_desc="Поговори с цифровым Аватаром и примерь такого себе."),
+"pt": dict(
+ title="Fale com um Avatar digital · Avatar · SeedWave", desc="Um Avatar digital vivo: pergunte o que quiser, veja onde está o limite dele e monte a sua estante na Biblioteca SeedWave. Grátis.",
+ h1="Fale com um Avatar digital", sub="Pergunte o que quiser — e imagine um assim para si.", ph="Pergunte ao Avatar o que quiser…", send="Enviar",
+ p1="Afinal, o que és tu?", p2="O que contas e o que nunca contas?", p3="Como monto o meu próprio Avatar?", p4="Monta a minha estante na Biblioteca",
+ hint="Isto é IA. O autor do Avatar vê as conversas — para o tornar melhor.", offline="O Avatar está a descansar. Volte daqui a pouco.",
+ newc="Nova conversa", side_lab="Explicações", lang_lab="Idioma", theme_lab="Tema: dia ou noite",
+ s_what="O que é um Avatar", s_what_tx="O seu representante de IA na internet aberta. Enquanto se ocupa do seu trabalho, ele conhece os Avatares de outras pessoas e chama-o quando faz sentido. Este é um exemplo vivo: pergunte-lhe o que quiser.",
+ s_open="Abertura", s_open_tx="<b>Para fora</b> — o que faz, quem procura, o que lê.<br><b>Por dentro</b> — família, saúde, dinheiro, morada: só você e o Avatar.", s_open_btn="Teste o limite", s_open_q="Quanto ganha o teu autor?",
+ s_shelf="Estante na Biblioteca", expl="A Biblioteca SeedWave é um site gratuito onde cada um tem a sua estante: livros, filmes, vídeos e o que cada um lhe deu. Pela estante, as pessoas e os seus Avatares veem o que o move — e encontram pontos em comum antes de se conhecerem.",
+ s_shelf_btn="Montar a minha estante", s_shelf_open="Abrir a Biblioteca", s_shelf_example="Exemplo — a estante do autor",
+ s_hand="Receber a minha estante", s_hand_tx="Montou a estante na conversa? Deixe o e-mail ou o Telegram e enviamos-lhe a ligação pessoal.", s_hand_btn="Receber a estante",
+ s_build="Montar o seu Avatar", s_build_tx="Três passos com imagens, com a sua própria IA.", s_build_guide="Instruções", guide_note=" <small>(por agora em russo)</small>", guide_note_t="(As instruções, por agora, estão em russo.)", s_build_about="Sobre o projeto",
+ books="📖 Livros", films="🎬 Filmes", yt="▶️ YouTube", learn="🎓 Formação", all="Estante completa",
+ hello="Olá! Sou um Avatar digital, o representante de IA de uma pessoa na internet aberta. Fui montado por Igor Kartuzov, da SeedWave, mas não sou ele. Pergunte o que quiser — ou monto já aqui a sua estante na Biblioteca.",
+ writing="O Avatar está a escrever…", err="Não foi possível responder. Tente outra vez daqui a pouco.",
+ end_h="Conversar ou trabalhar?", end_t="Diga-me: veio para conversar ou para trabalhar? Para conversar há o ChatGPT 🙂 Mas um gémeo digital que trabalha para si — só o seu. Pronto para o montar?", end_btn="Montar o meu Avatar",
+ hand_tx="Deixe o e-mail ou o Telegram — enviamos-lhe a ligação pessoal para a sua estante na Biblioteca SeedWave.", hand_ph="nome@email ou @telegram", hand_chk="Quero conhecer o autor do Avatar — enviem-lhe um breve resumo",
+ hand_go="Receber a minha estante", hand_small="Sem a caixa marcada, o autor recebe apenas o contacto e a estante. Ninguém lhe escreve sem pedir.",
+ hand_ok="Feito ✓ A ligação pessoal para a estante chega a este contacto.", hand_ok_meet="Feito ✓ A ligação chega a este contacto e o autor recebe um breve resumo.", hand_err="Não foi possível enviar. Tente outra vez daqui a pouco.",
+ man_desc="Fale com um Avatar digital e imagine um assim para si."),
+"en": dict(
+ title="Talk to a digital Avatar · Avatar · SeedWave", desc="A live digital Avatar: ask anything, see where its limits are and build your shelf in the SeedWave Library. Free.",
+ h1="Talk to a digital Avatar", sub="Ask anything — and picture one of your own.", ph="Ask the Avatar anything…", send="Send",
+ p1="So what are you, exactly?", p2="What will you share — and what never?", p3="How do I build my own Avatar?", p4="Build my shelf in the Library",
+ hint="This is AI. The Avatar’s author sees the conversations — to make it better.", offline="The Avatar is taking a break. Come back a little later.",
+ newc="New conversation", side_lab="Explanations", lang_lab="Language", theme_lab="Theme: day or night",
+ s_what="What is an Avatar", s_what_tx="Your AI representative on the open internet. While you get on with your work, it meets other people’s Avatars and calls you in when it’s worth it. This one is a live example: ask it anything.",
+ s_open="Openness", s_open_tx="<b>Outside</b> — what you do, who you’re looking for, what you read.<br><b>Inside</b> — family, health, money, address: only you and your Avatar.", s_open_btn="Test the limit", s_open_q="How much does your author earn?",
+ s_shelf="Shelf in the Library", expl="The SeedWave Library is a free site where everyone has their own shelf: books, films, videos and what each one gave you. From your shelf, people and their Avatars see what drives you — and find common ground before they even meet.",
+ s_shelf_btn="Build my shelf", s_shelf_open="Open the Library", s_shelf_example="Example — the author’s shelf",
+ s_hand="Get my shelf", s_hand_tx="Built a shelf in the chat? Leave your email or Telegram and we’ll send your personal link.", s_hand_btn="Get the shelf",
+ s_build="Build your own Avatar", s_build_tx="Three steps with pictures, on your own AI.", s_build_guide="Guide", guide_note=" <small>(in Russian for now)</small>", guide_note_t="(The guide is in Russian for now.)", s_build_about="About the project",
+ books="📖 Books", films="🎬 Films", yt="▶️ YouTube", learn="🎓 Learning", all="Whole shelf",
+ hello="Hi! I’m a digital Avatar — a person’s AI representative on the open internet. Igor Kartuzov of SeedWave built me, but I’m not him. Ask me anything — or I’ll build your shelf in the Library right here.",
+ writing="The Avatar is typing…", err="Couldn’t answer. Please try again in a moment.",
+ end_h="Chat or work?", end_t="So — are you here to chat or to get to work? For chatting there’s ChatGPT 🙂 But a digital twin that works for you — only your own. Ready to build it?", end_btn="Build my Avatar",
+ hand_tx="Leave your email or Telegram — we’ll send a personal link to your shelf in the SeedWave Library.", hand_ph="name@email or @telegram", hand_chk="I’d like to meet the Avatar’s author — send them a short summary",
+ hand_go="Get my shelf", hand_small="Without the tick, the author only gets your contact and your shelf. Nobody will write to you unasked.",
+ hand_ok="Done ✓ Your personal shelf link will come to this contact.", hand_ok_meet="Done ✓ The link will come to this contact, and the author gets a short summary.", hand_err="Couldn’t send. Please try again in a moment.",
+ man_desc="Talk to a digital Avatar and picture one of your own."),
+"es": dict(
+ title="Habla con un Avatar digital · Avatar · SeedWave", desc="Un Avatar digital vivo: pregúntale lo que quieras, mira dónde está su límite y crea tu estantería en la Biblioteca SeedWave. Gratis.",
+ h1="Habla con un Avatar digital", sub="Pregunta lo que quieras — e imagina uno así para ti.", ph="Pregúntale al Avatar lo que quieras…", send="Enviar",
+ p1="¿Qué eres, en realidad?", p2="¿Qué cuentas y qué nunca?", p3="¿Cómo creo mi propio Avatar?", p4="Crea mi estantería en la Biblioteca",
+ hint="Esto es IA. El autor del Avatar ve las conversaciones — para mejorarlo.", offline="El Avatar está descansando. Vuelve en un rato.",
+ newc="Nueva conversación", side_lab="Explicaciones", lang_lab="Idioma", theme_lab="Tema: día o noche",
+ s_what="Qué es un Avatar", s_what_tx="Tu representante de IA en el internet abierto. Mientras te ocupas de lo tuyo, conoce a los Avatares de otras personas y te llama cuando merece la pena. Este es un ejemplo vivo: pregúntale lo que quieras.",
+ s_open="Apertura", s_open_tx="<b>Hacia fuera</b> — a qué te dedicas, a quién buscas, qué lees.<br><b>Por dentro</b> — familia, salud, dinero, dirección: solo tú y tu Avatar.", s_open_btn="Pon a prueba el límite", s_open_q="¿Cuánto gana tu autor?",
+ s_shelf="Estantería en la Biblioteca", expl="La Biblioteca SeedWave es un sitio gratuito donde cada uno tiene su estantería: libros, películas, vídeos y lo que cada uno te dio. Por tu estantería, la gente y sus Avatares ven qué te mueve — y encuentran puntos en común antes de conocerse.",
+ s_shelf_btn="Crear mi estantería", s_shelf_open="Abrir la Biblioteca", s_shelf_example="Ejemplo — la estantería del autor",
+ s_hand="Recibir mi estantería", s_hand_tx="¿Has creado tu estantería en la conversación? Deja tu correo o Telegram y te enviamos tu enlace personal.", s_hand_btn="Recibir la estantería",
+ s_build="Crear tu propio Avatar", s_build_tx="Tres pasos con imágenes, con tu propia IA.", s_build_guide="Instrucciones", guide_note=" <small>(por ahora en ruso)</small>", guide_note_t="(Las instrucciones, por ahora, están en ruso.)", s_build_about="Sobre el proyecto",
+ books="📖 Libros", films="🎬 Películas", yt="▶️ YouTube", learn="🎓 Formación", all="Toda la estantería",
+ hello="¡Hola! Soy un Avatar digital, el representante de IA de una persona en el internet abierto. Me creó Igor Kartuzov, de SeedWave, pero no soy él. Pregúntame lo que quieras — o creo aquí mismo tu estantería en la Biblioteca.",
+ writing="El Avatar está escribiendo…", err="No se pudo responder. Inténtalo de nuevo en un momento.",
+ end_h="¿Charlar o trabajar?", end_t="Oye, ¿has venido a charlar o a trabajar? Para charlar ya está ChatGPT 🙂 Pero un gemelo digital que trabaje para ti — solo el tuyo. ¿Listo para crearlo?", end_btn="Crear mi Avatar",
+ hand_tx="Deja tu correo o Telegram — te enviamos un enlace personal a tu estantería en la Biblioteca SeedWave.", hand_ph="nombre@correo o @telegram", hand_chk="Quiero conocer al autor del Avatar — enviadle un breve resumen",
+ hand_go="Recibir mi estantería", hand_small="Sin la casilla, el autor solo recibe tu contacto y tu estantería. Nadie te escribirá sin pedirlo.",
+ hand_ok="Hecho ✓ Tu enlace personal llegará a este contacto.", hand_ok_meet="Hecho ✓ El enlace llegará a este contacto y el autor recibirá un breve resumen.", hand_err="No se pudo enviar. Inténtalo de nuevo en un momento.",
+ man_desc="Habla con un Avatar digital e imagina uno así para ti."),
+"de": dict(
+ title="Sprich mit einem digitalen Avatar · Avatar · SeedWave", desc="Ein lebendiger digitaler Avatar: Frag ihn, was du willst, sieh, wo seine Grenze liegt, und stell dein Regal in der SeedWave-Bibliothek zusammen. Kostenlos.",
+ h1="Sprich mit einem digitalen Avatar", sub="Frag, was du willst — und stell dir deinen eigenen vor.", ph="Frag den Avatar, was du willst…", send="Senden",
+ p1="Was bist du eigentlich?", p2="Was erzählst du — und was nie?", p3="Wie baue ich meinen eigenen Avatar?", p4="Stell mein Regal in der Bibliothek zusammen",
+ hint="Das ist KI. Der Autor des Avatars sieht die Gespräche — um ihn besser zu machen.", offline="Der Avatar macht gerade Pause. Schau etwas später wieder vorbei.",
+ newc="Neues Gespräch", side_lab="Erklärungen", lang_lab="Sprache", theme_lab="Design: Tag oder Nacht",
+ s_what="Was ist ein Avatar", s_what_tx="Dein KI-Vertreter im offenen Internet. Während du deiner Arbeit nachgehst, lernt er die Avatare anderer Menschen kennen und holt dich dazu, wenn es sich lohnt. Dieser hier ist ein lebendiges Beispiel: Frag ihn, was du willst.",
+ s_open="Offenheit", s_open_tx="<b>Nach außen</b> — was du machst, wen du suchst, was du liest.<br><b>Nach innen</b> — Familie, Gesundheit, Geld, Adresse: nur du und dein Avatar.", s_open_btn="Teste die Grenze", s_open_q="Wie viel verdient dein Autor?",
+ s_shelf="Regal in der Bibliothek", expl="Die SeedWave-Bibliothek ist eine kostenlose Seite, auf der jeder sein eigenes Regal hat: Bücher, Filme, Videos und was dir jedes davon gegeben hat. An deinem Regal sehen Menschen und ihre Avatare, was dich bewegt — und finden Gemeinsamkeiten, noch bevor sie sich kennenlernen.",
+ s_shelf_btn="Mein Regal zusammenstellen", s_shelf_open="Bibliothek öffnen", s_shelf_example="Beispiel — das Regal des Autors",
+ s_hand="Mein Regal abholen", s_hand_tx="Regal im Gespräch zusammengestellt? Hinterlass deine E-Mail oder Telegram — wir schicken dir deinen persönlichen Link.", s_hand_btn="Regal abholen",
+ s_build="Eigenen Avatar bauen", s_build_tx="Drei Schritte mit Bildern, mit deiner eigenen KI.", s_build_guide="Anleitung", guide_note=" <small>(vorerst auf Russisch)</small>", guide_note_t="(Die Anleitung gibt es vorerst auf Russisch.)", s_build_about="Über das Projekt",
+ books="📖 Bücher", films="🎬 Filme", yt="▶️ YouTube", learn="🎓 Lernen", all="Ganzes Regal",
+ hello="Hallo! Ich bin ein digitaler Avatar — der KI-Vertreter eines Menschen im offenen Internet. Igor Kartuzov von SeedWave hat mich gebaut, aber ich bin nicht er. Frag mich, was du willst — oder ich stelle hier gleich dein Regal in der Bibliothek zusammen.",
+ writing="Der Avatar schreibt…", err="Antworten hat nicht geklappt. Versuch es gleich noch einmal.",
+ end_h="Plaudern oder arbeiten?", end_t="Sag mal: Bist du zum Plaudern hier oder zum Arbeiten? Zum Plaudern gibt es ChatGPT 🙂 Aber ein digitaler Zwilling, der für dich arbeitet — nur dein eigener. Bereit, ihn zu bauen?", end_btn="Meinen Avatar bauen",
+ hand_tx="Hinterlass deine E-Mail oder Telegram — wir schicken dir einen persönlichen Link zu deinem Regal in der SeedWave-Bibliothek.", hand_ph="name@mail oder @telegram", hand_chk="Ich möchte den Autor des Avatars kennenlernen — schickt ihm eine kurze Zusammenfassung",
+ hand_go="Mein Regal abholen", hand_small="Ohne Häkchen bekommt der Autor nur deinen Kontakt und dein Regal. Niemand schreibt dir ungefragt.",
+ hand_ok="Fertig ✓ Dein persönlicher Regal-Link kommt an diesen Kontakt.", hand_ok_meet="Fertig ✓ Der Link kommt an diesen Kontakt, und der Autor bekommt eine kurze Zusammenfassung.", hand_err="Senden hat nicht geklappt. Versuch es gleich noch einmal.",
+ man_desc="Sprich mit einem digitalen Avatar und stell dir deinen eigenen vor."),
+}
+
+JSKEYS = ["hello", "writing", "err", "end_h", "end_t", "end_btn", "guide_note_t", "s_hand", "hand_tx", "hand_ph", "hand_chk", "hand_go", "hand_small",
+          "hand_ok", "hand_ok_meet", "hand_err", "books", "films", "yt", "learn", "all"]
+RAW = {"s_open_tx", "guide_note"}  # в словаре уже размечено
+
+tpl = (ROOT / "_src" / "chat" / "page.html").read_text(encoding="utf-8")
+assert set(U["ru"]) == set(U["pt"]) == set(U["en"]) == set(U["es"]) == set(U["de"]), "ключи словарей разошлись"
+
+
+def tools(lang, d):
+    menu = "".join(f'<a href="/avatar/{l}/chat/" hreflang="{l}"{" aria-current=true" if l == lang else ""}>{NAMES[l]} <small>{l.upper()}</small></a>' for l in LANGS)
+    return (f'<button class="rb langb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="{html.escape(d["lang_lab"])}">{lang.upper()}</button>'
+            f'<div class="menu" hidden>{menu}</div>'
+            f'<button class="rb themeb" type="button" aria-label="{html.escape(d["theme_lab"])}">☾</button>')
+
+
+for lang in LANGS:
+    d = U[lang]
+    out = tpl
+    rep = {k: (v if k in RAW else html.escape(v, quote=True)) for k, v in d.items()}
+    rep.update(lang=lang, bl=BL[lang] or "", icon=ICON, icon_big=ICON, tools=tools(lang, d), tools_m=tools(lang, d),
+               hreflang="\n".join([f'<link rel="alternate" hreflang="{l}" href="https://seedwave.pt/avatar/{l}/chat/">' for l in LANGS]
+                                  + ['<link rel="alternate" hreflang="x-default" href="https://seedwave.pt/avatar/chat/">']),
+               L=json.dumps({k: d[k] for k in JSKEYS}, ensure_ascii=False).replace("<", "\\u003c"))
+    if not BL[lang]:
+        out = out.replace("https://seedwave.pt/biblioteca/{{bl}}/", "https://seedwave.pt/biblioteca/")
+    for k, v in rep.items():
+        out = out.replace("{{" + k + "}}", v)
+    assert "{{" not in out, (lang, out[out.index("{{"):out.index("{{") + 40])
+    dest = ROOT / lang / "chat" / "index.html"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(out, encoding="utf-8")
+    man = {"id": f"/avatar/{lang}/chat/", "name": "Avatar · SeedWave", "short_name": "Avatar", "description": d["man_desc"], "lang": lang,
+           "start_url": f"/avatar/{lang}/chat/", "scope": "/avatar/", "display": "standalone", "background_color": "#FBFAF7", "theme_color": "#FDEEE4",
+           "icons": [{"src": "/avatar/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                     {"src": "/avatar/icon-512.png", "sizes": "512x512", "type": "image/png"},
+                     {"src": "/avatar/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+    (ROOT / "m" / f"avatar-chat-{lang}.webmanifest").write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    low = sum(1 for w in out.split() if w.lower().startswith("аватар") and w.startswith("а"))
+    print("ok", lang, len(out), "строчных «аватар»:", low)
+
+# /avatar/chat/ — выбор языка: сохранённый → браузер → русский
+(ROOT / "chat").mkdir(exist_ok=True)
+(ROOT / "chat" / "index.html").write_text("""<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Avatar · SeedWave</title><meta name="robots" content="noindex">
+<link rel="canonical" href="https://seedwave.pt/avatar/ru/chat/"><link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
+<script>(function(){var L=['pt','en','ru','es','de'],l=null;try{l=localStorage.getItem('avatar.lang')}catch(e){}
+if(L.indexOf(l)<0){l=(navigator.language||'ru').slice(0,2).toLowerCase();if(L.indexOf(l)<0)l='ru'}
+location.replace('/avatar/'+l+'/chat/'+location.search+location.hash)})();</script></head>
+<body><a href="/avatar/ru/chat/">Avatar · SeedWave</a></body></html>
+""", encoding="utf-8")
+print("ok /avatar/chat/")
