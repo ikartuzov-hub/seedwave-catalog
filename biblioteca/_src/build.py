@@ -87,6 +87,15 @@ def og(lang):
         png(svg, ROOT / "og-image.png", 1200, 630)
 
 
+def news_ld(lang):
+    """Новости полки (04.12.2026) — в JSON-LD: карточка = CreativeWork Игоря, дата публикации самой новости — в isBasedOn (первоисточник, первая ссылка)."""
+    iso = lambda d: "-".join(reversed(d.split(".")))
+    return [{"@type": "CreativeWork", "@id": f"{url(lang)}#n-{c['id']}", "url": f"{url(lang)}#n-{c['id']}", "headline": c["t"].get(lang) or c["t"]["ru"],
+             "abstract": c["gist"].get(lang) or c["gist"]["ru"], "inLanguage": lang, "dateCreated": iso(c["added"]),
+             "author": {"@type": "Person", "name": "Igor Kartuzov"},
+             "isBasedOn": {"@type": "NewsArticle", "url": c["links"][0][0], "datePublished": iso(c["date"])}} for c in NEWS["items"]]
+
+
 def head(lang):
     M = META[lang]
     e = lambda s: html.escape(s, quote=True)
@@ -96,6 +105,7 @@ def head(lang):
         "@context": "https://schema.org", "@type": "CollectionPage", "name": "Biblioteca", "url": url(lang), "inLanguage": lang,
         "description": M["desc"], "isPartOf": {"@type": "WebSite", "name": "SeedWave", "url": "https://seedwave.pt/"},
         "author": {"@type": "Person", "name": "Igor Kartuzov", "url": "https://www.linkedin.com/in/igor-kartuzov/"},
+        "hasPart": news_ld(lang),
     }, ensure_ascii=False)
     redir = f"<script>{LANGREDIR}</script>\n" if lang == "pt" else ""
     return redir + f'''<title>{e(M["title"])}</title>
@@ -133,6 +143,7 @@ def render(src_html):
 
 
 tpl = (ROOT / "_src" / "page.html").read_text(encoding="utf-8")
+NEWS = json.loads(re.search(r"^const NEWS=(\{.*\});$", tpl, flags=re.M).group(1))  # новости полки: одна строка JSON в page.html
 icons()
 (ROOT / "m").mkdir(exist_ok=True)
 built = {}
@@ -174,4 +185,15 @@ for lang, out in built.items():
     assert not re.search(r'<img(?![^>]*alt=")', out), f"{lang}: картинка без alt"
     assert ("noindex" in out) == PREVIEW
     assert "Madeira</a>" in out and "Igor Kartuzov</a>" in out, f"{lang}: футер"
+    # новости (04.12.2026): одна газета поверх стопки с самой поздней датой публикации; пять мест стопки не тронуты; у каждой новости — карточка с датой
+    st = re.search(r'id="stack">(.*?)<p class="cnt"', out, flags=re.S).group(1)
+    newest = max(NEWS["items"], key=lambda c: c["date"].split(".")[::-1])
+    assert st.count('class="paper"') == 1 and f'<span class="pdate">{newest["date"]}' in st, f"{lang}: газета на полке"
+    assert st.count('class="spine"') == 5, f"{lang}: в стопке должно быть 5 мест, а не {st.count('class=spine')}"
+    nw = re.search(r'<section class="learn news" id="news">(.*?)</section>', out, flags=re.S).group(1)
+    for c in NEWS["items"]:
+        assert f'id="n-{c["id"]}"' in nw and nw.count(c["date"]) >= 2, f"{lang}: карточка новости {c['id']} без даты"
+        assert all(l[0].startswith("https://") for l in c["links"]) and c["links"], f"новость {c['id']}: ссылки"
+    if lang != "ru":
+        assert not CYR.search(re.sub(r"<[^>]+>", " ", nw + st.split('<div class="stack"')[0])), f"{lang}: кириллица в новостях"
 print("ok", ", ".join(built), "| preview" if PREVIEW else "| боевой")
