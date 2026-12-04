@@ -115,13 +115,16 @@ async function chat(req, env, ctx) {
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
-    body: JSON.stringify({ model: MODEL, max_tokens: 400,
+    // 04.12.2026: у Sonnet 5.5 размышления съедали max_tokens 400 — ответы обрывались и приходили пустыми.
+    // Решение по документации: запас max_tokens + effort "low" (минимум размышлений). Краткость держат правила (до 90 слов).
+    body: JSON.stringify({ model: MODEL, max_tokens: 2000, output_config: { effort: "low" },
       system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }, { type: "text", text: "Язык страницы: " + (LANGS[c.lang] || LANGS.ru) + "." }],
       messages: c.messages }),
   });
   if (!r.ok) { c.messages.pop(); return json({ sid, reply: "Аватар сейчас не может ответить. Попробуй чуть позже. / The Avatar can’t answer right now — please try again later.", error: "upstream " + r.status }, 200); }
   const out = await r.json();
-  const reply = (out.content || []).filter(x => x.type === "text").map(x => x.text).join("\n").trim() || "…";
+  const reply = (out.content || []).filter(x => x.type === "text").map(x => x.text).join("\n").trim();
+  if (!reply || out.stop_reason === "max_tokens") { c.messages.pop(); return json({ sid, reply: "Аватар задумался и не успел ответить — спроси ещё раз, пожалуйста. / The Avatar got lost in thought — please ask again.", error: "empty " + (out.stop_reason || "") }, 200); }
   c.messages.push({ role: "assistant", content: reply });
   c.updated = new Date().toISOString();
   await env.KV.put("chat:" + sid, JSON.stringify(c), { expirationTtl: CHAT_TTL });
