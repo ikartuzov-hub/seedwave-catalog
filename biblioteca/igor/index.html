@@ -232,7 +232,7 @@ footer a{display:inline-block;padding:8px 4px;text-decoration:underline;text-dec
 .board{height:13px;margin:4px -2px 0;border-radius:3px;background:linear-gradient(180deg,#c2925f,#8a6238);box-shadow:0 10px 16px rgba(0,0,0,.22)}
 .bkcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin:10px 0 16px}
 /* 04.12.2026, решение Игоря: свежая новость — газета поверх стопки (шестой предмет, пять мест не трогаем); архив — раздел «Новости» */
-.paper{display:flex;align-items:center;gap:8px;position:relative;z-index:3;width:90%;height:31px;margin:20px 0 -10px 3%;padding:0 10px;border:0;border-radius:2px;overflow:hidden;text-align:left;color:#2a2622;cursor:pointer;
+.paper{display:flex;align-items:center;gap:8px;position:relative;z-index:3;width:90%;height:31px;margin:20px 0 -16px 3%;padding:0 10px;border:0;border-radius:2px;overflow:hidden;text-align:left;color:#2a2622;cursor:pointer;
   background:linear-gradient(90deg,rgba(0,0,0,.06),rgba(0,0,0,0) 2.5%,rgba(0,0,0,0) 97.5%,rgba(0,0,0,.05)),repeating-linear-gradient(180deg,rgba(60,50,40,.04) 0 1px,transparent 1px 4px),#f3eee2;
   box-shadow:0 1px 0 #e4ddcd,0 2px 0 #cfc7b6,0 3px 0 #e9e2d2,0 4px 0 #c9c1af,0 5px 0 #e4ddcd,0 11px 14px rgba(0,0,0,.28);transform:rotate(-1.6deg)}
 .prun{flex:1;min-width:0;display:flex;align-items:baseline;gap:9px}
@@ -240,7 +240,8 @@ footer a{display:inline-block;padding:8px 4px;text-decoration:underline;text-dec
 .pwin{flex:1;min-width:0;overflow:hidden;white-space:nowrap}
 .paper.long .pwin{-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
 .pt{display:inline-block;white-space:nowrap;font:700 14.5px/31px var(--display)}
-.pnew{flex:none;font:800 9.5px/1 var(--body);letter-spacing:.12em;color:#fff;background:#b3261e;border-radius:2px;padding:4px 5px 3px}
+.paper~.stack .bk.top::after{display:none}
+.pnew{flex:none;font:800 11px/1 var(--body);letter-spacing:.03em;color:#fff;background:#b3261e;border-radius:2px;padding:4px 5px 3px}
 .sec.fresh .paper{animation:pdrop .6s .35s cubic-bezier(.2,.9,.3,1.2) both}
 .sec.fresh .prun{animation:prun 2.6s .9s cubic-bezier(.15,.6,.25,1) both}
 .sec.fresh .paper.long .pt{animation:pread var(--t2,6s) 4.3s ease-in-out both}
@@ -355,7 +356,7 @@ footer a{display:inline-block;padding:8px 4px;text-decoration:underline;text-dec
     <p class="lead" data-i="lead">Sem notas nem resumos. De cada livro e de cada filme, uma ideia que passou à prática.</p>
   </section>
 
-  <div class="stackwrap" id="stack"><div class="sec open"><button class="paper long" data-news="durov-dictator" aria-label="Notícias · 02.12.2026 · Durov: o agente fica com a pessoa, o feed fica com a plataforma" style="--ov: 282px; --t2: 8.914285714285715s; --t3: 13.214285714285715s;"><span class="prun"><span class="pd">02.12.2026</span><span class="pwin"><span class="pt">Durov: o agente fica com a pessoa, o feed fica com a plataforma</span></span></span><span class="pnew">NEW</span></button><div class="stack"><div class="bk d2   top " data-now="agora" style="--w:94%;--x:1px;--r:-0.32deg">
+  <div class="stackwrap" id="stack"><div class="sec open"><button class="paper long" data-news="durov-dictator" aria-label="Notícias · 02.12.2026 · Durov: o agente fica com a pessoa, o feed fica com a plataforma" style="--ov: 282px; --t2: 8.914285714285715s; --t3: 13.214285714285715s;"><span class="prun"><span class="pd">02.12.2026</span><span class="pwin"><span class="pt">Durov: o agente fica com a pessoa, o feed fica com a plataforma</span></span></span><span class="pnew">New</span></button><div class="stack"><div class="bk d2   top " data-now="agora" style="--w:94%;--x:1px;--r:-0.32deg">
     <button class="spine" data-book="starik" aria-expanded="false" style="--h:62px;--bg:#c08a2e;--bink:#2b1a14;--band:#5a3a12">
     <span class="txt"><span class="bt">Old Man’s War</span><span class="ba">John Scalzi</span></span><span class="kind">Livro</span></button></div><div class="bk d1    " data-now="agora" style="--w:85%;--x:-10px;--r:-2.88deg">
     <button class="spine" data-book="zemlyanin" aria-expanded="false" style="--h:34px;--bg:#2f4f3a;--bink:#eef5ea;--band:#d6b25e">
@@ -878,8 +879,8 @@ const NEWS={"lbl":{"ru":{"h":"Новости","pub":"опубликовано","
 const nkey=c=>c.date.split(".").reverse().join("");
 function newsSorted(){return NEWS.items.slice().sort((a,b)=>nkey(b).localeCompare(nkey(a)))}
 function paperHTML(){const c=newsSorted()[0];if(!c)return "";const L=NEWS.lbl[lang]||NEWS.lbl.ru,pick=o=>o[lang]||o.ru;
-  return `<button class="paper" data-news="${c.id}" aria-label="${esc(L.h+" · "+c.date+" · "+pick(c.t))}"><span class="prun"><span class="pd">${esc(c.date)}</span><span class="pwin"><span class="pt">${c.neuro?"🧠 ":""}${esc(pick(c.t))}</span></span></span><span class="pnew">NEW</span></button>`}
-// бегущая строка газеты: сперва дата, за ней заголовок; добежала — остановилась, в конце мигает NEW. Длинный заголовок один раз прокручивается до конца и возвращается к началу.
+  return `<button class="paper" data-news="${c.id}" aria-label="${esc(L.h+" · "+c.date+" · "+pick(c.t))}"><span class="prun"><span class="pd">${esc(c.date)}</span><span class="pwin"><span class="pt">${c.neuro?"🧠 ":""}${esc(pick(c.t))}</span></span></span><span class="pnew">New</span></button>`}
+// бегущая строка газеты: сперва дата, за ней заголовок; добежала — остановилась, в конце мигает New; метка «сейчас» над верхней книгой при газете скрыта (решение Игоря 04.12). Длинный заголовок один раз прокручивается до конца и возвращается к началу.
 function fitPaper(){const p=$("#stack .paper");if(!p)return;const w=p.querySelector(".pwin"),t=p.querySelector(".pt"),raw=t.scrollWidth-w.clientWidth,ov=raw>0?Math.ceil(raw+w.clientWidth*.17):0,t2=ov?ov/42+2.2:0;
   p.classList.toggle("long",ov>0);p.style.setProperty("--ov",ov+"px");p.style.setProperty("--t2",t2+"s");p.style.setProperty("--t3",(ov?4.3+t2:3.6)+"s")}
 function renderNews(){const L=NEWS.lbl[lang]||NEWS.lbl.ru,pick=o=>o[lang]||o.ru,all=newsSorted();
