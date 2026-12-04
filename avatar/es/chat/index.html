@@ -220,7 +220,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  var sid=null,busy=false,started=false,counted=false,endShown=false;
  try{sid=sessionStorage.getItem('avatar.sid')}catch(e){}
  var log=$('tlog'),sc=$('scroll'),tin=$('tin');
- function fill(d,t){d.textContent='';var box=document.createElement('div');String(t).split(/(https:\/\/[^\s<>"')»]+)/).forEach(function(part,i){if(i%2){var u=part.replace(/[.,;:!?]+$/,''),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=u.replace(/^https:\/\//,'').replace(/\/$/,'');box.appendChild(a);if(u!==part)box.appendChild(document.createTextNode(part.slice(u.length)))}else if(part)box.appendChild(document.createTextNode(part))});d.appendChild(box)}
+ function fill(d,t){d.textContent='';var box=document.createElement('div');t=String(t).replace(/\*\*([^*]+)\*\*/g,'$1').replace(/^#{1,6}\s+/gm,'');String(t).split(/(https:\/\/[^\s<>"')»]+)/).forEach(function(part,i){if(i%2){var u=part.replace(/[.,;:!?]+$/,''),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=u.replace(/^https:\/\//,'').replace(/\/$/,'');box.appendChild(a);if(u!==part)box.appendChild(document.createTextNode(part.slice(u.length)))}else if(part)box.appendChild(document.createTextNode(part))});d.appendChild(box)}
  function add(t,c){var d=document.createElement('div');d.className='tm '+c;fill(d,t);log.appendChild(d);sc.scrollTop=sc.scrollHeight;return d}
  function start(){if(started)return;started=true;B.classList.remove('fresh');B.classList.add('started');add(L.hello,'a')}
  function lock(v){busy=v;$('tsend').disabled=v;document.querySelectorAll('.pills button,.sact').forEach(function(b){b.disabled=v})}
