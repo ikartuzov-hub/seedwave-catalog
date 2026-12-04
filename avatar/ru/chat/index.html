@@ -132,6 +132,7 @@ body.started .empty{display:none}
    <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#FDEEE4"/><g transform="translate(7.55 5.54) scale(0.8491)"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#D9622B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#D9622B" stroke-width="7" stroke-linecap="round"/></svg>
    <h1>Поговори с цифровым Аватаром</h1>
    <p>Спроси что угодно — и примерь такого себе.</p>
+   <p class="more">Нужны подробности? <a href="/avatar/ru/" data-ev="avatar_chat_project">О проекте Avatar →</a></p>
   </div>
   <div id="tlog" role="log" aria-live="polite"></div>
  </div></div>
@@ -150,6 +151,8 @@ body.closed .box{opacity:.5;pointer-events:none}
 .pills button.gift{color:var(--accent);border-color:var(--accent);font-weight:700}
 body.started .pills,body.nopills .pills{display:none}
 .hint{text-align:center;font-size:12.5px;color:var(--mute);margin-top:8px}
+.hint a{color:var(--accent);font-weight:700;text-decoration:none;padding:6px 0;display:inline-block}
+.empty .more{font-size:15.5px;color:var(--ink)}.empty .more a{color:var(--accent);font-weight:700;text-decoration:none}
 #off{display:none;text-align:center;font-size:14px;color:var(--accent);margin-top:8px}
 @keyframes blink{0%,100%{border-color:var(--line);box-shadow:0 0 0 0 transparent}50%{border-color:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 25%,transparent)}}
 @keyframes glow{0%,100%{box-shadow:0 6px 24px color-mix(in srgb,var(--accent) 12%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 22%,transparent)}}
@@ -176,7 +179,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
    <button type="button" class="gift">🎁 Собери мою полку в Библиотеке</button>
   </div>
   <div id="off">Аватар сейчас отдыхает. Загляни чуть позже.</div>
-  <div class="hint">Это ИИ. Разговоры видит автор Аватара — чтобы делать его лучше.</div>
+  <div class="hint">Это ИИ. Разговоры видит автор Аватара — чтобы делать его лучше. · <a href="/avatar/ru/" data-ev="avatar_chat_project">О проекте Avatar →</a></div>
  </div></div>
 </main>
 <div class="shade" id="shade"></div>

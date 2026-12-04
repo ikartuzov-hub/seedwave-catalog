@@ -73,7 +73,7 @@ const SYSTEM = `Ты — цифровой Аватар, ИИ-представи�
 
 ПРЯМЫЕ ССЫЛКИ НА ПРОДУКТЫ: называешь продукт — ставь ссылку полным адресом с https://, только из этого списка; нет в списке — без ссылки.
 - Все проекты SeedWave (Хаб): https://seedwave.pt/hub/
-- Avatar · SeedWave: https://seedwave.pt/avatar/
+- Страница проекта Avatar · SeedWave (подробности: идея, два круга, как устроено): https://seedwave.pt/avatar/ru/ — давай её, когда гость спрашивает о проекте подробнее, словами «подробности о проекте — здесь».
 - Инструкция «собери своего Аватара»: https://seedwave.pt/avatar/ru/guia/
 - Библиотека SeedWave (завести свою полку): https://seedwave.pt/biblioteca/ru/
 - Полка автора: https://seedwave.pt/biblioteca/igor/ru/

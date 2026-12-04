@@ -17,6 +17,7 @@ ICON = ('<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height=
 
 U = {
 "ru": dict(
+ more_q="Нужны подробности?", more_a="О проекте Avatar",
  title="Поговори с цифровым Аватаром · Avatar · SeedWave", desc="Живой цифровой Аватар: спроси что угодно, проверь, где у него граница, и собери свою полку в Библиотеке SeedWave. Бесплатно.",
  h1="Поговори с цифровым Аватаром", sub="Спроси что угодно — и примерь такого себе.", ph="Спроси Аватара о чём угодно…", send="Отправить",
  p1="Что ты вообще такое?", p2="Что ты расскажешь, а что — никогда?", p3="Как мне собрать своего Аватара?", p4="Собери мою полку в Библиотеке",
@@ -37,6 +38,7 @@ U = {
  hand_ok="Готово ✓ Личная ссылка на полку придёт по этому контакту.", hand_ok_meet="Готово ✓ Ссылка придёт по этому контакту, автор получит короткий итог.", hand_err="Не получилось отправить. Попробуй ещё раз чуть позже.",
  man_desc="Поговори с цифровым Аватаром и примерь такого себе."),
 "pt": dict(
+ more_q="Quer mais detalhes?", more_a="Sobre o projeto Avatar",
  title="Fale com um Avatar digital · Avatar · SeedWave", desc="Um Avatar digital vivo: pergunte o que quiser, veja onde está o limite dele e monte a sua estante na Biblioteca SeedWave. Grátis.",
  h1="Fale com um Avatar digital", sub="Pergunte o que quiser — e imagine um assim para si.", ph="Pergunte ao Avatar o que quiser…", send="Enviar",
  p1="Afinal, o que és tu?", p2="O que contas e o que nunca contas?", p3="Como monto o meu próprio Avatar?", p4="Monta a minha estante na Biblioteca",
@@ -57,6 +59,7 @@ U = {
  hand_ok="Feito ✓ A ligação pessoal para a estante chega a este contacto.", hand_ok_meet="Feito ✓ A ligação chega a este contacto e o autor recebe um breve resumo.", hand_err="Não foi possível enviar. Tente outra vez daqui a pouco.",
  man_desc="Fale com um Avatar digital e imagine um assim para si."),
 "en": dict(
+ more_q="Want the details?", more_a="About the Avatar project",
  title="Talk to a digital Avatar · Avatar · SeedWave", desc="A live digital Avatar: ask anything, see where its limits are and build your shelf in the SeedWave Library. Free.",
  h1="Talk to a digital Avatar", sub="Ask anything — and picture one of your own.", ph="Ask the Avatar anything…", send="Send",
  p1="So what are you, exactly?", p2="What will you share — and what never?", p3="How do I build my own Avatar?", p4="Build my shelf in the Library",
@@ -77,6 +80,7 @@ U = {
  hand_ok="Done ✓ Your personal shelf link will come to this contact.", hand_ok_meet="Done ✓ The link will come to this contact, and the author gets a short summary.", hand_err="Couldn’t send. Please try again in a moment.",
  man_desc="Talk to a digital Avatar and picture one of your own."),
 "es": dict(
+ more_q="¿Quieres más detalles?", more_a="Sobre el proyecto Avatar",
  title="Habla con un Avatar digital · Avatar · SeedWave", desc="Un Avatar digital vivo: pregúntale lo que quieras, mira dónde está su límite y crea tu estantería en la Biblioteca SeedWave. Gratis.",
  h1="Habla con un Avatar digital", sub="Pregunta lo que quieras — e imagina uno así para ti.", ph="Pregúntale al Avatar lo que quieras…", send="Enviar",
  p1="¿Qué eres, en realidad?", p2="¿Qué cuentas y qué nunca?", p3="¿Cómo creo mi propio Avatar?", p4="Crea mi estantería en la Biblioteca",
@@ -97,6 +101,7 @@ U = {
  hand_ok="Hecho ✓ Tu enlace personal llegará a este contacto.", hand_ok_meet="Hecho ✓ El enlace llegará a este contacto y el autor recibirá un breve resumen.", hand_err="No se pudo enviar. Inténtalo de nuevo en un momento.",
  man_desc="Habla con un Avatar digital e imagina uno así para ti."),
 "de": dict(
+ more_q="Mehr Details?", more_a="Über das Projekt Avatar",
  title="Sprich mit einem digitalen Avatar · Avatar · SeedWave", desc="Ein lebendiger digitaler Avatar: Frag ihn, was du willst, sieh, wo seine Grenze liegt, und stell dein Regal in der SeedWave-Bibliothek zusammen. Kostenlos.",
  h1="Sprich mit einem digitalen Avatar", sub="Frag, was du willst — und stell dir deinen eigenen vor.", ph="Frag den Avatar, was du willst…", send="Senden",
  p1="Was bist du eigentlich?", p2="Was erzählst du — und was nie?", p3="Wie baue ich meinen eigenen Avatar?", p4="Stell mein Regal in der Bibliothek zusammen",
