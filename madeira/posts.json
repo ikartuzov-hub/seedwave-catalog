@@ -387,6 +387,26 @@
    },
    "photos": [
     {
+     "src": "img/2026-12-02-0a-zvezda-ogni.jpg",
+     "alt": {
+      "ru": "Светящаяся рождественская звезда на набережной Фуншала, за ней амфитеатр города в огнях",
+      "pt": "Estrela de Natal iluminada na marginal do Funchal e, ao fundo, o anfiteatro da cidade em luzes",
+      "en": "A glowing Christmas star on the Funchal seafront, the city amphitheatre in lights behind it",
+      "es": "Una estrella navideña iluminada en el paseo marítimo de Funchal y, al fondo, el anfiteatro de la ciudad en luces",
+      "de": "Ein leuchtender Weihnachtsstern an der Uferpromenade von Funchal, dahinter das Amphitheater der Stadt im Lichterglanz"
+     }
+    },
+    {
+     "src": "img/2026-12-02-0b-lapinha-noch.jpg",
+     "alt": {
+      "ru": "Большая уличная лапинья ночью: скала, домики и фигурки в мадейрских костюмах",
+      "pt": "Grande lapinha ao ar livre à noite: rochedo, casinhas e figuras com trajes madeirenses",
+      "en": "A large outdoor lapinha at night: a rock, little houses and figures in Madeiran costume",
+      "es": "Una gran lapinha al aire libre de noche: roca, casitas y figuras con trajes madeirenses",
+      "de": "Eine große Lapinha im Freien bei Nacht: Felsen, Häuschen und Figuren in madeirischer Tracht"
+     }
+    },
+    {
      "src": "img/2026-12-02-1-vertep.jpg",
      "alt": {
       "ru": "Мадейрский вертеп-лапинья: фигурки, солома и звёздное небо из огоньков",
