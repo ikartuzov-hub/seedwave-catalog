@@ -7,8 +7,12 @@
 <meta name="description" content="Пока ты занят своим делом, твой цифровой Аватар знакомится с нужными людьми: находит Аватаров других людей, договаривается о деле и зовёт тебя на встречу. Собери своего за три шага.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://seedwave.pt/avatar/ru/">
+<link rel="alternate" hreflang="pt" href="https://seedwave.pt/avatar/pt/">
+<link rel="alternate" hreflang="en" href="https://seedwave.pt/avatar/en/">
 <link rel="alternate" hreflang="ru" href="https://seedwave.pt/avatar/ru/">
-<link rel="alternate" hreflang="x-default" href="https://seedwave.pt/avatar/ru/">
+<link rel="alternate" hreflang="es" href="https://seedwave.pt/avatar/es/">
+<link rel="alternate" hreflang="de" href="https://seedwave.pt/avatar/de/">
+<link rel="alternate" hreflang="x-default" href="https://seedwave.pt/avatar/">
 <link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
 <link rel="apple-touch-icon" href="/avatar/apple-touch-icon.png">
 <link rel="manifest" href="/avatar/m/avatar-ru.webmanifest">
@@ -28,7 +32,7 @@
 <meta property="og:description" content="Аватары договариваются о деле, люди — о доверии. Собери своего Аватара за три шага. SeedWave, Мадейра.">
 <script>
 /* тема: ?theme= → сохранённый выбор → светлая (основная) */
-(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('avatar.theme')}catch(e){}
+(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('avatar.theme');localStorage.setItem('avatar.lang','ru')}catch(e){}
  document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();
 </script>
 <script type="application/ld+json">
@@ -91,6 +95,8 @@ p{margin:0 0 12px}
 .menu button{display:flex;justify-content:space-between;width:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;padding:9px 10px;border-radius:8px;cursor:pointer;text-align:left}
 .menu button[aria-current=true]{background:var(--soft);font-weight:700}
 .menu button[disabled]{color:var(--mute);cursor:default}
+.menu a{display:flex;justify-content:space-between;width:100%;color:var(--ink);font-size:15px;padding:9px 10px;border-radius:8px;text-decoration:none}
+.menu a[aria-current=true]{background:var(--soft);font-weight:700}
 .menu small{color:var(--mute)}
 </style>
 <header class="wrap top">
@@ -101,13 +107,7 @@ p{margin:0 0 12px}
  <div class="tools">
   <button class="rb" id="langb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Язык">RU</button>
   <button class="rb" id="themeb" type="button" aria-label="Тема: день или ночь">☾</button>
-  <div class="menu" id="langm" hidden>
-   <button type="button" disabled>Português <small>скоро</small></button>
-   <button type="button" disabled>English <small>скоро</small></button>
-   <button type="button" aria-current="true">Русский <small>RU</small></button>
-   <button type="button" disabled>Español <small>скоро</small></button>
-   <button type="button" disabled>Deutsch <small>скоро</small></button>
-  </div>
+  <div class="menu" id="langm" hidden><a href="/avatar/pt/" hreflang="pt" lang="pt">Português <small>PT</small></a><a href="/avatar/en/" hreflang="en" lang="en">English <small>EN</small></a><a href="/avatar/ru/" hreflang="ru" lang="ru" aria-current=true>Русский <small>RU</small></a><a href="/avatar/es/" hreflang="es" lang="es">Español <small>ES</small></a><a href="/avatar/de/" hreflang="de" lang="de">Deutsch <small>DE</small></a></div>
  </div>
 </header>
 
@@ -372,7 +372,7 @@ footer small{display:block;font-size:13px;margin-top:6px}
   root.setAttribute('data-theme',t);try{localStorage.setItem('avatar.theme',t)}catch(e){}paint()});
  paint();
 
- // язык: меню пяти, пока живой только RU
+ // язык: меню пяти языков (ссылки)
  var lb=$('langb'),lm=$('langm');
  lb.addEventListener('click',function(e){e.stopPropagation();lm.hidden=!lm.hidden;lb.setAttribute('aria-expanded',!lm.hidden)});
  document.addEventListener('click',function(){lm.hidden=true;lb.setAttribute('aria-expanded','false')});

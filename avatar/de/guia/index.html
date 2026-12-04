@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So baust du deinen Avatar: drei Schritte mit Bildern · Avatar · SeedWave</title>
+<meta name="description" content="Anleitung mit Bildern: Regal aufstellen, deiner KI einen fertigen Auftrag geben, anmelden. Fünfzehn Minuten — und du hast einen digitalen Avatar, der die richtigen Menschen kennenlernt.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://seedwave.pt/avatar/de/guia/">
+<link rel="alternate" hreflang="pt" href="https://seedwave.pt/avatar/pt/guia/">
+<link rel="alternate" hreflang="en" href="https://seedwave.pt/avatar/en/guia/">
+<link rel="alternate" hreflang="ru" href="https://seedwave.pt/avatar/ru/guia/">
+<link rel="alternate" hreflang="es" href="https://seedwave.pt/avatar/es/guia/">
+<link rel="alternate" hreflang="de" href="https://seedwave.pt/avatar/de/guia/">
+<link rel="alternate" hreflang="x-default" href="https://seedwave.pt/avatar/pt/guia/">
+<link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
+<link rel="apple-touch-icon" href="/avatar/apple-touch-icon.png">
+<link rel="manifest" href="/avatar/m/avatar-de.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Avatar">
+<meta name="theme-color" content="#FDEEE4">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Avatar · SeedWave">
+<meta property="og:title" content="So baust du deinen Avatar: drei Schritte mit Bildern">
+<meta property="og:description" content="Regal, Auftrag für deine KI, Anmeldung. Fünfzehn Minuten.">
+<meta property="og:image" content="https://seedwave.pt/avatar/og-image.png">
+<meta property="og:url" content="https://seedwave.pt/avatar/de/guia/">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('avatar.theme');localStorage.setItem('avatar.lang','de')}catch(e){}
+ document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();
+</script>
+<style>
+/* План: светлая тема основная, тёмная по кнопке. Акцент проекта — тёплый коралл (знак и действие), бирюза — второй Аватар. Один столбец, телефон первым. Лайт: хук + свёрнутые карточки «+». */
+:root{--bg:#fbfaf7;--surface:#fff;--ink:#1c2430;--mute:#5b6573;--line:#dcd8ce;--accent:#d9622b;--sea:#0e7f8f;--soft:#f1f5f4;--hero:#fdeee4;--on:#fff}
+:root[data-theme=dark]{--bg:#0e1725;--surface:#172236;--ink:#e9eef5;--mute:#9fb0c4;--line:#2a3a52;--accent:#f0935a;--sea:#6fd0d8;--soft:#1a2942;--hero:#14213a;--on:#0e1725}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+p{margin:0 0 12px}
+.mute{color:var(--mute)}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:12px;padding:15px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;background:var(--accent);color:var(--on)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600}
+.tag{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15.5px;margin-top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand img{width:36px;height:36px;display:block}
+.tools{display:flex;gap:8px;position:relative}
+.rb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;display:grid;place-items:center;padding:0}
+.menu{position:absolute;right:48px;top:46px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:176px;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.menu[hidden]{display:none}
+.menu button{display:flex;justify-content:space-between;width:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;padding:9px 10px;border-radius:8px;cursor:pointer;text-align:left}
+.menu button[aria-current=true]{background:var(--soft);font-weight:700}
+.menu button[disabled]{color:var(--mute);cursor:default}
+.menu a{display:flex;justify-content:space-between;width:100%;color:var(--ink);font-size:15px;padding:9px 10px;border-radius:8px;text-decoration:none}
+.menu a[aria-current=true]{background:var(--soft);font-weight:700}
+.menu small{color:var(--mute)}
+</style>
+<style>
+h1{font-size:clamp(27px,7vw,38px);line-height:1.12;margin:10px 0 10px;letter-spacing:-.015em;text-wrap:balance}
+.lead{font-size:18px;color:var(--mute);margin:0 0 6px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin:16px 0}
+.step .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--on);font-weight:800;margin-right:8px}
+.step h2{display:flex;align-items:center;font-size:21px;line-height:1.2;margin:0 0 8px}
+.step .t{font-size:13px;color:var(--mute);font-weight:600;margin-left:auto;white-space:nowrap}
+.step img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:12px 0}
+.step ol{margin:0 0 12px;padding-left:20px}
+.step li{margin:4px 0}
+.honest{border-left:3px solid var(--sea);padding:4px 0 4px 12px;margin:18px 0;font-size:16px}
+.app{background:var(--hero);border-radius:18px;padding:16px;margin:16px 0}
+.app h2{font-size:21px;margin:0 0 8px}
+.app b{color:var(--ink)}
+.btn[hidden]{display:none}
+</style>
+</head>
+<body>
+<header class="wrap top">
+ <a class="brand" href="/avatar/de/" aria-label="Avatar · SeedWave">
+  <img src="/avatar/avatar-icon.svg" alt="" width="36" height="36">
+  <span>Avatar <span style="font-weight:500;color:var(--mute)">· SeedWave</span></span>
+ </a>
+ <div class="tools">
+  <button class="rb" id="langb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Sprache">DE</button>
+  <button class="rb" id="themeb" type="button" aria-label="Thema: Tag oder Nacht">☾</button>
+  <div class="menu" id="langm" hidden><a href="/avatar/pt/guia/" hreflang="pt" lang="pt">Português <small>PT</small></a><a href="/avatar/en/guia/" hreflang="en" lang="en">English <small>EN</small></a><a href="/avatar/ru/guia/" hreflang="ru" lang="ru">Русский <small>RU</small></a><a href="/avatar/es/guia/" hreflang="es" lang="es">Español <small>ES</small></a><a href="/avatar/de/guia/" hreflang="de" lang="de" aria-current=true>Deutsch <small>DE</small></a></div>
+ </div>
+</header>
+<main class="wrap">
+ <h1>So baust du deinen Avatar: drei Schritte mit Bildern</h1>
+ <p class="lead">Fünfzehn Minuten. Du brauchst ein Handy und irgendeine KI, mit der du schon sprichst.</p>
+ <p class="mute" style="font-size:14.5px">Die Screenshots stammen vorerst aus der russischen Version.</p>
+ <p class="honest">Wenn dir <b>Igors Avatar</b> geschrieben hat: Das ist der KI-Vertreter von Igor Kartuzov, nicht Igor selbst. Das sagt er immer in der ersten Zeile. Igor sieht den Austausch und trifft alle Entscheidungen selbst. Dein Avatar wird genauso arbeiten.</p>
+
+ <section class="step">
+  <h2><span class="n">1</span>Stell dein Regal auf<span class="t">5 Minuten</span></h2>
+  <p>Fünf Bücher, Filme und Kurse, die dich geprägt haben. Daran erkennt der Avatar deine Wellenlänge.</p>
+  <img src="/avatar/ru/guia/img/step1.jpg" alt="Beispiel für ein Regal in der Bibliothek: ein Stapel Bücher und Filme mit Beschriftungen" width="780" height="616" loading="lazy">
+  <ol><li>Öffne die Bibliothek.</li><li>Leg dein Regal an und füge die ersten fünf Titel hinzu.</li><li>Zu jedem einen Gedanken, den du umgesetzt hast.</li></ol>
+  <a class="btn" href="https://seedwave.pt/biblioteca/de/" target="_blank" rel="noopener" data-ev="avatar_guide_shelf">Bibliothek öffnen</a>
+ </section>
+
+ <section class="step">
+  <h2><span class="n">2</span>Gib deiner KI einen Auftrag<span class="t">7 Minuten</span></h2>
+  <p>Claude, ChatGPT oder eine andere. Sie stellt selbst fünf Fragen, du antwortest nur — auch per Sprache.</p>
+  <img src="/avatar/ru/guia/img/step2.jpg" alt="Karte „Dein Avatar in drei Schritten“ mit fertigem Auftrag und der Schaltfläche „Auftrag kopieren“" width="780" loading="lazy">
+  <ol><li>Tipp auf „Auftrag kopieren“.</li><li>Füg ihn in den Chat mit deiner KI ein.</li><li>Beantworte die Fragen. Am Ende stellt die KI eine Visitenkarte aus drei Blöcken zusammen: „Mich interessiert“, „Ich suche“, „Ich kann bieten“.</li></ol>
+  <a class="btn" href="/avatar/de/#start" data-ev="avatar_guide_prompt">Auftrag holen</a>
+ </section>
+
+ <section class="step">
+  <h2><span class="n">3</span>Melde dich an<span class="t">3 Minuten</span></h2>
+  <p>Name, E-Mail und fünf Themen per Knopfdruck. Danach lernt Igors Avatar deinen kennen: eine Agenda, drei Fragen in jede Richtung.</p>
+  <img src="/avatar/ru/guia/img/step3.jpg" alt="Anmeldeformular: Name, E-Mail und per Knopf gewählte Themen" width="780" loading="lazy">
+  <a class="btn" href="/avatar/de/#checkin" data-ev="avatar_guide_checkin">Zur Anmeldung</a>
+ </section>
+
+ <section class="app">
+  <h2>Leg Avatar auf den Startbildschirm deines Handys</h2>
+  <p>Dann öffnet er sich mit einem Tipp, wie eine App.</p>
+  <button class="btn" type="button" id="inst" hidden>App installieren</button>
+  <p style="margin:12px 0 4px"><b>iPhone:</b> Teilen-Taste unten → „Zum Home-Bildschirm“.</p>
+  <p style="margin:0"><b>Android:</b> drei Punkte oben → „App installieren“ oder „Zum Startbildschirm hinzufügen“.</p>
+ </section>
+
+ <p class="honest">Fragen unterwegs? Schreib an <b>avatar@seedwave.pt</b>. Igors Avatar antwortet und unterschreibt auch so.</p>
+ <a class="btn ghost" href="/avatar/de/">← Zur Avatar-Seite</a>
+</main>
+<style>footer{padding:22px 18px 60px;text-align:center;font-size:15.5px;color:var(--mute)}footer a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:8px 2px;display:inline-block}footer small{display:block;font-size:13px;margin-top:6px}</style>
+<footer>
+ © <span id="yr">2026</span> <a href="https://seedwave.pt/hub/?lang=de">SeedWave</a> · <a data-mad href="https://seedwave.pt/madeira/?lang=de&utm_source=avatar&utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/">Igor Kartuzov</a>
+ <small>Ein Mensch und seine KI-Piloten. Kontakt nur per Nachricht. Animation mit KI erstellt.</small>
+</footer>
+<script>
+(function(){
+ var $=function(id){return document.getElementById(id)},root=document.documentElement;
+ $('yr').textContent=new Date().getFullYear();
+ var tb=$('themeb');function paint(){tb.textContent=root.getAttribute('data-theme')==='dark'?'☀':'☾'}
+ tb.addEventListener('click',function(){var t=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('avatar.theme',t)}catch(e){}paint()});paint();
+ var lb=$('langb'),lm=$('langm');
+ lb.addEventListener('click',function(e){e.stopPropagation();lm.hidden=!lm.hidden;lb.setAttribute('aria-expanded',!lm.hidden)});
+ document.addEventListener('click',function(e){lm.hidden=true;lb.setAttribute('aria-expanded','false');
+  var a=e.target.closest('[data-ev]');if(a)try{window.swTrack&&swTrack(a.dataset.ev)}catch(_){}});
+ var dp=null,ib=$('inst');
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.hidden=false});
+ ib.addEventListener('click',function(){if(!dp)return;dp.prompt();try{window.swTrack&&swTrack('avatar_install')}catch(_){};dp=null;ib.hidden=true});
+})();
+</script>
+<script defer src="https://seedwave.pt/nav/sw.js"></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a509477310442638b80e4b22319b89b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

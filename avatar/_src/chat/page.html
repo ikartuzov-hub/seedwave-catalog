@@ -84,7 +84,7 @@ button,input,textarea{font:inherit}
   <details class="it" name="s"><summary>🔓 {{s_open}}</summary><div class="tx">{{s_open_tx}}<button class="sact" type="button" data-q="{{s_open_q}}">{{s_open_btn}} →</button></div></details>
   <details class="it" name="s"><summary>📚 {{s_shelf}}</summary><div class="tx"><b>{{expl}}</b><button class="sact" type="button" data-q="🎁 {{p4}}">{{s_shelf_btn}} →</button><a href="https://seedwave.pt/biblioteca/{{bl}}/" target="_blank" rel="noopener">{{s_shelf_open}} ↗</a><div class="secs" id="secs"><div class="slab" style="padding-left:0">{{s_shelf_example}}</div></div></div></details>
   <details class="it" name="s"><summary>🎁 {{s_hand}}</summary><div class="tx">{{s_hand_tx}}<button class="sact" type="button" id="openHand">{{s_hand_btn}} →</button></div></details>
-  <details class="it" name="s"><summary>🧭 {{s_build}}</summary><div class="tx">{{s_build_tx}}<br><a href="https://seedwave.pt/avatar/ru/guia/" target="_blank" rel="noopener" data-ev="avatar_chat_guide">{{s_build_guide}} ↗</a>{{guide_note}} · <a href="https://seedwave.pt/avatar/ru/" target="_blank" rel="noopener">{{s_build_about}} ↗</a></div></details>
+  <details class="it" name="s"><summary>🧭 {{s_build}}</summary><div class="tx">{{s_build_tx}}<br><a href="https://seedwave.pt/avatar/{{lang}}/guia/" target="_blank" rel="noopener" data-ev="avatar_chat_guide">{{s_build_guide}} ↗</a>{{guide_note}} · <a href="https://seedwave.pt/avatar/{{lang}}/" target="_blank" rel="noopener">{{s_build_about}} ↗</a></div></details>
  </nav>
  <div class="sfoot">© <span id="yr">2026</span> <a href="https://seedwave.pt/hub/?lang={{lang}}">SeedWave</a> · <a data-mad href="https://seedwave.pt/madeira/?lang={{lang}}&utm_source=avatar&utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/">Igor Kartuzov</a></div>
 </aside>
@@ -127,7 +127,7 @@ body.started .empty{display:none}
    {{icon_big}}
    <h1>{{h1}}</h1>
    <p>{{sub}}</p>
-   <p class="more">{{more_q}} <a href="/avatar/ru/" data-ev="avatar_chat_project">{{more_a}} →</a>{{guide_note}}</p>
+   <p class="more">{{more_q}} <a href="/avatar/{{lang}}/" data-ev="avatar_chat_project">{{more_a}} →</a>{{guide_note}}</p>
   </div>
   <div id="tlog" role="log" aria-live="polite"></div>
  </div></div>
@@ -174,7 +174,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
    <button type="button" class="gift">🎁 {{p4}}</button>
   </div>
   <div id="off">{{offline}}</div>
-  <div class="hint">{{hint}} · <a href="/avatar/ru/" data-ev="avatar_chat_project">{{more_a}} →</a></div>
+  <div class="hint">{{hint}} · <a href="/avatar/{{lang}}/" data-ev="avatar_chat_project">{{more_a}} →</a></div>
  </div></div>
 </main>
 <div class="shade" id="shade"></div>
@@ -227,7 +227,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  function endCard(closed){
   if(endShown)return;endShown=true;start();
   var c=document.createElement('div');c.className='card';
-  c.innerHTML='<b>🧭 '+L.end_h+'</b><p></p><a class="go" href="https://seedwave.pt/avatar/ru/guia/" target="_blank" rel="noopener">'+L.end_btn+' →</a><button class="go ghost" type="button">🎁 '+L.s_hand+'</button>';
+  c.innerHTML='<b>🧭 '+L.end_h+'</b><p></p><a class="go" href="https://seedwave.pt/avatar/{{lang}}/guia/" target="_blank" rel="noopener">'+L.end_btn+' →</a><button class="go ghost" type="button">🎁 '+L.s_hand+'</button>';
   c.querySelector('p').textContent=L.end_t+(L.guide_note_t?' '+L.guide_note_t:'');
   c.querySelector('a').addEventListener('click',function(){track('avatar_chat_guide',{from:'end'})});
   c.querySelector('button').addEventListener('click',handCard);

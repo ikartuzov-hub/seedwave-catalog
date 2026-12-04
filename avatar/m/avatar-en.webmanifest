@@ -1,0 +1,30 @@
+{
+  "id": "/avatar/en/",
+  "name": "Avatar · SeedWave",
+  "short_name": "Avatar",
+  "description": "While you get on with your work, your Avatar meets the right people.",
+  "lang": "en",
+  "start_url": "/avatar/en/",
+  "scope": "/avatar/",
+  "display": "standalone",
+  "background_color": "#FBFAF7",
+  "theme_color": "#FDEEE4",
+  "icons": [
+    {
+      "src": "/avatar/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/avatar/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/avatar/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -62,7 +62,7 @@ button,input,textarea{font:inherit}
   <details class="it" name="s"><summary>🔓 <span data-t="s_open">Открытость</span></summary><div class="tx"><div data-h="s_open_tx"></div><button class="sact" type="button" data-qk="s_open_q"><span data-t="s_open_btn"></span> →</button></div></details>
   <details class="it" name="s"><summary>📚 <span data-t="s_shelf">Полка в Библиотеке</span></summary><div class="tx"><b data-t="expl"></b><button class="sact" type="button" data-qk="p4" data-gift="1"><span data-t="s_shelf_btn"></span> →</button><a id="libLink" href="https://seedwave.pt/biblioteca/ru/" target="_blank" rel="noopener"><span data-t="s_shelf_open"></span> ↗</a><div class="secs" id="secs"><div class="slab" style="padding-left:0" data-t="s_shelf_example"></div></div></div></details>
   <details class="it" name="s" id="handIt"><summary>🎁 <span data-t="s_hand"></span></summary><div class="tx"><span data-t="s_hand_tx"></span><button class="sact" type="button" id="openHand"><span data-t="s_hand_btn"></span> →</button></div></details>
-  <details class="it" name="s"><summary>🧭 <span data-t="s_build"></span></summary><div class="tx"><span data-t="s_build_tx"></span><br><a href="https://seedwave.pt/avatar/ru/guia/" target="_blank" rel="noopener"><span data-t="s_build_guide"></span> ↗</a><span data-h="guide_note"></span> · <a id="aboutLink" href="https://seedwave.pt/avatar/ru/chat/" target="_blank" rel="noopener"><span data-t="s_build_about"></span> ↗</a></div></details>
+  <details class="it" name="s"><summary>🧭 <span data-t="s_build"></span></summary><div class="tx"><span data-t="s_build_tx"></span><br><a id="guideLink" href="https://seedwave.pt/avatar/ru/guia/" target="_blank" rel="noopener"><span data-t="s_build_guide"></span> ↗</a><span data-h="guide_note"></span> · <a id="aboutLink" href="https://seedwave.pt/avatar/ru/chat/" target="_blank" rel="noopener"><span data-t="s_build_about"></span> ↗</a></div></details>
  </nav>
  <div class="sfoot">
   <span>© <span id="yr">2026</span> <a href="https://seedwave.pt/hub/?lang=ru" target="_blank" rel="noopener">SeedWave</a> · <a href="https://seedwave.pt/madeira/?lang=ru&utm_source=avatar&utm_medium=lite" target="_blank" rel="noopener">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/" target="_blank" rel="noopener">Igor Kartuzov</a></span>
@@ -178,7 +178,7 @@ function apply(){
   for(const b of document.querySelectorAll('.langb'))b.textContent=LANG.toUpperCase();
   for(const m of document.querySelectorAll('.menu'))m.innerHTML=LANGS.map(l=>`<button type="button" data-l="${l}"${l===LANG?' aria-current="true"':''}>${NAMES[l]} <small>${l.toUpperCase()}</small></button>`).join('');
   $('libLink').href='https://seedwave.pt/biblioteca/'+(LANG==='pt'?'':LANG+'/');
-  $('aboutLink').href='https://seedwave.pt/avatar/'+LANG+'/chat/';
+  $('aboutLink').href='https://seedwave.pt/avatar/'+LANG+'/';$('guideLink').href='https://seedwave.pt/avatar/'+LANG+'/guia/';
   const on=D.shelf;
   const SECS=[[L.books,on.filter(s=>s.type==='book').map(s=>row(s.t,s.url))],[L.films,on.filter(s=>s.type==='film'||s.type==='series').map(s=>row(s.t,s.url))],[L.yt,on.filter(s=>s.type==='video').map(s=>row(s.t,s.url))],[L.learn,[...D.learn.map(l=>row(LANG==='ru'?l.t:(l.t_en||l.t),l.url)),...on.filter(s=>s.type==='other'&&s.learn).map(s=>row(s.t,s.url))]]].filter(x=>x[1].length);
   if(LANG==='ru')SECS.unshift(['📰 Новости',D.news.map(n=>row(n.t,IG+'#n-'+n.id))]);
@@ -199,7 +199,7 @@ for(const a of document.querySelectorAll('.side a'))a.addEventListener('click',(
 let hist=[{role:'assistant',content:''}],sample=null,db=null,user=null,busy=false,started=false,endShown=false;
 apply();
 const shelfTxt=D.shelf.map(s=>`- ${s.t}${s.orig?` (${s.orig})`:''}, ${s.type}${s.gave?`; дала: ${s.gave}`:''}${s.why?`; зачем взял: ${s.why}`:''}`).join('\n');
-const rules=()=>D.rules+`\n\nПОЛКА АВТОРА (открытая часть)\n`+shelfTxt+'\n\n'+D.extra+`\n\nЯЗЫК ИНТЕРФЕЙСА: ${NAMES[LANG]}. Отвечай на языке гостя; если неясно — на языке интерфейса. Кнопку карточки в чате называй так, как она подписана на этом языке: «🎁 ${U[LANG].s_hand}».`;
+const rules=()=>D.rules+`\n\nПОЛКА АВТОРА (открытая часть)\n`+shelfTxt+'\n\n'+D.extra+`\n\nЯЗЫК ИНТЕРФЕЙСА: ${NAMES[LANG]}. Ссылки на языке страницы: страница проекта https://seedwave.pt/avatar/${LANG}/ · инструкция https://seedwave.pt/avatar/${LANG}/guia/ · Библиотека https://seedwave.pt/biblioteca/${LANG==='pt'?'':LANG+'/'} · полка автора https://seedwave.pt/biblioteca/igor/${LANG==='pt'?'':LANG+'/'}. Отвечай на языке гостя; если неясно — на языке интерфейса. Кнопку карточки в чате называй так, как она подписана на этом языке: «🎁 ${U[LANG].s_hand}».`;
 const log=$('tlog'),sc=$('scroll');
 function fill(d,t){d.textContent='';const box=document.createElement('div');t=String(t).replace(/\*\*([^*]+)\*\*/g,'$1').replace(/^#{1,6}\s+/gm,'');String(t).split(/(https:\/\/[^\s<>"')»]+)/).forEach((part,i)=>{if(i%2){const u=part.replace(/[.,;:!?]+$/,''),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=u.replace(/^https:\/\//,'').replace(/\/$/,'');box.appendChild(a);if(u!==part)box.appendChild(document.createTextNode(part.slice(u.length)))}else if(part)box.appendChild(document.createTextNode(part))});d.appendChild(box)}
 function add(t,c){const d=document.createElement('div');d.className='tm '+c;fill(d,t);log.appendChild(d);sc.scrollTop=sc.scrollHeight;return d}
@@ -210,7 +210,7 @@ $('tin').addEventListener('focus',()=>B.classList.remove('fresh'));
 function endCard(){
   if(endShown)return;endShown=true;
   const c=document.createElement('div');c.className='hand';
-  c.innerHTML='<b></b><p style="margin:0 0 10px"></p><a class="go" style="display:block;text-align:center;text-decoration:none;line-height:22px" href="https://seedwave.pt/avatar/ru/guia/" target="_blank" rel="noopener"></a>';
+  c.innerHTML='<b></b><p style="margin:0 0 10px"></p><a class="go" style="display:block;text-align:center;text-decoration:none;line-height:22px" href="https://seedwave.pt/avatar/'+LANG+'/guia/" target="_blank" rel="noopener"></a>';
   c.querySelector('b').textContent='🧭 '+L.end_h;c.querySelector('p').textContent=L.end_t+(L.guide_note_t?' '+L.guide_note_t:'');c.querySelector('a').textContent=L.end_btn+' →';
   log.appendChild(c);sc.scrollTop=sc.scrollHeight;
 }

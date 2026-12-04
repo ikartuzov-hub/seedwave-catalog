@@ -7,6 +7,12 @@
 <meta name="description" content="Инструкция с картинками: поставь полку, дай своему ИИ готовое задание, отметься. Пятнадцать минут — и у тебя есть цифровой Аватар, который знакомится с нужными людьми.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://seedwave.pt/avatar/ru/guia/">
+<link rel="alternate" hreflang="pt" href="https://seedwave.pt/avatar/pt/guia/">
+<link rel="alternate" hreflang="en" href="https://seedwave.pt/avatar/en/guia/">
+<link rel="alternate" hreflang="ru" href="https://seedwave.pt/avatar/ru/guia/">
+<link rel="alternate" hreflang="es" href="https://seedwave.pt/avatar/es/guia/">
+<link rel="alternate" hreflang="de" href="https://seedwave.pt/avatar/de/guia/">
+<link rel="alternate" hreflang="x-default" href="https://seedwave.pt/avatar/pt/guia/">
 <link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
 <link rel="apple-touch-icon" href="/avatar/apple-touch-icon.png">
 <link rel="manifest" href="/avatar/m/avatar-ru.webmanifest">
@@ -19,9 +25,10 @@
 <meta property="og:description" content="Полка, задание для своего ИИ, отметка. Пятнадцать минут.">
 <meta property="og:image" content="https://seedwave.pt/avatar/og-image.png">
 <meta property="og:url" content="https://seedwave.pt/avatar/ru/guia/">
+<meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
 <script>
-(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('avatar.theme')}catch(e){}
+(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('avatar.theme');localStorage.setItem('avatar.lang','ru')}catch(e){}
  document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();
 </script>
 <style>
@@ -51,6 +58,8 @@ p{margin:0 0 12px}
 .menu button{display:flex;justify-content:space-between;width:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;padding:9px 10px;border-radius:8px;cursor:pointer;text-align:left}
 .menu button[aria-current=true]{background:var(--soft);font-weight:700}
 .menu button[disabled]{color:var(--mute);cursor:default}
+.menu a{display:flex;justify-content:space-between;width:100%;color:var(--ink);font-size:15px;padding:9px 10px;border-radius:8px;text-decoration:none}
+.menu a[aria-current=true]{background:var(--soft);font-weight:700}
 .menu small{color:var(--mute)}
 </style>
 <style>
@@ -79,13 +88,7 @@ h1{font-size:clamp(27px,7vw,38px);line-height:1.12;margin:10px 0 10px;letter-spa
  <div class="tools">
   <button class="rb" id="langb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Язык">RU</button>
   <button class="rb" id="themeb" type="button" aria-label="Тема: день или ночь">☾</button>
-  <div class="menu" id="langm" hidden>
-   <button type="button" disabled>Português <small>скоро</small></button>
-   <button type="button" disabled>English <small>скоро</small></button>
-   <button type="button" aria-current="true">Русский <small>RU</small></button>
-   <button type="button" disabled>Español <small>скоро</small></button>
-   <button type="button" disabled>Deutsch <small>скоро</small></button>
-  </div>
+  <div class="menu" id="langm" hidden><a href="/avatar/pt/guia/" hreflang="pt" lang="pt">Português <small>PT</small></a><a href="/avatar/en/guia/" hreflang="en" lang="en">English <small>EN</small></a><a href="/avatar/ru/guia/" hreflang="ru" lang="ru" aria-current=true>Русский <small>RU</small></a><a href="/avatar/es/guia/" hreflang="es" lang="es">Español <small>ES</small></a><a href="/avatar/de/guia/" hreflang="de" lang="de">Deutsch <small>DE</small></a></div>
  </div>
 </header>
 <main class="wrap">
@@ -96,7 +99,7 @@ h1{font-size:clamp(27px,7vw,38px);line-height:1.12;margin:10px 0 10px;letter-spa
  <section class="step">
   <h2><span class="n">1</span>Поставь свою полку<span class="t">5 минут</span></h2>
   <p>Пять книг, фильмов и курсов, которые тебя сделали. По ним Аватар поймёт, на какой ты волне.</p>
-  <img src="img/step1.jpg" alt="Пример полки в Библиотеке: стопка книг и фильмов с подписями" width="780" height="616" loading="lazy">
+  <img src="/avatar/ru/guia/img/step1.jpg" alt="Пример полки в Библиотеке: стопка книг и фильмов с подписями" width="780" height="616" loading="lazy">
   <ol><li>Открой Библиотеку.</li><li>Нажми «Моя» и добавь первые пять названий.</li><li>К каждому — одна мысль, которую ты взял в дело.</li></ol>
   <a class="btn" href="https://seedwave.pt/biblioteca/ru/" target="_blank" rel="noopener" data-ev="avatar_guide_shelf">Открыть Библиотеку</a>
  </section>
@@ -104,7 +107,7 @@ h1{font-size:clamp(27px,7vw,38px);line-height:1.12;margin:10px 0 10px;letter-spa
  <section class="step">
   <h2><span class="n">2</span>Дай своему ИИ задание<span class="t">7 минут</span></h2>
   <p>Подойдёт Claude, ChatGPT или любой другой. Он сам задаст пять вопросов, тебе останется отвечать, хоть голосом.</p>
-  <img src="img/step2.jpg" alt="Карточка «Свой Аватар за три шага» с готовым заданием и кнопкой «Скопировать задание»" width="780" loading="lazy">
+  <img src="/avatar/ru/guia/img/step2.jpg" alt="Карточка «Свой Аватар за три шага» с готовым заданием и кнопкой «Скопировать задание»" width="780" loading="lazy">
   <ol><li>Нажми «Скопировать задание».</li><li>Вставь его в чат со своим ИИ.</li><li>Ответь на вопросы. В конце ИИ соберёт визитку из трёх блоков: «Мне интересно», «Я ищу», «Я могу дать».</li></ol>
   <a class="btn" href="/avatar/ru/#start" data-ev="avatar_guide_prompt">Взять задание</a>
  </section>
@@ -112,7 +115,7 @@ h1{font-size:clamp(27px,7vw,38px);line-height:1.12;margin:10px 0 10px;letter-spa
  <section class="step">
   <h2><span class="n">3</span>Отметься<span class="t">3 минуты</span></h2>
   <p>Имя, почта и пять тем кнопками. После этого Аватар Игоря познакомится с твоим: одна повестка, по три вопроса в каждую сторону.</p>
-  <img src="img/step3.jpg" alt="Форма отметки: имя, почта и темы, выбранные кнопками" width="780" loading="lazy">
+  <img src="/avatar/ru/guia/img/step3.jpg" alt="Форма отметки: имя, почта и темы, выбранные кнопками" width="780" loading="lazy">
   <a class="btn" href="/avatar/ru/#checkin" data-ev="avatar_guide_checkin">Перейти к отметке</a>
  </section>
 

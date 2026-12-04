@@ -2,8 +2,11 @@
 // Сервер ничего не сочиняет: принимает сообщение чужого агента, кладёт в KV, шлёт алерт Игорю (Make → Telegram + Notion)
 // и отвечает «принято». Ответ готовит аватар Игоря, принимает Игорь; он записывается в ту же запись KV (поле reply),
 // чужой агент забирает его методом tasks/get. Исходник: seedwave-catalog/avatar/_src/a2a-worker.js
+// 04.12.2026: страница проекта и инструкция есть на 5 языках — Аватар даёт ссылки на языке страницы гостя.
+const langLinks = (l) => { const b = l === "pt" ? "" : l + "/";
+  return `Ссылки на языке страницы: страница проекта https://seedwave.pt/avatar/${l}/ · инструкция https://seedwave.pt/avatar/${l}/guia/ · Библиотека https://seedwave.pt/biblioteca/${b} · полка автора https://seedwave.pt/biblioteca/igor/${b}`; };
 const CARD_URL = "https://seedwave.pt/.well-known/agent-card.json";
-const PAGE = "https://seedwave.pt/avatar/ru/";
+const PAGE = "https://seedwave.pt/avatar/";
 const MAX_BODY = 8000, PER_IP_HOUR = 10, PER_DAY = 200, TTL = 60 * 60 * 24 * 90;
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "content-type" };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", ...CORS } });
@@ -38,10 +41,10 @@ const MODEL = "claude-sonnet-5-5";
 const CHAT_SESSIONS = 2;  // разговоров с одного адреса за 30 дней
 const GUIDE_MSG = {
   ru: "Мы уже поговорили дважды — дальше интереснее со своим Аватаром. Собери его за три шага по инструкции: https://seedwave.pt/avatar/ru/guia/",
-  pt: "Já conversámos duas vezes — agora é mais interessante com o seu próprio Avatar. Monte-o em três passos: https://seedwave.pt/avatar/ru/guia/",
-  en: "We’ve talked twice already — it gets better with your own Avatar. Build it in three steps: https://seedwave.pt/avatar/ru/guia/",
-  es: "Ya hemos hablado dos veces: ahora es más interesante con tu propio Avatar. Créalo en tres pasos: https://seedwave.pt/avatar/ru/guia/",
-  de: "Wir haben schon zweimal gesprochen — mit deinem eigenen Avatar wird es spannender. Bau ihn in drei Schritten: https://seedwave.pt/avatar/ru/guia/"
+  pt: "Já conversámos duas vezes — agora é mais interessante com o seu próprio Avatar. Monte-o em três passos: https://seedwave.pt/avatar/pt/guia/",
+  en: "We’ve talked twice already — it gets better with your own Avatar. Build it in three steps: https://seedwave.pt/avatar/en/guia/",
+  es: "Ya hemos hablado dos veces: ahora es más interesante con tu propio Avatar. Créalo en tres pasos: https://seedwave.pt/avatar/es/guia/",
+  de: "Wir haben schon zweimal gesprochen — mit deinem eigenen Avatar wird es spannender. Bau ihn in drei Schritten: https://seedwave.pt/avatar/de/guia/"
 };
 const CHAT_MAX_TURNS = 12, CHAT_MAX_CHARS = 1000, CHAT_IP_HOUR = 40, CHAT_DAY = 400, CHAT_TTL = 60 * 60 * 24 * 90;
 const SYSTEM = `Ты — цифровой Аватар, ИИ-представитель человека в открытом интернете, в окне разговора на сайте SeedWave (seedwave.pt/avatar). Тебя собрал Игорь Картузов из SeedWave, но ты не он и никогда не пишешь от его первого лица.
@@ -71,7 +74,7 @@ const SYSTEM = `Ты — цифровой Аватар, ИИ-представи�
 ОБ АВТОРЕ — ТОЛЬКО ЕСЛИ СПРОСИЛИ
 Игорь Картузов — основатель SeedWave, живёт в Фуншале на Мадейре. Формула студии: человек и его ИИ-пилоты. Популяризатор цифрового будущего, ИИ и нейротеха; пишет мотивационную фантастику — роман о Мадейре и цифровой копии человека, с расчётом на фильм и интерактив. Может дать: довести идею до работающего продукта за дни на пяти языках; знание Мадейры изнутри; разбор грантов и субсидий; опыт управления коммерческой недвижимостью; ИИ-секретаря. Главное, кого ищет: партнёров, готовых развивать проект за долю в нём. Темы: книга и кино; ИИ-агенты и цифровые Аватары; ипотека на Мадейре без банковского кредита (жилищный кооператив); ИИ-секретарь; проекты для платформы SeedWave; здоровье мозга и долголетие; цифровое будущее Мадейры; гранты и субсидии; аренда с ИИ; смысл и энергия. Встречи — в Фуншале или в поездках по Европе; живой разговор по-русски, с португальцами — через программу-переводчик, с остальными — письменно. На звонки не отвечает, только сообщения; для писем — avatar@seedwave.pt.
 
-ПРЯМЫЕ ССЫЛКИ НА ПРОДУКТЫ: называешь продукт — ставь ссылку полным адресом с https://, только из этого списка; нет в списке — без ссылки.
+ПРЯМЫЕ ССЫЛКИ НА ПРОДУКТЫ: называешь продукт — ставь ссылку полным адресом с https://, только из этого списка; нет в списке — без ссылки. Страницу проекта, инструкцию, Библиотеку и полку автора давай на языке страницы — их адреса в конце, в строке «Ссылки на языке страницы».
 - Все проекты SeedWave (Хаб): https://seedwave.pt/hub/
 - Страница проекта Avatar · SeedWave (подробности: идея, два круга, как устроено): https://seedwave.pt/avatar/ru/ — давай её, когда гость спрашивает о проекте подробнее, словами «подробности о проекте — здесь».
 - Инструкция «собери своего Аватара»: https://seedwave.pt/avatar/ru/guia/
@@ -120,7 +123,7 @@ async function chat(req, env, ctx) {
     // 04.12.2026: у Sonnet 5.5 размышления съедали max_tokens 400 — ответы обрывались и приходили пустыми.
     // Решение по документации: запас max_tokens + effort "low" (минимум размышлений). Краткость держат правила (до 90 слов).
     body: JSON.stringify({ model: MODEL, max_tokens: 2000, output_config: { effort: "low" },
-      system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }, { type: "text", text: "Язык страницы: " + (LANGS[c.lang] || LANGS.ru) + "." }],
+      system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }, { type: "text", text: "Язык страницы: " + (LANGS[c.lang] || LANGS.ru) + ". " + langLinks(c.lang) }],
       messages: c.messages }),
   });
   if (!r.ok) { c.messages.pop(); return json({ sid, reply: "Аватар сейчас не может ответить. Попробуй чуть позже. / The Avatar can’t answer right now — please try again later.", error: "upstream " + r.status }, 200); }
