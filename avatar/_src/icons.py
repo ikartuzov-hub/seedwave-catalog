@@ -17,7 +17,7 @@ def png(svg, size):
 
 
 home = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="{ACCENT}"/>'
-        f'<g transform="translate(5.83 5.08) scale(0.8833)"><path d="{LETTER}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>'
+        f'<g transform="translate(7.55 5.54) scale(0.8491)"><path d="{LETTER}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>'
         f'<path d="{WAVE}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>')
 for name, size in [("apple-touch-icon.png", 180), ("icon-192.png", 192), ("icon-512.png", 512)]:
     png(home, size).convert("RGB").save(ROOT / name, optimize=True)

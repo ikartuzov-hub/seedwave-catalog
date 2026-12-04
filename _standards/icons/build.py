@@ -25,8 +25,9 @@ def bbox(g):
 
 def compose(g, bg, ink, tile=True):
     x0, y0, x1, y1 = bbox(g); w, h = x1 - x0, y1 - y0
-    s = min((BOTTOM - TOP) / h, MAXW / w)
-    tx, ty = 50 - (x0 + w / 2) * s, BOTTOM - y1 * s
+    bot = g.get("bottom", BOTTOM)  # исключение по решению Игоря: буква выше над волной (Avatar, 04.12.2026)
+    s = min((bot - TOP) / h, MAXW / w)
+    tx, ty = 50 - (x0 + w / 2) * s, bot - y1 * s
     letter = g["letter"].replace('"C"', f'"{ink}"')
     back = f'<rect width="100" height="100" rx="22" fill="{bg}"/>' if tile else f'<rect width="100" height="100" fill="{bg}"/>'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">\n'

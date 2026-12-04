@@ -127,6 +127,7 @@
   "light_bg": "#FDEEE4",
   "dark": "#F0935A",
   "now": null,
-  "letter": "<path d=\"M29 63 L50 17 L71 63 M38 46 H62\" fill=\"none\" stroke=\"C\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+  "letter": "<path d=\"M29 63 L50 17 L71 63 M38 46 H62\" fill=\"none\" stroke=\"C\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  "bottom": 62
  }
 ]
