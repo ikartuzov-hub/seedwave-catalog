@@ -24,6 +24,19 @@ jobs:
         run: python3 biblioteca/_src/publish.py
       - name: Каталог и страницы книг (с открытыми полками участников)
         run: python3 biblioteca/_src/sources.py --api https://biblioteca-engine.seedwave.workers.dev/api/open
+      # 04.12.2026 · «Новость на полку»: новости полки Игоря из Notion (только 🟢); см. biblioteca/_src/README-novosti.md
+      - name: Новости из Notion
+        id: news
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: python3 biblioteca/_src/news.py
+      - name: Пересобрать полку Игоря (только если новости изменились)
+        if: steps.news.outputs.changed == 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
+          python3 -m pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium
+          python3 biblioteca/_src/build.py
       - name: Коммит, если есть изменения
         run: |
           git add -A biblioteca sitemap.xml

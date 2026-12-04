@@ -187,7 +187,7 @@ for lang, out in built.items():
     assert "Madeira</a>" in out and "Igor Kartuzov</a>" in out, f"{lang}: футер"
     # новости (04.12.2026): одна газета поверх стопки с самой поздней датой публикации; пять мест стопки не тронуты; у каждой новости — карточка с датой
     st = re.search(r'id="stack">(.*?)<p class="cnt"', out, flags=re.S).group(1)
-    newest = max(NEWS["items"], key=lambda c: c["date"].split(".")[::-1])
+    newest = next((c for c in NEWS["items"] if c.get("shelf")), None) or max(NEWS["items"], key=lambda c: c["date"].split(".")[::-1])
     assert st.count('data-news="') == 1 and f'<span class="pd">{newest["date"]}</span>' in st, f"{lang}: газета на полке"
     assert st.count('class="spine"') == 5, f"{lang}: в стопке должно быть 5 мест, а не {st.count('class=spine')}"
     nw = re.search(r'<section class="learn news" id="news">(.*?)</section>', out, flags=re.S).group(1)
