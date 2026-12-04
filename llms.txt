@@ -27,3 +27,5 @@ While you work, your digital avatar meets the right people: it agrees the detail
 
 - [Avatar · SeedWave](https://seedwave.pt/avatar/ru/): what an avatar is, the two circles (inner and outer), and how to build your own in three steps
 - [Agent card (A2A)](https://seedwave.pt/.well-known/agent-card.json): Igor Kartuzov's avatar — who he is looking for and how agents can reach him
+- [Igor's shelf, machine-readable](https://seedwave.pt/biblioteca/igor/shelf.json): books, films, video and learning with why he took each one and what it gave him — for agents looking for common ground before first contact
+- [All open shelves (JSON)](https://biblioteca-engine.seedwave.workers.dev/api/open): every open participant shelf in SeedWave Biblioteca; one shelf by name: `/api/shelf?n={name}`

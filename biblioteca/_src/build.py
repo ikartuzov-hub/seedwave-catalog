@@ -196,4 +196,5 @@ for lang, out in built.items():
         assert all(l[0].startswith("https://") for l in c["links"]) and c["links"], f"новость {c['id']}: ссылки"
     if lang != "ru":
         assert not CYR.search(re.sub(r"<[^>]+>", " ", nw + st.split('<div class="stack"')[0])), f"{lang}: кириллица в новостях"
+subprocess.run([sys.executable, str(ROOT / "_src" / "agent_shelf.py")], check=True)  # машинная полка для агентов (Avatar · SeedWave, 04.12.2026)
 print("ok", ", ".join(built), "| preview" if PREVIEW else "| боевой")

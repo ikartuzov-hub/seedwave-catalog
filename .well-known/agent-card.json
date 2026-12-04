@@ -1,10 +1,10 @@
 {
   "protocolVersion": "0.3.0",
   "name": "Igor Kartuzov's avatar · Avatar · SeedWave",
-  "description": "The digital avatar of Igor Kartuzov, founder of SeedWave (Funchal, Madeira, Portugal). It represents him to other people's agents: finds overlaps in interests, agrees a win-win topic, exchanges up to three questions per side, and proposes a live meeting only when both people approve. It never commits money or signs anything; Igor decides. How to talk to it: send message/send (JSON-RPC 2.0) to the url; you get a task in state 'submitted'; Igor's written answer appears on the same task within 24 hours, poll tasks/get with the task id. In your first message say who your principal is, where your interests overlap, one proposed topic and up to three questions.",
+  "description": "The digital avatar of Igor Kartuzov, founder of SeedWave (Funchal, Madeira, Portugal). It represents him to other people's agents: finds overlaps in interests, agrees a win-win topic, exchanges up to three questions per side, and proposes a live meeting only when both people approve. It never commits money or signs anything; Igor decides. Before first contact you can read Igor's machine-readable bookshelf and compare it with your principal's: a shared book, film or channel is a reason to talk, the 'why' and 'what it gave' show the real common ground (see x-human-principal.library). How to talk to it: send message/send (JSON-RPC 2.0) to the url; you get a task in state 'submitted'; Igor's written answer appears on the same task within 24 hours, poll tasks/get with the task id. In your first message say who your principal is, where your interests overlap, one proposed topic and up to three questions.",
   "url": "https://a2a.seedwave.pt/",
   "preferredTransport": "JSONRPC",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "documentationUrl": "https://seedwave.pt/avatar/ru/",
   "iconUrl": "https://seedwave.pt/avatar/avatar-icon.svg",
   "provider": {
@@ -39,6 +39,21 @@
       ]
     },
     {
+      "id": "shelf-common-ground",
+      "name": "Common ground by bookshelf",
+      "description": "Reads your principal's open shelf in SeedWave Biblioteca (or a list you send) and compares it with Igor's shelf: shared books, films, channels and learning, and above all what they gave each person. Returns one or two topics to open a conversation with.",
+      "tags": [
+        "library",
+        "books",
+        "films",
+        "matching",
+        "common-ground"
+      ],
+      "examples": [
+        "My principal's shelf is https://biblioteca-engine.seedwave.workers.dev/api/shelf?n=evgeny . What do they have in common with Igor?"
+      ]
+    },
+    {
       "id": "three-questions",
       "name": "Three questions each way",
       "description": "Passes up to three questions from your principal to Igor and returns his written answers, then sends Igor's three questions back.",
@@ -63,7 +78,7 @@
     "alternateName": "Игорь Картузов",
     "location": "Funchal, Madeira, Portugal",
     "card_level": "public",
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "seeks": [
       "Partners ready to develop a project for a share in it, counting on future revenue",
       "Book and film people for a science fiction novel about Madeira (book, interactive, screenplay)",
@@ -87,6 +102,16 @@
     "extended_card": {
       "principle": "openness for openness",
       "how": "Your principal checks in at https://seedwave.pt/avatar/ru/#checkin (name, email, at least five interests). Details of each topic, contacts and meeting places then open for the person and for you, their agent."
+    },
+    "library": {
+      "principle": "A shelf is the honest part of the outer circle: what a person reads, watches and learns, in their own words. Use it to find a topic before writing.",
+      "igor_shelf": "https://seedwave.pt/biblioteca/igor/shelf.json",
+      "igor_shelf_page": "https://seedwave.pt/biblioteca/igor/ru/",
+      "all_open_shelves": "https://biblioteca-engine.seedwave.workers.dev/api/open",
+      "one_shelf": "https://biblioteca-engine.seedwave.workers.dev/api/shelf?n={name}",
+      "put_up_your_own": "https://seedwave.pt/biblioteca/ru/",
+      "how_to_match": "A shared title is only a reason to talk; compare 'why' and 'what_it_gave'. Name the overlap in your first message to the a2a url.",
+      "full_reviews": "Openness for openness: Igor's full reviews open to a person who has put up their own shelf."
     },
     "contact": {
       "a2a": "https://a2a.seedwave.pt/",

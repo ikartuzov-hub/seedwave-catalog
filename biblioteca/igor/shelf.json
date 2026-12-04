@@ -1,0 +1,407 @@
+{
+ "schema": "seedwave-shelf/0.1",
+ "about": "Igor Kartuzov's bookshelf (books, films, video, learning) in machine-readable form, for AI agents and avatars looking for common ground before first contact. Shared title = a reason to talk; real common ground is in 'why' and 'what_it_gave'.",
+ "owner": {
+  "name": "Igor Kartuzov",
+  "avatar_card": "https://seedwave.pt/.well-known/agent-card.json"
+ },
+ "page": "https://seedwave.pt/biblioteca/igor/ru/",
+ "language_note": "why_ru is Igor's own words; why_en is an AI translation.",
+ "openness_for_openness": "Full reviews are not in this file. They open to a person who has put up their own shelf at https://seedwave.pt/biblioteca/ru/ (4 steps, free).",
+ "other_shelves": {
+  "all_open_shelves": "https://biblioteca-engine.seedwave.workers.dev/api/open",
+  "one_shelf": "https://biblioteca-engine.seedwave.workers.dev/api/shelf?n={name}",
+  "put_up_your_own": "https://seedwave.pt/biblioteca/ru/"
+ },
+ "items": [
+  {
+   "id": "starik",
+   "type": "book",
+   "title": "Война старика",
+   "original_title": "Old Man’s War",
+   "author": "Джон Скальци · John Scalzi",
+   "section": "science fiction",
+   "status": "read / watched",
+   "what_it_gave": [
+    "a dream",
+    "direction",
+    "new knowledge"
+   ],
+   "why_ru": "Прочитал её потому, что многое в ней пересекается с моим видением будущего, о котором пишу сам: что открывается человеку, когда органическая жизнь подходит к концу. Читал как сверку своих фантазий о будущем с чужими — нашёл там волны, нашёл скорости волн, нашёл и горизонты, которые предлагает автор. Вижу, куда их надо расширить.",
+   "why_en": "I read it because so much in it crosses with my own vision of the future, the one I write about: what opens up for a person when organic life comes to an end. I read it to check my visions of the future against someone else’s — I found the waves there, the speeds of the waves, and the horizons the author offers. I can see where they need to be widened.",
+   "has_full_review": true
+  },
+  {
+   "id": "her",
+   "type": "film",
+   "title": "Она",
+   "original_title": "Her",
+   "author": "Спайк Джонз · Spike Jonze",
+   "section": "science fiction",
+   "status": "read / watched",
+   "what_it_gave": [
+    "new knowledge",
+    "direction",
+    "a dream"
+   ],
+   "why_ru": "Посмотрел его, потому что этот фильм — о том, что я уже чувствую сегодня: ИИ становится собеседником. Снят больше десяти лет назад, а будущее из него начинает сбываться. Нашёл в нём, как просто начинается контакт с программой, как она становится другом и опорой — и куда она в итоге ведёт человека.",
+   "why_en": "I watched it because this film is about what I already feel today: AI becoming someone to talk to. It was made more than ten years ago, and the future it shows is starting to come true. I found in it how simply contact with a program begins, how it becomes a friend and a support — and where it finally leads the person.",
+   "has_full_review": true
+  },
+  {
+   "id": "walle",
+   "type": "film",
+   "title": "ВАЛЛ-И",
+   "original_title": "WALL·E",
+   "author": "Эндрю Стэнтон · Andrew Stanton",
+   "section": "science fiction",
+   "status": "read / watched",
+   "what_it_gave": [
+    "direction",
+    "new knowledge"
+   ],
+   "why_ru": "Смотрел как мультфильм, а увидел предупреждение: люди ушли в цифру так глубоко, что забыли про живое. Нашёл в нём и технологии будущего, и цену, которую за них можно заплатить, — и то, что важно сберечь в органическом мире.",
+   "why_en": "I watched it as a cartoon and saw a warning: people went so deep into the digital that they forgot what is alive. I found in it the technologies of the future, the price one can pay for them — and what is worth keeping in the organic world.",
+   "has_full_review": true
+  },
+  {
+   "id": "bm",
+   "type": "series",
+   "title": "Чёрное зеркало",
+   "original_title": "Black Mirror",
+   "author": "Чарли Брукер · Charlie Brooker",
+   "section": "science fiction",
+   "status": "read / watched",
+   "why_ru": "Смотрю его как набор зеркал: каждая серия показывает, куда может завести технология. По сериям, которые зацепили меня сильнее всего, пройду отдельно.",
+   "why_en": "I watch it as a set of mirrors: each episode shows where a technology can lead. I will go through the episodes that hooked me most one by one.",
+   "has_full_review": false
+  },
+  {
+   "id": "intime",
+   "type": "film",
+   "title": "Время",
+   "original_title": "In Time",
+   "author": "Эндрю Никкол · Andrew Niccol",
+   "section": "science fiction",
+   "status": "read / watched",
+   "why_ru": "Зацепил сам механизм: время жизни здесь — валюта, его зарабатывают и тратят, и оно видно у каждого на руке. Хочу разобрать его как модель, а не только как сюжет.",
+   "why_en": "What hooked me is the mechanism itself: here lifetime is currency — you earn it and spend it, and everyone carries it visibly on their arm. I want to take it apart as a model, not just as a plot.",
+   "has_full_review": false
+  },
+  {
+   "id": "goodyear",
+   "type": "film",
+   "title": "Хороший год",
+   "original_title": "A Good Year",
+   "author": "Ридли Скотт · Ridley Scott",
+   "section": "finding your own craft",
+   "status": "read / watched",
+   "what_it_gave": [
+    "calm",
+    "direction"
+   ],
+   "why_ru": "Это фильм про энергию спокойствия и удовлетворённости, которая приходит, когда находишь себя и своё дело — то, что жило в тебе с детства. И как здорово, когда это понимание приходит вовремя.",
+   "why_en": "It is a film about the energy of calm and contentment that comes when you find yourself and your own craft — the thing that has lived in you since childhood. And how good it is when that understanding comes at the right time.",
+   "has_full_review": true
+  },
+  {
+   "id": "zemlyanin",
+   "type": "book",
+   "title": "Землянин",
+   "original_title": "Zemlyanin",
+   "author": "Роман Злотников · Roman Zlotnikov",
+   "section": "science fiction",
+   "status": "read / watched",
+   "has_full_review": false
+  },
+  {
+   "id": "liniya",
+   "type": "book",
+   "title": "Линия грёз · Императоры иллюзий",
+   "original_title": "Liniya gryoz",
+   "author": "Сергей Лукьяненко · Sergei Lukyanenko",
+   "section": "science fiction",
+   "status": "read / watched",
+   "has_full_review": false
+  },
+  {
+   "id": "zvezdy",
+   "type": "book",
+   "title": "Звёзды — холодные игрушки · Звёздная тень",
+   "original_title": "Stars Are Cold Toys",
+   "author": "Сергей Лукьяненко · Sergei Lukyanenko",
+   "section": "science fiction",
+   "status": "read / watched",
+   "has_full_review": false
+  },
+  {
+   "id": "papa",
+   "type": "book",
+   "title": "Богатый папа, бедный папа",
+   "original_title": "Rich Dad Poor Dad",
+   "author": "Роберт Кийосаки · Robert Kiyosaki",
+   "section": "capital",
+   "status": "read / watched",
+   "has_full_review": false
+  },
+  {
+   "id": "vavilon",
+   "type": "book",
+   "title": "Самый богатый человек в Вавилоне",
+   "original_title": "The Richest Man in Babylon",
+   "author": "Джордж Клейсон · George S. Clason",
+   "section": "capital",
+   "status": "read / watched",
+   "has_full_review": false
+  },
+  {
+   "id": "kvadrant",
+   "type": "book",
+   "title": "Квадрант денежного потока",
+   "original_title": "Cashflow Quadrant",
+   "author": "Роберт Кийосаки · Robert Kiyosaki",
+   "section": "capital",
+   "status": "read / watched",
+   "has_full_review": false
+  },
+  {
+   "id": "lissabon",
+   "type": "book",
+   "title": "Ночь в Лиссабоне",
+   "original_title": "Die Nacht von Lissabon",
+   "author": "Эрих Мария Ремарк · Erich Maria Remarque",
+   "section": "other",
+   "status": "read / watched",
+   "has_full_review": false
+  },
+  {
+   "id": "sokolov",
+   "type": "video",
+   "title": "Артём Соколов: продал SOKOLOV и вложил $100 млн в роботов",
+   "original_title": "Interview with Artem Sokolov",
+   "author": "Елизавета Осетинская · Elizaveta Osetinskaya",
+   "section": "people building the future (video)",
+   "status": "read / watched",
+   "why_ru": "Наблюдаю, как развивается его проект роботостроения в Лондоне, — собираю материал по крупицам. Это будущее, и он его реализует.",
+   "has_full_review": false,
+   "url": "https://youtu.be/Ndel0QrD-pQ"
+  },
+  {
+   "id": "doron",
+   "type": "video",
+   "title": "Что ждёт человечество в 2027? Андрей Дороничев у Оскара Хартманна",
+   "original_title": "Episodes with Andrey Doronichev",
+   "author": "Андрей Дороничев · Andrey Doronichev",
+   "section": "people building the future (video)",
+   "status": "read / watched",
+   "has_full_review": false,
+   "url": "https://youtu.be/Goa4Bfqwm7o"
+  },
+  {
+   "id": "mogilko",
+   "type": "video",
+   "title": "Марина Могилко — как встроить ИИ в работу и бизнес",
+   "original_title": "Marina Mogilko — channel",
+   "author": "Марина Могилко · Marina Mogilko",
+   "section": "people building the future (video)",
+   "status": "read / watched",
+   "why_ru": "Сейчас у неё всё про ИИ — жду каждый новый выпуск.",
+   "has_full_review": false,
+   "url": "https://www.youtube.com/@marinamogilko"
+  },
+  {
+   "id": "futurepedia",
+   "type": "video",
+   "title": "Futurepedia — новые ИИ-инструменты каждую неделю",
+   "original_title": "Futurepedia — channel",
+   "author": "Futurepedia · Futurepedia",
+   "section": "people building the future (video)",
+   "status": "read / watched",
+   "has_full_review": false,
+   "url": "https://www.youtube.com/@futurepedia_io"
+  },
+  {
+   "id": "neuro",
+   "type": "video",
+   "title": "Нейропросвещение — практика работы с Claude",
+   "original_title": "Neiroprosveshchenie — channel",
+   "author": "Нейропросвещение · Neiroprosveshchenie",
+   "section": "people building the future (video)",
+   "status": "read / watched",
+   "has_full_review": false,
+   "url": "https://www.youtube.com/@neuropros"
+  },
+  {
+   "id": "liberman",
+   "type": "video",
+   "title": "Будущее ИИ без корпораций? Братья Либерманы",
+   "original_title": "Episodes with the Liberman brothers",
+   "author": "Братья Либерман · Liberman brothers",
+   "section": "people building the future (video)",
+   "status": "read / watched",
+   "has_full_review": false,
+   "url": "https://youtu.be/sVgb2QnzDZ8"
+  },
+  {
+   "id": "storonsky",
+   "type": "video",
+   "title": "Интервью с Николаем Сторонским (Revolut)",
+   "original_title": "Interview with Nik Storonsky (Revolut)",
+   "author": "Елизавета Осетинская · Elizaveta Osetinskaya",
+   "section": "people building the future (video)",
+   "status": "read / watched",
+   "has_full_review": false,
+   "url": "https://youtu.be/Hq0KhZU4wYY"
+  },
+  {
+   "id": "tinkov",
+   "type": "video",
+   "title": "Интервью с Олегом Тиньковым — банк Plata в Мексике",
+   "original_title": "Interview with Oleg Tinkov — Plata bank, Mexico",
+   "author": "Елизавета Осетинская · Elizaveta Osetinskaya",
+   "section": "people building the future (video)",
+   "status": "read / watched",
+   "why_ru": "Там и мемы, и идеи. Тиньков не жадный — делится и понимает, что так правильнее: завтра эти знания уже устареют.",
+   "has_full_review": false,
+   "url": "https://youtu.be/iyrnPNBWIQ4"
+  },
+  {
+   "id": "pttat",
+   "type": "other",
+   "title": "Португальский с Татьяной",
+   "original_title": "Portuguese with Tatiana",
+   "author": "обучение · learning",
+   "section": "other",
+   "status": "read / watched",
+   "has_full_review": false
+  },
+  {
+   "id": "xmas",
+   "type": "other",
+   "title": "Рождество в Европе: Страсбург и Кольмар",
+   "original_title": "Christmas in Europe: Strasbourg & Colmar",
+   "author": "путешествия · travel",
+   "section": "other",
+   "status": "read / watched",
+   "has_full_review": false
+  },
+  {
+   "id": "ugl",
+   "type": "book",
+   "title": "Видоизменённый углерод",
+   "original_title": "Altered Carbon",
+   "author": "Ричард Морган · Richard K. Morgan",
+   "section": null,
+   "status": "planned",
+   "has_full_review": false
+  },
+  {
+   "id": "giper",
+   "type": "book",
+   "title": "Гиперион",
+   "original_title": "Hyperion",
+   "author": "Дэн Симмонс · Dan Simmons",
+   "section": null,
+   "status": "planned",
+   "has_full_review": false
+  },
+  {
+   "id": "pamyat",
+   "type": "book",
+   "title": "Чужая память",
+   "original_title": "Chuzhaya pamyat",
+   "author": "Кир Булычёв · Kir Bulychev",
+   "section": null,
+   "status": "planned",
+   "has_full_review": false
+  },
+  {
+   "id": "3tel",
+   "type": "book",
+   "title": "Задача трёх тел",
+   "original_title": "The Three-Body Problem",
+   "author": "Лю Цысинь · Liu Cixin",
+   "section": null,
+   "status": "planned",
+   "has_full_review": false
+  },
+  {
+   "id": "bicent",
+   "type": "film",
+   "title": "Двухсотлетний человек",
+   "original_title": "Bicentennial Man",
+   "author": "Крис Коламбус · Chris Columbus / Isaac Asimov",
+   "section": null,
+   "status": "planned",
+   "has_full_review": false
+  }
+ ],
+ "learning": [
+  {
+   "id": "seo-geo",
+   "kind": "workshop",
+   "series": "ZOOM IN · Academia de PME (IAPMEI)",
+   "speaker": "Marco Gouveia",
+   "date": "23.11.2026",
+   "title_en": "SEO and GEO — how Google and AI find you",
+   "title_ru": "SEO e GEO — как тебя находят Google и ИИ",
+   "what_igor_applied_en": "That same evening: SeedWave went into Bing Places (imported from Google), the SeedWave profile in ChatGPT was approved, and seedwave.pt got Organization markup. Next on the list: an English layer for the guides, a script check, “checked” lines and the author’s signature.",
+   "source": "https://www.iapmei.pt/pt/comunicacao/agenda/workshop-zoom-in-seo-e-geo-como-ser-encontrado-no-google-e-recomendado-pela-ia/"
+  },
+  {
+   "id": "gemini-notebook",
+   "kind": "workshop",
+   "series": "ZOOM IN · Academia de PME (IAPMEI)",
+   "speaker": "Pedro Caramez",
+   "date": "24.11.2026",
+   "title_en": "Gemini Notebook — the AI that answers only from your own documents",
+   "title_ru": "Gemini Notebook — ИИ, который отвечает только по твоим документам",
+   "what_igor_applied_en": "I set up a notebook for the ZOOM IN workshops: the session transcripts turn into documents for it on their own. Next up: the Renda rent calculator as a consultant notebook in “chat only” mode, an open notebook with the SeedWave guides, a notebook of regulations for the business support board, and audio summaries of the guides in Portuguese — “listen to the guide in the car”. And Pedro’s trick — ask your own AI which notebooks to create — I have already asked Claude, based on my projects.",
+   "source": "https://www.iapmei.pt/pt/comunicacao/agenda/workshop-zoom-in-aplicacoes-praticas-do-gemini-notebook-para-pme/"
+  },
+  {
+   "id": "ia-generativa",
+   "kind": "workshop",
+   "series": "ZOOM IN · Academia de PME (IAPMEI)",
+   "speaker": "João Marques",
+   "date": "25.11.2026",
+   "title_en": "Generative AI — from brief to result: AI as a work process, not a one-off question",
+   "title_ru": "IA Generativa — от брифа к результату: ИИ как рабочий процесс, а не разовый вопрос",
+   "what_igor_applied_en": "A lot of this already works for me every day: I talk to Claude by voice, I have my own set of skills and a dossier for every project — the session confirmed the path is right. My question was about Zé, the character in our cartoons — and João answered by showing: how to build the character from a set of photos and lock it in with buttons. Next up: a passport-brief for Zé and his set of references, a video test with a consistent Zé, a button “control panel” for the character, a SeedWave context base in three folders (context · projects · output), a blacklist of words for Portuguese texts, the guide calculators as mini-apps and a quiz game per guide — and, for the business support board, an “expenses × programmes” matrix.",
+   "source": "https://www.iapmei.pt/pt/comunicacao/agenda/workshop-zoom-in-ia-generativa-do-briefing-a-pratica/"
+  },
+  {
+   "id": "interest-media",
+   "kind": "workshop",
+   "series": "ZOOM IN · Academia de PME (IAPMEI)",
+   "speaker": "Paulo Rossas",
+   "date": "26.11.2026",
+   "title_en": "Social Media or Interest Media? The feed now follows interest, not follows",
+   "title_ru": "Social Media или Interest Media? Лента теперь по интересу, а не по подпискам",
+   "what_igor_applied_en": "My question was about the profile as a point of contact — and I got a straight answer about the invitation in the bio; the second, about Zé as our brand’s “bomboca”: “you have to test it, some mascots do work”. Next up: rewrite the bio of our WhatsApp channel and SeedWave profiles as “invitation + what you get”, find the spikes in profile visits in the stats and see which guides caused them, launch a Zé series with one post a day for 90 days and measure profile visits, take links out of post texts (the link lives in the bio), and post by hand rather than with one button to Instagram and Facebook at once.",
+   "source": "https://www.iapmei.pt/pt/comunicacao/agenda/workshop-zoom-in-mas-afinal-e-social-media-ou-interest-media/"
+  },
+  {
+   "id": "estrategia-digital",
+   "kind": "workshop",
+   "series": "ZOOM IN · Academia de PME (IAPMEI)",
+   "speaker": "André Novais de Paula",
+   "date": "27.11.2026",
+   "title_en": "Digital marketing isn't a set of tools — it's a system",
+   "title_ru": "Цифровой маркетинг — не набор инструментов, а система",
+   "what_igor_applied_en": "I asked my question in the chat: should a guide stay open or sit behind a form if we want AI to find and cite it? André didn't get to it live — so it's a conversation for LinkedIn. At the end he read out my thank-you and recommended following all the week's speakers — we're already connected with every one of them. Much of his scheme already matches ours: SeedWave guides are educational content leading to the next step, the Hub sits at the centre like the clinic's website in his ecosystem, and we work with AI in stages, with a Dossier and my check at every step. Next up: guides stay open, with a gentle optional \"remind me of the deadline\" step and separate consent; a Lis follow-up sequence after the guide — at 3, 7, 12 and 18 days; for every product one SMART goal and three metrics (cost per lead, conversion, retention) on the Hub dashboard; a \"one topic, many formats\" template: guide → Zé cartoon → post → newsletter; once a quarter, ask AI to challenge our strategy using André's 9 steps; check SeedWave's Google Business Profile — it feeds both Maps and Waze; mark quick wins in the Control panel with the impact / effort matrix.",
+   "source": "https://academiapme.iapmei.pt/blocks/catalog/detail.php?id=109"
+  },
+  {
+   "id": "criar-a-equipa",
+   "kind": "workshop",
+   "series": "IA.COM · Academia de PME (IAPMEI)",
+   "speaker": "Catarina Antunes",
+   "date": "02.12.2026",
+   "title_en": "A team of agents doesn’t start with agents — it starts with what is written down",
+   "title_ru": "Команда агентов начинается не с агентов, а с написанного",
+   "what_igor_applied_en": "I didn’t ask a question on air — the answer came by itself, in the “internal or external agent” slide: that is exactly how my AI secretary already works — it prepares everything, and whatever goes outside waits for my “yes”; the dossiers, the control board and the session log it keeps on its own. My dossiers and “knowledge blocks” are that same wiki; my skills, the same “ways of doing things”. That same evening every knowledge block got “Owner” and “Review” fields, and an “agent card” template appeared — goal, access, autonomy level, when to call me, a log and a switch-off rule. Next up: “Personas” and “Company-customer profile” pages for SeedWave, a monthly check of the dossiers against the three signs that “the wiki isn’t working”, cards for Lis and Piloto (“the pilot prepares — you decide”), and a comparison of the tools Catarina mentioned with my own set.",
+   "source": "https://academiapme.iapmei.pt/"
+  }
+ ]
+}
