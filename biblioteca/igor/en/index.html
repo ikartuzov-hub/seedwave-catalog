@@ -343,7 +343,7 @@ footer a{display:inline-block;padding:8px 4px;text-decoration:underline;text-dec
     <p class="lead" data-i="lead">No ratings, no retellings. From each book and film, one idea that I put to work.</p>
   </section>
 
-  <div class="stackwrap" id="stack"><div class="sec open"><button class="paper long" data-news="tacit-silent-speech" aria-label="News · 01.12.2026 · Tacit: AI listens to your lips, not your voice" style="--ov: 123px; --t2: 5.128571428571428s; --t3: 9.428571428571427s;"><span class="prun"><span class="pd">01.12.2026</span><span class="pwin"><span class="pt">Tacit: AI listens to your lips, not your voice</span></span></span><span class="pnew">New</span></button><div class="stack"><div class="bk d2   top " data-now="now" style="--w:94%;--x:1px;--r:-0.32deg">
+  <div class="stackwrap" id="stack"><div class="sec open"><button class="paper long" data-news="tacit-silent-speech" aria-label="News · 01.12.2026 · Tacit: AI listens to your lips, not your voice" style="--ov: 150px; --t2: 5.771428571428572s; --t3: 10.071428571428573s;"><span class="prun"><span class="pd">01.12.2026</span><span class="pwin"><span class="pt">Tacit: AI listens to your lips, not your voice</span></span></span><span class="pnew">News</span></button><div class="stack"><div class="bk d2   top " data-now="now" style="--w:94%;--x:1px;--r:-0.32deg">
     <button class="spine" data-book="starik" aria-expanded="false" style="--h:62px;--bg:#c08a2e;--bink:#2b1a14;--band:#5a3a12">
     <span class="txt"><span class="bt">Old Man’s War</span><span class="ba">John Scalzi</span></span><span class="kind">Book</span></button></div><div class="bk d1    " data-now="now" style="--w:85%;--x:-10px;--r:-2.88deg">
     <button class="spine" data-book="zemlyanin" aria-expanded="false" style="--h:34px;--bg:#2f4f3a;--bink:#eef5ea;--band:#d6b25e">
@@ -894,8 +894,8 @@ const NEWS={"lbl":{"ru":{"h":"Новости","pub":"опубликовано","
 const nkey=c=>c.date.split(".").reverse().join("");
 function newsSorted(){return NEWS.items.slice().sort((a,b)=>(!!b.shelf-!!a.shelf)||nkey(b).localeCompare(nkey(a)))}  // газета (shelf) первой, остальные — по дате публикации
 function paperHTML(){const c=newsSorted()[0];if(!c)return "";const L=NEWS.lbl[lang]||NEWS.lbl.ru,pick=o=>o[lang]||o.ru;
-  return `<button class="paper" data-news="${c.id}" aria-label="${esc(L.h+" · "+c.date+" · "+pick(c.t))}"><span class="prun"><span class="pd">${esc(c.date)}</span><span class="pwin"><span class="pt">${c.neuro?"🧠 ":""}${esc(pick(c.t))}</span></span></span><span class="pnew">New</span></button>`}
-// бегущая строка газеты: сперва дата, за ней заголовок; добежала — остановилась, в конце мигает New; метка «сейчас» над верхней книгой при газете скрыта (решение Игоря 04.12). Длинный заголовок один раз прокручивается до конца и возвращается к началу.
+  return `<button class="paper" data-news="${c.id}" aria-label="${esc(L.h+" · "+c.date+" · "+pick(c.t))}"><span class="prun"><span class="pd">${esc(c.date)}</span><span class="pwin"><span class="pt">${c.neuro?"🧠 ":""}${esc(pick(c.t))}</span></span></span><span class="pnew">News</span></button>`}
+// бегущая строка газеты: сперва дата, за ней заголовок; добежала — остановилась, в конце мигает News (решение Игоря 04.12, 12:17: называет, что лежит, и мигает как свежая); метка «сейчас» над верхней книгой при газете скрыта (решение Игоря 04.12). Длинный заголовок один раз прокручивается до конца и возвращается к началу.
 function fitPaper(){const p=$("#stack .paper");if(!p)return;const w=p.querySelector(".pwin"),t=p.querySelector(".pt"),raw=t.scrollWidth-w.clientWidth,ov=raw>0?Math.ceil(raw+w.clientWidth*.17):0,t2=ov?ov/42+2.2:0;
   p.classList.toggle("long",ov>0);p.style.setProperty("--ov",ov+"px");p.style.setProperty("--t2",t2+"s");p.style.setProperty("--t3",(ov?4.3+t2:3.6)+"s")}
 function renderNews(){const L=NEWS.lbl[lang]||NEWS.lbl.ru,pick=o=>o[lang]||o.ru,all=newsSorted();

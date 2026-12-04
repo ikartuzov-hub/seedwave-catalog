@@ -804,8 +804,8 @@ const NEWS={"lbl":{"ru":{"h":"Новости","pub":"опубликовано","
 const nkey=c=>c.date.split(".").reverse().join("");
 function newsSorted(){return NEWS.items.slice().sort((a,b)=>(!!b.shelf-!!a.shelf)||nkey(b).localeCompare(nkey(a)))}  // газета (shelf) первой, остальные — по дате публикации
 function paperHTML(){const c=newsSorted()[0];if(!c)return "";const L=NEWS.lbl[lang]||NEWS.lbl.ru,pick=o=>o[lang]||o.ru;
-  return `<button class="paper" data-news="${c.id}" aria-label="${esc(L.h+" · "+c.date+" · "+pick(c.t))}"><span class="prun"><span class="pd">${esc(c.date)}</span><span class="pwin"><span class="pt">${c.neuro?"🧠 ":""}${esc(pick(c.t))}</span></span></span><span class="pnew">New</span></button>`}
-// бегущая строка газеты: сперва дата, за ней заголовок; добежала — остановилась, в конце мигает New; метка «сейчас» над верхней книгой при газете скрыта (решение Игоря 04.12). Длинный заголовок один раз прокручивается до конца и возвращается к началу.
+  return `<button class="paper" data-news="${c.id}" aria-label="${esc(L.h+" · "+c.date+" · "+pick(c.t))}"><span class="prun"><span class="pd">${esc(c.date)}</span><span class="pwin"><span class="pt">${c.neuro?"🧠 ":""}${esc(pick(c.t))}</span></span></span><span class="pnew">News</span></button>`}
+// бегущая строка газеты: сперва дата, за ней заголовок; добежала — остановилась, в конце мигает News (решение Игоря 04.12, 12:17: называет, что лежит, и мигает как свежая); метка «сейчас» над верхней книгой при газете скрыта (решение Игоря 04.12). Длинный заголовок один раз прокручивается до конца и возвращается к началу.
 function fitPaper(){const p=$("#stack .paper");if(!p)return;const w=p.querySelector(".pwin"),t=p.querySelector(".pt"),raw=t.scrollWidth-w.clientWidth,ov=raw>0?Math.ceil(raw+w.clientWidth*.17):0,t2=ov?ov/42+2.2:0;
   p.classList.toggle("long",ov>0);p.style.setProperty("--ov",ov+"px");p.style.setProperty("--t2",t2+"s");p.style.setProperty("--t3",(ov?4.3+t2:3.6)+"s")}
 function renderNews(){const L=NEWS.lbl[lang]||NEWS.lbl.ru,pick=o=>o[lang]||o.ru,all=newsSorted();
