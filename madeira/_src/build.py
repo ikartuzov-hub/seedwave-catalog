@@ -320,3 +320,4 @@ print(f"ok 5 языков · записей видно {sum(1 for p in POSTS if 
 
 import runpy  # Карта Волн (madeira/volny/) — из madeira/volny.json
 runpy.run_path(str(ROOT / "_src" / "volny.py"))
+runpy.run_path(str(ROOT / "_src" / "vvedenie.py"))  # Введение в книгу (madeira/vvedenie/) — из madeira/vvedenie.json

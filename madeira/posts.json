@@ -447,6 +447,52 @@
      }
     }
    ]
+  },
+  {
+   "id": "vvedenie",
+   "date": "2026-12-05",
+   "ru": {
+    "place": "Фуншал",
+    "title": "Введение",
+    "lead": "Записки человека, которому куда-то надо. С чего всё началось: одно слово из детства, неон на чёрно-белом экране, зов — и остров.",
+    "body": "Введение в книгу — на отдельной странице: [читать Введение](https://seedwave.pt/madeira/vvedenie/)\n\nА с чего началась ваша мечта?"
+   },
+   "pt": {
+    "place": "Funchal",
+    "title": "Introdução",
+    "lead": "Notas de um homem que precisa sempre de ir a algum lado. Como tudo começou: uma palavra da infância, néon num ecrã a preto e branco, um chamamento — e a ilha.",
+    "body": "A Introdução ao livro está numa página própria: [ler a Introdução](https://seedwave.pt/madeira/vvedenie/pt/)\n\nE o seu sonho, como começou?"
+   },
+   "en": {
+    "place": "Funchal",
+    "title": "Introduction",
+    "lead": "Notes of a man who always needs to be somewhere else. How it all began: one word from childhood, neon on a black-and-white screen, a call — and the island.",
+    "body": "The Introduction to the book has its own page: [read the Introduction](https://seedwave.pt/madeira/vvedenie/en/)\n\nAnd how did your dream begin?"
+   },
+   "es": {
+    "place": "Funchal",
+    "title": "Introducción",
+    "lead": "Apuntes de un hombre que siempre necesita ir a alguna parte. Cómo empezó todo: una palabra de la infancia, neón en una pantalla en blanco y negro, una llamada y la isla.",
+    "body": "La Introducción al libro tiene su propia página: [leer la Introducción](https://seedwave.pt/madeira/vvedenie/es/)\n\n¿Y tu sueño, cómo empezó?"
+   },
+   "de": {
+    "place": "Funchal",
+    "title": "Einleitung",
+    "lead": "Aufzeichnungen eines Mannes, den es immer irgendwohin zieht. Wie alles anfing: ein Wort aus der Kindheit, Neon auf einem Schwarz-Weiß-Bildschirm, ein Ruf — und die Insel.",
+    "body": "Die Einleitung zum Buch hat eine eigene Seite: [Einleitung lesen](https://seedwave.pt/madeira/vvedenie/de/)\n\nUnd wie hat Ihr Traum angefangen?"
+   },
+   "photos": [
+    {
+     "src": "img/vvedenie/hero-alpy.jpg",
+     "alt": {
+      "ru": "Над Альпами, по дороге на остров",
+      "pt": "Sobre os Alpes, a caminho da ilha",
+      "en": "Above the Alps, on the way to the island",
+      "es": "Sobre los Alpes, camino de la isla",
+      "de": "Über den Alpen, auf dem Weg zur Insel"
+     }
+    }
+   ]
   }
  ]
 }
