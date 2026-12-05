@@ -83,7 +83,7 @@ button,input,textarea{font:inherit}
  <button class="play" type="button" id="play"><span>▶ Нажми — Аватар поздоровается</span></button>
  <div class="minibar" id="mini">
   <div class="face"><svg viewBox="128 4 64 64" aria-hidden="true"><rect x="0" y="0" width="320" height="180" fill="#9a9ea4"/><g id="igor3"></g></svg></div>
-  <div class="mb-t"><b>Голос Игоря</b><small id="mbs">Видео убежало — спрашивай, отвечу голосом</small></div>
+  <div class="mb-t"><b>Аватар Игоря</b><small id="mbs">Видео убежало — спрашивай, отвечу</small></div>
   <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <button class="mbb" type="button" id="mbPlay" aria-label="Послушать">🔊</button>
   <button class="mbb" type="button" id="mbBack" aria-label="Вернуть видео">⤢</button>
@@ -134,10 +134,11 @@ button,input,textarea{font:inherit}
 </style>
 <div class="dock">
  <div class="pills" id="pills">
-  <button type="button" data-k="what">Что ты вообще такое?</button>
+  <button type="button" data-k="chan">Как нам быть на связи?</button>
+  <button type="button" data-k="hub">Есть что-то про жильё на Мадейре?</button>
+  <button type="button" data-k="idea">У меня своя идея</button>
   <button type="button" data-k="shelf" class="v">Собери мою полку</button>
   <button type="button" data-k="own" class="v">Как собрать своего Аватара?</button>
-  <button type="button" data-k="sw" class="v">Что такое SeedWave?</button>
  </div>
  <form class="box" id="form" autocomplete="off"><textarea id="tin" rows="1" placeholder="Спроси Аватара о чём угодно…" aria-label="Вопрос Аватару"></textarea><button type="submit" id="send" aria-label="Отправить">↑</button></form>
  <div class="legend">Коралловые кнопки — шаблонный ответ, видео возвращается. Остальное — голос и строка.</div>
@@ -174,14 +175,16 @@ const V={
  fin:{tag:'Ролик 5 · финал',s:2,t:'Слушай, мы сюда болтать пришли или работать? Я побежал работать. А ты выбирай: собери полку в Библиотеке, начни своего Аватара или загляни в SeedWave. А захочешь просто поболтать — напиши Игорю. Или приезжай на Мадейру — там с ним и наболтаетесь.'}
 };
 const VOICE={
- what:'Я — цифровой Аватар: ИИ-представитель Игоря в открытом интернете. Рассказываю, чем он занимается и кого ищет, а личное — семья, деньги, адрес — остаётся внутри. Хочешь проверить, где у меня граница?',
- any:'В живом чате здесь ответит Аватар — коротко, голосом Игоря, на твоём языке. В макете ответы заранее записаны.'
+ chan:'Своего Аватара у тебя пока нет, а собирать некогда? Не беда — выйдем на связь тем, что у тебя под рукой. От простого к быстрому:\n1. Этот чат — уже работает, ты в нём.\n2. Почта — старая добрая, зато есть у всех.\n3. Мессенджер — Telegram, если так привычнее.\n4. Твой Claude — открыл ссылку, и мы говорим у тебя.\n5. Коннектор — наши Клоды на постоянной связи.\n6. Полка в Библиотеке — расскажет о тебе больше любой анкеты.\n7. Твой собственный Аватар — когда дозреешь. Тогда наши договорятся, пока ты пьёшь кофе.\nВидеоконференции в списке нет: я работаю в несколько раз быстрее. Не для созвонов меня мама родила… э-э, Игорь создал. Какой канал твой?',
+ hub:'Смотри! На Хабе SeedWave есть идея, которая может тебе подойти: «Ипотека на Мадейре без банковского кредита» — жилищный кооператив между застройщиком и жителем. Загляни. Если твоё — скажи, что ищешь и что готов предложить, и я сведу вас по делу.',
+ idea:'О, такой идеи на Хабе SeedWave пока нет. Хочешь — оформлю её как идею и пришлю тебе, а после твоего одобрения выложу на Хаб. Там шансов, что её подхватят, заметно больше. А дальше над ней поработаем я и, надеюсь, уже твой Аватар. А?',
+ any:'Поиграть со мной можно, но недолго — я тут по делу. Три вопроса, и я пойму, где мы пересекаемся: что ты ищешь, что готов предложить и чем интересуешься?'
 };
-
+const VLINK={hub:['Идея на Хабе SeedWave: ипотека без банковского кредита','https://seedwave.pt/cooperative.html']};
 const st=$('stage'),cap=$('cap'),log=$('log'),sc=$('scroll');
 let busy=false,answers=0,ended=false,timer=null;
 const sleep=ms=>new Promise(r=>{timer=setTimeout(r,ms)});
-const words=t=>t.split(/\s+/).map(w=>{const s=document.createElement('span');s.className='w';s.textContent=w+' ';return s});
+const words=t=>t.split(/ +/).map(w=>{const s=document.createElement('span');s.className='w';s.textContent=w+' ';return s});
 const lock=v=>{busy=v;document.querySelectorAll('.pills button').forEach(b=>b.disabled=v||ended);$('send').disabled=v||ended};
 function bubble(cls){const d=document.createElement('div');d.className='tm '+cls;log.appendChild(d);sc.scrollTop=sc.scrollHeight;return d}
 // бегущая строка: слово за словом, одновременно под видео и в чате
@@ -201,11 +204,12 @@ async function collapse(){
  // ролик 3: жест пальцем вниз → окно сворачивается, остаются голос и строка
  $('tag').textContent='Ролик 3 · жест вниз';cap.textContent='';st.classList.add('point');await sleep(3300);st.classList.remove('point');st.classList.add('mini');
 }
-async function voice(text){
+async function voice(text,k){
  st.classList.add('mini','talk');$('mbs').textContent='Отвечаю голосом…';
  const b=bubble('a');await run(text,b,false);
- const s=document.createElement('div');s.className='say';s.innerHTML='<b>🔊 голос Игоря</b> · синтезирован ИИ';b.appendChild(s);
- st.classList.remove('talk');$('mbs').textContent='Спрашивай — отвечу голосом';
+ if(k&&VLINK[k]){const a=document.createElement('a');a.href=VLINK[k][0+1];a.target='_blank';a.rel='noopener';a.textContent=VLINK[k][0]+' ↗';const p=document.createElement('div');p.style.gridColumn='2';p.appendChild(a);b.appendChild(p)}
+ const s=document.createElement('div');s.className='say';s.innerHTML='<b>🔊 Аватар Игоря</b> · голос синтезирован ИИ';b.appendChild(s);
+ st.classList.remove('talk');$('mbs').textContent='Спрашивай — отвечу';
 }
 async function finale(){
  ended=true;await video('fin');st.classList.add('winking');await sleep(1100);st.classList.remove('winking');
@@ -219,7 +223,7 @@ async function finale(){
 async function ask(k,text){
  if(busy||ended)return;lock(true);
  const u=bubble('u');u.textContent=text;
- if(V[k])await video(k);else await voice(VOICE[k]||VOICE.any);
+ if(V[k])await video(k);else await voice(VOICE[k]||VOICE.any,k);
  answers++;
  if(V[k]&&!ended&&answers<3){await sleep(600);await collapse()}
  if(answers>=3&&!ended){await sleep(700);await finale()}
@@ -230,7 +234,7 @@ $('pills').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 $('form').addEventListener('submit',e=>{e.preventDefault();const t=$('tin').value.trim();if(!t)return;$('tin').value='';ask('any',t)});
 $('tin').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('form').requestSubmit()}});
 $('mbBack').addEventListener('click',()=>{if(!busy){st.classList.remove('mini')}});
-$('mbPlay').addEventListener('click',()=>{const last=[...log.querySelectorAll('.tm.a')].pop();if(!last||busy)return;st.classList.add('talk');$('mbs').textContent='Повторяю голосом…';setTimeout(()=>{st.classList.remove('talk');$('mbs').textContent='Спрашивай — отвечу голосом'},2500)});
+$('mbPlay').addEventListener('click',()=>{const last=[...log.querySelectorAll('.tm.a')].pop();if(!last||busy)return;st.classList.add('talk');$('mbs').textContent='Повторяю голосом…';setTimeout(()=>{st.classList.remove('talk');$('mbs').textContent='Спрашивай — отвечу'},2500)});
 lock(false);document.querySelectorAll('.pills button').forEach(b=>b.disabled=true);$('send').disabled=true;
 $('play').addEventListener('click',()=>{},{once:true});
 }
