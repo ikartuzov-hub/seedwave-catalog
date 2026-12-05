@@ -113,6 +113,9 @@ body.started .empty{display:none}
 .tm.a{display:grid;grid-template-columns:28px 1fr;gap:10px}
 .tm.a::before{content:"";width:28px;height:28px;border-radius:8px;background:#FDEEE4 url("/avatar/avatar-icon.svg") center/100% no-repeat}
 .tm.w{color:var(--mute);font-style:italic}
+.say{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--mute)}
+.say button{font:inherit;font-weight:700;color:var(--accent);background:none;border:1px solid currentColor;border-radius:999px;padding:4px 12px;cursor:pointer}
+.say button:disabled{opacity:.6;cursor:default}
 .tm a{color:var(--accent);font-weight:700;text-underline-offset:3px}
 .card{border:2px solid var(--accent);border-radius:16px;padding:14px;background:var(--surface)}
 .card b{display:block;font-size:17px;margin-bottom:4px}
@@ -240,6 +243,26 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   if(closed)B.classList.add('closed');
  }
  if(sess>=2){start();endCard(true)}
+ // Голос Аватара (05.12.2026): только RU, только если сервер включил; звук — клон голоса автора, синтез ИИ.
+ var sayOn=false,sayNow=null;
+ if(LANG==='ru')fetch(API+'/speak').then(function(r){return r.json()}).then(function(j){sayOn=!!j.enabled}).catch(function(){});
+ function sayBtn(w,s,i){
+  if(!sayOn||!s)return;
+  var row=document.createElement('div'),b=document.createElement('button'),n=document.createElement('span'),au=null;
+  row.className='say';b.type='button';b.textContent='🔊 Послушать';n.textContent='голос автора, синтезирован ИИ';row.appendChild(b);row.appendChild(n);w.appendChild(row);
+  function idle(){b.disabled=false;b.textContent='🔊 Послушать'}
+  b.addEventListener('click',function(){
+   if(au&&!au.paused){au.pause();idle();return}
+   if(sayNow&&sayNow!==au)sayNow.pause();
+   if(au){au.currentTime=0;au.play();sayNow=au;b.textContent='⏸ Пауза';return}
+   b.disabled=true;b.textContent='… готовлю голос';track('avatar_chat_say');
+   fetch(API+'/speak',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:s,i:i})})
+    .then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){
+     au=new Audio(URL.createObjectURL(bl));au.addEventListener('ended',idle);au.addEventListener('pause',idle);
+     sayNow=au;b.disabled=false;b.textContent='⏸ Пауза';return au.play()
+    }).catch(function(){au=null;b.disabled=true;b.textContent='Голос сейчас недоступен'});
+  });
+ }
  function ask(text){
   text=(text||'').trim();if(busy||!text||B.classList.contains('closed'))return;nav(false);
   start();add(text,'u');lock(true);
@@ -250,7 +273,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
     w.className='tm a';
     if(j.guide){w.remove();endCard(true);lock(false);return}
     if(j.sid){sid=j.sid;try{sessionStorage.setItem('avatar.sid',sid)}catch(e){}}
-    fill(w,j.reply||L.err);sc.scrollTop=sc.scrollHeight;
+    fill(w,j.reply||L.err);if(j.reply&&!j.limit&&typeof j.i==='number')sayBtn(w,j.sid||sid,j.i);sc.scrollTop=sc.scrollHeight;
     if(/Забрать свою полку|Полка готова|🎁/.test(j.reply||''))handCard();
     if(j.limit||(typeof j.left==='number'&&j.left<=2))endCard(!!j.limit);
     lock(false);

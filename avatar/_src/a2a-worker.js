@@ -145,7 +145,7 @@ async function chat(req, env, ctx) {
     const body = new URLSearchParams({ topic: "Аватар · окно", name: "Окно аватара", contact: "chat " + sid, interests: "", lang, src: "seedwave.pt/avatar · окно", text: note, props: JSON.stringify(props) });
     ctx.waitUntil(fetch(env.HOOK, { method: "POST", body }).catch(() => {}));
   }
-  return json({ sid, reply, left: CHAT_MAX_TURNS - n });
+  return json({ sid, reply, left: CHAT_MAX_TURNS - n, i: c.messages.length - 1 });
 }
 
 // «🎁 Забрать свою полку» (04.12.2026): гость оставляет контакт; без галочки meet — автору уходит только контакт и собранная полка,
@@ -174,11 +174,72 @@ async function claim(req, env, ctx) {
   return json({ ok: true });
 }
 
+
+// ───────── Голос Аватара (решение Игоря 05.12.2026): кнопка «🔊 Послушать» в окне разговора, только RU ─────────
+// POST /speak {sid, i?} — озвучивает ответ Аватара из разговора sid (текст берётся с сервера, чужой текст озвучить нельзя).
+// Клон голоса Игоря — HeyGen Voice API (секрет HEYGEN_API_KEY). Настройка без выкладки — KV "tts:cfg": {on, voice, model}.
+// Готовый звук кладётся в KV на сутки (повторное нажатие не тратит генерацию). Пометка «голос синтезирован ИИ» — на странице.
+const TTS_MAX_CHARS = 700, TTS_IP_DAY = 8, TTS_DAY = 80, TTS_TTL = 60 * 60 * 24;
+const speakable = s => String(s).replace(/https?:\/\/\S+/g, " ").replace(/[*#_]/g, "").replace(/\s+/g, " ").trim().slice(0, TTS_MAX_CHARS);
+const AUDIO = { "content-type": "audio/mpeg", "cache-control": "private, max-age=3600", ...CORS };
+async function ttsCall(env, body) {
+  return fetch("https://api.heygen.com/v3/models/audio/tts", { method: "POST",
+    headers: { "x-api-key": env.HEYGEN_API_KEY, "content-type": "application/json" }, body: JSON.stringify(body) });
+}
+async function speak(req, env) {
+  const cfg = (await env.KV.get("tts:cfg", "json")) || {};
+  if (!env.HEYGEN_API_KEY || !cfg.on || !cfg.voice) return json({ error: "off" }, 503);
+  let b; try { b = JSON.parse(await req.text()); } catch { return json({ error: "bad request" }, 400); }
+  const sid = typeof b?.sid === "string" && /^[a-f0-9-]{36}$/.test(b.sid) ? b.sid : null;
+  const c = sid ? await env.KV.get("chat:" + sid, "json") : null;
+  if (!c) return json({ error: "not found" }, 404);
+  if (c.lang !== "ru") return json({ error: "lang" }, 400);
+  let i = Number.isInteger(b.i) ? b.i : -1;
+  if (i < 0) for (let k = c.messages.length - 1; k >= 0; k--) if (c.messages[k].role === "assistant") { i = k; break; }
+  const m = c.messages[i];
+  if (!m || m.role !== "assistant") return json({ error: "not found" }, 404);
+  const key = "tts:a:" + sid + ":" + i;
+  const hit = await env.KV.get(key, "arrayBuffer");
+  if (hit) return new Response(hit, { headers: AUDIO });
+  const text = speakable(m.content);
+  if (!text) return json({ error: "empty" }, 400);
+  const ip = req.headers.get("cf-connecting-ip") || "?", day = new Date().toISOString().slice(0, 10);
+  if (!(await bump(env, "tts:ip:" + ip + ":" + day, TTS_IP_DAY, 90000)) || !(await bump(env, "tts:day:" + day, TTS_DAY, 90000)))
+    return json({ error: "limit" }, 429);
+  const r = await ttsCall(env, { model: cfg.model || "heygen-voice-1-turbo", voice_id: cfg.voice, text, language: "ru", output_format: { encoding: "mp3" } });
+  if (!r.ok) return json({ error: r.status === 402 ? "credit" : "upstream", status: r.status }, 503);
+  const out = await r.json().catch(() => ({}));
+  const audioUrl = out.audio_url || out.data?.audio_url;
+  if (!audioUrl) return json({ error: "no audio" }, 503);
+  const a = await fetch(audioUrl);
+  if (!a.ok) return json({ error: "audio " + a.status }, 503);
+  const buf = await a.arrayBuffer();
+  await env.KV.put(key, buf, { expirationTtl: TTS_TTL });
+  return new Response(buf, { headers: AUDIO });
+}
+// Служебное: /speak/admin?k=<KV tts:admin>&op=voices|voice|say — проверка голоса из сессии Claude. Нет ключа в KV — маршрута нет.
+async function ttsAdmin(url, env) {
+  const k = url.searchParams.get("k"), tok = await env.KV.get("tts:admin");
+  if (!tok || !k || k !== tok) return json({ error: "not found" }, 404);
+  const g = n => url.searchParams.get(n), H = { "x-api-key": env.HEYGEN_API_KEY || "" };
+  const pass = async r => new Response(await r.text(), { status: r.status, headers: { "content-type": "application/json; charset=utf-8", ...CORS } });
+  if (g("op") === "voices") { const q = new URLSearchParams(); for (const p of ["type", "language", "query", "limit", "gender"]) if (g(p)) q.set(p, g(p));
+    return pass(await fetch("https://api.heygen.com/v3/models/audio/voices?" + q, { headers: H })); }
+  if (g("op") === "voice") return pass(await fetch("https://api.heygen.com/v3/models/audio/voices/" + encodeURIComponent(g("id") || ""), { headers: H }));
+  if (g("op") === "say") return pass(await ttsCall(env, { model: g("model") || "heygen-voice-1-turbo-free", voice_id: g("voice"), text: speakable(g("text") || ""), language: "ru", output_format: { encoding: "mp3" } }));
+  return json({ error: "op" }, 400);
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     if (url.pathname === "/claim" && req.method === "POST") return claim(req, env, ctx);
+    if (url.pathname === "/speak/admin" && req.method === "GET") return ttsAdmin(url, env);
+    if (url.pathname === "/speak") {
+      if (req.method === "GET") { const cfg = (await env.KV.get("tts:cfg", "json")) || {}; return json({ enabled: !!(env.HEYGEN_API_KEY && cfg.on && cfg.voice), lang: "ru" }); }
+      if (req.method === "POST") return speak(req, env);
+    }
     if (url.pathname === "/chat") {
       if (req.method === "GET") return json({ enabled: !!env.ANTHROPIC_API_KEY, model: MODEL, max_turns: CHAT_MAX_TURNS, sessions: CHAT_SESSIONS });
       if (req.method === "POST") return chat(req, env, ctx);
