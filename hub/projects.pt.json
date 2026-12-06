@@ -275,7 +275,12 @@
           "Os bombeiros abrem portas mesmo sem perigo — é um serviço pago: 80–100 €.",
           "Polícia na abertura — 15 € por hora (Portaria 19/2017).",
           "Cartão para a carteira — PDF A4, 4 por folha, para preencher à mão."
-        ]
+        ],
+        "video": {
+          "src": "https://ajuda.seedwave.pt/clic/video/ze_pt.mp4",
+          "poster": "https://ajuda.seedwave.pt/clic/video/ze_pt.jpg",
+          "caption": "21 segundos, percebe-se sem palavras. Animação criada com IA."
+        }
       }
     },
     {

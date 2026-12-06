@@ -275,7 +275,12 @@
           "Firefighters open doors even without danger — it is a paid call-out: €80–100.",
           "Police attendance at the opening — €15 per hour (Portaria 19/2017).",
           "Wallet card — A4 PDF, 4 per sheet, fill in by hand."
-        ]
+        ],
+        "video": {
+          "src": "https://ajuda.seedwave.pt/clic/video/ze_en.mp4",
+          "poster": "https://ajuda.seedwave.pt/clic/video/ze_en.jpg",
+          "caption": "21 seconds, clear without words. Animation created with AI."
+        }
       }
     },
     {

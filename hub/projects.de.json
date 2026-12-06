@@ -275,7 +275,12 @@
           "Die Feuerwehr öffnet Türen auch ohne Gefahr — das ist ein kostenpflichtiger Einsatz: 80–100 €.",
           "Polizei bei der Öffnung — 15 € pro Stunde (Portaria 19/2017).",
           "Karte fürs Portemonnaie — A4-PDF, 4 pro Blatt, von Hand ausfüllen."
-        ]
+        ],
+        "video": {
+          "src": "https://ajuda.seedwave.pt/clic/video/ze_de.mp4",
+          "poster": "https://ajuda.seedwave.pt/clic/video/ze_de.jpg",
+          "caption": "21 Sekunden, verständlich ohne Worte. Animation mit KI erstellt."
+        }
       }
     },
     {
