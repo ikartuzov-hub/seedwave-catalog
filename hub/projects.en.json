@@ -215,7 +215,7 @@
       "id": "acidente",
       "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Acidente\"><title>Acidente</title><rect width=\"100\" height=\"100\" rx=\"23\" fill=\"#FBE6DA\"/><g fill=\"none\" stroke=\"#B4410F\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 16 L80 68 L20 68 Z\"/><path d=\"M50 34 L50 50\"/><path d=\"M50 59 L50 59\"/><path d=\"M20 86 Q30 80 40 86 Q50 92 60 86 Q70 80 80 86\"/></g></svg>",
       "category": "Civic tech",
-      "name": "Acidente — car accident in Portugal without Portuguese",
+      "name": "SOS · Acidente — car accident in Portugal without Portuguese",
       "hook": "Stopped at a red light, hit from behind — and the other driver speaks no English. A guide on your phone: 8 steps, full-screen phrases with voice and the accident form box by box.",
       "description": "Two versions in five languages. Lite for younger drivers: «I got hit / I hit someone», 8 tap-through steps (hazards → vest → triangle → photos → documents → form → police → insurer), a «what must be in the car» check and a filled-in A4 sample for the glovebox. Full: the form as a diagram with three common cases, when to call the police, what to do with cash on the spot (written statement in Portuguese), legal insurer deadlines, FAQ, works offline.",
       "sectors": [
@@ -245,6 +245,37 @@
           "poster": "https://ajuda.seedwave.pt/acidente/video/ze_en.jpg",
           "caption": "21 seconds, clear without words. Animation created with AI."
         }
+      }
+    },
+    {
+      "id": "clic",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Clic!\"><title>Clic!</title><rect width=\"100\" height=\"100\" rx=\"23\" fill=\"#FBE6DA\"/><g fill=\"none\" stroke=\"#B4410F\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 16 L80 68 L20 68 Z\"/><path d=\"M50 34 L50 50\"/><path d=\"M50 59 L50 59\"/><path d=\"M20 86 Q30 80 40 86 Q50 92 60 86 Q70 80 80 86\"/></g></svg>",
+      "category": "Civic tech",
+      "name": "SOS · Clic! — the door slammed shut, key and phone inside",
+      "hook": "You stepped out with the dog and the door went «clic». Key and phone are inside, the landlord's number only in that phone. The guide opens on a borrowed phone: 4 steps, who opens doors in Funchal, Lisbon and Porto and what it costs.",
+      "description": "Two versions in five languages. Lite: «I'm locked out» — 4 steps (danger inside → 112, spare key, who opens doors in your city and the price, locksmith) and «Prevention» — 5 ticks in 5 minutes. Full: city table from council fee tables, tenant and landlord — who pays and whether you can change the lock, home insurance, how not to overpay a locksmith, 8 full-screen phrases with voice, a wallet card as A4 PDF.",
+      "sectors": [
+        "Tenants",
+        "Expats",
+        "Civic Tech"
+      ],
+      "stage": "mvp",
+      "investment": "",
+      "lookingFor": "Letting agencies and property managers · Insurers · Expat communities",
+      "demoLink": "https://ajuda.seedwave.pt/clic/lite/en/",
+      "methodLink": "https://ajuda.seedwave.pt/clic/en/",
+      "page": {
+        "how": [
+          "Born from a real case: Funchal, December 2026, a neighbour stepped out with her dog — key and phone stayed inside.",
+          "Prices checked against council fee tables: Porto €100, Lisbon €79.51 (2024), Funchal per council table, €90 in our case.",
+          "Phrases in European Portuguese, full screen and with the phone's voice.",
+          "Five languages from day one: PT · EN · RU · DE · ES."
+        ],
+        "proofs": [
+          "Firefighters open doors even without danger — it is a paid call-out: €80–100.",
+          "Police attendance at the opening — €15 per hour (Portaria 19/2017).",
+          "Wallet card — A4 PDF, 4 per sheet, fill in by hand."
+        ]
       }
     },
     {

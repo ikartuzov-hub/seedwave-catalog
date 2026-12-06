@@ -215,7 +215,7 @@
       "id": "acidente",
       "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Acidente\"><title>Acidente</title><rect width=\"100\" height=\"100\" rx=\"23\" fill=\"#FBE6DA\"/><g fill=\"none\" stroke=\"#B4410F\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 16 L80 68 L20 68 Z\"/><path d=\"M50 34 L50 50\"/><path d=\"M50 59 L50 59\"/><path d=\"M20 86 Q30 80 40 86 Q50 92 60 86 Q70 80 80 86\"/></g></svg>",
       "category": "Bürgerdienste",
-      "name": "Acidente — Autounfall in Portugal ohne Portugiesisch",
+      "name": "SOS · Acidente — Autounfall in Portugal ohne Portugiesisch",
       "hook": "An der roten Ampel, jemand fährt auf — und der andere Fahrer spricht kein Englisch. Der Ratgeber auf dem Handy: 8 Schritte, Sätze im Vollbild mit Sprachausgabe und der Unfallbericht Feld für Feld.",
       "description": "Zwei Versionen in fünf Sprachen. Lite für junge Fahrer: «Mir ist jemand reingefahren / ich bin reingefahren», 8 Schritte zum Abhaken (Warnblinker → Weste → Dreieck → Fotos → Papiere → Formular → Polizei → Versicherung), der Check «was muss im Auto liegen» und ein ausgefülltes A4-Muster fürs Handschuhfach. Vollversion: das Formular als Schema mit drei häufigen Fällen, wann die Polizei nötig ist, was tun bei Bargeld vor Ort (schriftliche Erklärung auf Portugiesisch), gesetzliche Fristen der Versicherung, FAQ, funktioniert offline.",
       "sectors": [
@@ -245,6 +245,37 @@
           "poster": "https://ajuda.seedwave.pt/acidente/video/ze_de.jpg",
           "caption": "21 Sekunden, verständlich ohne Worte. Animation mit KI erstellt."
         }
+      }
+    },
+    {
+      "id": "clic",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Clic!\"><title>Clic!</title><rect width=\"100\" height=\"100\" rx=\"23\" fill=\"#FBE6DA\"/><g fill=\"none\" stroke=\"#B4410F\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 16 L80 68 L20 68 Z\"/><path d=\"M50 34 L50 50\"/><path d=\"M50 59 L50 59\"/><path d=\"M20 86 Q30 80 40 86 Q50 92 60 86 Q70 80 80 86\"/></g></svg>",
+      "category": "Bürgerdienste",
+      "name": "SOS · Clic! — Tür zugefallen, Schlüssel und Handy drinnen",
+      "hook": "Kurz mit dem Hund raus, und die Tür macht «clic». Schlüssel und Handy liegen drinnen, die Nummer des Vermieters nur im Handy. Der Leitfaden öffnet sich auf einem geliehenen Handy: 4 Schritte, wer in Funchal, Lissabon und Porto Türen öffnet und was es kostet.",
+      "description": "Zwei Versionen in fünf Sprachen. Lite: «Ich stehe draußen» — 4 Schritte (Gefahr drinnen → 112, Ersatzschlüssel, wer in Ihrer Stadt öffnet und zu welchem Preis, Schlüsseldienst) und «Vorsorge» — 5 Haken in 5 Minuten. Voll: Städtetabelle nach den Gebührentabellen der Städte, Mieter und Vermieter — wer zahlt und ob man den Zylinder tauschen darf, Hausratversicherung, wie man beim Schlüsseldienst nicht zu viel zahlt, 8 Sätze im Vollbild mit Stimme, Karte fürs Portemonnaie als A4-PDF.",
+      "sectors": [
+        "Mieter",
+        "Expats",
+        "Civic Tech"
+      ],
+      "stage": "mvp",
+      "investment": "",
+      "lookingFor": "Vermietungsagenturen und Hausverwaltungen · Versicherer · Expat-Communities",
+      "demoLink": "https://ajuda.seedwave.pt/clic/lite/de/",
+      "methodLink": "https://ajuda.seedwave.pt/clic/de/",
+      "page": {
+        "how": [
+          "Entstanden aus einem echten Fall: Funchal, Dezember 2026, eine Nachbarin ging mit dem Hund hinaus — Schlüssel und Handy blieben drinnen.",
+          "Preise nach den Gebührentabellen der Städte geprüft: Porto 100 €, Lissabon 79,51 € (2024), Funchal laut Tabelle der Stadt, in unserem Fall 90 €.",
+          "Sätze auf europäischem Portugiesisch, im Vollbild und mit der Stimme des Handys.",
+          "Fünf Sprachen vom ersten Tag an: PT · EN · RU · DE · ES."
+        ],
+        "proofs": [
+          "Die Feuerwehr öffnet Türen auch ohne Gefahr — das ist ein kostenpflichtiger Einsatz: 80–100 €.",
+          "Polizei bei der Öffnung — 15 € pro Stunde (Portaria 19/2017).",
+          "Karte fürs Portemonnaie — A4-PDF, 4 pro Blatt, von Hand ausfüllen."
+        ]
       }
     },
     {

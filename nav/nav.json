@@ -380,6 +380,46 @@
         "de": "8 Schritte und Sätze zum Zeigen"
       }
     },
+    "clic": {
+      "url": "https://ajuda.seedwave.pt/clic/",
+      "match": [
+        "ajuda.seedwave.pt/clic/"
+      ],
+      "label": {
+        "pt": "Porta fechada, chave lá dentro",
+        "en": "Locked out, key inside",
+        "ru": "Дверь захлопнулась",
+        "es": "Puerta cerrada, llave dentro",
+        "de": "Ausgesperrt"
+      },
+      "tagline": {
+        "pt": "Quem abre portas e quanto custa",
+        "en": "Who opens doors and what it costs",
+        "ru": "Кто откроет дверь и почём",
+        "es": "Quién abre puertas y cuánto cuesta",
+        "de": "Wer Türen öffnet und was es kostet"
+      }
+    },
+    "sos": {
+      "url": "https://ajuda.seedwave.pt/sos/",
+      "match": [
+        "ajuda.seedwave.pt/sos/"
+      ],
+      "label": {
+        "pt": "SOS — guias de emergência",
+        "en": "SOS — emergency guides",
+        "ru": "SOS — экстренные гиды",
+        "es": "SOS — guías de emergencia",
+        "de": "SOS — Notfall-Leitfäden"
+      },
+      "tagline": {
+        "pt": "Acidente e porta fechada, 5 línguas",
+        "en": "Accident and lockout, 5 languages",
+        "ru": "ДТП и захлопнутая дверь, 5 языков",
+        "es": "Accidente y puerta cerrada, 5 idiomas",
+        "de": "Unfall und ausgesperrt, 5 Sprachen"
+      }
+    },
     "biblioteca": {
       "url": "https://seedwave.pt/biblioteca/",
       "match": [
@@ -468,7 +508,8 @@
       "voos",
       "aima",
       "cmd",
-      "acidente"
+      "acidente",
+      "sos"
     ],
     "prazos.seedwave.pt/": [
       "trinta",
@@ -526,9 +567,9 @@
       "contratar"
     ],
     "ajuda.seedwave.pt/acidente/": [
-      "cmd",
-      "cesd",
-      "aima"
+      "clic",
+      "sos",
+      "cmd"
     ],
     "seedwave.pt/biblioteca/": [
       "trinta",
@@ -539,6 +580,16 @@
       "biblioteca",
       "sono",
       "trinta"
+    ],
+    "ajuda.seedwave.pt/clic/": [
+      "acidente",
+      "sos",
+      "cmd"
+    ],
+    "ajuda.seedwave.pt/sos/": [
+      "acidente",
+      "clic",
+      "cesd"
     ]
   }
 }
