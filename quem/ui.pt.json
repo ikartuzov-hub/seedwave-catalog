@@ -132,6 +132,7 @@
   "fixMsg": "Tenho quem! — {name}: quero corrigir a minha ficha: ",
   "out": "Tirar-me da lista",
   "outMsg": "Tenho quem! — {name}: quero sair da lista.",
-  "back": "Voltar"
+  "back": "Voltar",
+  "demo": "Ver como me escrevem"
  }
 }

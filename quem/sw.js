@@ -1,6 +1,6 @@
 /* nTq · Tenho quem! — офлайн-кэш: страницы, движок, словари, фразы. Собирается из _src/sw.tpl.js (версия = время сборки).
    Сеть первой (данные свежие), при отсутствии сети — из кэша. Шрифты Google — из кэша, если уже загружались. */
-const V = 'quem-202612071138';
+const V = 'quem-202612071145';
 const SHELL = ["./", "./data/masters.json", "./data/phrases-mestre.json", "./data/phrases.json", "./de/", "./en/", "./engine.css", "./engine.js", "./es/", "./lite/", "./lite/de/", "./lite/en/", "./lite/es/", "./lite/ru/", "./mestre/", "./mestre/ficha/", "./quem-icon.svg", "./ru/", "./ui.de.json", "./ui.en.json", "./ui.es.json", "./ui.pt.json", "./ui.ru.json"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => null)))).then(() => self.skipWaiting()));
