@@ -450,8 +450,8 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   // Ролик закончился — касание текста открывает его целиком (видео уходит вверх), второе касание возвращает видео.
   function top(el){return el.getBoundingClientRect().top-sc.getBoundingClientRect().top}
   function pin(){sc.scrollTop+=top(d)-6}
-  function fit(){if(tx.classList.contains('open'))return;var a=sc.clientHeight-(top(tx)-top(d))-nx.offsetHeight-34;tx.style.maxHeight=Math.max(50,a)+'px';tx.classList.toggle('cut',tx.scrollHeight>tx.clientHeight+2)}
-  function settle(){pin();fit();setTimeout(function(){pin();fit()},520)}
+  function fit(){if(tx.classList.contains('open'))return;var a=sc.clientHeight-top(tx)-nx.offsetHeight-30;tx.style.maxHeight=Math.max(50,a)+'px';tx.classList.toggle('cut',tx.scrollHeight>tx.clientHeight+2)}
+  function settle(){d.style.minHeight=v.paused?'':sc.clientHeight+'px';pin();fit();setTimeout(function(){pin();fit()},520)}
   tx.addEventListener('click',function(){if(!v.paused)return;if(tx.classList.toggle('open')){tx.style.maxHeight='none';tx.classList.remove('cut');sc.scrollTop+=top(tx)-6}else settle()});
   window.addEventListener('resize',function(){if(d.isConnected&&!tx.classList.contains('open'))fit()});
   function type(){if(typed)return;typed=true;var n=0,step=Math.max(16,((v.duration||25)-1)*1000/S.length);tt=setInterval(function(){n++;tx.textContent=S.slice(0,n);if(n>=S.length)clearInterval(tt);fit()},step)}
