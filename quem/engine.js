@@ -15,6 +15,7 @@
   const PLAY = '<span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span>';
   const $ = (s, r = document) => r.querySelector(s);
   const qs = new URLSearchParams(location.search);
+  const DEMO = qs.has('demo'); /* показ мастеру: кнопка WhatsApp активна, чат он выбирает сам */
   const store = {
     get(k) { try { return localStorage.getItem('quem.' + k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem('quem.' + k, v); } catch (e) { /* приватный режим */ } }
@@ -126,7 +127,7 @@
   const avatar = m => m.photo ? `<div class="ava"><img src="${esc(BASE + m.photo)}" alt=""></div>` : `<div class="ava">${esc(m.name[0])}</div>`;
 
   function card(m) {
-    const live = m.consent && m.phone;
+    const real = m.consent && m.phone, live = real || DEMO;
     const langs = m.langs.map(l => T.langNames[l] || l).join(', ');
     const busy = m.status === 'busy';
     const st = busy ? fill(T.busy, { d: m.busyUntil || '…' }) : T.free;
@@ -134,11 +135,11 @@
     const ptMsg = message(m, P);
     const trMsg = LANG === 'pt' ? '' : `<div class="tr">${esc(T.msgMeaning)}: ${esc(message(m, T))}</div>`;
     const btn = live
-      ? `<a class="btn wa" data-wa="${esc(m.id)}" href="https://wa.me/${esc(m.phone)}?text=${encodeURIComponent(ptMsg)}" target="_blank" rel="noopener">${esc(T.write)}</a>`
+      ? `<a class="btn wa" data-wa="${esc(m.id)}" href="https://wa.me/${esc(m.phone || '')}?text=${encodeURIComponent(ptMsg)}" target="_blank" rel="noopener">${esc(T.write)}</a>`
       : `<a class="btn wa" aria-disabled="true">${esc(T.write)}</a><p class="pending">${esc(T.pending)}</p>`;
     return `<article class="master">
       <div class="m-head">${avatar(m)}<div>
-        <p class="m-name">${esc(m.name)}${live ? '' : `<span class="demo">${esc(T.demo)}</span>`}</p>
+        <p class="m-name">${esc(m.name)}${real ? '' : `<span class="demo">${esc(T.demo)}</span>`}</p>
         <p class="m-sub">${esc(m.area)} · ${esc(T.speaks)}: ${esc(langs)}</p>
         <span class="status${busy ? ' busy' : ''}"><i></i>${esc(st)}</span>
       </div></div>
@@ -170,6 +171,7 @@
         <p style="font-weight:700;margin:12px 0 4px">${esc(price)}</p><p class="m-sub">${esc(fill(T.recBy, { who: n.who }))}</p>`;
       link('#mYes', X.yesMsg, 'quem_mestre_sim');
       $('#mFicha').href += '?m=' + encodeURIComponent(m.id);
+      $('#mDemo').href = BASE + '?demo=1&job=' + m.jobs.slice(0, 2).join(',');
       return;
     }
     const langs = m.langs.map(l => T.langNames[l] || l).join(' · ');
