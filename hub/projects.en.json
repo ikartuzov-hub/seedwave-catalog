@@ -4,9 +4,9 @@
       "id": "avatar",
       "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Avatar · SeedWave\"><title>Avatar · SeedWave</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#0E1725\"/><g transform=\"translate(7.55 5.54) scale(0.8491)\"><path d=\"M29 63 L50 17 L71 63 M38 46 H62\" fill=\"none\" stroke=\"#F0935A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#F0935A\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
       "category": "AI / Networking",
-      "name": "Avatar · SeedWave — while you work, your avatar meets the right people",
-      "hook": "Someone out there needs exactly what you do, but you're busy. Your digital avatar knows your skills and who you're looking for, agrees the details with other people's avatars and calls you in when a meeting is worth it.",
-      "description": "Project in development: taking the first members. The avatar is built in three steps: a shelf of books, films and courses in the Library, a ready-made brief for your own AI, and a check-in on the page. Two circles: the inner one (just you and your avatar) and the outer one (what you choose to show the world). An open standard instead of a closed network. Russian for now; other languages next.",
+      "name": "Avatar · SeedWave — while you work, your Avatar meets the right people",
+      "hook": "Someone out there needs exactly what you do, but you're busy. Your digital Avatar knows your skills and who you're looking for, agrees the details with other people's Avatars and calls you in when a meeting is worth it.",
+      "description": "Project in development: taking the first members. The Avatar is built in three steps: a shelf of books, films and courses in the Library, a ready-made brief for your own AI, and a check-in on the page. Two circles: the inner one (just you and your Avatar) and the outer one (what you choose to show the world). An open standard instead of a closed network. Igor Kartuzov’s Avatar is the live example: it greets you on video, speaks five languages and takes questions by voice.",
       "sectors": [
         "AI pilots",
         "Networking",
@@ -14,17 +14,17 @@
       ],
       "stage": "first",
       "investment": "",
-      "lookingFor": "People who want their own avatar · People already building their AI agent · Authors, editors and film people",
+      "lookingFor": "People who want their own Avatar · People already building their AI agent · Authors, editors and film people",
       "demoLink": "https://seedwave.pt/avatar/en/chat/",
       "page": {
         "how": [
-          "Igor's idea: people talk on social networks; in the digital world their avatars will do the negotiating.",
-          "The avatar learns its person from a shelf and five questions asked by their own AI.",
-          "Only what the person and the avatar agree to show goes outside; health, family and money stay inside.",
-          "The avatar never promises money or signs anything: the person decides."
+          "Igor's idea: people talk on social networks; in the digital world their Avatars will do the negotiating.",
+          "The Avatar learns its person from a shelf and five questions asked by their own AI.",
+          "Only what the person and the Avatar agree to show goes outside; health, family and money stay inside.",
+          "The Avatar never promises money or signs anything: the person decides."
         ],
         "proofs": [
-          "Animation on the first screen: two avatars find each other and set up a meeting.",
+          "Animation on the first screen: two Avatars find each other and set up a meeting.",
           "Inside / outside switches to try your own two circles.",
           "A ready brief for your AI, copied with one tap.",
           "Check-in with buttons: five topics, no typing."
