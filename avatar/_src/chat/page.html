@@ -111,6 +111,9 @@ body.started .empty{display:none}
 .vwin{position:relative;width:min(240px,62vw);aspect-ratio:1;border-radius:22px;overflow:hidden;background:#8d9299;border:1px solid var(--line);cursor:pointer}
 .vwin[hidden]{display:none}
 .vwin video{width:100%;height:100%;object-fit:cover;display:block}
+.vwin{transition:width .45s cubic-bezier(.2,.8,.2,1),border-radius .45s}
+.vwin.big{width:min(460px,46vw,62dvh)}
+@media (max-width:860px){.vwin.big{width:min(330px,84vw,44dvh)}}
 .vwin button{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:rgba(14,23,37,.82);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
 .vvol{display:none;align-items:center;gap:8px;margin-top:-2px}
 @media (hover:hover) and (pointer:fine){.vvol.on{display:flex}}
@@ -263,7 +266,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  var log=$('tlog'),sc=$('scroll'),tin=$('tin');
  function fill(d,t){d.textContent='';var box=document.createElement('div');t=String(t).replace(/\*\*([^*]+)\*\*/g,'$1').replace(/^#{1,6}\s+/gm,'');String(t).split(/(https:\/\/[^\s<>"')»]+)/).forEach(function(part,i){if(i%2){var u=part.replace(/[.,;:!?]+$/,''),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=u.replace(/^https:\/\//,'').replace(/\/$/,'');box.appendChild(a);if(u!==part)box.appendChild(document.createTextNode(part.slice(u.length)))}else if(part)box.appendChild(document.createTextNode(part))});d.appendChild(box)}
  function add(t,c){var d=document.createElement('div');d.className='tm '+c;fill(d,t);log.appendChild(d);sc.scrollTop=sc.scrollHeight;return d}
- function start(){if(started)return;started=true;B.classList.remove('fresh');B.classList.add('started');vstop();add(L.hello,'a')}
+ function start(){if(started)return;started=true;B.classList.remove('fresh');B.classList.add('started');vstop();try{vwin.classList.remove('big')}catch(e){}add(L.hello,'a')}
  // Видео-приветствие (07.12.2026): ролик на языке страницы идёт сразу, без звука (браузер не даёт звук до касания);
  // приветствие — бегущей строкой под окном; звук — касанием. Ролика нет или гость просил меньше движения — остаётся строка.
  var vid=$('vid'),vwin=$('vwin'),vsnd=$('vsnd'),vline=$('vline'),vt=null;
@@ -271,6 +274,9 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  function vstop(){clearInterval(vt);try{vid.pause()}catch(e){}}
  function vlabel(){vsnd.textContent=(vid.ended||vid.dataset.done)&&vid.paused?L.v_again:(vid.muted?L.v_on:L.v_off)}
  vline.textContent=L.hello;
+ // Окно живое (07.12.2026, просьба Игоря): пока ролик играет — большое, закончился или ушли в разговор — снова маленькое.
+ function vsize(){var big=!vid.paused&&!vid.ended&&!B.classList.contains('started');vwin.classList.toggle('big',big)}
+ ['play','playing','pause','ended','emptied'].forEach(function(e){vid.addEventListener(e,vsize)});
  // Громкость на компьютере (07.12.2026, просьба Игоря): значок динамика + ползунок под видео, как в YouTube; колесо мыши тоже крутит;
  // громкость запоминается и действует на голос в ответах. На телефоне ползунка нет — там кнопки на корпусе.
  var VOL=0.8;try{var sv=parseFloat(localStorage.getItem('avatar.vol'));if(sv>=0&&sv<=1)VOL=sv}catch(e){}
@@ -330,6 +336,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
    // Safari: звук «разрешаем» в момент нажатия (тихий кадр), сам голос подставим, когда придёт
    au=new Audio('data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAABgAAAykAWlpaWlpaWlpaWlpaWlpaWnt7e3t7e3t7e3t7e3t7e3t7nJycnJycnJycnJycnJycnL29vb29vb29vb29vb29vb293t7e3t7e3t7e3t7e3t7e3t7/////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCowAAAAAAAAMpso+sIAAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=');au.volume=window.__avol==null?1:window.__avol;var un=au.play();if(un&&un.catch)un.catch(function(){});
    b.disabled=true;b.textContent='… готовлю голос';track('avatar_chat_say');
+   var vw=['… готовлю голос','… настраиваю интонацию','… ещё пара секунд','… почти готово'],vk=0,vt=setInterval(function(){if(!b.disabled){clearInterval(vt);return}vk=Math.min(vk+1,vw.length-1);b.textContent=vw[vk]},2200);
    fetch(API+'/speak',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:s,i:i})})
     .then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){
      var ready=false,on=function(){if(ready)idle()};au.src=URL.createObjectURL(bl);au.volume=window.__avol==null?1:window.__avol;au.addEventListener('ended',on);au.addEventListener('pause',on);
@@ -342,6 +349,9 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   start();add(text,'u');lock(true);
   if(!counted&&!sid){counted=true;sess++;try{localStorage.setItem('avatar.sess',String(sess))}catch(e){}track('avatar_chat_start',{n:sess})}
   var w=add(L.writing,'a w');track('avatar_chat_msg');
+  // Пока ответ готовится (2–5 с) — живые фразы по залу вместо одного «пишет…» (07.12.2026, просьба Игоря)
+  var wf=(L['wait_'+(room||ROOM||'any')]||L.wait_any||'').split('|').filter(Boolean),wk=0,wt=null;
+  if(wf.length){fill(w,wf[0]);wt=setInterval(function(){wk=(wk+1)%wf.length;if(w.classList.contains('w'))fill(w,wf[wk]);else clearInterval(wt)},1400)}
   fetch(API+'/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:sid,text:text,lang:LANG,room:ROOM})})
    .then(function(r){return r.json()}).then(function(j){
     w.className='tm a';
