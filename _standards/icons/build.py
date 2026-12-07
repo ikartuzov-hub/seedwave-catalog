@@ -39,9 +39,12 @@ for g in SRC:
     i = g["id"]
     light = compose(g, g["light_bg"], g["light"])
     dark = compose(g, DARK_BG, g["dark"])
-    (OUT / f"{i}-icon.svg").write_text(light, encoding="utf-8")
+    # Исключение (решение Игоря 07.12.2026): у проекта с "primary": "dark" основная плитка — тёмная (Avatar — флагман).
+    main = dark if g.get("primary") == "dark" else light
+    (OUT / f"{i}-icon.svg").write_text(main, encoding="utf-8")
     (OUT / f"{i}-icon-dark.svg").write_text(dark, encoding="utf-8")
+    if main is dark: (OUT / f"{i}-icon-light.svg").write_text(light, encoding="utf-8")
     render(compose(g, DARK_BG, g["dark"], tile=False), 640, OUT / f"{i}-avatar-dark-640.png")
-    render(light, 512, OUT / f"{i}-icon-light-512.png")
+    render(main, 512, OUT / f"{i}-icon-512.png" if main is dark else OUT / f"{i}-icon-light-512.png")
     print("ok", i)
 for t in ("_tmp.svg", "_bb.png"): (OUT / t).unlink()

@@ -11,7 +11,7 @@ for g in G:
     i=g['id']
     now=f'<img src="data:image/png;base64,{ap}" width="72" height="72" style="border-radius:16px">' if i=='apoios' else inl(open(R+g['now'] if g.get('now') else str(O/(i+'-icon.svg'))).read(),72)
     rows+=f'''<tr><td class="n"><b>{g["name"]}</b><br><span>{g["light"]} · {g["dark"]}</span></td><td>{now}</td>
-<td>{inl(open(O/f"{i}-icon.svg").read(),72)}</td><td class="dk">{inl(open(O/f"{i}-icon-dark.svg").read(),72)}</td>
+<td>{inl(open(O/(f"{i}-icon-light.svg" if g.get("primary")=="dark" else f"{i}-icon.svg")).read(),72)}{"<br><small>основная — тёмная</small>" if g.get("primary")=="dark" else ""}</td><td class="dk">{inl(open(O/f"{i}-icon-dark.svg").read(),72)}</td>
 <td class="dk">{inl(open(O/f"{i}-icon-dark.svg").read(),60,True)}</td></tr>'''
 html=f'''<!doctype html><html lang="ru"><meta charset="utf-8"><title>Стандарт значков SeedWave · 17.11.2026</title>
 <style>body{{font-family:-apple-system,Segoe UI,Roboto,sans-serif;margin:32px;color:#14202e;background:#fff;max-width:900px}}
@@ -24,7 +24,8 @@ td.dk{{background:#f4f6f9}}ol{{line-height:1.6;font-size:14px;padding-left:20px}
 <li><b>Буква</b> вписывается в рамку: верх 17, низ 70 (буква стоит на линии 70), ширина до 60, по центру. Буква своя у каждого проекта, волна — общая.</li>
 <li><b>Светлая тема</b> (основная): плитка rx 22, светлый фон продукта, акцент продукта — сайты, шапка, фавикон.</li>
 <li><b>Тёмная тема</b>: фон <code>#0E1725</code>, яркий акцент — аватарки каналов (WhatsApp, Telegram, соцсети) и другие места, где виден только значок.</li>
+<li><b>Исключение — Avatar</b> (решение Игоря 07.12.2026): основная плитка тёмная, «А» и волна <code>#F0935A</code> — флагман линейки.</li>
 <li><b>Новый проект</b>: значок собирается сборщиком <code>build.py</code> по этому стандарту и сразу вносится в эту таблицу, в Стандарты (Drive <code>_standards</code>) и в Медиатеку.</li></ol>
 <table><tr><th>Проект · светлый · тёмный</th><th>Было</th><th>Светлая</th><th>Тёмная</th><th>Кружок канала</th></tr>{rows}</table>
 <p class="sub" style="margin-top:16px">Apoios: в колонке «Было» — оригинальный аватар канала; справа — векторная копия по стандарту.</p></html>'''
-open(O/'seedwave-icons-standard-2026-11-17.html','w').write(html)
+open(O/'seedwave-icons-standard.html','w').write(html)

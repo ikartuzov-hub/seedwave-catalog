@@ -120,7 +120,7 @@
   "letter": "<path d=\"M50 20.5 L75 66.5 L25 66.5 Z\" fill=\"none\" stroke=\"C\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
  },
  {
-  "id": "avatar",
+  "id": "avatar", "primary": "dark",
   "name": "Avatar · SeedWave",
   "unit": 100,
   "light": "#D9622B",
