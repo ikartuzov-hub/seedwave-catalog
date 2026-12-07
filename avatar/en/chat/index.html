@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Talk to a digital Avatar · Avatar · SeedWave</title>
-<meta name="description" content="A live digital Avatar: ask anything, see where its limits are and build your shelf in the SeedWave Library. Free.">
+<meta name="description" content="Igor Kartuzov’s digital Avatar: speaks your language, knows the SeedWave Hub projects, the Library, and how to build one like it for yourself.">
 <link rel="canonical" href="https://seedwave.pt/avatar/en/chat/">
 <link rel="alternate" hreflang="pt" href="https://seedwave.pt/avatar/pt/chat/">
 <link rel="alternate" hreflang="en" href="https://seedwave.pt/avatar/en/chat/">
@@ -15,10 +15,10 @@
 <link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
 <link rel="apple-touch-icon" href="/avatar/apple-touch-icon.png">
 <link rel="manifest" href="/avatar/m/avatar-chat-en.webmanifest">
-<meta name="theme-color" content="#FDEEE4">
+<meta name="theme-color" content="#0E1725">
 <meta name="apple-mobile-web-app-title" content="Avatar">
 <meta property="og:title" content="Talk to a digital Avatar · Avatar · SeedWave">
-<meta property="og:description" content="A live digital Avatar: ask anything, see where its limits are and build your shelf in the SeedWave Library. Free.">
+<meta property="og:description" content="Igor Kartuzov’s digital Avatar: speaks your language, knows the SeedWave Hub projects, the Library, and how to build one like it for yourself.">
 <meta property="og:image" content="https://seedwave.pt/avatar/og-image.png">
 <meta property="og:url" content="https://seedwave.pt/avatar/en/chat/">
 <meta property="og:site_name" content="Avatar · SeedWave">
@@ -73,24 +73,29 @@ button,input,textarea{font:inherit}
 .sact{display:block;width:100%;margin:8px 0;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:8px;padding:8px 10px;cursor:pointer;font-weight:700;font-size:14px;text-align:left;min-height:40px}
 .secs details{margin:4px 0}.secs summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:32px;display:flex;align-items:center}
 .secs ul{margin:4px 0 6px;padding-left:16px}.secs li{margin:2px 0}
+.hall{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:11px 10px;min-height:44px;cursor:pointer;color:var(--ink);margin:2px 0}
+.hall b{display:block;font-size:15px;font-weight:600}
+.hall small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.hall:hover,.hall[aria-current=true]{background:var(--surface)}
+.hall[aria-current=true]{box-shadow:inset 3px 0 0 var(--accent)}
+.about{margin:0 18px 10px;font-size:13px;color:var(--mute);text-decoration:none}
 .sfoot{border-top:1px solid var(--line);padding:10px 12px;font-size:12px;color:var(--mute);white-space:nowrap;text-align:center}
 .sfoot a{color:var(--mute);padding:6px 0;display:inline-block}
 </style>
 <div class="app">
-<aside class="side" id="side" aria-label="Explanations">
+<aside class="side" id="side" aria-label="Rooms">
  <div class="sbrand">
-  <a href="/avatar/en/chat/"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#FDEEE4"/><g transform="translate(7.55 5.54) scale(0.8491)"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#D9622B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#D9622B" stroke-width="7" stroke-linecap="round"/></svg><span>Avatar</span></a>
+  <a href="/avatar/en/chat/"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0E1725"/><g transform="translate(7.55 5.54) scale(0.8491)"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round"/></svg><span>Avatar</span></a>
   <div class="stools"><button class="rb langb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">EN</button><div class="menu" hidden><a href="/avatar/pt/chat/" hreflang="pt">Português <small>PT</small></a><a href="/avatar/en/chat/" hreflang="en" aria-current=true>English <small>EN</small></a><a href="/avatar/ru/chat/" hreflang="ru">Русский <small>RU</small></a><a href="/avatar/es/chat/" hreflang="es">Español <small>ES</small></a><a href="/avatar/de/chat/" hreflang="de">Deutsch <small>DE</small></a></div><button class="rb themeb" type="button" aria-label="Theme: day or night">☾</button></div>
  </div>
- <button class="newc" type="button" id="newc">✎ New conversation</button>
+ <button class="newc" type="button" id="newc">New conversation</button>
  <nav class="snav">
-  <div class="slab">Explanations</div>
-  <details class="it" name="s"><summary>❔ What is an Avatar</summary><div class="tx">Your AI representative on the open internet. While you get on with your work, it meets other people’s Avatars and calls you in when it’s worth it. This one is a live example: ask it anything.</div></details>
-  <details class="it" name="s"><summary>🔓 Openness</summary><div class="tx"><b>Outside</b> — what you do, who you’re looking for, what you read.<br><b>Inside</b> — family, health, money, address: only you and your Avatar.<button class="sact" type="button" data-q="How much does your author earn?">Test the limit →</button></div></details>
-  <details class="it" name="s"><summary>📚 Shelf in the Library</summary><div class="tx"><b>The SeedWave Library is a free site where everyone has their own shelf: books, films, videos and what each one gave you. From your shelf, people and their Avatars see what drives you — and find common ground before they even meet.</b><button class="sact" type="button" data-q="🎁 Build my shelf in the Library">Build my shelf →</button><a href="https://seedwave.pt/biblioteca/en/" target="_blank" rel="noopener">Open the Library ↗</a><div class="secs" id="secs"><div class="slab" style="padding-left:0">Example — the author’s shelf</div></div></div></details>
-  <details class="it" name="s"><summary>🎁 Get my shelf</summary><div class="tx">Built a shelf in the chat? Leave your email or Telegram and within 24 hours we’ll send your personal link.<button class="sact" type="button" id="openHand">Get the shelf →</button></div></details>
-  <details class="it" name="s"><summary>🧭 Build your own Avatar</summary><div class="tx">Three steps with pictures, on your own AI.<br><a href="https://seedwave.pt/avatar/en/guia/" target="_blank" rel="noopener" data-ev="avatar_chat_guide">Guide ↗</a> · <a href="https://seedwave.pt/avatar/en/" target="_blank" rel="noopener">About the project ↗</a></div></details>
+  <div class="slab">Rooms</div>
+  <button class="hall" type="button" data-room="hub" data-q="Show me the Hub: what projects are there?"><b>Hub</b><small>Projects and ideas. Find yours or post your own</small></button>
+  <button class="hall" type="button" data-room="bib" data-q="Tell me about the Library"><b>Library</b><small>Shelves of books and films. That’s how people find each other</small></button>
+  <button class="hall" type="button" data-room="own" data-q="I want an Avatar like this"><b>My own Avatar</b><small>Build one like this — for yourself</small></button>
  </nav>
+ <a class="about" href="/avatar/en/" data-ev="avatar_chat_project">About the project</a>
  <div class="sfoot">© <span id="yr">2026</span> <a href="https://seedwave.pt/hub/?lang=en">SeedWave</a> · <a data-mad href="https://seedwave.pt/madeira/?lang=en&utm_source=avatar&utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/">Igor Kartuzov</a></div>
 </aside>
 
@@ -111,7 +116,7 @@ body.started .empty{display:none}
 .tm{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
 .tm.u{justify-self:end;max-width:85%;background:var(--hero);padding:10px 14px;border-radius:18px}
 .tm.a{display:grid;grid-template-columns:28px 1fr;gap:10px}
-.tm.a::before{content:"";width:28px;height:28px;border-radius:8px;background:#FDEEE4 url("/avatar/avatar-icon.svg") center/100% no-repeat}
+.tm.a::before{content:"";width:28px;height:28px;border-radius:8px;background:#0E1725 url("/avatar/avatar-icon.svg") center/100% no-repeat}
 .tm.w{color:var(--mute);font-style:italic}
 .say{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--mute)}
 .say button{font:inherit;font-weight:700;color:var(--accent);background:none;border:1px solid currentColor;border-radius:999px;padding:4px 12px;cursor:pointer}
@@ -129,12 +134,12 @@ body.started .empty{display:none}
 .card .done{font-weight:700;color:var(--sea);margin-top:8px}
 </style>
 <main class="main">
- <div class="mtop"><button type="button" id="menu" aria-label="Explanations">☰</button><b>Avatar</b><div class="stools"><button class="rb langb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">EN</button><div class="menu" hidden><a href="/avatar/pt/chat/" hreflang="pt">Português <small>PT</small></a><a href="/avatar/en/chat/" hreflang="en" aria-current=true>English <small>EN</small></a><a href="/avatar/ru/chat/" hreflang="ru">Русский <small>RU</small></a><a href="/avatar/es/chat/" hreflang="es">Español <small>ES</small></a><a href="/avatar/de/chat/" hreflang="de">Deutsch <small>DE</small></a></div><button class="rb themeb" type="button" aria-label="Theme: day or night">☾</button></div></div>
+ <div class="mtop"><button type="button" id="menu" aria-label="Rooms">☰</button><b>Avatar</b><div class="stools"><button class="rb langb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">EN</button><div class="menu" hidden><a href="/avatar/pt/chat/" hreflang="pt">Português <small>PT</small></a><a href="/avatar/en/chat/" hreflang="en" aria-current=true>English <small>EN</small></a><a href="/avatar/ru/chat/" hreflang="ru">Русский <small>RU</small></a><a href="/avatar/es/chat/" hreflang="es">Español <small>ES</small></a><a href="/avatar/de/chat/" hreflang="de">Deutsch <small>DE</small></a></div><button class="rb themeb" type="button" aria-label="Theme: day or night">☾</button></div></div>
  <div class="scroll" id="scroll"><div class="col">
   <div class="empty">
-   <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#FDEEE4"/><g transform="translate(7.55 5.54) scale(0.8491)"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#D9622B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#D9622B" stroke-width="7" stroke-linecap="round"/></svg>
+   <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0E1725"/><g transform="translate(7.55 5.54) scale(0.8491)"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round"/></svg>
    <h1>Talk to a digital Avatar</h1>
-   <p>Ask anything — and picture one of your own.</p>
+   <p>Say what you’re looking for, or pick a room.</p>
    <p class="more">Want the details? <a href="/avatar/en/" data-ev="avatar_chat_project">About the Avatar project →</a></p>
   </div>
   <div id="tlog" role="log" aria-live="polite"></div>
@@ -151,7 +156,6 @@ body.started .empty{display:none}
 body.closed .box{opacity:.5;pointer-events:none}
 .pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 2px}
 .pills button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14.5px;cursor:pointer;min-height:40px}
-.pills button.gift{color:var(--accent);border-color:var(--accent);font-weight:700}
 body.started .pills,body.nopills .pills{display:none}
 .hint{text-align:center;font-size:12.5px;color:var(--mute);margin-top:8px}
 .hint a{color:var(--accent);font-weight:700;text-decoration:none;padding:6px 0;display:inline-block}
@@ -176,10 +180,10 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  <div class="dock"><div class="col">
   <form class="box" id="tform" autocomplete="off"><textarea id="tin" rows="1" maxlength="1000" placeholder="Ask the Avatar anything…" aria-label="Ask the Avatar anything…"></textarea><button type="submit" id="tsend" aria-label="Send">↑</button></form>
   <div class="pills" id="pills">
-   <button type="button">So what are you, exactly?</button>
-   <button type="button">What will you share — and what never?</button>
-   <button type="button">How do I build my own Avatar?</button>
-   <button type="button" class="gift">🎁 Build my shelf in the Library</button>
+   <button type="button">Looking for a project or partners</button>
+   <button type="button" data-room="hub">I have an idea</button>
+   <button type="button" data-room="own">I want an Avatar like this</button>
+   <button type="button" data-room="bib">What to read and watch</button>
   </div>
   <div id="off">The Avatar is taking a break. Come back a little later.</div>
   <div class="hint">This is AI. The Avatar’s author sees the conversations — to make it better. · <a href="/avatar/en/" data-ev="avatar_chat_project">About the Avatar project →</a></div>
@@ -188,7 +192,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
 <div class="shade" id="shade"></div>
 </div>
 
-<script id="L" type="application/json">{"hello": "Hi! I’m a digital Avatar — a person’s AI representative on the open internet. Igor Kartuzov of SeedWave built me, but I’m not him. Ask me anything — or I’ll build your shelf in the Library right here.", "writing": "The Avatar is typing…", "err": "Couldn’t answer. Please try again in a moment.", "end_h": "Chat or work?", "end_t": "So — are you here to chat or to get to work? For chatting there’s ChatGPT 🙂 But a digital twin that works for you — only your own. Ready to build it?", "end_btn": "Build my Avatar", "guide_note_t": "", "s_hand": "Get my shelf", "hand_tx": "Leave your email or Telegram — within 24 hours we’ll send a personal link to your shelf in the SeedWave Library.", "hand_ph": "name@email or @telegram", "hand_chk": "I’d like to meet the Avatar’s author — send them a short summary", "hand_go": "Get my shelf", "hand_small": "Without the tick, the author only gets your contact and your shelf. Nobody will write to you unasked.", "hand_ok": "Done ✓ We set up shelves by hand — your personal link will come to this contact within 24 hours.", "hand_ok_meet": "Done ✓ The link will come to this contact within 24 hours, and the author gets a short summary.", "hand_err": "Couldn’t send. Please try again in a moment.", "books": "📖 Books", "films": "🎬 Films", "yt": "▶️ YouTube", "learn": "🎓 Learning", "all": "Whole shelf"}</script>
+<script id="L" type="application/json">{"hello": "Hi. I’m Igor Kartuzov’s digital Avatar. Not him — his representative: I speak your language and know what SeedWave is about. Say what you’re looking for, or pick a room.", "writing": "The Avatar is typing…", "err": "Couldn’t answer. Please try again in a moment.", "end_h": "Chat or work?", "end_t": "Are we here to chat or to work? For a chat — come to Madeira. But a digital twin that works for you has to be your own. Ready to build it?", "end_btn": "Build my Avatar", "guide_note_t": "", "m_hub": "Write up my idea for the Hub", "mp_hub": "We’ll send you the finished card for approval. Nothing goes on the Hub without your yes. Where should it go?", "m_bib": "Be first to hear when the Story is out", "mp_bib": "The first episode will be free. When it’s out you get one link, no newsletters. Where to?", "m_own": "I want more: let’s build it together", "mp_own": "An Avatar outside and an AI secretary inside, turnkey. Leave an address — we’ll send three questions to start with.", "more_ph": "email or @telegram", "more_go": "Send", "more_small": "Nobody will write to you without a reason.", "more_ok": "Got it.", "more_err": "Couldn’t send. Try again a little later.", "fin": "I’m off to work — the voice and the text stay with you. For a chat — come to Madeira."}</script>
 <script>
 (function(){
  var L=JSON.parse(document.getElementById('L').textContent),LANG='en',API='https://a2a.seedwave.pt';
@@ -211,34 +215,27 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   if(dy<60){if(dx<-50&&B.classList.contains('nav'))nav(false);else if(dx>60&&sx<40&&!B.classList.contains('nav'))nav(true)}sx=null},{passive:true});
  document.querySelectorAll('.side a').forEach(function(a){a.addEventListener('click',function(){nav(false)})});
  document.addEventListener('click',function(e){var a=e.target.closest('[data-ev]');if(a)track(a.dataset.ev)});
- // пример полки автора — из машинной полки Библиотеки
- fetch('/biblioteca/igor/shelf.json').then(function(r){return r.json()}).then(function(d){
-  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
-  var row=function(t,u){return '<li>'+(u&&/^https:\/\//.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>':esc(t))+'</li>'};
-  var on=d.items.filter(function(i){return i.status!=='planned'});
-  var S=[[L.books,on.filter(function(i){return i.type==='book'})],[L.films,on.filter(function(i){return i.type==='film'||i.type==='series'})],[L.yt,on.filter(function(i){return i.type==='video'})],[L.learn,d.learning.map(function(l){return{title:LANG==='ru'?l.title_ru:(l.title_en||l.title_ru),url:l.source}})]];
-  $('secs').insertAdjacentHTML('beforeend',S.filter(function(x){return x[1].length}).map(function(x){return '<details><summary>'+x[0]+' · '+x[1].length+'</summary><ul>'+x[1].map(function(i){return row(i.title,i.url)}).join('')+'</ul></details>'}).join('')+'<a href="'+d.page+'" target="_blank" rel="noopener">'+L.all+' ↗</a>');
- }).catch(function(){});
 
  // ── механизм разговоров: 1-й — с кнопками, 2-й — без, 3-й — сразу на сборку своего Аватара ──
  var sess=0;try{sess=parseInt(localStorage.getItem('avatar.sess')||'0',10)||0}catch(e){}
  if(sess>=1)B.classList.add('nopills');
- var sid=null,busy=false,started=false,counted=false,endShown=false;
+ var sid=null,busy=false,started=false,counted=false,endShown=false,ROOM=null;
+ function setRoom(r){ROOM=r;document.querySelectorAll('.hall').forEach(function(b){b.dataset.room===r?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});track('avatar_chat_room',{room:r})}
  try{sid=sessionStorage.getItem('avatar.sid')}catch(e){}
  var log=$('tlog'),sc=$('scroll'),tin=$('tin');
  function fill(d,t){d.textContent='';var box=document.createElement('div');t=String(t).replace(/\*\*([^*]+)\*\*/g,'$1').replace(/^#{1,6}\s+/gm,'');String(t).split(/(https:\/\/[^\s<>"')»]+)/).forEach(function(part,i){if(i%2){var u=part.replace(/[.,;:!?]+$/,''),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=u.replace(/^https:\/\//,'').replace(/\/$/,'');box.appendChild(a);if(u!==part)box.appendChild(document.createTextNode(part.slice(u.length)))}else if(part)box.appendChild(document.createTextNode(part))});d.appendChild(box)}
  function add(t,c){var d=document.createElement('div');d.className='tm '+c;fill(d,t);log.appendChild(d);sc.scrollTop=sc.scrollHeight;return d}
  function start(){if(started)return;started=true;B.classList.remove('fresh');B.classList.add('started');add(L.hello,'a')}
- function lock(v){busy=v;$('tsend').disabled=v;document.querySelectorAll('.pills button,.sact').forEach(function(b){b.disabled=v})}
+ function lock(v){busy=v;$('tsend').disabled=v;document.querySelectorAll('.pills button,.hall').forEach(function(b){b.disabled=v})}
  tin.addEventListener('focus',function(){B.classList.remove('fresh')});
  // финал: «поболтать или поработать?» → сборка своего Аватара
  function endCard(closed){
   if(endShown)return;endShown=true;start();
   var c=document.createElement('div');c.className='card';
-  c.innerHTML='<b>🧭 '+L.end_h+'</b><p></p><a class="go" href="https://seedwave.pt/avatar/en/guia/" target="_blank" rel="noopener">'+L.end_btn+' →</a><button class="go ghost" type="button">🎁 '+L.s_hand+'</button>';
+  c.innerHTML='<b></b><p></p><a class="go" href="https://seedwave.pt/avatar/en/guia/" target="_blank" rel="noopener"></a>';
+  c.querySelector('b').textContent=L.end_h;c.querySelector('a').textContent=L.end_btn+' →';
   c.querySelector('p').textContent=L.end_t+(L.guide_note_t?' '+L.guide_note_t:'');
   c.querySelector('a').addEventListener('click',function(){track('avatar_chat_guide',{from:'end'})});
-  c.querySelector('button').addEventListener('click',handCard);
   log.appendChild(c);sc.scrollTop=sc.scrollHeight;track('avatar_chat_end',{closed:!!closed});
   if(closed)B.classList.add('closed');
  }
@@ -249,32 +246,32 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  function sayBtn(w,s,i){
   if(!sayOn||!s)return;
   var row=document.createElement('div'),b=document.createElement('button'),n=document.createElement('span'),au=null;
-  row.className='say';b.type='button';b.textContent='🔊 Послушать';n.textContent='голос автора, синтезирован ИИ';row.appendChild(b);row.appendChild(n);w.appendChild(row);
-  function idle(){b.disabled=false;b.textContent='🔊 Послушать'}
+  row.className='say';b.type='button';b.textContent='Послушать';n.textContent='голос автора, синтезирован ИИ';row.appendChild(b);row.appendChild(n);w.appendChild(row);
+  function idle(){b.disabled=false;b.textContent='Послушать'}
   b.addEventListener('click',function(){
    if(au&&!au.paused){au.pause();idle();return}
    if(sayNow&&sayNow!==au)sayNow.pause();
-   if(au){au.currentTime=0;au.play();sayNow=au;b.textContent='⏸ Пауза';return}
+   if(au){au.currentTime=0;au.play();sayNow=au;b.textContent='Пауза';return}
    b.disabled=true;b.textContent='… готовлю голос';track('avatar_chat_say');
    fetch(API+'/speak',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:s,i:i})})
     .then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){
      au=new Audio(URL.createObjectURL(bl));au.addEventListener('ended',idle);au.addEventListener('pause',idle);
-     sayNow=au;b.disabled=false;b.textContent='⏸ Пауза';return au.play()
+     sayNow=au;b.disabled=false;b.textContent='Пауза';return au.play()
     }).catch(function(){au=null;b.disabled=true;b.textContent='Голос сейчас недоступен'});
   });
  }
- function ask(text){
-  text=(text||'').trim();if(busy||!text||B.classList.contains('closed'))return;nav(false);
+ function ask(text,room){
+  text=(text||'').trim();if(room)setRoom(room);if(busy||!text||B.classList.contains('closed'))return;nav(false);
   start();add(text,'u');lock(true);
   if(!counted&&!sid){counted=true;sess++;try{localStorage.setItem('avatar.sess',String(sess))}catch(e){}track('avatar_chat_start',{n:sess})}
   var w=add(L.writing,'a w');track('avatar_chat_msg');
-  fetch(API+'/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:sid,text:text,lang:LANG})})
+  fetch(API+'/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:sid,text:text,lang:LANG,room:ROOM})})
    .then(function(r){return r.json()}).then(function(j){
     w.className='tm a';
     if(j.guide){w.remove();endCard(true);lock(false);return}
     if(j.sid){sid=j.sid;try{sessionStorage.setItem('avatar.sid',sid)}catch(e){}}
     fill(w,j.reply||L.err);if(j.reply&&!j.limit&&typeof j.i==='number')sayBtn(w,j.sid||sid,j.i);sc.scrollTop=sc.scrollHeight;
-    if(/Забрать свою полку|Полка готова|🎁/.test(j.reply||''))handCard();
+    if(j.more)moreCard(j.more);
     if(j.limit||(typeof j.left==='number'&&j.left<=2))endCard(!!j.limit);
     lock(false);
    }).catch(function(){w.className='tm a';fill(w,L.err);lock(false)});
@@ -282,31 +279,30 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  tin.addEventListener('input',function(){tin.style.height='auto';tin.style.height=Math.min(tin.scrollHeight,160)+'px'});
  tin.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('tform').requestSubmit()}});
  $('tform').addEventListener('submit',function(e){e.preventDefault();var t=tin.value;tin.value='';tin.style.height='auto';ask(t)});
- $('pills').addEventListener('click',function(e){var b=e.target.closest('button');if(b)ask(b.textContent)});
- document.querySelectorAll('.sact[data-q]').forEach(function(b){b.addEventListener('click',function(){ask(b.dataset.q)})});
+ $('pills').addEventListener('click',function(e){var b=e.target.closest('button');if(b)ask(b.textContent,b.dataset.room)});
+ document.querySelectorAll('.hall').forEach(function(b){b.addEventListener('click',function(){ask(b.dataset.q,b.dataset.room)})});
  $('newc').addEventListener('click',function(){
   if(sess>=2){nav(false);return}
-  sid=null;counted=false;started=false;endShown=false;try{sessionStorage.removeItem('avatar.sid')}catch(e){}
+  sid=null;counted=false;started=false;endShown=false;ROOM=null;document.querySelectorAll('.hall').forEach(function(b){b.removeAttribute('aria-current')});try{sessionStorage.removeItem('avatar.sid')}catch(e){}
   log.textContent='';B.classList.remove('started','closed');B.classList.add('fresh','nopills');nav(false);
  });
- // «🎁 Забрать свою полку» — карточка в чате
- function handCard(){
-  if(log.querySelector('.card.hand'))return;start();
-  var c=document.createElement('div');c.className='card hand';
-  c.innerHTML='<b>🎁 '+L.s_hand+'</b><p></p><input type="text"><label><input type="checkbox"> <span></span></label><button class="go" type="button"></button><div class="done" role="status"></div><small></small>';
-  c.querySelector('p').textContent=L.hand_tx;c.querySelector('input[type=text]').placeholder=L.hand_ph;
-  c.querySelector('label span').textContent=L.hand_chk;c.querySelector('.go').textContent=L.hand_go;c.querySelector('small').textContent=L.hand_small;
-  log.appendChild(c);sc.scrollTop=sc.scrollHeight;
-  var inp=c.querySelector('input[type=text]'),chk=c.querySelector('input[type=checkbox]'),go=c.querySelector('.go'),dn=c.querySelector('.done');
+ // Карточка «большего» (решение Игоря 07.12.2026): Аватар контакт не просит — гость сам оставляет адрес доставки.
+ function moreCard(kind){
+  if(log.querySelector('.card.more-'+kind))return;
+  var c=document.createElement('div');c.className='card more-'+kind;
+  c.innerHTML='<b></b><p></p><input type="text" autocomplete="email"><button class="go" type="button"></button><div class="done" role="status"></div><small></small>';
+  c.querySelector('b').textContent=L['m_'+kind];c.querySelector('p').textContent=L['mp_'+kind];
+  var inp=c.querySelector('input'),go=c.querySelector('.go'),dn=c.querySelector('.done');
+  inp.placeholder=L.more_ph;inp.setAttribute('aria-label',L.more_ph);go.textContent=L.more_go;c.querySelector('small').textContent=L.more_small;
+  log.appendChild(c);sc.scrollTop=sc.scrollHeight;track('avatar_chat_more_shown',{kind:kind});
   go.addEventListener('click',function(){
    var who=inp.value.trim();if(!who){inp.focus();return}
    go.disabled=true;dn.textContent='…';
-   fetch(API+'/claim',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:sid,who:who,meet:chk.checked,lang:LANG})})
-    .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;dn.textContent=chk.checked?L.hand_ok_meet:L.hand_ok;track('avatar_chat_claim',{meet:chk.checked})})
-    .catch(function(){dn.textContent=L.hand_err;go.disabled=false});
+   fetch(API+'/claim',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:sid,who:who,want:kind,lang:LANG})})
+    .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;inp.disabled=true;dn.textContent=L.more_ok;add(L.fin,'a');track('avatar_chat_claim',{want:kind})})
+    .catch(function(){dn.textContent=L.more_err;go.disabled=false});
   });
  }
- $('openHand').addEventListener('click',function(){nav(false);handCard()});
  // сервер окна включён?
  fetch(API+'/chat').then(function(r){return r.json()}).then(function(j){if(!j.enabled){$('off').style.display='block';B.classList.add('closed')}}).catch(function(){$('off').style.display='block'});
 })();

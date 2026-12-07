@@ -11,9 +11,9 @@ LANGS = ["pt", "en", "ru", "es", "de"]
 NAMES = {"pt": "Português", "en": "English", "ru": "Русский", "es": "Español", "de": "Deutsch"}
 BL = {"pt": "", "en": "en", "ru": "ru", "es": "es", "de": "de"}  # адреса Библиотеки
 T = "translate(7.55 5.54) scale(0.8491)"
-ICON = ('<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#FDEEE4"/>'
-        f'<g transform="{T}"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#D9622B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>'
-        '<path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#D9622B" stroke-width="7" stroke-linecap="round"/></svg>')
+ICON = ('<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0E1725"/>'
+        f'<g transform="{T}"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>'
+        '<path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round"/></svg>')
 
 U = {
 "ru": dict(
@@ -123,8 +123,95 @@ U = {
  man_desc="Sprich mit einem digitalen Avatar und stell dir deinen eigenen vor."),
 }
 
-JSKEYS = ["hello", "writing", "err", "end_h", "end_t", "end_btn", "guide_note_t", "s_hand", "hand_tx", "hand_ph", "hand_chk", "hand_go", "hand_small",
-          "hand_ok", "hand_ok_meet", "hand_err", "books", "films", "yt", "learn", "all"]
+# 07.12.2026 — залы (решения Игоря): без эмодзи, без «Открытости» и «Забрать полку»; слева «Хаб · Библиотека · Свой Аватар»;
+# Аватар контакт не просит — гость сам оставляет адрес в карточке «большего». Эти ключи перекрывают старые.
+N = {
+"ru": dict(
+ title="Поговори с цифровым Аватаром · Avatar · SeedWave", desc="Цифровой Аватар Игоря Картузова: говорит на твоём языке, знает проекты Хаба SeedWave, Библиотеку и как собрать такого же себе.",
+ sub="Скажи, что ты ищешь, или выбери зал.", halls="Залы", about="О проекте",
+ h_hub="Хаб", h_hub_s="Проекты и идеи. Найти своё или разместить свою", h_hub_q="Покажи Хаб: какие там проекты?",
+ h_bib="Библиотека", h_bib_s="Полки книг и фильмов. По ним находят своих", h_bib_q="Расскажи про Библиотеку",
+ h_own="Свой Аватар", h_own_s="Собрать такого же — для себя", h_own_q="Хочу такого же Аватара",
+ p1="Ищу проект или партнёров", p2="У меня есть идея", p3="Хочу такого же Аватара", p4="Что почитать и посмотреть",
+ hello="Привет. Я — цифровой Аватар Игоря Картузова. Не он сам, а его представитель: говорю на твоём языке и знаю, чем живёт SeedWave. Скажи, что ты ищешь, или выбери зал.",
+ end_h="Поболтать или поработать?", end_t="Мы тут поболтать или поработать? Поболтать — приезжай на Мадейру. А цифровой двойник, который работает на тебя, — только свой. Готов собрать?", end_btn="Собрать своего Аватара",
+ m_hub="Оформить мою идею для Хаба", mp_hub="Готовую карточку пришлём тебе на одобрение. Без твоего «да» на Хаб ничего не попадёт. Куда прислать?",
+ m_bib="Узнать о выходе Рассказа первым", mp_bib="Первая серия будет бесплатной. Выйдет — придёт одна ссылка, без рассылок. Куда?",
+ m_own="Хочу большего: соберём вместе", mp_own="Аватар снаружи и ИИ-секретарь внутри, под ключ. Оставь адрес — пришлём три вопроса, с них начнём.",
+ more_ph="почта или @telegram", more_go="Отправить", more_small="Писать без повода никто не будет.",
+ more_ok="Принято.", more_err="Не получилось отправить. Попробуй ещё раз чуть позже.",
+ fin="Я побежал работать, а голос и строку оставляю тебе. Поболтать — приезжай на Мадейру.",
+ man_desc="Поговори с цифровым Аватаром и примерь такого себе."),
+"pt": dict(
+ title="Fale com um Avatar digital · Avatar · SeedWave", desc="O Avatar digital de Igor Kartuzov: fala a sua língua, conhece os projetos do Hub SeedWave, a Biblioteca e como montar um igual para si.",
+ sub="Diga o que procura ou escolha uma sala.", halls="Salas", about="Sobre o projeto",
+ h_hub="Hub", h_hub_s="Projetos e ideias. Encontre o seu ou publique a sua", h_hub_q="Mostre-me o Hub: que projetos há?",
+ h_bib="Biblioteca", h_bib_s="Estantes de livros e filmes. É por elas que nos encontramos", h_bib_q="Fale-me da Biblioteca",
+ h_own="O meu Avatar", h_own_s="Montar um igual — para si", h_own_q="Quero um Avatar igual",
+ p1="Procuro um projeto ou parceiros", p2="Tenho uma ideia", p3="Quero um Avatar igual", p4="O que ler e ver",
+ hello="Olá. Sou o Avatar digital de Igor Kartuzov. Não sou ele, sou o seu representante: falo a sua língua e sei o que move a SeedWave. Diga o que procura ou escolha uma sala.",
+ end_h="Conversar ou trabalhar?", end_t="Estamos aqui para conversar ou para trabalhar? Para conversar — venha à Madeira. Mas um gémeo digital que trabalha para si — só o seu. Pronto para o montar?", end_btn="Montar o meu Avatar",
+ m_hub="Preparar a minha ideia para o Hub", mp_hub="Enviamos-lhe a ficha pronta para aprovação. Sem o seu «sim», nada vai para o Hub. Para onde enviamos?",
+ m_bib="Saber primeiro quando sair o Conto", mp_bib="O primeiro episódio será gratuito. Quando sair, recebe um único link, sem newsletters. Para onde?",
+ m_own="Quero mais: montamos juntos", mp_own="Avatar por fora e secretário de IA por dentro, chave na mão. Deixe um contacto — enviamos três perguntas para começarmos.",
+ more_ph="e-mail ou @telegram", more_go="Enviar", more_small="Ninguém lhe escreve sem motivo.",
+ more_ok="Recebido.", more_err="Não foi possível enviar. Tente outra vez daqui a pouco.",
+ fin="Eu vou trabalhar; a voz e o texto ficam consigo. Para conversar — venha à Madeira.",
+ man_desc="Fale com um Avatar digital e imagine um assim para si."),
+"en": dict(
+ title="Talk to a digital Avatar · Avatar · SeedWave", desc="Igor Kartuzov’s digital Avatar: speaks your language, knows the SeedWave Hub projects, the Library, and how to build one like it for yourself.",
+ sub="Say what you’re looking for, or pick a room.", halls="Rooms", about="About the project",
+ h_hub="Hub", h_hub_s="Projects and ideas. Find yours or post your own", h_hub_q="Show me the Hub: what projects are there?",
+ h_bib="Library", h_bib_s="Shelves of books and films. That’s how people find each other", h_bib_q="Tell me about the Library",
+ h_own="My own Avatar", h_own_s="Build one like this — for yourself", h_own_q="I want an Avatar like this",
+ p1="Looking for a project or partners", p2="I have an idea", p3="I want an Avatar like this", p4="What to read and watch",
+ hello="Hi. I’m Igor Kartuzov’s digital Avatar. Not him — his representative: I speak your language and know what SeedWave is about. Say what you’re looking for, or pick a room.",
+ end_h="Chat or work?", end_t="Are we here to chat or to work? For a chat — come to Madeira. But a digital twin that works for you has to be your own. Ready to build it?", end_btn="Build my Avatar",
+ m_hub="Write up my idea for the Hub", mp_hub="We’ll send you the finished card for approval. Nothing goes on the Hub without your yes. Where should it go?",
+ m_bib="Be first to hear when the Story is out", mp_bib="The first episode will be free. When it’s out you get one link, no newsletters. Where to?",
+ m_own="I want more: let’s build it together", mp_own="An Avatar outside and an AI secretary inside, turnkey. Leave an address — we’ll send three questions to start with.",
+ more_ph="email or @telegram", more_go="Send", more_small="Nobody will write to you without a reason.",
+ more_ok="Got it.", more_err="Couldn’t send. Try again a little later.",
+ fin="I’m off to work — the voice and the text stay with you. For a chat — come to Madeira.",
+ man_desc="Talk to a digital Avatar and picture one for yourself."),
+"es": dict(
+ title="Habla con un Avatar digital · Avatar · SeedWave", desc="El Avatar digital de Igor Kartuzov: habla tu idioma, conoce los proyectos del Hub SeedWave, la Biblioteca y cómo crear uno igual para ti.",
+ sub="Di qué buscas o elige una sala.", halls="Salas", about="Sobre el proyecto",
+ h_hub="Hub", h_hub_s="Proyectos e ideas. Encuentra el tuyo o publica la tuya", h_hub_q="Enséñame el Hub: ¿qué proyectos hay?",
+ h_bib="Biblioteca", h_bib_s="Estanterías de libros y películas. Así nos encontramos", h_bib_q="Háblame de la Biblioteca",
+ h_own="Mi propio Avatar", h_own_s="Crear uno igual — para ti", h_own_q="Quiero un Avatar igual",
+ p1="Busco un proyecto o socios", p2="Tengo una idea", p3="Quiero un Avatar igual", p4="Qué leer y ver",
+ hello="Hola. Soy el Avatar digital de Igor Kartuzov. No soy él, soy su representante: hablo tu idioma y sé de qué va SeedWave. Di qué buscas o elige una sala.",
+ end_h="¿Charlar o trabajar?", end_t="¿Estamos aquí para charlar o para trabajar? Para charlar — ven a Madeira. Pero un gemelo digital que trabaje para ti tiene que ser el tuyo. ¿Listo para crearlo?", end_btn="Crear mi Avatar",
+ m_hub="Preparar mi idea para el Hub", mp_hub="Te enviamos la ficha lista para que la apruebes. Sin tu «sí», nada llega al Hub. ¿Adónde la enviamos?",
+ m_bib="Saber primero cuándo sale el Relato", mp_bib="El primer episodio será gratis. Cuando salga recibirás un único enlace, sin boletines. ¿Adónde?",
+ m_own="Quiero más: lo creamos juntos", mp_own="Avatar por fuera y secretario de IA por dentro, llave en mano. Deja un contacto y te enviamos tres preguntas para empezar.",
+ more_ph="correo o @telegram", more_go="Enviar", more_small="Nadie te escribirá sin motivo.",
+ more_ok="Recibido.", more_err="No se pudo enviar. Inténtalo de nuevo en un rato.",
+ fin="Yo me voy a trabajar; la voz y el texto se quedan contigo. Para charlar — ven a Madeira.",
+ man_desc="Habla con un Avatar digital e imagina uno para ti."),
+"de": dict(
+ title="Sprich mit einem digitalen Avatar · Avatar · SeedWave", desc="Der digitale Avatar von Igor Kartuzov: spricht deine Sprache, kennt die Projekte im SeedWave-Hub, die Bibliothek und den Weg zum eigenen Avatar.",
+ sub="Sag, was du suchst, oder wähle einen Raum.", halls="Räume", about="Über das Projekt",
+ h_hub="Hub", h_hub_s="Projekte und Ideen. Finde deins oder stell deine ein", h_hub_q="Zeig mir den Hub: Welche Projekte gibt es?",
+ h_bib="Bibliothek", h_bib_s="Regale mit Büchern und Filmen. So findet man seine Leute", h_bib_q="Erzähl mir von der Bibliothek",
+ h_own="Mein eigener Avatar", h_own_s="So einen bauen — für dich", h_own_q="Ich will so einen Avatar",
+ p1="Ich suche ein Projekt oder Partner", p2="Ich habe eine Idee", p3="Ich will so einen Avatar", p4="Was lesen und ansehen",
+ hello="Hallo. Ich bin der digitale Avatar von Igor Kartuzov. Nicht er selbst, sondern sein Vertreter: Ich spreche deine Sprache und weiß, worum es bei SeedWave geht. Sag, was du suchst, oder wähle einen Raum.",
+ end_h="Plaudern oder arbeiten?", end_t="Sind wir zum Plaudern hier oder zum Arbeiten? Zum Plaudern — komm nach Madeira. Aber ein digitaler Zwilling, der für dich arbeitet, muss dein eigener sein. Bereit, ihn zu bauen?", end_btn="Meinen Avatar bauen",
+ m_hub="Meine Idee für den Hub aufbereiten", mp_hub="Die fertige Karte bekommst du zur Freigabe. Ohne dein Ja kommt nichts auf den Hub. Wohin dürfen wir sie schicken?",
+ m_bib="Als Erste erfahren, wenn die Erzählung erscheint", mp_bib="Die erste Folge wird kostenlos sein. Wenn sie erscheint, kommt ein einziger Link, kein Newsletter. Wohin?",
+ m_own="Ich will mehr: Wir bauen ihn gemeinsam", mp_own="Avatar nach außen, KI-Sekretär nach innen, schlüsselfertig. Hinterlass eine Adresse — wir schicken drei Fragen zum Einstieg.",
+ more_ph="E-Mail oder @telegram", more_go="Senden", more_small="Niemand schreibt dir ohne Anlass.",
+ more_ok="Angekommen.", more_err="Senden hat nicht geklappt. Versuch es gleich noch einmal.",
+ fin="Ich muss wieder an die Arbeit — Stimme und Text bleiben bei dir. Zum Plaudern — komm nach Madeira.",
+ man_desc="Sprich mit einem digitalen Avatar und stell dir deinen eigenen vor."),
+}
+for _l in U: U[_l].update(N[_l])
+assert set(N["ru"]) == set(N["pt"]) == set(N["en"]) == set(N["es"]) == set(N["de"]), "ключи залов разошлись"
+
+JSKEYS = ["hello", "writing", "err", "end_h", "end_t", "end_btn", "guide_note_t", "m_hub", "mp_hub", "m_bib", "mp_bib", "m_own", "mp_own",
+          "more_ph", "more_go", "more_small", "more_ok", "more_err", "fin"]
 RAW = {"s_open_tx", "guide_note"}  # в словаре уже размечено
 
 tpl = (ROOT / "_src" / "chat" / "page.html").read_text(encoding="utf-8")
@@ -155,7 +242,7 @@ for lang in LANGS:
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(out, encoding="utf-8")
     man = {"id": f"/avatar/{lang}/chat/", "name": "Avatar · SeedWave", "short_name": "Avatar", "description": d["man_desc"], "lang": lang,
-           "start_url": f"/avatar/{lang}/chat/", "scope": "/avatar/", "display": "standalone", "background_color": "#FBFAF7", "theme_color": "#FDEEE4",
+           "start_url": f"/avatar/{lang}/chat/", "scope": "/avatar/", "display": "standalone", "background_color": "#FBFAF7", "theme_color": "#0E1725",
            "icons": [{"src": "/avatar/icon-192.png", "sizes": "192x192", "type": "image/png"},
                      {"src": "/avatar/icon-512.png", "sizes": "512x512", "type": "image/png"},
                      {"src": "/avatar/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}

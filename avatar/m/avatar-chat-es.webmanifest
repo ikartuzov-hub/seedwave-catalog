@@ -2,13 +2,13 @@
   "id": "/avatar/es/chat/",
   "name": "Avatar · SeedWave",
   "short_name": "Avatar",
-  "description": "Habla con un Avatar digital e imagina uno así para ti.",
+  "description": "Habla con un Avatar digital e imagina uno para ti.",
   "lang": "es",
   "start_url": "/avatar/es/chat/",
   "scope": "/avatar/",
   "display": "standalone",
   "background_color": "#FBFAF7",
-  "theme_color": "#FDEEE4",
+  "theme_color": "#0E1725",
   "icons": [
     {
       "src": "/avatar/icon-192.png",
