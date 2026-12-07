@@ -133,7 +133,7 @@ body.started .empty{display:none}
 .vrep[hidden]{display:none}.vrep svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tm.hv .vwin{width:min(190px,56vw)}.tm.hv .vwin.big{width:min(420px,100%,54dvh)}
 @media (max-width:860px){.tm.hv .vwin.big{width:min(300px,100%,40dvh)}}
-.hvt{margin-top:8px;white-space:pre-wrap}.hvn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.hvn:empty{display:none}
+.hvt{margin-top:8px;white-space:pre-wrap;overflow:hidden;cursor:pointer}.hvt.cut{-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}.hvn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.hvn:empty{display:none}
 .tm.hv .hvn a{border:1.5px solid var(--accent);background:var(--accent);color:#fff !important;border-radius:999px;padding:8px 14px;font-size:14.5px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
 .hvn button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14.5px;cursor:pointer;min-height:40px}
 .hvn button.seen{opacity:.55}
@@ -451,18 +451,26 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   d.appendChild(box);log.appendChild(d);
   var v=box.querySelector('video'),w=box.querySelector('.vwin'),tx=box.querySelector('.hvt'),nx=box.querySelector('.hvn'),S=L['hv_'+k],tt=null,typed=false;
   var lab=vctl(w,v);
-  function type(){if(typed)return;typed=true;var n=0,step=Math.max(16,((v.duration||25)-1)*1000/S.length);tt=setInterval(function(){n++;tx.textContent=S.slice(0,n);if(n>=S.length)clearInterval(tt);sc.scrollTop=sc.scrollHeight},step)}
-  v.addEventListener('playing',function(){w.classList.add('big');type();lab()});
-  v.addEventListener('pause',function(){w.classList.remove('big');lab()});
-  v.addEventListener('ended',function(){clearInterval(tt);tx.textContent=S;w.classList.remove('big');v.load();lab();sc.scrollTop=sc.scrollHeight});
+  // Текст ролика (07.12.2026, проверка Игоря на телефоне): строка не поднимает видео — бежит вниз и уходит в невидимую часть.
+  // Ролик закончился — касание текста открывает его целиком (видео уходит вверх), второе касание возвращает видео.
+  function top(el){return el.getBoundingClientRect().top-sc.getBoundingClientRect().top}
+  function pin(){sc.scrollTop+=top(d)-6}
+  function fit(){if(tx.classList.contains('open'))return;var a=sc.clientHeight-(top(tx)-top(d))-nx.offsetHeight-34;tx.style.maxHeight=Math.max(50,a)+'px';tx.classList.toggle('cut',tx.scrollHeight>tx.clientHeight+2)}
+  function settle(){pin();fit();setTimeout(function(){pin();fit()},520)}
+  tx.addEventListener('click',function(){if(!v.paused)return;if(tx.classList.toggle('open')){tx.style.maxHeight='none';tx.classList.remove('cut');sc.scrollTop+=top(tx)-6}else settle()});
+  window.addEventListener('resize',function(){if(d.isConnected&&!tx.classList.contains('open'))fit()});
+  function type(){if(typed)return;typed=true;var n=0,step=Math.max(16,((v.duration||25)-1)*1000/S.length);tt=setInterval(function(){n++;tx.textContent=S.slice(0,n);if(n>=S.length)clearInterval(tt);fit()},step)}
+  v.addEventListener('playing',function(){w.classList.add('big');tx.classList.remove('open');type();lab();settle()});
+  v.addEventListener('pause',function(){w.classList.remove('big');lab();settle()});
+  v.addEventListener('ended',function(){clearInterval(tt);tx.textContent=S;w.classList.remove('big');v.load();lab();settle()});
   w.addEventListener('click',function(){if(v.paused){v.muted=UMUTE;v.currentTime=0;v.play()}else if(v.muted)soundOn();else soundOff()});
   // Кнопка-ссылка в сам Зал (07.12.2026, вопрос Игоря): после рассказа гость одним нажатием открывает Хаб, Библиотеку или страницу проекта.
   var GO={hub:'/hub/?lang='+LANG,bib:'/biblioteca/'+LANG+'/',own:'/avatar/'+LANG+'/'}[room];
   if(GO&&L['go_'+room]){var ga=document.createElement('a');ga.href=GO;ga.target='_blank';ga.rel='noopener';ga.textContent=L['go_'+room];ga.addEventListener('click',function(){track('avatar_chat_hallgo',{room:room})});nx.appendChild(ga)}
   if(room==='own'&&k==='own1')['own2','own3','own4'].forEach(function(q){if(!HV[q])return;var b=document.createElement('button');b.type='button';b.textContent=L['ht_'+q];b.addEventListener('click',function(){hallVideo(q,'own',b)});nx.appendChild(b)});
   v.src='/avatar/v/'+k+'-'+LANG+'.mp4';v.volume=VOL;v.muted=UMUTE;lab();
-  var pl=v.play();if(pl&&pl.catch)pl.catch(function(){v.muted=true;lab();var p2=v.play();if(p2&&p2.catch)p2.catch(function(){tx.textContent=S;w.classList.remove('big')})});
-  sc.scrollTop=sc.scrollHeight;track('avatar_chat_hallvideo',{k:k});
+  var pl=v.play();if(pl&&pl.catch)pl.catch(function(){v.muted=true;lab();var p2=v.play();if(p2&&p2.catch)p2.catch(function(){tx.textContent=S;w.classList.remove('big');settle()})});
+  settle();track('avatar_chat_hallvideo',{k:k});
  }
  $('newc').addEventListener('click',function(){
   if(sess>=2){nav(false);return}
