@@ -19,7 +19,7 @@ U = {
 "ru": dict(
  more_q="Нужны подробности?", more_a="О проекте Avatar",
  title="Поговори с цифровым Аватаром · Avatar · SeedWave", desc="Живой цифровой Аватар: спроси что угодно, проверь, где у него граница, и собери свою полку в Библиотеке SeedWave. Бесплатно.",
- h1="Поговори с цифровым Аватаром", sub="Спроси что угодно — и примерь такого себе.", ph="Спроси Аватара о чём угодно…", send="Отправить",
+ h1="Поговори с цифровым Аватаром", sub="Спроси что угодно — и примерь такого себе.", ph="Спроси Аватара…", send="Отправить",
  p1="Что ты вообще такое?", p2="Что ты расскажешь, а что — никогда?", p3="Как мне собрать своего Аватара?", p4="Собери мою полку в Библиотеке",
  hint="Это ИИ. Разговоры видит автор Аватара — чтобы делать его лучше.", offline="Аватар сейчас отдыхает. Загляни чуть позже.",
  newc="Новый разговор", side_lab="Пояснения", lang_lab="Язык", theme_lab="Тема: день или ночь",
@@ -40,7 +40,7 @@ U = {
 "pt": dict(
  more_q="Quer mais detalhes?", more_a="Sobre o projeto Avatar",
  title="Fale com um Avatar digital · Avatar · SeedWave", desc="Um Avatar digital vivo: pergunte o que quiser, veja onde está o limite dele e monte a sua estante na Biblioteca SeedWave. Grátis.",
- h1="Fale com um Avatar digital", sub="Pergunte o que quiser — e imagine um assim para si.", ph="Pergunte ao Avatar o que quiser…", send="Enviar",
+ h1="Fale com um Avatar digital", sub="Pergunte o que quiser — e imagine um assim para si.", ph="Pergunte ao Avatar…", send="Enviar",
  p1="Afinal, o que és tu?", p2="O que contas e o que nunca contas?", p3="Como monto o meu próprio Avatar?", p4="Monta a minha estante na Biblioteca",
  hint="Isto é IA. O autor do Avatar vê as conversas — para o tornar melhor.", offline="O Avatar está a descansar. Volte daqui a pouco.",
  newc="Nova conversa", side_lab="Explicações", lang_lab="Idioma", theme_lab="Tema: dia ou noite",
@@ -103,7 +103,7 @@ U = {
 "de": dict(
  more_q="Mehr Details?", more_a="Über das Projekt Avatar",
  title="Sprich mit einem digitalen Avatar · Avatar · SeedWave", desc="Ein lebendiger digitaler Avatar: Frag ihn, was du willst, sieh, wo seine Grenze liegt, und stell dein Regal in der SeedWave-Bibliothek zusammen. Kostenlos.",
- h1="Sprich mit einem digitalen Avatar", sub="Frag, was du willst — und stell dir deinen eigenen vor.", ph="Frag den Avatar, was du willst…", send="Senden",
+ h1="Sprich mit einem digitalen Avatar", sub="Frag, was du willst — und stell dir deinen eigenen vor.", ph="Frag den Avatar…", send="Senden",
  p1="Was bist du eigentlich?", p2="Was erzählst du — und was nie?", p3="Wie baue ich meinen eigenen Avatar?", p4="Stell mein Regal in der Bibliothek zusammen",
  hint="Das ist KI. Der Autor des Avatars sieht die Gespräche — um ihn besser zu machen.", offline="Der Avatar macht gerade Pause. Schau etwas später wieder vorbei.",
  newc="Neues Gespräch", side_lab="Erklärungen", lang_lab="Sprache", theme_lab="Design: Tag oder Nacht",

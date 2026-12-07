@@ -119,13 +119,18 @@ body.started .empty{display:none}
 .vwin{transition:width .45s cubic-bezier(.2,.8,.2,1),border-radius .45s}
 .vwin.big{width:min(460px,46vw,62dvh)}
 @media (max-width:860px){.vwin.big{width:min(330px,84vw,44dvh)}}
-.vwin button{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:rgba(14,23,37,.82);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
-.vvol{display:none;align-items:center;gap:8px;margin-top:-2px}
-@media (hover:hover) and (pointer:fine){.vvol.on{display:flex}}
-.vvol button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
-.vvol svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.vvol .spk{fill:currentColor}
-.vvol .x{display:none}.vvol.mute .x{display:inline}.vvol.mute .w1,.vvol.mute .w2{display:none}.vvol.low .w2{display:none}
-.vvol input{width:130px;accent-color:var(--accent);cursor:pointer}
+.spkw{position:relative;flex:none;display:flex}.spkw[hidden]{display:none}
+.box .spk{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.box .spk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.spk .spk1{fill:currentColor}
+.spk .x{display:none}.spk.mute .x{display:inline}.spk.mute .w1,.spk.mute .w2{display:none}.spk.low .w2{display:none}
+.spk.mute{color:var(--mute)}.spk.hint{border-color:var(--accent);color:var(--accent);animation:blink 1.6s ease-in-out infinite}
+.spkp{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);padding-bottom:10px}
+.spkp div{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 14px;box-shadow:0 6px 20px rgba(0,0,0,.14);display:flex}
+.spkp input{width:120px;accent-color:var(--accent);cursor:pointer;margin:0}
+@media (hover:hover) and (pointer:fine){.spkw:hover .spkp,.spkw:focus-within .spkp{display:block}}
+.box.recording>.spkw{display:none}
+.vrep{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(14,23,37,.72);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.vrep[hidden]{display:none}.vrep svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tm.hv .vwin{width:min(190px,56vw)}.tm.hv .vwin.big{width:min(420px,100%,54dvh)}
 @media (max-width:860px){.tm.hv .vwin.big{width:min(300px,100%,40dvh)}}
 .hvt{margin-top:8px;white-space:pre-wrap}.hvn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.hvn:empty{display:none}
@@ -141,7 +146,7 @@ body.hasvid .empty{min-height:0;justify-content:flex-start;gap:8px}
  body.hasvid .empty{padding-top:4px}
  .box{padding-left:14px;gap:6px}.box textarea{font-size:16px}.box button{width:42px;height:42px}
  .box textarea::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-@media (max-width:860px) and (max-height:760px){.vwin{width:min(168px,44vw);border-radius:18px}.vwin button{min-height:34px;padding:6px 12px;font-size:13px;bottom:8px}
+@media (max-width:860px) and (max-height:760px){.vwin{width:min(168px,44vw);border-radius:18px}
  .empty .vline{min-height:0;font-size:15.5px;line-height:1.45}.vnote{font-size:11.5px}}
 .empty .vline{color:var(--ink);font-size:16.5px;max-width:480px;min-height:7.8em;margin-bottom:6px}
 #tlog{display:grid;gap:14px}
@@ -170,8 +175,8 @@ body.hasvid .empty{min-height:0;justify-content:flex-start;gap:8px}
  <div class="scroll" id="scroll"><div class="col">
   <div class="empty">
    <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0E1725"/><g transform="translate(7.55 5.54) scale(0.8491)"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round"/></svg>
-   <div class="vwin" id="vwin" hidden><video id="vid" playsinline muted preload="metadata"></video><button type="button" id="vsnd">Включить звук</button></div>
-   <div class="vvol" id="vvol" hidden><button type="button" id="vmute" aria-label="Выключить звук" title="Выключить звук"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w1" d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M18 7a7 7 0 0 1 0 10"/><path class="x" d="M16 9.5l5 5m0-5l-5 5"/></svg></button><input type="range" id="vlev" min="0" max="1" step="0.05" aria-label="Громкость" title="Громкость"></div><span class="vnote" id="vnote" hidden>Лицо и голос автора, созданы ИИ</span>
+   <div class="vwin" id="vwin" hidden><video id="vid" playsinline muted preload="metadata"></video></div>
+   <span class="vnote" id="vnote" hidden>Лицо и голос автора, созданы ИИ</span>
    <h1>Поговори с цифровым Аватаром</h1>
    <p class="vline" id="vline"></p>
    <p class="more">Нужны подробности? <a href="/avatar/ru/" data-ev="avatar_chat_project">О проекте Avatar →</a></p>
@@ -229,7 +234,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
 }
 </style>
  <div class="dock"><div class="col">
-  <form class="box" id="tform" autocomplete="off"><textarea id="tin" rows="1" maxlength="1000" placeholder="Спроси Аватара о чём угодно…" aria-label="Спроси Аватара о чём угодно…"></textarea><button type="button" id="tmic" class="mic" hidden aria-label="Сказать голосом" title="Сказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button type="submit" id="tsend" aria-label="Отправить">↑</button><div class="rec" id="rec" hidden role="status" aria-live="polite"><span class="rdot"></span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rtime" id="rtime">0:00</span><span class="rtx" id="rtx">Говори, я слушаю…</span><button type="button" class="rbtn rno" id="rno" aria-label="Отменить" title="Отменить">✕</button><button type="button" class="rbtn rok" id="rok" aria-label="Отправить" title="Отправить">↑</button></div></form>
+  <form class="box" id="tform" autocomplete="off"><textarea id="tin" rows="1" maxlength="1000" placeholder="Спроси Аватара…" aria-label="Спроси Аватара…"></textarea><span class="spkw" id="spkw" hidden><span class="spkp"><div><input type="range" id="tvol" min="0" max="1" step="0.05" aria-label="Громкость"></div></span><button type="button" id="tspk" class="spk" aria-label="Выключить звук" title="Выключить звук"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk1" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w1" d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M18 7a7 7 0 0 1 0 10"/><path class="x" d="M16 9.5l5 5m0-5l-5 5"/></svg></button></span><button type="button" id="tmic" class="mic" hidden aria-label="Сказать голосом" title="Сказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button type="submit" id="tsend" aria-label="Отправить">↑</button><div class="rec" id="rec" hidden role="status" aria-live="polite"><span class="rdot"></span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rtime" id="rtime">0:00</span><span class="rtx" id="rtx">Говори, я слушаю…</span><button type="button" class="rbtn rno" id="rno" aria-label="Отменить" title="Отменить">✕</button><button type="button" class="rbtn rok" id="rok" aria-label="Отправить" title="Отправить">↑</button></div></form>
   <div class="pills" id="pills">
    <button type="button">Ищу проект или партнёров</button>
    <button type="button" data-room="hub">У меня есть идея</button>
@@ -279,10 +284,10 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  function start(){if(started)return;started=true;B.classList.remove('fresh');B.classList.add('started');vstop();try{vwin.classList.remove('big')}catch(e){}add(L.hello,'a')}
  // Видео-приветствие (07.12.2026): ролик на языке страницы идёт сразу, без звука (браузер не даёт звук до касания);
  // приветствие — бегущей строкой под окном; звук — касанием. Ролика нет или гость просил меньше движения — остаётся строка.
- var vid=$('vid'),vwin=$('vwin'),vsnd=$('vsnd'),vline=$('vline'),vt=null;
+ var vid=$('vid'),vwin=$('vwin'),vline=$('vline'),vt=null;
  function vtype(ms){clearInterval(vt);var s=L.hello,n=0,step=Math.max(18,ms/s.length);vline.textContent='';vt=setInterval(function(){n++;vline.textContent=s.slice(0,n);if(n>=s.length)clearInterval(vt)},step)}
  function vstop(){clearInterval(vt);try{vid.pause()}catch(e){}}
- function vlabel(){vsnd.textContent=(vid.ended||vid.dataset.done)&&vid.paused?L.v_again:(vid.muted?L.v_on:L.v_off)}
+ function vlabel(){VCS.forEach(function(c){c.paint()})}
  vline.textContent=L.hello;
  // Окно живое (07.12.2026, просьба Игоря): пока ролик играет — большое, закончился или ушли в разговор — снова маленькое.
  function vsize(){var typing=document.activeElement===tin||$('tform').classList.contains('recording');
@@ -293,15 +298,29 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  // Громкость на компьютере (07.12.2026, просьба Игоря): значок динамика + ползунок под видео, как в YouTube; колесо мыши тоже крутит;
  // громкость запоминается и действует на голос в ответах. На телефоне ползунка нет — там кнопки на корпусе.
  var VOL=0.8;try{var sv=parseFloat(localStorage.getItem('avatar.vol'));if(sv>=0&&sv<=1)VOL=sv}catch(e){}
- window.__avol=VOL;var vvol=$('vvol'),vlev=$('vlev'),vmute=$('vmute');vlev.value=VOL;vid.volume=VOL;
- function vpaint(){var m=vid.muted||VOL===0;vvol.classList.toggle('on',!vid.muted||vvol.dataset.used==='1');vvol.classList.toggle('mute',m);vvol.classList.toggle('low',!m&&VOL<0.45);
-  vmute.setAttribute('aria-label',m?L.v_on:L.v_off);vmute.title=m?L.v_on:L.v_off;vlev.style.background='';}
- function setVol(v){VOL=Math.max(0,Math.min(1,Math.round(v*20)/20));vlev.value=VOL;vid.volume=VOL;window.__avol=VOL;if(sayNow)sayNow.volume=VOL;
-  if(VOL>0&&vid.muted&&!vid.paused){vid.muted=false}try{localStorage.setItem('avatar.vol',String(VOL))}catch(e){}vlabel();vpaint()}
- vlev.addEventListener('input',function(){vvol.dataset.used='1';setVol(parseFloat(vlev.value))});
- vvol.addEventListener('wheel',function(e){e.preventDefault();vvol.dataset.used='1';setVol(VOL+(e.deltaY<0?0.05:-0.05))},{passive:false});
- vmute.addEventListener('click',function(){vvol.dataset.used='1';if(vid.muted||VOL===0){if(VOL===0)setVol(0.6);vid.muted=false;if(vid.paused){vid.currentTime=0;vid.play()}}else vid.muted=true;vlabel();vpaint()});
- vid.addEventListener('volumechange',vpaint);
+ window.__avol=VOL;
+ // Звук (07.12.2026, решение Игоря): один динамик внизу, в поле ввода рядом с микрофоном — без подписи. Нажал — перечёркнут, звук Аватара выключен
+ // везде (ролики и голос ответов). На компьютере при наведении выезжает ползунок громкости, колесо мыши тоже крутит. На видео — только «ещё раз».
+ var REP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.3-5.2M5 4.5V9h4.5"/></svg>';
+ var VCS=[],UMUTE=false,ACT=null,tspk=$('tspk'),tvol=$('tvol'),spkw=$('spkw');
+ function gpaint(){var mu=UMUTE||VOL===0||!!(ACT&&!ACT.paused&&ACT.muted);tspk.classList.toggle('mute',mu);tspk.classList.toggle('low',!mu&&VOL<0.45);
+  tspk.classList.toggle('hint',!!(ACT&&!ACT.paused&&ACT.muted&&!UMUTE));tvol.value=mu?0:VOL;tspk.setAttribute('aria-label',mu?L.v_on:L.v_off);tspk.title=mu?L.v_on:L.v_off;
+  VCS.forEach(function(c){c.paint()})}
+ function setVol(x){VOL=Math.max(0,Math.min(1,Math.round(x*20)/20));window.__avol=VOL;try{localStorage.setItem('avatar.vol',String(VOL))}catch(e){}
+  VCS.forEach(function(c){c.v.volume=VOL});if(sayNow)sayNow.volume=VOL;gpaint()}
+ function soundOn(){UMUTE=false;if(VOL===0)setVol(0.6);var was=ACT&&!ACT.paused&&ACT.muted;VCS.forEach(function(c){c.v.muted=false});if(sayNow)sayNow.muted=false;
+  if(was&&ACT===vid)vid.currentTime=0;gpaint()}
+ function soundOff(){UMUTE=true;VCS.forEach(function(c){c.v.muted=true});if(sayNow)sayNow.muted=true;gpaint()}
+ tspk.addEventListener('click',function(){if(tspk.classList.contains('mute'))soundOn();else soundOff()});
+ tvol.addEventListener('input',function(){var x=parseFloat(tvol.value);setVol(x);if(x>0)soundOn()});
+ spkw.addEventListener('wheel',function(e){e.preventDefault();setVol(VOL+(e.deltaY<0?0.05:-0.05));if(VOL>0&&tspk.classList.contains('mute'))soundOn()},{passive:false});
+ function vctl(w,v){
+  var r=document.createElement('button');r.type='button';r.className='vrep';r.hidden=true;r.innerHTML=REP;r.setAttribute('aria-label',L.v_again);r.title=L.v_again;w.appendChild(r);
+  function paint(){r.hidden=!v.paused}
+  ['play','playing'].forEach(function(e){v.addEventListener(e,function(){ACT=v;spkw.hidden=false;gpaint()})});
+  ['volumechange','pause','ended','emptied','loadeddata'].forEach(function(e){v.addEventListener(e,gpaint)});
+  v.volume=VOL;VCS.push({v:v,paint:paint});paint();return gpaint}
+ vctl(vwin,vid);
  (function(){
   var calm=false;try{calm=matchMedia('(prefers-reduced-motion:reduce)').matches||!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
   if(sess>=2)return;
@@ -312,10 +331,9 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
    vid.addEventListener('ended',function(){vid.load();vid.dataset.done='1';vlabel()});
    vid.addEventListener('playing',function(){if(vid.currentTime<.5)vtype(((vid.duration||12)-1)*1000)});
    vwin.addEventListener('click',function(){
-    if(vid.ended||vid.paused){vid.muted=false;delete vid.dataset.done;vid.currentTime=0;vid.play();track('avatar_chat_video',{act:'sound'})}
-    else if(vid.muted){vid.muted=false;vid.currentTime=0;track('avatar_chat_video',{act:'sound'})}
-    else vid.muted=true;
-    vlabel()});
+    if(vid.ended||vid.paused){delete vid.dataset.done;UMUTE=false;vid.muted=false;vid.currentTime=0;vid.play();gpaint();track('avatar_chat_video',{act:'sound'})}
+    else if(vid.muted){soundOn();track('avatar_chat_video',{act:'sound'})}
+    else soundOff()});
    if(!calm){var p=vid.play();if(p&&p.catch)p.catch(function(){})}
    track('avatar_chat_video',{act:'shown'});
   }).catch(function(){});
@@ -348,6 +366,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   function idle(){b.disabled=false;b.textContent='Послушать'}
   b.addEventListener('click',function(){
    if(au&&!au.paused){au.pause();idle();return}
+   UMUTE=false;spkw.hidden=false;gpaint();
    if(sayNow&&sayNow!==au)sayNow.pause();
    if(au){au.currentTime=0;au.play();sayNow=au;b.textContent='Пауза';return}
    // Safari: звук разрешается в момент нажатия — сразу звучит шаблонная фраза автора (или тихий кадр), ответ идёт следом
@@ -418,17 +437,17 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   if(sayNow)try{sayNow.pause()}catch(e){}
   document.querySelectorAll('.tm.hv video').forEach(function(x){x.pause()});if(from)from.classList.add('seen');
   var d=document.createElement('div');d.className='tm a hv';var box=document.createElement('div');
-  box.innerHTML='<div class="vwin big"><video playsinline preload="auto" poster="/avatar/v/intro-poster.jpg"></video><button type="button"></button></div><div class="hvt"></div><div class="hvn"></div>';
+  box.innerHTML='<div class="vwin big"><video playsinline preload="auto" poster="/avatar/v/intro-poster.jpg"></video></div><div class="hvt"></div><div class="hvn"></div>';
   d.appendChild(box);log.appendChild(d);
-  var v=box.querySelector('video'),w=box.querySelector('.vwin'),bt=box.querySelector('button'),tx=box.querySelector('.hvt'),nx=box.querySelector('.hvn'),S=L['hv_'+k],tt=null,typed=false;
-  function lab(){bt.textContent=v.paused?L.v_again:(v.muted?L.v_on:L.v_off)}
+  var v=box.querySelector('video'),w=box.querySelector('.vwin'),tx=box.querySelector('.hvt'),nx=box.querySelector('.hvn'),S=L['hv_'+k],tt=null,typed=false;
+  var lab=vctl(w,v);
   function type(){if(typed)return;typed=true;var n=0,step=Math.max(16,((v.duration||25)-1)*1000/S.length);tt=setInterval(function(){n++;tx.textContent=S.slice(0,n);if(n>=S.length)clearInterval(tt);sc.scrollTop=sc.scrollHeight},step)}
   v.addEventListener('playing',function(){w.classList.add('big');type();lab()});
   v.addEventListener('pause',function(){w.classList.remove('big');lab()});
   v.addEventListener('ended',function(){clearInterval(tt);tx.textContent=S;w.classList.remove('big');v.load();lab();sc.scrollTop=sc.scrollHeight});
-  w.addEventListener('click',function(){if(v.paused){v.muted=false;v.currentTime=0;v.play()}else{v.muted=!v.muted}lab()});
+  w.addEventListener('click',function(){if(v.paused){v.muted=UMUTE;v.currentTime=0;v.play()}else if(v.muted)soundOn();else soundOff()});
   if(room==='own'&&k==='own1')['own2','own3','own4'].forEach(function(q){if(!HV[q])return;var b=document.createElement('button');b.type='button';b.textContent=L['ht_'+q];b.addEventListener('click',function(){hallVideo(q,'own',b)});nx.appendChild(b)});
-  v.src='/avatar/v/'+k+'-'+LANG+'.mp4';v.volume=window.__avol==null?1:window.__avol;v.muted=false;lab();
+  v.src='/avatar/v/'+k+'-'+LANG+'.mp4';v.volume=VOL;v.muted=UMUTE;lab();
   var pl=v.play();if(pl&&pl.catch)pl.catch(function(){v.muted=true;lab();var p2=v.play();if(p2&&p2.catch)p2.catch(function(){tx.textContent=S;w.classList.remove('big')})});
   sc.scrollTop=sc.scrollHeight;track('avatar_chat_hallvideo',{k:k});
  }
