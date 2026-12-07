@@ -61,7 +61,7 @@ U = {
 "en": dict(
  more_q="Want the details?", more_a="About the Avatar project",
  title="Talk to a digital Avatar · Avatar · SeedWave", desc="A live digital Avatar: ask anything, see where its limits are and build your shelf in the SeedWave Library. Free.",
- h1="Talk to a digital Avatar", sub="Ask anything — and picture one of your own.", ph="Ask the Avatar anything…", send="Send",
+ h1="Talk to a digital Avatar", sub="Ask anything — and picture one of your own.", ph="Ask the Avatar…", send="Send",
  p1="So what are you, exactly?", p2="What will you share — and what never?", p3="How do I build my own Avatar?", p4="Build my shelf in the Library",
  hint="This is AI. The Avatar’s author sees the conversations — to make it better.", offline="The Avatar is taking a break. Come back a little later.",
  newc="New conversation", side_lab="Explanations", lang_lab="Language", theme_lab="Theme: day or night",
@@ -82,7 +82,7 @@ U = {
 "es": dict(
  more_q="¿Quieres más detalles?", more_a="Sobre el proyecto Avatar",
  title="Habla con un Avatar digital · Avatar · SeedWave", desc="Un Avatar digital vivo: pregúntale lo que quieras, mira dónde está su límite y crea tu estantería en la Biblioteca SeedWave. Gratis.",
- h1="Habla con un Avatar digital", sub="Pregunta lo que quieras — e imagina uno así para ti.", ph="Pregúntale al Avatar lo que quieras…", send="Enviar",
+ h1="Habla con un Avatar digital", sub="Pregunta lo que quieras — e imagina uno así para ti.", ph="Pregúntale al Avatar…", send="Enviar",
  p1="¿Qué eres, en realidad?", p2="¿Qué cuentas y qué nunca?", p3="¿Cómo creo mi propio Avatar?", p4="Crea mi estantería en la Biblioteca",
  hint="Esto es IA. El autor del Avatar ve las conversaciones — para mejorarlo.", offline="El Avatar está descansando. Vuelve en un rato.",
  newc="Nueva conversación", side_lab="Explicaciones", lang_lab="Idioma", theme_lab="Tema: día o noche",
