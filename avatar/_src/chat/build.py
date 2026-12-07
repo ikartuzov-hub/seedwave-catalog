@@ -139,6 +139,7 @@ N = {
  m_bib="Узнать о выходе Рассказа первым", mp_bib="Первая серия будет бесплатной. Выйдет — придёт одна ссылка, без рассылок. Куда?",
  m_own="Хочу большего: соберём вместе", mp_own="Аватар снаружи и ИИ-секретарь внутри, под ключ. Оставь адрес — пришлём три вопроса, с них начнём.",
  m_send="Не нашёл нужное? Пришлём", mp_send="Скажи, куда отправить, — подберём и пришлём именно это. Одно письмо, без рассылок.",
+ m_proj="Мне интересен проект", mp_proj="Пришлём подробности и скажем, как войти — партнёром, инвестором или первым клиентом. Куда?",
  more_ph="почта или @telegram", more_go="Отправить", more_small="Писать без повода никто не будет.",
  more_ok="Принято.", more_err="Не получилось отправить. Попробуй ещё раз чуть позже.",
  fin="Я побежал работать, а голос и строку оставляю тебе. Поболтать — приезжай на Мадейру.",
@@ -156,6 +157,7 @@ N = {
  m_bib="Saber primeiro quando sair o Conto", mp_bib="O primeiro episódio será gratuito. Quando sair, recebe um único link, sem newsletters. Para onde?",
  m_own="Quero mais: montamos juntos", mp_own="Avatar por fora e secretário de IA por dentro, chave na mão. Deixe um contacto — enviamos três perguntas para começarmos.",
  m_send="Não encontrou? Nós enviamos", mp_send="Diga-nos para onde enviar — procuramos e mandamos exatamente isso. Uma mensagem, sem newsletters.",
+ m_proj="Este projeto interessa-me", mp_proj="Enviamos os detalhes e dizemos como entrar — como parceiro, investidor ou primeiro cliente. Para onde?",
  more_ph="e-mail ou @telegram", more_go="Enviar", more_small="Ninguém lhe escreve sem motivo.",
  more_ok="Recebido.", more_err="Não foi possível enviar. Tente outra vez daqui a pouco.",
  fin="Eu vou trabalhar; a voz e o texto ficam consigo. Para conversar — venha à Madeira.",
@@ -173,6 +175,7 @@ N = {
  m_bib="Be first to hear when the Story is out", mp_bib="The first episode will be free. When it’s out you get one link, no newsletters. Where to?",
  m_own="I want more: let’s build it together", mp_own="An Avatar outside and an AI secretary inside, turnkey. Leave an address — we’ll send three questions to start with.",
  m_send="Didn’t find it? We’ll send it", mp_send="Tell us where to send it — we’ll find exactly that and send it over. One message, no mailing lists.",
+ m_proj="I’m interested in this project", mp_proj="We’ll send the details and how to get involved — as a partner, investor or first client. Where to?",
  more_ph="email or @telegram", more_go="Send", more_small="Nobody will write to you without a reason.",
  more_ok="Got it.", more_err="Couldn’t send. Try again a little later.",
  fin="I’m off to work — the voice and the text stay with you. For a chat — come to Madeira.",
@@ -190,6 +193,7 @@ N = {
  m_bib="Saber primero cuándo sale el Relato", mp_bib="El primer episodio será gratis. Cuando salga recibirás un único enlace, sin boletines. ¿Adónde?",
  m_own="Quiero más: lo creamos juntos", mp_own="Avatar por fuera y secretario de IA por dentro, llave en mano. Deja un contacto y te enviamos tres preguntas para empezar.",
  m_send="¿No lo encontraste? Te lo enviamos", mp_send="Dinos adónde enviarlo: lo buscamos y te mandamos justo eso. Un mensaje, sin boletines.",
+ m_proj="Me interesa este proyecto", mp_proj="Te enviamos los detalles y cómo entrar: como socio, inversor o primer cliente. ¿Adónde?",
  more_ph="correo o @telegram", more_go="Enviar", more_small="Nadie te escribirá sin motivo.",
  more_ok="Recibido.", more_err="No se pudo enviar. Inténtalo de nuevo en un rato.",
  fin="Yo me voy a trabajar; la voz y el texto se quedan contigo. Para charlar — ven a Madeira.",
@@ -207,6 +211,7 @@ N = {
  m_bib="Als Erste erfahren, wenn die Erzählung erscheint", mp_bib="Die erste Folge wird kostenlos sein. Wenn sie erscheint, kommt ein einziger Link, kein Newsletter. Wohin?",
  m_own="Ich will mehr: Wir bauen ihn gemeinsam", mp_own="Avatar nach außen, KI-Sekretär nach innen, schlüsselfertig. Hinterlass eine Adresse — wir schicken drei Fragen zum Einstieg.",
  m_send="Nicht gefunden? Wir schicken es dir", mp_send="Sag uns, wohin — wir suchen genau das heraus und schicken es dir. Eine Nachricht, kein Newsletter.",
+ m_proj="Dieses Projekt interessiert mich", mp_proj="Wir schicken dir die Details und wie du einsteigen kannst — als Partner, Investor oder erster Kunde. Wohin?",
  more_ph="E-Mail oder @telegram", more_go="Senden", more_small="Niemand schreibt dir ohne Anlass.",
  more_ok="Angekommen.", more_err="Senden hat nicht geklappt. Versuch es gleich noch einmal.",
  fin="Ich muss wieder an die Arbeit — Stimme und Text bleiben bei dir. Zum Plaudern — komm nach Madeira.",
@@ -233,7 +238,7 @@ for _l in U:
     for _k in HVT['ru']:
         U[_l][_k] = HVT.get(_l, {}).get(_k, '')
 
-JSKEYS = ["hello", "writing", "err", "end_h", "end_t", "end_btn", "guide_note_t", "m_hub", "mp_hub", "m_bib", "mp_bib", "m_own", "mp_own", "m_send", "mp_send",
+JSKEYS = ["hello", "writing", "err", "end_h", "end_t", "end_btn", "guide_note_t", "m_hub", "mp_hub", "m_bib", "mp_bib", "m_own", "mp_own", "m_send", "mp_send", "m_proj", "mp_proj",
           "more_ph", "more_go", "more_small", "more_ok", "more_err", "fin",
           "v_on", "v_off", "v_again", "mic_on", "wait_any", "wait_hub", "wait_bib", "wait_own",
           "go_hub", "go_bib", "go_own", "hv_hub", "hv_bib", "hv_own1", "hv_own2", "hv_own3", "hv_own4", "ht_own2", "ht_own3", "ht_own4"]
