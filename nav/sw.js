@@ -116,24 +116,34 @@
       .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
-  // «Madeira» в подвале (стандарт 09.11.2026): ссылка несёт язык читателя — текущий <html lang>, затем ?lang=
-  function madFix() {
+  // «Madeira» (подвал, Хаб, двери приложений — любая ссылка на главную дневника): язык читателя — <html lang>, затем ?lang=.
+  // 07.12.2026, решение Игоря: всегда ведём на Введение (аудио голосом автора), дальше читатель уходит в дневник сам.
+  function madHref(u, L) {
+    var m = /^(?:https?:\/\/seedwave\.pt)?\/madeira\/(?:(pt|en|es|de)\/)?(?:\?([^#]*))?$/.exec(u || '');
+    if (!m) return null;
+    var q = (m[2] || '').split('&').filter(function (x) { return x && !/^lang=/.test(x); }).join('&');
+    return 'https://seedwave.pt/madeira/vvedenie/' + (L === 'ru' ? '' : L + '/') + (q ? '?' + q : '');
+  }
+  function madLang() {
     var h = (document.documentElement.getAttribute('lang') || '').slice(0, 2).toLowerCase();
-    var L = LANGS.indexOf(h) >= 0 ? h : lang();
-    // 07.12.2026: кто ещё не видел Введение (аудио голосом автора) — ведём на него, дальше читатель уходит в дневник сам
-    var seen = false; try { seen = localStorage.getItem('madeira.intro') === '1'; } catch (e) {}
-    var a = document.querySelectorAll('a[href*="seedwave.pt/madeira/"][href*="utm_medium=footer"]');
+    return LANGS.indexOf(h) >= 0 ? h : lang();
+  }
+  var onMadeira = /^\/madeira\//.test(location.pathname) && location.hostname === 'seedwave.pt';
+  function madFix() {
+    if (onMadeira) return;
+    var L = madLang(), a = document.querySelectorAll('a[href*="/madeira/"]');
     for (var i = 0; i < a.length; i++) {
-      var u = a[i].getAttribute('data-mad') || a[i].getAttribute('href');
-      a[i].setAttribute('data-mad', u);
-      u = /[?&]lang=[a-z]{2}/.test(u) ? u.replace(/([?&]lang=)[a-z]{2}/, '$1' + L) : u.replace('/madeira/?', '/madeira/?lang=' + L + '&');
-      if (!seen && /seedwave\.pt\/madeira\/\?/.test(u)) {
-        var q = u.split('?')[1].replace(/(^|&)lang=[a-z]{2}/, '').replace(/^&/, '');
-        u = 'https://seedwave.pt/madeira/vvedenie/' + (L === 'ru' ? '' : L + '/') + (q ? '?' + q : '');
-      }
-      a[i].setAttribute('href', u);
+      var u = a[i].getAttribute('data-mad-src') || a[i].getAttribute('href'), v = madHref(u, L);
+      if (v) { a[i].setAttribute('data-mad-src', u); a[i].setAttribute('href', v); }
     }
   }
+  // ссылки, которые страница дорисовала позже (карточки Хаба и т.п.), — поправить в момент клика
+  if (!onMadeira) document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="/madeira/"]') : null;
+    if (!a) return;
+    var v = madHref(a.getAttribute('data-mad-src') || a.getAttribute('href'), madLang());
+    if (v) a.setAttribute('href', v);
+  }, true);
 
   function go() {
     madFix();
