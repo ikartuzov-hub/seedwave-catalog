@@ -16,9 +16,9 @@ def png(svg, size):
     return Image.open(io.BytesIO(out)).convert("RGBA")
 
 
-home = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="{ACCENT}"/>'
-        f'<g transform="translate(7.55 5.54) scale(0.8491)"><path d="{LETTER}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>'
-        f'<path d="{WAVE}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>')
+home = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0E1725"/>'
+        f'<g transform="translate(7.55 5.54) scale(0.8491)"><path d="{LETTER}" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>'
+        f'<path d="{WAVE}" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round"/></svg>')
 for name, size in [("apple-touch-icon.png", 180), ("icon-192.png", 192), ("icon-512.png", 512)]:
     png(home, size).convert("RGB").save(ROOT / name, optimize=True)
     print("ok", name)
@@ -26,7 +26,7 @@ for name, size in [("apple-touch-icon.png", 180), ("icon-192.png", 192), ("icon-
 og = Image.new("RGB", (1200, 630), LIGHT_BG)
 d = ImageDraw.Draw(og)
 d.rectangle([0, 600, 1200, 630], fill=ACCENT)
-tile = png((ROOT / "avatar-icon.svg").read_text(encoding="utf-8").replace(LIGHT_BG, "#FFFFFF"), 200)
+tile = png((ROOT / "avatar-icon.svg").read_text(encoding="utf-8"), 200)
 og.paste(tile, (80, 70), tile)
 F = "/usr/share/fonts/truetype/dejavu/"
 f1 = ImageFont.truetype(F + "DejaVuSans-Bold.ttf", 84)

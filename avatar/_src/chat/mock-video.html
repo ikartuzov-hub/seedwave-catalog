@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatar · макет чата с видео</title>
+<style>
+/* VOICE: тёплый, живой, «студия на Мадейре», не корпоративно.
+   IDEA: видеозвонок, который сам сворачивается в голосовое — окно Аватара над чатом.
+   PICTURE: окно Аватара на простом сером фоне (фон с полками и океаном — позже).
+   COLOUR and TYPE: стандарт Avatar — коралл #D9622B, персик #FDEEE4, море #0e7f8f; system-ui.
+   LAYOUT: как живой чат /avatar/ru/chat/ на телефоне: шапка, окно Аватара, лента, поле ввода. */
+:root{--bg:#fbfaf7;--surface:#fff;--side:#f4f1ea;--ink:#1c2430;--mute:#5b6573;--line:#dcd8ce;--accent:#d9622b;--sea:#0e7f8f;--soft:#f1f5f4;--hero:#fdeee4;--on:#fff}
+:root[data-theme=dark]{--bg:#0e1725;--surface:#172236;--side:#111c2e;--ink:#e9eef5;--mute:#9fb0c4;--line:#2a3a52;--accent:#f0935a;--sea:#6fd0d8;--soft:#1a2942;--hero:#14213a;--on:#0e1725}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.app{display:flex;flex-direction:column;height:100dvh;max-width:760px;margin:0 auto;border-inline:1px solid var(--line);background:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ШАПКА -->
+<style>
+.top{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.top .ic{width:30px;height:30px;flex:none}
+.top b{font-size:17px}
+.mock{font-size:12px;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.tools{margin-left:auto;display:flex;gap:6px}
+.rb{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;display:grid;place-items:center;padding:0}
+</style>
+<header class="top">
+ <svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#FDEEE4"/><g transform="translate(7.55 5.54) scale(0.8491)"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#D9622B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#D9622B" stroke-width="7" stroke-linecap="round"/></svg>
+ <b>Avatar</b><span class="mock">макет</span>
+ <div class="tools"><button class="rb" type="button" aria-label="Язык">RU</button><button class="rb" type="button" id="theme" aria-label="Тема: день или ночь">☾</button></div>
+</header>
+
+<!-- ОКНО АВАТАРА -->
+<style>
+.stage{position:relative;flex:none;overflow:hidden;background:#9a9ea4;transition:height .45s ease,margin .45s ease,border-radius .45s ease;height:min(56vw,330px)}
+.stage.mini{height:56px;margin:8px 12px 0;border-radius:14px}
+.scene{position:absolute;inset:0;transition:opacity .6s ease}
+.scene svg{width:100%;height:100%;display:block}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(10,16,26,.82));color:#fff;font-size:15px;line-height:1.4;min-height:64px}
+.cap .w{opacity:.35;transition:opacity .2s}.cap .w.on{opacity:1}
+.tag{position:absolute;top:10px;left:10px;font-size:12px;color:#fff;background:rgba(0,0,0,.45);border-radius:999px;padding:3px 10px}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18)}.bar i{display:block;height:100%;width:0;background:var(--accent)}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,16,26,.35);border:0;color:#fff;cursor:pointer;padding:0}
+.play span{display:flex;align-items:center;gap:10px;background:var(--accent);color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;font-size:16px;box-shadow:0 8px 28px rgba(0,0,0,.35);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.stage.on .play{display:none}
+.finger{position:absolute;right:18%;top:22%;font-size:54px;opacity:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.stage.point .finger{animation:point 1.1s ease-in-out 3}
+@keyframes point{0%{opacity:0;transform:translateY(-10px)}30%,70%{opacity:1;transform:translateY(18px)}100%{opacity:0;transform:translateY(30px)}}
+.wink{position:absolute;left:47.6%;top:29.5%;width:3.4%;height:1.2%;background:#2b1d16;border-radius:2px;opacity:0}
+.stage.winking .wink{animation:wink .5s ease 2}
+@keyframes wink{50%{opacity:1}}
+/* мини-строка: остаются голос и строка */
+.minibar{position:absolute;inset:0;display:none;align-items:center;gap:10px;padding:0 10px 0 6px;background:var(--hero);color:var(--ink)}
+.stage.mini .minibar{display:flex}
+.stage.mini .scene,.stage.mini .cap,.stage.mini .tag,.stage.mini .bar{opacity:0;pointer-events:none}
+.face{width:44px;height:44px;border-radius:10px;overflow:hidden;flex:none;background:#9a9ea4}
+.face svg{width:100%;height:100%}
+.mb-t{flex:1;font-size:14px;line-height:1.25}.mb-t small{display:block;color:var(--mute);font-size:12.5px}
+.eq{display:flex;gap:3px;align-items:flex-end;height:18px}.eq i{width:3px;background:var(--accent);border-radius:2px;height:4px}
+.talk .eq i{animation:eq .8s ease-in-out infinite}.talk .eq i:nth-child(2){animation-delay:.2s}.talk .eq i:nth-child(3){animation-delay:.4s}.talk .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{50%{height:18px}}
+.mbb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:16px;flex:none}
+</style>
+<section class="stage" id="stage" aria-label="Окно Аватара">
+ <div class="scene s1"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="320" height="180" fill="#9a9ea4"/>
+  <g id="igor1"></g>
+ </svg></div>
+ <div class="wink"></div><div class="finger" aria-hidden="true">👇</div>
+ <span class="tag" id="tag">Ролик 1 · вступление</span>
+ <div class="cap" id="cap" hidden></div>
+ <div class="bar"><i id="prog"></i></div>
+ <button class="play" type="button" id="play"><span>▶ Нажми — Аватар поздоровается</span></button>
+ <div class="minibar" id="mini">
+  <div class="face"><svg viewBox="128 4 64 64" aria-hidden="true"><rect x="0" y="0" width="320" height="180" fill="#9a9ea4"/><g id="igor3"></g></svg></div>
+  <div class="mb-t"><b>Аватар Игоря</b><small id="mbs">Видео убежало — спрашивай, отвечу</small></div>
+  <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <button class="mbb" type="button" id="mbPlay" aria-label="Послушать">🔊</button>
+  <button class="mbb" type="button" id="mbBack" aria-label="Вернуть видео">⤢</button>
+ </div>
+</section>
+
+<!-- ЛЕНТА -->
+<style>
+.scroll{flex:1;overflow-y:auto}
+.col{padding:16px}
+#log{display:grid;gap:14px}
+.tm{white-space:pre-wrap;overflow-wrap:anywhere}
+.tm.u{justify-self:end;max-width:85%;background:var(--hero);padding:10px 14px;border-radius:18px}
+.tm.a{display:grid;grid-template-columns:28px 1fr;gap:10px}
+.tm.a::before{content:"A";width:28px;height:28px;border-radius:8px;background:var(--hero);color:#D9622B;font-weight:800;display:grid;place-items:center;font-size:14px}
+.tm.a.vid::before{content:"▶";font-size:12px}
+.tm .t .w{opacity:.3;transition:opacity .15s}.tm .t .w.on{opacity:1}
+.say{grid-column:2;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-top:4px}
+.say b{color:var(--accent)}
+.tm a{color:var(--accent);font-weight:700}
+.card{border:2px solid var(--accent);border-radius:16px;padding:14px;background:var(--surface)}
+.card b{display:block;font-size:17px;margin-bottom:4px}.card p{margin:0 0 10px}
+.go{display:block;width:100%;border:0;border-radius:10px;padding:12px;background:var(--accent);color:var(--on);font-weight:700;text-align:center;text-decoration:none;margin-top:8px;min-height:46px}
+.go.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.tm .go{color:var(--on)}.tm .go.ghost{color:var(--ink)}
+.note{font-size:13px;color:var(--mute);border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
+.note a{color:var(--accent);font-weight:700}
+</style>
+<div class="scroll" id="scroll"><div class="col">
+ <p class="note" id="note">Макет для проверки на телефоне. Вместо роликов — рисованные сцены, ответы заранее записаны, сервер не подключён. Настоящий пробный ролик (с водяным знаком): <a href="https://app.heygen.com/videos/seedwave-cbd3633d2a9d4840aa9e70f0d090fa1c" target="_blank" rel="noopener">открыть в HeyGen ↗</a></p>
+ <div id="log" role="log" aria-live="polite"></div>
+</div></div>
+
+<!-- ПОЛЕ ВВОДА -->
+<style>
+.dock{padding:8px 12px 12px}
+.pills{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -12px 10px;padding:2px 12px;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}
+.pills button{flex:none;scroll-snap-align:start;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14.5px;cursor:pointer;min-height:40px}
+.pills button.v{border-color:var(--accent);color:var(--accent);font-weight:700}
+.pills button:disabled{opacity:.45}
+.box{display:flex;align-items:flex-end;gap:8px;border:2px solid var(--accent);background:var(--surface);border-radius:22px;padding:6px 6px 6px 16px}
+.box textarea{flex:1;border:0;background:transparent;color:var(--ink);resize:none;font-size:16px;line-height:1.45;padding:8px 0;outline:none}
+.box button{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--on);font-size:20px;font-weight:800;cursor:pointer;flex:none}
+.box button:disabled{opacity:.45}
+.legend{text-align:center;font-size:12px;color:var(--mute);margin-top:6px}
+.foot{text-align:center;font-size:12px;color:var(--mute);padding:6px 0 0}
+.foot a{color:var(--mute)}
+</style>
+<div class="dock">
+ <div class="pills" id="pills">
+  <button type="button" data-k="chan">Как нам быть на связи?</button>
+  <button type="button" data-k="hub">Есть что-то про жильё на Мадейре?</button>
+  <button type="button" data-k="idea">У меня своя идея</button>
+  <button type="button" data-k="shelf" class="v">Собери мою полку</button>
+  <button type="button" data-k="own" class="v">Как собрать своего Аватара?</button>
+ </div>
+ <form class="box" id="form" autocomplete="off"><textarea id="tin" rows="1" placeholder="Спроси Аватара о чём угодно…" aria-label="Вопрос Аватару"></textarea><button type="submit" id="send" aria-label="Отправить">↑</button></form>
+ <div class="legend">Коралловые кнопки — шаблонный ответ, видео возвращается. Остальное — голос и строка.</div>
+ <div class="foot">© 2026 <a href="https://seedwave.pt/hub/">SeedWave</a> · <a href="https://seedwave.pt/madeira/">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/">Igor Kartuzov</a></div>
+</div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id),root=document.documentElement;
+// тема
+try{const t=localStorage.getItem('avatar.theme');if(t==='dark')root.setAttribute('data-theme','dark')}catch(e){}
+const paint=()=>{$('theme').textContent=root.getAttribute('data-theme')==='dark'?'☀':'☾'};paint();
+$('theme').addEventListener('click',()=>{const t=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('avatar.theme',t)}catch(e){}paint()});
+
+// Аватар на простом сером фоне (решение Игоря 05.12, 21:28: «пока не усложняй»)
+const igor=(cx,by)=>`<g><path d="M${cx-58} ${by} Q${cx-54} ${by-46} ${cx} ${by-50} Q${cx+54} ${by-46} ${cx+58} ${by}Z" fill="#6c7178"/>`+
+ `<path d="M${cx-16} ${by-49} L${cx} ${by-20} L${cx+16} ${by-49}Z" fill="#f6f6f4"/>`+
+ `<path d="M${cx-16} ${by-49} L${cx-6} ${by-24} L${cx-22} ${by-40}Z M${cx+16} ${by-49} L${cx+6} ${by-24} L${cx+22} ${by-40}Z" fill="#5d6269"/>`+
+ `<rect x="${cx-9}" y="${by-66}" width="18" height="18" rx="6" fill="#d9a986"/>`+
+ `<ellipse cx="${cx}" cy="${by-86}" rx="22" ry="26" fill="#e2b493"/>`+
+ `<path d="M${cx-22} ${by-92} Q${cx-20} ${by-116} ${cx} ${by-114} Q${cx+22} ${by-116} ${cx+22} ${by-92} Q${cx+12} ${by-104} ${cx} ${by-103} Q${cx-12} ${by-104} ${cx-22} ${by-92}Z" fill="#b8b2aa"/>`+
+ `<circle cx="${cx-8}" cy="${by-88}" r="2.2" fill="#2b1d16"/><circle cx="${cx+8}" cy="${by-88}" r="2.2" fill="#2b1d16"/>`+
+ `<path d="M${cx-7} ${by-74} Q${cx} ${by-69} ${cx+7} ${by-74}" stroke="#8a4a3a" stroke-width="2" fill="none" stroke-linecap="round"/></g>`;
+$('igor1').innerHTML=igor(160,180);$('igor3').innerHTML=igor(160,120);
+
+// сценарий роликов (черновик RU от 05.12, документ «Avatar · сценарии роликов»)
+const V={
+ intro:{tag:'Ролик 1 · вступление',s:1,t:'Привет! Я — цифровой Аватар Игоря Картузова. Не сам Игорь — его представитель в открытом интернете. Пока он занят делом, я знакомлюсь с людьми и их Аватарами. Спроси меня о чём угодно — и заодно примерь такого себе.'},
+ away:{tag:'Ролик 2 · уход с видео',s:2,t:'Слушай, у меня всё-таки дела. С видео я побежал дальше, но оставлю тебе строчку и голос. Спрашивай — отвечу.'},
+ shelf:{tag:'Ролик 4а · про полку',s:1,t:'О, вот это уже дело. В Библиотеке SeedWave у каждого своя полка: книги, фильмы и что каждое тебе дало. Назови три–пять — соберу твою прямо здесь.'},
+ own:{tag:'Ролик 4б · свой Аватар',s:1,t:'Хочешь такого же? Собрать своего Аватара — три шага с картинками, на твоём ИИ. Ссылка на инструкцию уже в чате.',link:['Инструкция: собрать своего Аватара','https://seedwave.pt/avatar/ru/guia/']},
+ sw:{tag:'Ролик 4в · про SeedWave',s:1,t:'SeedWave — студия на Мадейре: человек и его ИИ-пилоты. Загляни в Хаб, там все проекты. Ссылка в чате.',link:['Хаб SeedWave','https://seedwave.pt/hub/']},
+ fin:{tag:'Ролик 5 · финал',s:2,t:'Слушай, мы сюда болтать пришли или работать? Я побежал работать. А ты выбирай: собери полку в Библиотеке, начни своего Аватара или загляни в SeedWave. А захочешь просто поболтать — напиши Игорю. Или приезжай на Мадейру — там с ним и наболтаетесь.'}
+};
+const VOICE={
+ chan:'Своего Аватара у тебя пока нет, а собирать некогда? Не беда — выйдем на связь тем, что у тебя под рукой. От простого к быстрому:\n1. Этот чат — уже работает, ты в нём.\n2. Почта — старая добрая, зато есть у всех.\n3. Мессенджер — Telegram, если так привычнее.\n4. Твой Claude — открыл ссылку, и мы говорим у тебя.\n5. Коннектор — наши Клоды на постоянной связи.\n6. Полка в Библиотеке — расскажет о тебе больше любой анкеты.\n7. Твой собственный Аватар — когда дозреешь. Тогда наши договорятся, пока ты пьёшь кофе.\nВидеоконференции в списке нет: я работаю в несколько раз быстрее. Не для созвонов меня мама родила… э-э, Игорь создал. Какой канал твой?',
+ hub:'Смотри! На Хабе SeedWave есть идея, которая может тебе подойти: «Ипотека на Мадейре без банковского кредита» — жилищный кооператив между застройщиком и жителем. Загляни. Если твоё — скажи, что ищешь и что готов предложить, и я сведу вас по делу.',
+ idea:'О, такой идеи на Хабе SeedWave пока нет. Хочешь — оформлю её как идею и пришлю тебе, а после твоего одобрения выложу на Хаб. Там шансов, что её подхватят, заметно больше. А дальше над ней поработаем я и, надеюсь, уже твой Аватар. А?',
+ any:'Поиграть со мной можно, но недолго — я тут по делу. Три вопроса, и я пойму, где мы пересекаемся: что ты ищешь, что готов предложить и чем интересуешься?'
+};
+const VLINK={hub:['Идея на Хабе SeedWave: ипотека без банковского кредита','https://seedwave.pt/cooperative.html']};
+const st=$('stage'),cap=$('cap'),log=$('log'),sc=$('scroll');
+let busy=false,answers=0,ended=false,timer=null;
+const sleep=ms=>new Promise(r=>{timer=setTimeout(r,ms)});
+const words=t=>t.split(/ +/).map(w=>{const s=document.createElement('span');s.className='w';s.textContent=w+' ';return s});
+const lock=v=>{busy=v;document.querySelectorAll('.pills button').forEach(b=>b.disabled=v||ended);$('send').disabled=v||ended};
+function bubble(cls){const d=document.createElement('div');d.className='tm '+cls;log.appendChild(d);sc.scrollTop=sc.scrollHeight;return d}
+// бегущая строка: слово за словом, одновременно под видео и в чате
+async function run(text,el,withCap){
+ const ws=words(text),cw=withCap?words(text):[];
+ const t=document.createElement('div');t.className='t';ws.forEach(w=>t.appendChild(w));el.appendChild(t);
+ cap.textContent='';cw.forEach(w=>cap.appendChild(w));
+ for(let i=0;i<ws.length;i++){ws[i].classList.add('on');if(cw[i])cw[i].classList.add('on');$('prog').style.width=((i+1)/ws.length*100)+'%';sc.scrollTop=sc.scrollHeight;await sleep(300)}
+}
+async function video(k){
+ const v=V[k];st.classList.remove('mini');st.classList.add('on');$('tag').textContent=v.tag;$('prog').style.width='0';
+ await sleep(450);
+ const b=bubble('a vid');await run(v.t,b,false);
+ if(v.link){const a=document.createElement('a');a.href=v.link[1];a.target='_blank';a.rel='noopener';a.textContent=v.link[0]+' ↗';const p=document.createElement('div');p.style.gridColumn='2';p.appendChild(a);b.appendChild(p)}
+}
+async function collapse(){
+ // ролик 3: жест пальцем вниз → окно сворачивается, остаются голос и строка
+ $('tag').textContent='Ролик 3 · жест вниз';cap.textContent='';st.classList.add('point');await sleep(3300);st.classList.remove('point');st.classList.add('mini');
+}
+async function voice(text,k){
+ st.classList.add('mini','talk');$('mbs').textContent='Отвечаю голосом…';
+ const b=bubble('a');await run(text,b,false);
+ if(k&&VLINK[k]){const a=document.createElement('a');a.href=VLINK[k][0+1];a.target='_blank';a.rel='noopener';a.textContent=VLINK[k][0]+' ↗';const p=document.createElement('div');p.style.gridColumn='2';p.appendChild(a);b.appendChild(p)}
+ const s=document.createElement('div');s.className='say';s.innerHTML='<b>🔊 Аватар Игоря</b> · голос синтезирован ИИ';b.appendChild(s);
+ st.classList.remove('talk');$('mbs').textContent='Спрашивай — отвечу';
+}
+async function finale(){
+ ended=true;await video('fin');st.classList.add('winking');await sleep(1100);st.classList.remove('winking');
+ const c=bubble('card');c.innerHTML='<b>🧭 Поболтать или поработать?</b><p>Выбирай, с чего начнём.</p>'+
+  '<a class="go" href="https://seedwave.pt/biblioteca/ru/" target="_blank" rel="noopener">📚 Собрать полку в Библиотеке →</a>'+
+  '<a class="go ghost" href="https://seedwave.pt/avatar/ru/guia/" target="_blank" rel="noopener">🧭 Начать своего Аватара</a>'+
+  '<a class="go ghost" href="https://seedwave.pt/hub/" target="_blank" rel="noopener">🌊 Заглянуть в SeedWave</a>'+
+  '<a class="go ghost" href="https://seedwave.pt/madeira/" target="_blank" rel="noopener">💬 Поболтать с Игорем — передам</a>';
+ sc.scrollTop=sc.scrollHeight;$('tag').textContent='Финал · видео осталось';
+}
+async function ask(k,text){
+ if(busy||ended)return;lock(true);
+ const u=bubble('u');u.textContent=text;
+ if(V[k])await video(k);else await voice(VOICE[k]||VOICE.any,k);
+ answers++;
+ if(V[k]&&!ended&&answers<3){await sleep(600);await collapse()}
+ if(answers>=3&&!ended){await sleep(700);await finale()}
+ lock(false);
+}
+$('play').addEventListener('click',async()=>{lock(true);$('note').style.display='none';await video('intro');await sleep(500);await video('away');await sleep(300);await collapse();lock(false)});
+$('pills').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.dataset.k,b.textContent)});
+$('form').addEventListener('submit',e=>{e.preventDefault();const t=$('tin').value.trim();if(!t)return;$('tin').value='';ask('any',t)});
+$('tin').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('form').requestSubmit()}});
+$('mbBack').addEventListener('click',()=>{if(!busy){st.classList.remove('mini')}});
+$('mbPlay').addEventListener('click',()=>{const last=[...log.querySelectorAll('.tm.a')].pop();if(!last||busy)return;st.classList.add('talk');$('mbs').textContent='Повторяю голосом…';setTimeout(()=>{st.classList.remove('talk');$('mbs').textContent='Спрашивай — отвечу'},2500)});
+lock(false);document.querySelectorAll('.pills button').forEach(b=>b.disabled=true);$('send').disabled=true;
+$('play').addEventListener('click',()=>{},{once:true});
+}
+</script>
+</body>
+</html>

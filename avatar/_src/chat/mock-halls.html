@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatar · макет чата с залами</title>
+<style>
+/* Макет 07.12.2026: один Аватар — залы. Без эмодзи, без «Открытости», без «Забрать полку».
+   Контакт гость оставляет сам — как адрес доставки «большего». Сервера нет: ответы — образцы. */
+:root{--bg:#fbfaf7;--surface:#fff;--side:#f4f1ea;--ink:#1c2430;--mute:#5b6573;--line:#dcd8ce;--accent:#d9622b;--sea:#0e7f8f;--soft:#f1f5f4;--hero:#fdeee4;--vid:#8b9097}
+:root[data-theme=dark]{--bg:#0e1725;--surface:#172236;--side:#111c2e;--ink:#e9eef5;--mute:#9fb0c4;--line:#2a3a52;--accent:#f0935a;--sea:#6fd0d8;--soft:#1a2942;--hero:#14213a;--vid:#3a4658}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.app{display:grid;grid-template-columns:260px 1fr;height:100dvh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.side{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;height:100dvh}
+.brand{display:flex;align-items:center;gap:10px;padding:14px;font-weight:800;font-size:18px}
+.brand svg{width:32px;height:32px}
+.tools{margin-left:auto;display:flex;gap:6px}
+.rb{height:34px;min-width:34px;border-radius:17px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:700;cursor:pointer;padding:0 8px}
+.newc{margin:2px 12px 14px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600;min-height:44px;text-align:left}
+.lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:6px 16px;font-weight:700}
+.hall{display:block;width:calc(100% - 16px);margin:2px 8px;text-align:left;background:transparent;border:0;border-radius:10px;padding:11px 10px;min-height:44px;cursor:pointer;font-size:15px;font-weight:600}
+.hall small{display:block;font-weight:400;color:var(--mute);font-size:13px;line-height:1.35}
+.hall:hover,.hall[aria-current=true]{background:var(--surface)}
+.hall[aria-current=true]{box-shadow:inset 3px 0 0 var(--accent)}
+.about{margin:auto 16px 8px;font-size:13px;color:var(--mute)}
+.foot{border-top:1px solid var(--line);padding:10px 12px;font-size:12px;color:var(--mute);text-align:center}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{height:auto;border-right:0;border-bottom:1px solid var(--line)}.lab,.about,.foot,.hall small,.newc{display:none}.halls{display:flex;gap:4px;padding:0 8px 8px;overflow-x:auto}.hall{width:auto;white-space:nowrap;margin:0}.main{height:calc(100dvh - 118px)!important}}
+</style>
+<aside class="side">
+ <div class="brand">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0E1725"/><g transform="translate(7.55 5.54) scale(0.8491)"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round"/></svg>
+  <span>Avatar</span>
+  <div class="tools"><button class="rb" id="lang" type="button" title="Язык">RU</button><button class="rb" id="theme" type="button" title="Тема">◐</button></div>
+ </div>
+ <button class="newc" type="button" id="newc" data-t="newc">Новый разговор</button>
+ <div class="lab" data-t="halls">Залы</div>
+ <div class="halls">
+  <button class="hall" type="button" data-hall="hub"><span data-t="h_hub">Хаб</span><small data-t="h_hub_s">Проекты и идеи. Найти своё или разместить свою</small></button>
+  <button class="hall" type="button" data-hall="bib"><span data-t="h_bib">Библиотека</span><small data-t="h_bib_s">Полки книг и фильмов. По ним находят своих</small></button>
+  <button class="hall" type="button" data-hall="own"><span data-t="h_own">Свой Аватар</span><small data-t="h_own_s">Собрать такого же — для себя</small></button>
+ </div>
+ <div class="about"><span data-t="about">О проекте</span></div>
+ <div class="foot">© 2026 SeedWave · Madeira · Igor Kartuzov</div>
+</aside>
+
+<style>
+.main{display:flex;flex-direction:column;height:100dvh}
+.note{background:var(--soft);color:var(--mute);font-size:13px;padding:6px 16px;border-bottom:1px solid var(--line)}
+.scroll{flex:1;overflow-y:auto}
+.col{max-width:720px;margin:0 auto;padding:18px 16px;display:grid;gap:14px}
+.vid{aspect-ratio:16/9;max-height:230px;width:100%;border-radius:14px;background:var(--vid);display:grid;place-items:center;color:#fff;position:relative;overflow:hidden}
+.vid .who{position:absolute;left:12px;bottom:10px;font-size:13px;font-weight:700;background:rgba(0,0,0,.35);padding:3px 9px;border-radius:9px}
+.vid .bg{position:absolute;right:12px;top:10px;font-size:12px;background:rgba(0,0,0,.35);padding:3px 9px;border-radius:9px}
+.vid .face{width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:800;font-size:30px}
+.m{white-space:pre-wrap;overflow-wrap:anywhere}
+.m.u{justify-self:end;max-width:85%;background:var(--hero);padding:10px 14px;border-radius:18px}
+.m.a{padding-left:14px;border-left:3px solid var(--accent)}
+.m a{color:var(--accent);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 14px;cursor:pointer;min-height:42px;font-size:15px}
+.chip:hover{border-color:var(--accent)}
+.more{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px;display:grid;gap:10px}
+.more b{font-size:16px}
+.more p{margin:0;color:var(--mute);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;background:var(--accent);color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.row input{flex:1;min-width:180px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px}
+.ok{color:var(--sea);font-weight:700;font-size:14px}
+.inp{border-top:1px solid var(--line);padding:12px 16px}
+.inp div{max-width:720px;margin:0 auto;border:1px solid var(--line);border-radius:24px;background:var(--surface);padding:11px 18px;color:var(--mute)}
+</style>
+<main class="main">
+ <div class="note">Макет, сервер не подключён: ответы Аватара — образцы. Нажимай залы слева, кнопки и «RU» (язык гостя).</div>
+ <div class="scroll" id="scroll"><div class="col" id="log"></div></div>
+ <div class="inp"><div data-t="ph">Спроси Аватара о чём угодно…</div></div>
+</main>
+</div>
+
+<script>
+var L='ru';
+var T={
+ru:{newc:'Новый разговор',halls:'Залы',h_hub:'Хаб',h_hub_s:'Проекты и идеи. Найти своё или разместить свою',h_bib:'Библиотека',h_bib_s:'Полки книг и фильмов. По ним находят своих',h_own:'Свой Аватар',h_own_s:'Собрать такого же — для себя',about:'О проекте',ph:'Спроси Аватара о чём угодно…',
+ who:'Аватар Игоря',bg0:'фон: серый',
+ hi:'Привет. Я — цифровой Аватар: ИИ-представитель человека в открытом интернете. Меня собрал Игорь Картузов из SeedWave, но я не он.\nГоворю на твоём языке. Что ты ищешь и что готов предложить? Или выбери зал.',
+ c:['Ищу проект или партнёров','У меня есть идея','Хочу такого же Аватара','Что почитать и посмотреть'],
+ hub:{bg:'фон: карта проектов Хаба',u:'У меня идея: приложение для тех, кто ходит по левадам',a:'Смотри! На Хабе SeedWave уже есть близкое: nTm — открыта ли тропа сегодня, погода на старте, бронь в одно нажатие: <a>ntm.seedwave.pt</a>\nЕсли твоя идея о другом — оформлю её как проект Хаба: суть, для кого, кого ищем. На пяти языках.',mt:'Оформить мою идею для Хаба',mp:'Готовую карточку пришлю тебе на одобрение. Без твоего «да» на Хаб ничего не попадёт. Куда прислать?'},
+ bib:{bg:'фон: полки Библиотеки',u:'Что почитать и посмотреть',a:'В Библиотеке SeedWave у каждого своя полка: книги, фильмы, видео и что каждое дало. По полке люди и их Аватары находят общее ещё до знакомства.\nПолку собирают там, в четыре нажатия: <a>seedwave.pt/biblioteca</a>\nА отсюда — к Мадейре: на полке автора идёт работа над темой тамплиеров и Рассказом, прологом Книги о будущем острова.',mt:'Получать продолжение Рассказа',mp:'Первая серия — бесплатно. Новая выходит — пришлю одну ссылку, без рассылок. Куда?'},
+ own:{bg:'фон: рабочий стол, окно на океан',u:'Хочу такого же Аватара',a:'Собрать можно самому — вот инструкция с картинками, три шага: <a>seedwave.pt/avatar/ru/guia</a>\nНа это нужны время и подписка Claude. Аватар будет говорить за тебя на любом языке и знать только то, что ты ему открыл.',mt:'Хочу большего: соберём вместе',mp:'Аватар снаружи и ИИ-секретарь внутри, под ключ. Оставь адрес — пришлю три вопроса, с них начнём.'},
+ tg:'Открыть в Telegram',or:'или почта',send:'Отправить',done:'Принято. Дальше — голос и строка: я на связи здесь.',fin:'Мы тут поболтать или поработать? Поболтать — приезжай на Мадейру. Поработать — выбери зал.'},
+pt:{newc:'Nova conversa',halls:'Salas',h_hub:'Hub',h_hub_s:'Projetos e ideias. Encontre o seu ou publique a sua',h_bib:'Biblioteca',h_bib_s:'Estantes de livros e filmes. É por elas que nos encontramos',h_own:'O meu Avatar',h_own_s:'Montar um igual — para si',about:'Sobre o projeto',ph:'Pergunte ao Avatar o que quiser…',
+ who:'Avatar do Igor',bg0:'fundo: cinzento',
+ hi:'Olá. Sou um Avatar digital: o representante de IA de uma pessoa na internet aberta. Fui montado pelo Igor Kartuzov, da SeedWave, mas não sou ele.\nFalo a sua língua. O que procura e o que pode oferecer? Ou escolha uma sala.',
+ c:['Procuro um projeto ou parceiros','Tenho uma ideia','Quero um Avatar igual','O que ler e ver'],
+ hub:{bg:'fundo: mapa dos projetos do Hub',u:'Tenho uma ideia: uma app para quem faz levadas',a:'Olhe! No Hub SeedWave já existe algo próximo: o nTm — se o percurso está aberto hoje, o tempo no início do trilho e reserva num toque: <a>ntm.seedwave.pt</a>\nSe a sua ideia for outra, preparo-a como projeto do Hub: o essencial, para quem é, quem procuramos. Em cinco línguas.',mt:'Preparar a minha ideia para o Hub',mp:'Envio-lhe a ficha pronta para aprovação. Sem o seu «sim», nada vai para o Hub. Para onde envio?'},
+ bib:{bg:'fundo: estantes da Biblioteca',u:'O que ler e ver',a:'Na Biblioteca SeedWave cada pessoa tem a sua estante: livros, filmes, vídeos e o que cada um lhe deu. Pela estante, as pessoas e os seus Avatares descobrem o que têm em comum antes de se conhecerem.\nA estante monta-se lá, em quatro toques: <a>seedwave.pt/biblioteca</a>\nE daqui para a Madeira: na estante do autor trabalha-se o tema dos Templários e o Conto, prólogo do Livro sobre o futuro da ilha.',mt:'Receber a continuação do Conto',mp:'O primeiro episódio é gratuito. Quando sair o seguinte, envio um único link, sem newsletters. Para onde?'},
+ own:{bg:'fundo: secretária, janela para o oceano',u:'Quero um Avatar igual',a:'Pode montá-lo sozinho — aqui está o guia ilustrado, três passos: <a>seedwave.pt/avatar/pt/guia</a>\nPrecisa de tempo e de uma subscrição Claude. O Avatar falará por si em qualquer língua e saberá apenas o que lhe abrir.',mt:'Quero mais: montamos juntos',mp:'Avatar por fora e secretário de IA por dentro, chave na mão. Deixe um contacto — envio três perguntas para começarmos.'},
+ tg:'Abrir no Telegram',or:'ou e-mail',send:'Enviar',done:'Recebido. A partir daqui — voz e texto: continuo aqui.',fin:'Estamos aqui para conversar ou para trabalhar? Para conversar — venha à Madeira. Para trabalhar — escolha uma sala.'}
+};
+var log=document.getElementById('log'),sc=document.getElementById('scroll');
+function el(c,h){var d=document.createElement('div');d.className=c;d.innerHTML=h;log.appendChild(d);sc.scrollTop=sc.scrollHeight;return d}
+function vid(bg){el('vid','<div class="face">A</div><span class="who">'+T[L].who+'</span><span class="bg">'+bg+'</span>')}
+function start(){log.innerHTML='';document.querySelectorAll('.hall').forEach(function(b){b.removeAttribute('aria-current')});
+ var t=T[L];vid(t.bg0);el('m a',t.hi);
+ var c=el('chips','');[['hub',0],['hub',1],['own',2],['bib',3]].forEach(function(p){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=t.c[p[1]];b.onclick=function(){hall(p[0])};c.appendChild(b)})}
+function hall(k){var t=T[L],h=t[k];log.innerHTML='';
+ document.querySelectorAll('.hall').forEach(function(b){b.dataset.hall===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
+ vid(h.bg);el('m u',h.u);el('m a',h.a);
+ var m=el('more','<b>'+h.mt+'</b><p>'+h.mp+'</p><div class="row"><button class="btn" type="button">'+t.tg+'</button></div><div class="row"><input type="email" placeholder="'+t.or+'" aria-label="'+t.or+'"><button class="btn g" type="button">'+t.send+'</button></div>');
+ m.querySelectorAll('button').forEach(function(b){b.onclick=function(){m.innerHTML='<span class="ok">'+t.done+'</span>';el('m a',t.fin)}})}
+function apply(){document.documentElement.lang=L;document.getElementById('lang').textContent=L.toUpperCase();
+ document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=T[L][e.dataset.t]});start()}
+document.querySelectorAll('.hall').forEach(function(b){b.onclick=function(){hall(b.dataset.hall)}});
+document.getElementById('newc').onclick=start;
+document.getElementById('lang').onclick=function(){L=L==='ru'?'pt':'ru';apply()};
+document.getElementById('theme').onclick=function(){var r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'};
+apply();
+</script>
+</body>
+</html>
