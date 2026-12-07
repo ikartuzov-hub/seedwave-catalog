@@ -172,8 +172,19 @@ body.hasvid .empty{min-height:0;justify-content:flex-start;gap:8px}
 .box .mic[hidden]{display:none}
 .box .mic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;vertical-align:middle}
 .box .mic svg rect{fill:currentColor;stroke:none}
-.box .mic.on{background:var(--accent);color:var(--on);border-color:var(--accent);animation:micp 1.2s ease-in-out infinite}
-@keyframes micp{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}50%{box-shadow:0 0 0 8px transparent}}
+.box.recording>textarea,.box.recording>#tmic,.box.recording>#tsend{display:none}
+.rec{flex:1;display:flex;align-items:center;gap:10px;min-height:44px}.rec[hidden]{display:none}
+.rdot{width:10px;height:10px;border-radius:50%;background:#e5484d;flex:none;animation:rdot 1s ease-in-out infinite}
+@keyframes rdot{50%{opacity:.25}}
+.bars{display:flex;align-items:center;gap:3px;height:24px;flex:none}
+.bars i{display:block;width:3px;height:6px;border-radius:2px;background:var(--accent);transition:height .08s}
+.rec.talk .bars i{animation:bar .9s ease-in-out infinite}
+.bars i:nth-child(2){animation-delay:.1s}.bars i:nth-child(3){animation-delay:.25s}.bars i:nth-child(4){animation-delay:.05s}.bars i:nth-child(5){animation-delay:.3s}.bars i:nth-child(6){animation-delay:.15s}.bars i:nth-child(7){animation-delay:.2s}
+@keyframes bar{0%,100%{height:6px}50%{height:22px}}
+.rtime{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;flex:none}
+.rtx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:left;color:var(--ink);font-size:15px}
+.rtx.ph{color:var(--mute);direction:ltr}
+.box .rbtn{flex:none}.box .rno{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-size:17px;font-weight:600}
 body.closed .box{opacity:.5;pointer-events:none}
 .pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 2px}
 .pills button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14.5px;cursor:pointer;min-height:40px}
@@ -199,7 +210,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
 }
 </style>
  <div class="dock"><div class="col">
-  <form class="box" id="tform" autocomplete="off"><textarea id="tin" rows="1" maxlength="1000" placeholder="{{ph}}" aria-label="{{ph}}"></textarea><button type="button" id="tmic" class="mic" hidden aria-label="{{mic_lab}}" title="{{mic_lab}}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button type="submit" id="tsend" aria-label="{{send}}">↑</button></form>
+  <form class="box" id="tform" autocomplete="off"><textarea id="tin" rows="1" maxlength="1000" placeholder="{{ph}}" aria-label="{{ph}}"></textarea><button type="button" id="tmic" class="mic" hidden aria-label="{{mic_lab}}" title="{{mic_lab}}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button type="submit" id="tsend" aria-label="{{send}}">↑</button><div class="rec" id="rec" hidden role="status" aria-live="polite"><span class="rdot"></span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rtime" id="rtime">0:00</span><span class="rtx" id="rtx">{{mic_on}}</span><button type="button" class="rbtn rno" id="rno" aria-label="{{mic_cancel}}" title="{{mic_cancel}}">✕</button><button type="button" class="rbtn rok" id="rok" aria-label="{{send}}" title="{{send}}">↑</button></div></form>
   <div class="pills" id="pills">
    <button type="button">{{p1}}</button>
    <button type="button" data-room="hub">{{p2}}</button>
@@ -322,23 +333,27 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
     lock(false);
    }).catch(function(){w.className='tm a';fill(w,L.err);lock(false)});
  }
- // Голос гостя (07.12.2026, просьба Игоря): микрофон в поле ввода — распознаёт сам браузер (Safari/Chrome), бесплатно,
- // на языке страницы; договорил — вопрос уходит сам. Нет поддержки в браузере — кнопки нет.
+ // Голос гостя (07.12.2026, просьба Игоря): как диктовка в Claude — нажал микрофон, поле превращается в полоску записи:
+ // красная точка, волна, таймер, сказанное видно сразу; «✕» — отмена, «↑» — отправить. Распознаёт браузер (Safari/Chrome), бесплатно.
  (function(){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('tmic');if(!SR||!mic)return;mic.hidden=false;
-  var LOC={ru:'ru-RU',pt:'pt-PT',en:'en-GB',es:'es-ES',de:'de-DE'},rec=null,base='',fin='',ph=tin.placeholder;
-  function stop(){if(rec){try{rec.stop()}catch(e){}}}
-  mic.addEventListener('click',function(){
-   if(rec){stop();return}
-   if(busy||B.classList.contains('closed'))return;
-   rec=new SR();rec.lang=LOC[LANG]||'ru-RU';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
-   base=tin.value?tin.value.replace(/\s*$/,' '):'';fin='';
-   rec.onresult=function(e){var t='';for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript;else t+=e.results[i][0].transcript}
-    tin.value=base+fin+t;tin.dispatchEvent(new Event('input'))};
-   rec.onerror=function(){};
-   rec.onend=function(){mic.classList.remove('on');tin.placeholder=ph;rec=null;var v=tin.value.trim();if(fin.trim()&&v){tin.value='';tin.style.height='auto';ask(v)}track('avatar_chat_mic',{ok:!!fin.trim()})};
-   try{rec.start();mic.classList.add('on');tin.placeholder=L.mic_on;nav(false)}catch(e){rec=null}
-  });
+  var LOC={ru:'ru-RU',pt:'pt-PT',en:'en-GB',es:'es-ES',de:'de-DE'},box=$('tform'),strip=$('rec'),rtx=$('rtx'),rtime=$('rtime');
+  var rec=null,on=false,fin='',live='',t0=0,tick=null,quiet=null;
+  function show(){var t=(fin+' '+live).replace(/\s+/g,' ').trim();if(t){rtx.textContent=t;rtx.classList.remove('ph')}else{rtx.textContent=L.mic_on;rtx.classList.add('ph')}}
+  function talk(){strip.classList.add('talk');clearTimeout(quiet);quiet=setTimeout(function(){strip.classList.remove('talk')},700)}
+  function ui(v){on=v;box.classList.toggle('recording',v);strip.hidden=!v;if(v){t0=Date.now();rtime.textContent='0:00';tick=setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);rtime.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},250)}else{clearInterval(tick);strip.classList.remove('talk')}}
+  function begin(){
+   rec=new SR();rec.lang=LOC[LANG]||'ru-RU';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
+   rec.onresult=function(e){live='';for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)fin+=' '+e.results[i][0].transcript;else live+=e.results[i][0].transcript}show();talk()};
+   rec.onerror=function(ev){if(ev&&(ev.error==='not-allowed'||ev.error==='service-not-allowed')){on=false;finish(false)}};
+   rec.onend=function(){rec=null;if(live){fin+=' '+live;live=''}if(on){try{begin()}catch(e){finish(false)}}};   // Safari обрывает на паузе — продолжаем, пока гость не нажал
+   rec.start();
+  }
+  function finish(send){var t=(fin+' '+live).replace(/\s+/g,' ').trim();ui(false);var r=rec;rec=null;if(r){r.onend=null;try{r.abort()}catch(e){}}
+   track('avatar_chat_mic',{send:!!send,ok:!!t});if(send&&t){var v=(tin.value?tin.value.trim()+' ':'')+t;tin.value='';tin.style.height='auto';ask(v)}}
+  mic.addEventListener('click',function(){if(on||busy||B.classList.contains('closed'))return;fin='';live='';show();nav(false);try{ui(true);begin()}catch(e){ui(false)}});
+  $('rno').addEventListener('click',function(){finish(false)});
+  $('rok').addEventListener('click',function(){finish(true)});
  })();
  tin.addEventListener('input',function(){tin.style.height='auto';tin.style.height=Math.min(tin.scrollHeight,160)+'px'});
  tin.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('tform').requestSubmit()}});
