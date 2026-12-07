@@ -117,6 +117,12 @@ body.started .empty{display:none}
 .vwin[hidden]{display:none}
 .vwin video{width:100%;height:100%;object-fit:cover;display:block}
 .vwin button{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:rgba(14,23,37,.82);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.vvol{display:none;align-items:center;gap:8px;margin-top:-2px}
+@media (hover:hover) and (pointer:fine){.vvol.on{display:flex}}
+.vvol button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.vvol svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.vvol .spk{fill:currentColor}
+.vvol .x{display:none}.vvol.mute .x{display:inline}.vvol.mute .w1,.vvol.mute .w2{display:none}.vvol.low .w2{display:none}
+.vvol input{width:130px;accent-color:var(--accent);cursor:pointer}
 .vnote{font-size:12.5px;color:var(--mute)}.vnote[hidden]{display:none}
 body.hasvid .empty>svg,body.hasvid .empty h1{display:none}
 body.hasvid .empty{min-height:0;justify-content:flex-start;gap:8px}
@@ -157,7 +163,7 @@ body.hasvid .empty{min-height:0;justify-content:flex-start;gap:8px}
   <div class="empty">
    <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0E1725"/><g transform="translate(7.55 5.54) scale(0.8491)"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round"/></svg>
    <div class="vwin" id="vwin" hidden><video id="vid" playsinline muted preload="metadata"></video><button type="button" id="vsnd">Turn sound on</button></div>
-   <span class="vnote" id="vnote" hidden>The author’s face and voice, made with AI</span>
+   <div class="vvol" id="vvol" hidden><button type="button" id="vmute" aria-label="Turn sound off" title="Turn sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w1" d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M18 7a7 7 0 0 1 0 10"/><path class="x" d="M16 9.5l5 5m0-5l-5 5"/></svg></button><input type="range" id="vlev" min="0" max="1" step="0.05" aria-label="Volume" title="Volume"></div><span class="vnote" id="vnote" hidden>The author’s face and voice, made with AI</span>
    <h1>Talk to a digital Avatar</h1>
    <p class="vline" id="vline"></p>
    <p class="more">Want the details? <a href="/avatar/en/" data-ev="avatar_chat_project">About the Avatar project →</a></p>
@@ -270,6 +276,18 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  function vstop(){clearInterval(vt);try{vid.pause()}catch(e){}}
  function vlabel(){vsnd.textContent=(vid.ended||vid.dataset.done)&&vid.paused?L.v_again:(vid.muted?L.v_on:L.v_off)}
  vline.textContent=L.hello;
+ // Громкость на компьютере (07.12.2026, просьба Игоря): значок динамика + ползунок под видео, как в YouTube; колесо мыши тоже крутит;
+ // громкость запоминается и действует на голос в ответах. На телефоне ползунка нет — там кнопки на корпусе.
+ var VOL=0.8;try{var sv=parseFloat(localStorage.getItem('avatar.vol'));if(sv>=0&&sv<=1)VOL=sv}catch(e){}
+ window.__avol=VOL;var vvol=$('vvol'),vlev=$('vlev'),vmute=$('vmute');vlev.value=VOL;vid.volume=VOL;
+ function vpaint(){var m=vid.muted||VOL===0;vvol.classList.toggle('on',!vid.muted||vvol.dataset.used==='1');vvol.classList.toggle('mute',m);vvol.classList.toggle('low',!m&&VOL<0.45);
+  vmute.setAttribute('aria-label',m?L.v_on:L.v_off);vmute.title=m?L.v_on:L.v_off;vlev.style.background='';}
+ function setVol(v){VOL=Math.max(0,Math.min(1,Math.round(v*20)/20));vlev.value=VOL;vid.volume=VOL;window.__avol=VOL;if(sayNow)sayNow.volume=VOL;
+  if(VOL>0&&vid.muted&&!vid.paused){vid.muted=false}try{localStorage.setItem('avatar.vol',String(VOL))}catch(e){}vlabel();vpaint()}
+ vlev.addEventListener('input',function(){vvol.dataset.used='1';setVol(parseFloat(vlev.value))});
+ vvol.addEventListener('wheel',function(e){e.preventDefault();vvol.dataset.used='1';setVol(VOL+(e.deltaY<0?0.05:-0.05))},{passive:false});
+ vmute.addEventListener('click',function(){vvol.dataset.used='1';if(vid.muted||VOL===0){if(VOL===0)setVol(0.6);vid.muted=false;if(vid.paused){vid.currentTime=0;vid.play()}}else vid.muted=true;vlabel();vpaint()});
+ vid.addEventListener('volumechange',vpaint);
  (function(){
   var calm=false;try{calm=matchMedia('(prefers-reduced-motion:reduce)').matches||!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
   if(sess>=2)return;
@@ -317,7 +335,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
    b.disabled=true;b.textContent='… готовлю голос';track('avatar_chat_say');
    fetch(API+'/speak',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:s,i:i})})
     .then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){
-     au=new Audio(URL.createObjectURL(bl));au.addEventListener('ended',idle);au.addEventListener('pause',idle);
+     au=new Audio(URL.createObjectURL(bl));au.volume=window.__avol==null?1:window.__avol;au.addEventListener('ended',idle);au.addEventListener('pause',idle);
      sayNow=au;b.disabled=false;b.textContent='Пауза';return au.play()
     }).catch(function(){au=null;b.disabled=true;b.textContent='Голос сейчас недоступен'});
   });
