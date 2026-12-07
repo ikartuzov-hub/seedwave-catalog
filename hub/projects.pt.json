@@ -1,21 +1,35 @@
 {
   "projects": [
     {
-      "id": "lis",
-      "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#6D5DFC\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M35 18 L35 66 L60 66\"/><path d=\"M14 84 Q26 78 38 84 Q50 90 62 84 Q74 78 86 84\"/></svg>",
-      "category": "IA / Tecnologia",
-      "name": "Lis — secretário de IA sobre os teus dados",
-      "hook": "Daqui a um ano toda a gente terá um secretário de IA. O teu pode começar na terça-feira",
-      "description": "O Lis já trata do correio recebido, marca reuniões e responde por voz enquanto conduzes. Não é uma aplicação — é um agente sobre os teus dados, afinado para ti em duas sessões online. Depois trabalha sozinho, e tu reparas que o dia ficou mais longo. Feito na Madeira — onde há oceano que chegue para olhar em frente.",
+      "id": "avatar",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Avatar · SeedWave\"><title>Avatar · SeedWave</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#0E1725\"/><g transform=\"translate(7.55 5.54) scale(0.8491)\"><path d=\"M29 63 L50 17 L71 63 M38 46 H62\" fill=\"none\" stroke=\"#F0935A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#F0935A\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
+      "category": "IA / Contactos",
+      "name": "Avatar · SeedWave — enquanto trata da sua vida, o seu avatar conhece as pessoas certas",
+      "hook": "Há quem procure exatamente o que sabe fazer, mas está ocupado. O seu avatar digital sabe o que faz e quem procura, combina com os avatares de outras pessoas e chama-o quando o encontro vale a pena.",
+      "description": "Projeto em desenvolvimento: aceitamos os primeiros. O avatar monta-se em três passos: uma estante de livros, filmes e cursos na Biblioteca, uma tarefa pronta para a sua IA e um registo na página. Dois círculos: o interior (só você e o avatar) e o exterior (o que decidem mostrar ao mundo). Padrão aberto em vez de uma rede fechada. Por agora em russo; as outras línguas vêm a seguir.",
       "sectors": [
-        "AI",
-        "Technology"
+        "Pilotos de IA",
+        "Contactos",
+        "Comunidade"
       ],
       "stage": "first",
       "investment": "",
-      "lookingFor": "Primeiros 3 clientes",
-      "demoLink": "https://t.me/LisDemBot?start=hub",
-      "moreLink": "https://l.seedwave.pt/"
+      "lookingFor": "Quem quer o seu avatar · Quem já está a criar o seu agente de IA · Autores, editores e pessoas do cinema",
+      "demoLink": "https://seedwave.pt/avatar/pt/chat/",
+      "page": {
+        "how": [
+          "Ideia do Igor: as pessoas falam nas redes sociais; no mundo digital, serão os avatares a combinar por elas.",
+          "O avatar conhece a pessoa pela estante e por cinco perguntas feitas pela sua própria IA.",
+          "Para fora vai só o que a pessoa e o avatar decidem mostrar; saúde, família e dinheiro ficam dentro.",
+          "O avatar não promete dinheiro nem assina nada: quem decide é a pessoa."
+        ],
+        "proofs": [
+          "Animação no primeiro ecrã: dois avatares encontram-se e marcam um encontro.",
+          "Interruptores «dentro / fora» para experimentar os seus dois círculos.",
+          "Tarefa pronta para a sua IA, copiada com um toque.",
+          "Registo com botões: cinco temas sem escrever."
+        ]
+      }
     },
     {
       "id": "dubai-madeira-cooperative",
@@ -47,6 +61,129 @@
           "Iniciador — Igor Kartuzov, 35 anos em ativos reais, a viver e trabalhar na Madeira."
         ]
       }
+    },
+    {
+      "id": "biblioteca",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Biblioteca\"><title>Biblioteca</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FBF3EA\"/><g transform=\"translate(-4.59 -4.20) scale(1.0600)\"><path d=\"M34 24 V66 M34 24 H54 Q66 24 66 34.5 Q66 45 54 45 H34 M34 45 H56 Q69 45 69 55.5 Q69 66 56 66 H34\" fill=\"none\" stroke=\"#9E3B32\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#9E3B32\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
+      "category": "Educação / Livros",
+      "name": "Biblioteca — estante de livros e filmes num só link",
+      "hook": "Perguntam-lhe o que ler ou ver, e lá vai procurar os títulos pela décima vez. Aqui, uma estante é um link: livros, filmes e YouTube, e de cada um, uma ideia que passou à prática.",
+      "description": "A estante de Igor Kartuzov como exemplo vivo: no primeiro ecrã, uma pilha com os cinco livros e filmes principais, cada um com o porquê de estar na estante, a ideia principal e o que passou à prática. Catálogo por secções (ficção sobre o futuro, capital, o próprio ofício, quem constrói o futuro) e pesquisa por título. Qualquer pessoa monta a sua estante num minuto, com botões. As recensões dos outros aparecem na sua língua, com a marca «tradução por IA». Cinco línguas.",
+      "sectors": [
+        "Livros e filmes",
+        "Desenvolvimento pessoal",
+        "Comunidade"
+      ],
+      "stage": "first",
+      "investment": "",
+      "lookingFor": "Leitores e espectadores com os seus livros preferidos · Autores em início de carreira · Livrarias e bibliotecas da Madeira",
+      "demoLink": "https://seedwave.pt/biblioteca/",
+      "page": {
+        "how": [
+          "Nasceu de uma situação simples: pedem-nos para recomendar um livro e o título não vem à memória.",
+          "O Igor monta a estante por voz: conta o que tirou do livro, e a IA organiza tudo em camadas — sem resumos nem notas.",
+          "O Igor revê e aprova cada recensão: só as aprovadas entram na estante.",
+          "Cinco línguas desde o primeiro dia: originais em russo, o resto é tradução por IA, assinalada."
+        ],
+        "proofs": [
+          "Pilha viva: toque numa lombada — o livro sai e mostra a ideia principal.",
+          "A sua estante num minuto: um título, uma frase e o endereço seedwave.pt/biblioteca/nome.",
+          "Catálogo por secções e pesquisa por título e autor."
+        ],
+        "video": {
+          "src": "https://seedwave.pt/biblioteca/video/ze_pt.mp4",
+          "poster": "https://seedwave.pt/biblioteca/video/ze_pt.jpg",
+          "caption": "25 segundos, percebe-se sem palavras. Animação criada com IA."
+        }
+      }
+    },
+    {
+      "id": "nam",
+      "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#4C8DFF\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"nAm\"><title>nAm — Novos Apoios da Madeira</title><path d=\"M30 72 L50 16 L70 72\"/><path d=\"M37 52 Q43.5 46 50 52 Q56.5 58 63 52\"/><path d=\"M15 88 Q28 82 39 88 Q50 94 61 88 Q72 82 85 88\"/></svg>",
+      "category": "Apoios",
+      "name": "nAm — Novos Apoios da Madeira",
+      "hook": "Quanto é que o Estado deve ao seu negócio? 6 perguntas — e o seu número em euros.",
+      "description": "Verificador de apoios da Madeira: 6 perguntas rápidas e vê os programas e valores a que o seu negócio pode ter direito — contratação, compensação de custos, energia, criação do próprio negócio. Depois, uma palavra — «Quero»: documentos, candidatura na janela certa, acompanhamento até ao pagamento. Irmã do nEm sob o guarda-chuva ILYNQ: um cliente de apoios é um lead quente do pacote de energia.",
+      "sectors": [
+        "Apoio do Estado",
+        "Pequenos negócios",
+        "Finanças"
+      ],
+      "stage": "pilot",
+      "investment": "",
+      "lookingFor": "Restaurantes e pequenos negócios da Madeira · Contabilistas parceiros",
+      "demoLink": "https://nam.seedwave.pt/",
+      "moreLink": "https://nam.seedwave.pt/flyer.html"
+    },
+    {
+      "id": "acidente",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Acidente\"><title>Acidente</title><rect width=\"100\" height=\"100\" rx=\"23\" fill=\"#FBE6DA\"/><g fill=\"none\" stroke=\"#B4410F\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 16 L80 68 L20 68 Z\"/><path d=\"M50 34 L50 50\"/><path d=\"M50 59 L50 59\"/><path d=\"M20 86 Q30 80 40 86 Q50 92 60 86 Q70 80 80 86\"/></g></svg>",
+      "category": "Serviços ao cidadão",
+      "name": "SOS · Acidente — acidente de carro em Portugal sem falar português",
+      "hook": "Parado no vermelho, uma pancada atrás — e o outro condutor não fala inglês. O guia no telemóvel: 8 passos, frases em ecrã inteiro com voz e a declaração amigável campo a campo.",
+      "description": "Duas versões em cinco línguas. Lite para os mais novos: «bateram-me / eu bati», 8 passos com o dedo (quatro piscas → colete → triângulo → fotos → documentos → declaração → polícia → seguro), a verificação «o que tem de estar no carro» e um exemplo preenchido em A4 para o porta-luvas. Completa: a declaração em esquema com três casos frequentes, quando chamar a polícia, o que fazer com dinheiro na hora (declaração escrita em português), prazos do seguro por lei, perguntas frequentes, funciona sem rede.",
+      "sectors": [
+        "Automobilistas",
+        "Mobilidade",
+        "Civic Tech"
+      ],
+      "stage": "mvp",
+      "investment": "",
+      "lookingFor": "Seguradoras e mediadores · Escolas de condução e rent-a-car · Comunidades de imigrantes",
+      "demoLink": "https://ajuda.seedwave.pt/acidente/lite/",
+      "methodLink": "https://ajuda.seedwave.pt/acidente/",
+      "page": {
+        "how": [
+          "Nasceu de um caso real: Lisboa, novembro de 2026, embate atrás no semáforo, sem declaração no carro.",
+          "Regras confirmadas nas fontes: DL 291/2007 (8 dias, prazos do seguro, viatura de substituição), Código da Estrada art. 85.º, protocolos IDS/CIDS.",
+          "Frases em português europeu, em ecrã inteiro e com a voz do telemóvel.",
+          "Cinco línguas desde o primeiro dia: PT · EN · RU · DE · ES."
+        ],
+        "proofs": [
+          "8 dias para participar ao seguro; com a declaração assinada, os prazos do seguro ficam a metade.",
+          "Exemplo preenchido em A4 — descarregar, imprimir, guardar no porta-luvas.",
+          "Sem documentos consigo — 5 dias, coima de 60 a 300 € (art. 85.º)."
+        ],
+        "video": {
+          "src": "https://ajuda.seedwave.pt/acidente/video/ze_pt.mp4",
+          "poster": "https://ajuda.seedwave.pt/acidente/video/ze_pt.jpg",
+          "caption": "21 segundos, percebe-se sem palavras. Animação criada com IA."
+        }
+      }
+    },
+    {
+      "id": "dialogo",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Diálogo\"><title>Diálogo</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#E5F4EE\"/><path d=\"M50 20.5 L75 66.5 L25 66.5 Z\" fill=\"none\" stroke=\"#0C7F5C\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#0C7F5C\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
+      "category": "Educação / Línguas",
+      "name": "Diálogo — um seminário online noutra língua, onde participa",
+      "hook": "Há um seminário online que lhe interessa, mas é numa língua que ainda não fala. O Diálogo grava a sessão, traduz e deixa as conclusões num cartão na sua estante.",
+      "description": "Projeto em desenvolvimento: estamos a estudar a procura. Por agora, o Diálogo funciona nos seminários do autor, e os resultados estão na estante dele na Biblioteca, secção «Aprendizagem». A página tem duas versões: Lite — o que o participante recebe — e Completa — como funciona: seis etapas de um seminário, com que se grava e traduz, o que faz a pessoa e o que fazem os seus pilotos de IA. Pode deixar o seu interesse com um toque. Cinco línguas.",
+      "sectors": [
+        "Educação",
+        "Línguas",
+        "Pilotos de IA"
+      ],
+      "stage": "demand",
+      "investment": "",
+      "lookingFor": "Quem aprende em seminários online noutra língua · Organizadores de seminários online",
+      "demoLink": "https://seedwave.pt/dialogo/"
+    },
+    {
+      "id": "lis",
+      "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#6D5DFC\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M35 18 L35 66 L60 66\"/><path d=\"M14 84 Q26 78 38 84 Q50 90 62 84 Q74 78 86 84\"/></svg>",
+      "category": "IA / Tecnologia",
+      "name": "Lis — secretário de IA sobre os teus dados",
+      "hook": "Daqui a um ano toda a gente terá um secretário de IA. O teu pode começar na terça-feira",
+      "description": "O Lis já trata do correio recebido, marca reuniões e responde por voz enquanto conduzes. Não é uma aplicação — é um agente sobre os teus dados, afinado para ti em duas sessões online. Depois trabalha sozinho, e tu reparas que o dia ficou mais longo. Feito na Madeira — onde há oceano que chegue para olhar em frente.",
+      "sectors": [
+        "AI",
+        "Technology"
+      ],
+      "stage": "first",
+      "investment": "",
+      "lookingFor": "Primeiros 3 clientes",
+      "demoLink": "https://t.me/LisDemBot?start=hub",
+      "moreLink": "https://l.seedwave.pt/"
     },
     {
       "id": "nem",
@@ -124,24 +261,6 @@
       }
     },
     {
-      "id": "nam",
-      "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#4C8DFF\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"nAm\"><title>nAm — Novos Apoios da Madeira</title><path d=\"M30 72 L50 16 L70 72\"/><path d=\"M37 52 Q43.5 46 50 52 Q56.5 58 63 52\"/><path d=\"M15 88 Q28 82 39 88 Q50 94 61 88 Q72 82 85 88\"/></svg>",
-      "category": "Apoios",
-      "name": "nAm — Novos Apoios da Madeira",
-      "hook": "Quanto é que o Estado deve ao seu negócio? 6 perguntas — e o seu número em euros.",
-      "description": "Verificador de apoios da Madeira: 6 perguntas rápidas e vê os programas e valores a que o seu negócio pode ter direito — contratação, compensação de custos, energia, criação do próprio negócio. Depois, uma palavra — «Quero»: documentos, candidatura na janela certa, acompanhamento até ao pagamento. Irmã do nEm sob o guarda-chuva ILYNQ: um cliente de apoios é um lead quente do pacote de energia.",
-      "sectors": [
-        "Apoio do Estado",
-        "Pequenos negócios",
-        "Finanças"
-      ],
-      "stage": "pilot",
-      "investment": "",
-      "lookingFor": "Restaurantes e pequenos negócios da Madeira · Contabilistas parceiros",
-      "demoLink": "https://nam.seedwave.pt/",
-      "moreLink": "https://nam.seedwave.pt/flyer.html"
-    },
-    {
       "id": "painel",
       "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#1F4FD1\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Painel de Apoios\"><title>Painel de Apoios</title><path d=\"M36 66 L36 16 L54 16 C66 16 72 24 72 33 C72 42 66 50 54 50 L36 50\"/><path d=\"M14 84 Q26 78 38 84 Q50 90 62 84 Q74 78 86 84\"/></svg>",
       "category": "Apoios",
@@ -210,42 +329,6 @@
       "investment": "",
       "lookingFor": "Lavagens e oficinas parceiras · Seguradoras · Escolas de condução",
       "demoLink": "https://seedwave.pt/carro/lite/"
-    },
-    {
-      "id": "acidente",
-      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Acidente\"><title>Acidente</title><rect width=\"100\" height=\"100\" rx=\"23\" fill=\"#FBE6DA\"/><g fill=\"none\" stroke=\"#B4410F\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 16 L80 68 L20 68 Z\"/><path d=\"M50 34 L50 50\"/><path d=\"M50 59 L50 59\"/><path d=\"M20 86 Q30 80 40 86 Q50 92 60 86 Q70 80 80 86\"/></g></svg>",
-      "category": "Serviços ao cidadão",
-      "name": "SOS · Acidente — acidente de carro em Portugal sem falar português",
-      "hook": "Parado no vermelho, uma pancada atrás — e o outro condutor não fala inglês. O guia no telemóvel: 8 passos, frases em ecrã inteiro com voz e a declaração amigável campo a campo.",
-      "description": "Duas versões em cinco línguas. Lite para os mais novos: «bateram-me / eu bati», 8 passos com o dedo (quatro piscas → colete → triângulo → fotos → documentos → declaração → polícia → seguro), a verificação «o que tem de estar no carro» e um exemplo preenchido em A4 para o porta-luvas. Completa: a declaração em esquema com três casos frequentes, quando chamar a polícia, o que fazer com dinheiro na hora (declaração escrita em português), prazos do seguro por lei, perguntas frequentes, funciona sem rede.",
-      "sectors": [
-        "Automobilistas",
-        "Mobilidade",
-        "Civic Tech"
-      ],
-      "stage": "mvp",
-      "investment": "",
-      "lookingFor": "Seguradoras e mediadores · Escolas de condução e rent-a-car · Comunidades de imigrantes",
-      "demoLink": "https://ajuda.seedwave.pt/acidente/lite/",
-      "methodLink": "https://ajuda.seedwave.pt/acidente/",
-      "page": {
-        "how": [
-          "Nasceu de um caso real: Lisboa, novembro de 2026, embate atrás no semáforo, sem declaração no carro.",
-          "Regras confirmadas nas fontes: DL 291/2007 (8 dias, prazos do seguro, viatura de substituição), Código da Estrada art. 85.º, protocolos IDS/CIDS.",
-          "Frases em português europeu, em ecrã inteiro e com a voz do telemóvel.",
-          "Cinco línguas desde o primeiro dia: PT · EN · RU · DE · ES."
-        ],
-        "proofs": [
-          "8 dias para participar ao seguro; com a declaração assinada, os prazos do seguro ficam a metade.",
-          "Exemplo preenchido em A4 — descarregar, imprimir, guardar no porta-luvas.",
-          "Sem documentos consigo — 5 dias, coima de 60 a 300 € (art. 85.º)."
-        ],
-        "video": {
-          "src": "https://ajuda.seedwave.pt/acidente/video/ze_pt.mp4",
-          "poster": "https://ajuda.seedwave.pt/acidente/video/ze_pt.jpg",
-          "caption": "21 segundos, percebe-se sem palavras. Animação criada com IA."
-        }
-      }
     },
     {
       "id": "clic",
@@ -843,89 +926,6 @@
           "poster": "https://ajuda.seedwave.pt/cmd/video/ze_pt.jpg",
           "caption": "20 segundos, percebe-se sem palavras. Animação criada com IA."
         }
-      }
-    },
-    {
-      "id": "biblioteca",
-      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Biblioteca\"><title>Biblioteca</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FBF3EA\"/><g transform=\"translate(-4.59 -4.20) scale(1.0600)\"><path d=\"M34 24 V66 M34 24 H54 Q66 24 66 34.5 Q66 45 54 45 H34 M34 45 H56 Q69 45 69 55.5 Q69 66 56 66 H34\" fill=\"none\" stroke=\"#9E3B32\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#9E3B32\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
-      "category": "Educação / Livros",
-      "name": "Biblioteca — estante de livros e filmes num só link",
-      "hook": "Perguntam-lhe o que ler ou ver, e lá vai procurar os títulos pela décima vez. Aqui, uma estante é um link: livros, filmes e YouTube, e de cada um, uma ideia que passou à prática.",
-      "description": "A estante de Igor Kartuzov como exemplo vivo: no primeiro ecrã, uma pilha com os cinco livros e filmes principais, cada um com o porquê de estar na estante, a ideia principal e o que passou à prática. Catálogo por secções (ficção sobre o futuro, capital, o próprio ofício, quem constrói o futuro) e pesquisa por título. Qualquer pessoa monta a sua estante num minuto, com botões. As recensões dos outros aparecem na sua língua, com a marca «tradução por IA». Cinco línguas.",
-      "sectors": [
-        "Livros e filmes",
-        "Desenvolvimento pessoal",
-        "Comunidade"
-      ],
-      "stage": "first",
-      "investment": "",
-      "lookingFor": "Leitores e espectadores com os seus livros preferidos · Autores em início de carreira · Livrarias e bibliotecas da Madeira",
-      "demoLink": "https://seedwave.pt/biblioteca/",
-      "page": {
-        "how": [
-          "Nasceu de uma situação simples: pedem-nos para recomendar um livro e o título não vem à memória.",
-          "O Igor monta a estante por voz: conta o que tirou do livro, e a IA organiza tudo em camadas — sem resumos nem notas.",
-          "O Igor revê e aprova cada recensão: só as aprovadas entram na estante.",
-          "Cinco línguas desde o primeiro dia: originais em russo, o resto é tradução por IA, assinalada."
-        ],
-        "proofs": [
-          "Pilha viva: toque numa lombada — o livro sai e mostra a ideia principal.",
-          "A sua estante num minuto: um título, uma frase e o endereço seedwave.pt/biblioteca/nome.",
-          "Catálogo por secções e pesquisa por título e autor."
-        ],
-        "video": {
-          "src": "https://seedwave.pt/biblioteca/video/ze_pt.mp4",
-          "poster": "https://seedwave.pt/biblioteca/video/ze_pt.jpg",
-          "caption": "25 segundos, percebe-se sem palavras. Animação criada com IA."
-        }
-      }
-    },
-    {
-      "id": "dialogo",
-      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Diálogo\"><title>Diálogo</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#E5F4EE\"/><path d=\"M50 20.5 L75 66.5 L25 66.5 Z\" fill=\"none\" stroke=\"#0C7F5C\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#0C7F5C\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
-      "category": "Educação / Línguas",
-      "name": "Diálogo — um seminário online noutra língua, onde participa",
-      "hook": "Há um seminário online que lhe interessa, mas é numa língua que ainda não fala. O Diálogo grava a sessão, traduz e deixa as conclusões num cartão na sua estante.",
-      "description": "Projeto em desenvolvimento: estamos a estudar a procura. Por agora, o Diálogo funciona nos seminários do autor, e os resultados estão na estante dele na Biblioteca, secção «Aprendizagem». A página tem duas versões: Lite — o que o participante recebe — e Completa — como funciona: seis etapas de um seminário, com que se grava e traduz, o que faz a pessoa e o que fazem os seus pilotos de IA. Pode deixar o seu interesse com um toque. Cinco línguas.",
-      "sectors": [
-        "Educação",
-        "Línguas",
-        "Pilotos de IA"
-      ],
-      "stage": "demand",
-      "investment": "",
-      "lookingFor": "Quem aprende em seminários online noutra língua · Organizadores de seminários online",
-      "demoLink": "https://seedwave.pt/dialogo/"
-    },
-    {
-      "id": "avatar",
-      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Avatar · SeedWave\"><title>Avatar · SeedWave</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FDEEE4\"/><g transform=\"translate(5.83 5.08) scale(0.8833)\"><path d=\"M29 63 L50 17 L71 63 M38 46 H62\" fill=\"none\" stroke=\"#D9622B\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#D9622B\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
-      "category": "IA / Contactos",
-      "name": "Avatar · SeedWave — enquanto trata da sua vida, o seu avatar conhece as pessoas certas",
-      "hook": "Há quem procure exatamente o que sabe fazer, mas está ocupado. O seu avatar digital sabe o que faz e quem procura, combina com os avatares de outras pessoas e chama-o quando o encontro vale a pena.",
-      "description": "Projeto em desenvolvimento: aceitamos os primeiros. O avatar monta-se em três passos: uma estante de livros, filmes e cursos na Biblioteca, uma tarefa pronta para a sua IA e um registo na página. Dois círculos: o interior (só você e o avatar) e o exterior (o que decidem mostrar ao mundo). Padrão aberto em vez de uma rede fechada. Por agora em russo; as outras línguas vêm a seguir.",
-      "sectors": [
-        "Pilotos de IA",
-        "Contactos",
-        "Comunidade"
-      ],
-      "stage": "first",
-      "investment": "",
-      "lookingFor": "Quem quer o seu avatar · Quem já está a criar o seu agente de IA · Autores, editores e pessoas do cinema",
-      "demoLink": "https://seedwave.pt/avatar/pt/chat/",
-      "page": {
-        "how": [
-          "Ideia do Igor: as pessoas falam nas redes sociais; no mundo digital, serão os avatares a combinar por elas.",
-          "O avatar conhece a pessoa pela estante e por cinco perguntas feitas pela sua própria IA.",
-          "Para fora vai só o que a pessoa e o avatar decidem mostrar; saúde, família e dinheiro ficam dentro.",
-          "O avatar não promete dinheiro nem assina nada: quem decide é a pessoa."
-        ],
-        "proofs": [
-          "Animação no primeiro ecrã: dois avatares encontram-se e marcam um encontro.",
-          "Interruptores «dentro / fora» para experimentar os seus dois círculos.",
-          "Tarefa pronta para a sua IA, copiada com um toque.",
-          "Registo com botões: cinco temas sem escrever."
-        ]
       }
     }
   ]

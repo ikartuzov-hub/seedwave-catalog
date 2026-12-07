@@ -1,21 +1,35 @@
 {
   "projects": [
     {
-      "id": "lis",
-      "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#6D5DFC\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M35 18 L35 66 L60 66\"/><path d=\"M14 84 Q26 78 38 84 Q50 90 62 84 Q74 78 86 84\"/></svg>",
-      "category": "AI / Technology",
-      "name": "Lis — an AI secretary on your own data",
-      "hook": "In a year everyone will have an AI secretary. Yours can start on Tuesday",
-      "description": "Lis already sorts your inbox, books meetings and answers by voice while you drive. Not an app — an agent on your own data, set up for you in two online sessions. Then it runs on its own, and you notice the day got longer. Made on Madeira, where there is enough ocean to look ahead.",
+      "id": "avatar",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Avatar · SeedWave\"><title>Avatar · SeedWave</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#0E1725\"/><g transform=\"translate(7.55 5.54) scale(0.8491)\"><path d=\"M29 63 L50 17 L71 63 M38 46 H62\" fill=\"none\" stroke=\"#F0935A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#F0935A\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
+      "category": "AI / Networking",
+      "name": "Avatar · SeedWave — while you work, your avatar meets the right people",
+      "hook": "Someone out there needs exactly what you do, but you're busy. Your digital avatar knows your skills and who you're looking for, agrees the details with other people's avatars and calls you in when a meeting is worth it.",
+      "description": "Project in development: taking the first members. The avatar is built in three steps: a shelf of books, films and courses in the Library, a ready-made brief for your own AI, and a check-in on the page. Two circles: the inner one (just you and your avatar) and the outer one (what you choose to show the world). An open standard instead of a closed network. Russian for now; other languages next.",
       "sectors": [
-        "AI",
-        "Technology"
+        "AI pilots",
+        "Networking",
+        "Community"
       ],
       "stage": "first",
       "investment": "",
-      "lookingFor": "First 3 clients",
-      "demoLink": "https://t.me/LisDemBot?start=hub",
-      "moreLink": "https://l.seedwave.pt/"
+      "lookingFor": "People who want their own avatar · People already building their AI agent · Authors, editors and film people",
+      "demoLink": "https://seedwave.pt/avatar/en/chat/",
+      "page": {
+        "how": [
+          "Igor's idea: people talk on social networks; in the digital world their avatars will do the negotiating.",
+          "The avatar learns its person from a shelf and five questions asked by their own AI.",
+          "Only what the person and the avatar agree to show goes outside; health, family and money stay inside.",
+          "The avatar never promises money or signs anything: the person decides."
+        ],
+        "proofs": [
+          "Animation on the first screen: two avatars find each other and set up a meeting.",
+          "Inside / outside switches to try your own two circles.",
+          "A ready brief for your AI, copied with one tap.",
+          "Check-in with buttons: five topics, no typing."
+        ]
+      }
     },
     {
       "id": "dubai-madeira-cooperative",
@@ -47,6 +61,129 @@
           "Initiated by Igor Kartuzov — 35 years in real assets, living and working in Madeira."
         ]
       }
+    },
+    {
+      "id": "biblioteca",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Biblioteca\"><title>Biblioteca</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FBF3EA\"/><g transform=\"translate(-4.59 -4.20) scale(1.0600)\"><path d=\"M34 24 V66 M34 24 H54 Q66 24 66 34.5 Q66 45 54 45 H34 M34 45 H56 Q69 45 69 55.5 Q69 66 56 66 H34\" fill=\"none\" stroke=\"#9E3B32\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#9E3B32\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
+      "category": "Education / Books",
+      "name": "Biblioteca — a shelf of books and films in one link",
+      "hook": "Someone asks what to read or watch, and you hunt for the titles for the tenth time. Here one shelf is one link: books, films and YouTube, and from each one, an idea put into practice.",
+      "description": "Igor Kartuzov’s shelf as a living example: on the first screen, a stack of the five main books and films, each with why it is on the shelf, the main idea and what was put into practice. A catalogue by section (fiction about the future, capital, your own craft, who is building the future) and search by title. Anyone can build their own shelf in a minute, with buttons. Other people’s reviews appear in your language, marked “AI translation”. Five languages.",
+      "sectors": [
+        "Books and films",
+        "Personal growth",
+        "Community"
+      ],
+      "stage": "first",
+      "investment": "",
+      "lookingFor": "Readers and viewers with favourite books · First-time authors · Bookshops and libraries in Madeira",
+      "demoLink": "https://seedwave.pt/biblioteca/en/",
+      "page": {
+        "how": [
+          "Born of a simple situation: someone asks you to recommend a book and the title won’t come.",
+          "Igor builds the shelf by voice: he says what he took from the book, and AI sorts it into layers — no retelling, no ratings.",
+          "Igor proofreads and approves every review himself: only approved ones go on the shelf.",
+          "Five languages from day one: originals in Russian, the rest is AI translation, clearly marked."
+        ],
+        "proofs": [
+          "Living stack: tap a spine — the book slides out and shows its main idea.",
+          "Your own shelf in a minute: a title, one sentence and the address seedwave.pt/biblioteca/name.",
+          "Catalogue by section and search by title and author."
+        ],
+        "video": {
+          "src": "https://seedwave.pt/biblioteca/video/ze_en.mp4",
+          "poster": "https://seedwave.pt/biblioteca/video/ze_en.jpg",
+          "caption": "25 seconds, clear without words. Animation created with AI."
+        }
+      }
+    },
+    {
+      "id": "nam",
+      "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#4C8DFF\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"nAm\"><title>nAm — Novos Apoios da Madeira</title><path d=\"M30 72 L50 16 L70 72\"/><path d=\"M37 52 Q43.5 46 50 52 Q56.5 58 63 52\"/><path d=\"M15 88 Q28 82 39 88 Q50 94 61 88 Q72 82 85 88\"/></svg>",
+      "category": "Grants",
+      "name": "nAm — Novos Apoios da Madeira",
+      "hook": "How much does the State owe your business? 6 questions — and your number in euros.",
+      "description": "Madeira grants checker: 6 quick questions and you see the support programmes and amounts your business may qualify for — hiring, cost compensation, energy, starting up. Then one word — «I want it»: documents, application in the right window, follow-through to payout. Sister of nEm under the ILYNQ umbrella: a grants client is a warm lead for the energy package.",
+      "sectors": [
+        "State support",
+        "Small business",
+        "Finance"
+      ],
+      "stage": "pilot",
+      "investment": "",
+      "lookingFor": "Madeira restaurants & small businesses · Partner contabilistas",
+      "demoLink": "https://nam.seedwave.pt/",
+      "moreLink": "https://nam.seedwave.pt/flyer.html"
+    },
+    {
+      "id": "acidente",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Acidente\"><title>Acidente</title><rect width=\"100\" height=\"100\" rx=\"23\" fill=\"#FBE6DA\"/><g fill=\"none\" stroke=\"#B4410F\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 16 L80 68 L20 68 Z\"/><path d=\"M50 34 L50 50\"/><path d=\"M50 59 L50 59\"/><path d=\"M20 86 Q30 80 40 86 Q50 92 60 86 Q70 80 80 86\"/></g></svg>",
+      "category": "Civic tech",
+      "name": "SOS · Acidente — car accident in Portugal without Portuguese",
+      "hook": "Stopped at a red light, hit from behind — and the other driver speaks no English. A guide on your phone: 8 steps, full-screen phrases with voice and the accident form box by box.",
+      "description": "Two versions in five languages. Lite for younger drivers: «I got hit / I hit someone», 8 tap-through steps (hazards → vest → triangle → photos → documents → form → police → insurer), a «what must be in the car» check and a filled-in A4 sample for the glovebox. Full: the form as a diagram with three common cases, when to call the police, what to do with cash on the spot (written statement in Portuguese), legal insurer deadlines, FAQ, works offline.",
+      "sectors": [
+        "Drivers",
+        "Mobility",
+        "Civic Tech"
+      ],
+      "stage": "mvp",
+      "investment": "",
+      "lookingFor": "Insurers and brokers · Driving schools and car rental · Expat communities",
+      "demoLink": "https://ajuda.seedwave.pt/acidente/lite/en/",
+      "methodLink": "https://ajuda.seedwave.pt/acidente/en/",
+      "page": {
+        "how": [
+          "Born from a real case: Lisbon, November 2026, hit from behind at a red light, no form in the car.",
+          "Rules checked against the sources: DL 291/2007 (8 days, insurer deadlines, replacement car), Código da Estrada art. 85, IDS/CIDS protocols.",
+          "Phrases in European Portuguese, full screen and spoken by the phone.",
+          "Five languages from day one: PT · EN · RU · DE · ES."
+        ],
+        "proofs": [
+          "8 days to report to the insurer; with a signed form the insurer's deadlines are halved.",
+          "A filled-in A4 sample — download, print, keep in the glovebox.",
+          "No documents on you — 5 days, fine €60–300 (art. 85)."
+        ],
+        "video": {
+          "src": "https://ajuda.seedwave.pt/acidente/video/ze_en.mp4",
+          "poster": "https://ajuda.seedwave.pt/acidente/video/ze_en.jpg",
+          "caption": "21 seconds, clear without words. Animation created with AI."
+        }
+      }
+    },
+    {
+      "id": "dialogo",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Diálogo\"><title>Diálogo</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#E5F4EE\"/><path d=\"M50 20.5 L75 66.5 L25 66.5 Z\" fill=\"none\" stroke=\"#0C7F5C\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#0C7F5C\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
+      "category": "Education / Languages",
+      "name": "Diálogo — an online seminar in another language, where you take part",
+      "hook": "There is an online seminar you want to attend, but it is in a language you don't speak yet. Diálogo records the session, translates it and leaves the takeaways as a card on your shelf.",
+      "description": "A project in development: we are gauging demand. For now Diálogo runs on the author's own seminars, and the results are on his shelf in the Biblioteca, in the “Learning” section. The page has two versions: Lite — what a participant gets — and Full — how it works: six stages of a seminar, what we record and translate with, what the person does and what their AI pilots do. You can leave your interest in one tap. Five languages.",
+      "sectors": [
+        "Education",
+        "Languages",
+        "AI pilots"
+      ],
+      "stage": "demand",
+      "investment": "",
+      "lookingFor": "People who learn at online seminars in another language · Organisers of online seminars",
+      "demoLink": "https://seedwave.pt/dialogo/en/"
+    },
+    {
+      "id": "lis",
+      "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#6D5DFC\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M35 18 L35 66 L60 66\"/><path d=\"M14 84 Q26 78 38 84 Q50 90 62 84 Q74 78 86 84\"/></svg>",
+      "category": "AI / Technology",
+      "name": "Lis — an AI secretary on your own data",
+      "hook": "In a year everyone will have an AI secretary. Yours can start on Tuesday",
+      "description": "Lis already sorts your inbox, books meetings and answers by voice while you drive. Not an app — an agent on your own data, set up for you in two online sessions. Then it runs on its own, and you notice the day got longer. Made on Madeira, where there is enough ocean to look ahead.",
+      "sectors": [
+        "AI",
+        "Technology"
+      ],
+      "stage": "first",
+      "investment": "",
+      "lookingFor": "First 3 clients",
+      "demoLink": "https://t.me/LisDemBot?start=hub",
+      "moreLink": "https://l.seedwave.pt/"
     },
     {
       "id": "nem",
@@ -124,24 +261,6 @@
       }
     },
     {
-      "id": "nam",
-      "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#4C8DFF\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"nAm\"><title>nAm — Novos Apoios da Madeira</title><path d=\"M30 72 L50 16 L70 72\"/><path d=\"M37 52 Q43.5 46 50 52 Q56.5 58 63 52\"/><path d=\"M15 88 Q28 82 39 88 Q50 94 61 88 Q72 82 85 88\"/></svg>",
-      "category": "Grants",
-      "name": "nAm — Novos Apoios da Madeira",
-      "hook": "How much does the State owe your business? 6 questions — and your number in euros.",
-      "description": "Madeira grants checker: 6 quick questions and you see the support programmes and amounts your business may qualify for — hiring, cost compensation, energy, starting up. Then one word — «I want it»: documents, application in the right window, follow-through to payout. Sister of nEm under the ILYNQ umbrella: a grants client is a warm lead for the energy package.",
-      "sectors": [
-        "State support",
-        "Small business",
-        "Finance"
-      ],
-      "stage": "pilot",
-      "investment": "",
-      "lookingFor": "Madeira restaurants & small businesses · Partner contabilistas",
-      "demoLink": "https://nam.seedwave.pt/",
-      "moreLink": "https://nam.seedwave.pt/flyer.html"
-    },
-    {
       "id": "painel",
       "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#1F4FD1\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Painel de Apoios\"><title>Painel de Apoios</title><path d=\"M36 66 L36 16 L54 16 C66 16 72 24 72 33 C72 42 66 50 54 50 L36 50\"/><path d=\"M14 84 Q26 78 38 84 Q50 90 62 84 Q74 78 86 84\"/></svg>",
       "category": "Grants",
@@ -210,42 +329,6 @@
       "investment": "",
       "lookingFor": "Partner car washes and garages · Insurers · Driving schools",
       "demoLink": "https://seedwave.pt/carro/lite/en/"
-    },
-    {
-      "id": "acidente",
-      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Acidente\"><title>Acidente</title><rect width=\"100\" height=\"100\" rx=\"23\" fill=\"#FBE6DA\"/><g fill=\"none\" stroke=\"#B4410F\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 16 L80 68 L20 68 Z\"/><path d=\"M50 34 L50 50\"/><path d=\"M50 59 L50 59\"/><path d=\"M20 86 Q30 80 40 86 Q50 92 60 86 Q70 80 80 86\"/></g></svg>",
-      "category": "Civic tech",
-      "name": "SOS · Acidente — car accident in Portugal without Portuguese",
-      "hook": "Stopped at a red light, hit from behind — and the other driver speaks no English. A guide on your phone: 8 steps, full-screen phrases with voice and the accident form box by box.",
-      "description": "Two versions in five languages. Lite for younger drivers: «I got hit / I hit someone», 8 tap-through steps (hazards → vest → triangle → photos → documents → form → police → insurer), a «what must be in the car» check and a filled-in A4 sample for the glovebox. Full: the form as a diagram with three common cases, when to call the police, what to do with cash on the spot (written statement in Portuguese), legal insurer deadlines, FAQ, works offline.",
-      "sectors": [
-        "Drivers",
-        "Mobility",
-        "Civic Tech"
-      ],
-      "stage": "mvp",
-      "investment": "",
-      "lookingFor": "Insurers and brokers · Driving schools and car rental · Expat communities",
-      "demoLink": "https://ajuda.seedwave.pt/acidente/lite/en/",
-      "methodLink": "https://ajuda.seedwave.pt/acidente/en/",
-      "page": {
-        "how": [
-          "Born from a real case: Lisbon, November 2026, hit from behind at a red light, no form in the car.",
-          "Rules checked against the sources: DL 291/2007 (8 days, insurer deadlines, replacement car), Código da Estrada art. 85, IDS/CIDS protocols.",
-          "Phrases in European Portuguese, full screen and spoken by the phone.",
-          "Five languages from day one: PT · EN · RU · DE · ES."
-        ],
-        "proofs": [
-          "8 days to report to the insurer; with a signed form the insurer's deadlines are halved.",
-          "A filled-in A4 sample — download, print, keep in the glovebox.",
-          "No documents on you — 5 days, fine €60–300 (art. 85)."
-        ],
-        "video": {
-          "src": "https://ajuda.seedwave.pt/acidente/video/ze_en.mp4",
-          "poster": "https://ajuda.seedwave.pt/acidente/video/ze_en.jpg",
-          "caption": "21 seconds, clear without words. Animation created with AI."
-        }
-      }
     },
     {
       "id": "clic",
@@ -843,89 +926,6 @@
           "poster": "https://ajuda.seedwave.pt/cmd/video/ze_en.jpg",
           "caption": "20 seconds, clear without words. Animation created with AI."
         }
-      }
-    },
-    {
-      "id": "biblioteca",
-      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Biblioteca\"><title>Biblioteca</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FBF3EA\"/><g transform=\"translate(-4.59 -4.20) scale(1.0600)\"><path d=\"M34 24 V66 M34 24 H54 Q66 24 66 34.5 Q66 45 54 45 H34 M34 45 H56 Q69 45 69 55.5 Q69 66 56 66 H34\" fill=\"none\" stroke=\"#9E3B32\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#9E3B32\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
-      "category": "Education / Books",
-      "name": "Biblioteca — a shelf of books and films in one link",
-      "hook": "Someone asks what to read or watch, and you hunt for the titles for the tenth time. Here one shelf is one link: books, films and YouTube, and from each one, an idea put into practice.",
-      "description": "Igor Kartuzov’s shelf as a living example: on the first screen, a stack of the five main books and films, each with why it is on the shelf, the main idea and what was put into practice. A catalogue by section (fiction about the future, capital, your own craft, who is building the future) and search by title. Anyone can build their own shelf in a minute, with buttons. Other people’s reviews appear in your language, marked “AI translation”. Five languages.",
-      "sectors": [
-        "Books and films",
-        "Personal growth",
-        "Community"
-      ],
-      "stage": "first",
-      "investment": "",
-      "lookingFor": "Readers and viewers with favourite books · First-time authors · Bookshops and libraries in Madeira",
-      "demoLink": "https://seedwave.pt/biblioteca/en/",
-      "page": {
-        "how": [
-          "Born of a simple situation: someone asks you to recommend a book and the title won’t come.",
-          "Igor builds the shelf by voice: he says what he took from the book, and AI sorts it into layers — no retelling, no ratings.",
-          "Igor proofreads and approves every review himself: only approved ones go on the shelf.",
-          "Five languages from day one: originals in Russian, the rest is AI translation, clearly marked."
-        ],
-        "proofs": [
-          "Living stack: tap a spine — the book slides out and shows its main idea.",
-          "Your own shelf in a minute: a title, one sentence and the address seedwave.pt/biblioteca/name.",
-          "Catalogue by section and search by title and author."
-        ],
-        "video": {
-          "src": "https://seedwave.pt/biblioteca/video/ze_en.mp4",
-          "poster": "https://seedwave.pt/biblioteca/video/ze_en.jpg",
-          "caption": "25 seconds, clear without words. Animation created with AI."
-        }
-      }
-    },
-    {
-      "id": "dialogo",
-      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Diálogo\"><title>Diálogo</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#E5F4EE\"/><path d=\"M50 20.5 L75 66.5 L25 66.5 Z\" fill=\"none\" stroke=\"#0C7F5C\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#0C7F5C\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
-      "category": "Education / Languages",
-      "name": "Diálogo — an online seminar in another language, where you take part",
-      "hook": "There is an online seminar you want to attend, but it is in a language you don't speak yet. Diálogo records the session, translates it and leaves the takeaways as a card on your shelf.",
-      "description": "A project in development: we are gauging demand. For now Diálogo runs on the author's own seminars, and the results are on his shelf in the Biblioteca, in the “Learning” section. The page has two versions: Lite — what a participant gets — and Full — how it works: six stages of a seminar, what we record and translate with, what the person does and what their AI pilots do. You can leave your interest in one tap. Five languages.",
-      "sectors": [
-        "Education",
-        "Languages",
-        "AI pilots"
-      ],
-      "stage": "demand",
-      "investment": "",
-      "lookingFor": "People who learn at online seminars in another language · Organisers of online seminars",
-      "demoLink": "https://seedwave.pt/dialogo/en/"
-    },
-    {
-      "id": "avatar",
-      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Avatar · SeedWave\"><title>Avatar · SeedWave</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FDEEE4\"/><g transform=\"translate(5.83 5.08) scale(0.8833)\"><path d=\"M29 63 L50 17 L71 63 M38 46 H62\" fill=\"none\" stroke=\"#D9622B\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#D9622B\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
-      "category": "AI / Networking",
-      "name": "Avatar · SeedWave — while you work, your avatar meets the right people",
-      "hook": "Someone out there needs exactly what you do, but you're busy. Your digital avatar knows your skills and who you're looking for, agrees the details with other people's avatars and calls you in when a meeting is worth it.",
-      "description": "Project in development: taking the first members. The avatar is built in three steps: a shelf of books, films and courses in the Library, a ready-made brief for your own AI, and a check-in on the page. Two circles: the inner one (just you and your avatar) and the outer one (what you choose to show the world). An open standard instead of a closed network. Russian for now; other languages next.",
-      "sectors": [
-        "AI pilots",
-        "Networking",
-        "Community"
-      ],
-      "stage": "first",
-      "investment": "",
-      "lookingFor": "People who want their own avatar · People already building their AI agent · Authors, editors and film people",
-      "demoLink": "https://seedwave.pt/avatar/en/chat/",
-      "page": {
-        "how": [
-          "Igor's idea: people talk on social networks; in the digital world their avatars will do the negotiating.",
-          "The avatar learns its person from a shelf and five questions asked by their own AI.",
-          "Only what the person and the avatar agree to show goes outside; health, family and money stay inside.",
-          "The avatar never promises money or signs anything: the person decides."
-        ],
-        "proofs": [
-          "Animation on the first screen: two avatars find each other and set up a meeting.",
-          "Inside / outside switches to try your own two circles.",
-          "A ready brief for your AI, copied with one tap.",
-          "Check-in with buttons: five topics, no typing."
-        ]
       }
     }
   ]

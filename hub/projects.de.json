@@ -1,21 +1,35 @@
 {
   "projects": [
     {
-      "id": "lis",
-      "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#6D5DFC\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M35 18 L35 66 L60 66\"/><path d=\"M14 84 Q26 78 38 84 Q50 90 62 84 Q74 78 86 84\"/></svg>",
-      "category": "KI / Technologie",
-      "name": "Lis — ein KI-Sekretär auf deinen Daten",
-      "hook": "In einem Jahr hat jeder einen KI-Sekretär. Deiner kann am Dienstag anfangen",
-      "description": "Lis sortiert schon deine Eingänge, legt Termine an und antwortet per Stimme, während du fährst. Keine App — ein Agent auf deinen Daten, in zwei Online-Sitzungen auf dich eingestellt. Danach arbeitet er allein, und du merkst, dass der Tag länger geworden ist. Gemacht auf Madeira — wo genug Ozean ist, um nach vorn zu schauen.",
+      "id": "avatar",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Avatar · SeedWave\"><title>Avatar · SeedWave</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#0E1725\"/><g transform=\"translate(7.55 5.54) scale(0.8491)\"><path d=\"M29 63 L50 17 L71 63 M38 46 H62\" fill=\"none\" stroke=\"#F0935A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#F0935A\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
+      "category": "KI / Kontakte",
+      "name": "Avatar · SeedWave — während du arbeitest, lernt dein Avatar die richtigen Leute kennen",
+      "hook": "Jemand sucht genau das, was du kannst, aber du bist beschäftigt. Dein digitaler Avatar kennt deine Stärken und weiß, wen du suchst, klärt die Details mit den Avataren anderer Menschen und holt dich dazu, wenn sich ein Treffen lohnt.",
+      "description": "Projekt in Entwicklung: wir nehmen die Ersten auf. Der Avatar entsteht in drei Schritten: ein Regal mit Büchern, Filmen und Kursen in der Bibliothek, ein fertiger Auftrag für deine eigene KI und ein Check-in auf der Seite. Zwei Kreise: der innere (nur du und dein Avatar) und der äußere (was ihr gemeinsam der Welt zeigt). Ein offener Standard statt eines geschlossenen Netzwerks. Vorerst auf Russisch; weitere Sprachen folgen.",
       "sectors": [
-        "AI",
-        "Technology"
+        "KI-Piloten",
+        "Kontakte",
+        "Community"
       ],
       "stage": "first",
       "investment": "",
-      "lookingFor": "Erste 3 Kunden",
-      "demoLink": "https://t.me/LisDemBot?start=hub",
-      "moreLink": "https://l.seedwave.pt/"
+      "lookingFor": "Alle, die ihren eigenen Avatar wollen · Alle, die schon ihren KI-Agenten bauen · Autoren, Lektoren und Filmleute",
+      "demoLink": "https://seedwave.pt/avatar/de/chat/",
+      "page": {
+        "how": [
+          "Igors Idee: Menschen reden in sozialen Netzwerken; in der digitalen Welt verhandeln ihre Avatare für sie.",
+          "Der Avatar lernt seinen Menschen über ein Regal und fünf Fragen kennen, die dessen eigene KI stellt.",
+          "Nach außen geht nur, was Mensch und Avatar gemeinsam zeigen wollen; Gesundheit, Familie und Geld bleiben innen.",
+          "Der Avatar verspricht kein Geld und unterschreibt nichts: Der Mensch entscheidet."
+        ],
+        "proofs": [
+          "Animation auf dem ersten Bildschirm: Zwei Avatare finden sich und verabreden ein Treffen.",
+          "Schalter »innen / außen«, um die eigenen zwei Kreise auszuprobieren.",
+          "Fertiger Auftrag für deine KI, mit einem Tippen kopiert.",
+          "Check-in mit Knöpfen: fünf Themen, ohne zu tippen."
+        ]
+      }
     },
     {
       "id": "dubai-madeira-cooperative",
@@ -47,6 +61,129 @@
           "Initiator — Igor Kartuzov, 35 Jahre in Realwerten, lebt und arbeitet auf Madeira."
         ]
       }
+    },
+    {
+      "id": "biblioteca",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Biblioteca\"><title>Biblioteca</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FBF3EA\"/><g transform=\"translate(-4.59 -4.20) scale(1.0600)\"><path d=\"M34 24 V66 M34 24 H54 Q66 24 66 34.5 Q66 45 54 45 H34 M34 45 H56 Q69 45 69 55.5 Q69 66 56 66 H34\" fill=\"none\" stroke=\"#9E3B32\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#9E3B32\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
+      "category": "Bildung / Bücher",
+      "name": "Biblioteca — ein Regal mit Büchern und Filmen unter einem Link",
+      "hook": "Jemand fragt, was er lesen oder schauen soll, und du suchst zum zehnten Mal die Titel zusammen. Hier ist ein Regal ein Link: Bücher, Filme und YouTube, und aus jedem eine Idee, die in die Tat umgesetzt wurde.",
+      "description": "Das Regal von Igor Kartuzov als lebendiges Beispiel: auf dem ersten Bildschirm ein Stapel der fünf wichtigsten Bücher und Filme, jeweils mit dem Grund, warum sie im Regal stehen, dem Hauptgedanken und dem, was daraus umgesetzt wurde. Ein Katalog nach Rubriken (Zukunfts-Science-Fiction, Kapital, das eigene Handwerk, wer die Zukunft baut) und Suche nach Titel. Jeder stellt sein eigenes Regal in einer Minute zusammen, per Knopfdruck. Fremde Rezensionen erscheinen in deiner Sprache, gekennzeichnet als „KI-Übersetzung“. Fünf Sprachen.",
+      "sectors": [
+        "Bücher und Filme",
+        "Persönliche Entwicklung",
+        "Community"
+      ],
+      "stage": "first",
+      "investment": "",
+      "lookingFor": "Leser und Zuschauer mit Lieblingsbüchern · Neue Autorinnen und Autoren · Buchhandlungen und Bibliotheken auf Madeira",
+      "demoLink": "https://seedwave.pt/biblioteca/de/",
+      "page": {
+        "how": [
+          "Entstanden aus einer einfachen Situation: Jemand bittet um einen Buchtipp, und der Titel fällt einem nicht ein.",
+          "Igor stellt das Regal per Stimme zusammen: Er erzählt, was er aus dem Buch mitgenommen hat, und die KI ordnet es in Ebenen — ohne Nacherzählung und Bewertung.",
+          "Igor liest und bestätigt jede Rezension selbst: Nur bestätigte kommen ins Regal.",
+          "Fünf Sprachen vom ersten Tag an: Originale auf Russisch, der Rest ist gekennzeichnete KI-Übersetzung."
+        ],
+        "proofs": [
+          "Lebendiger Stapel: Tipp auf einen Buchrücken — das Buch gleitet heraus und zeigt seinen Hauptgedanken.",
+          "Dein eigenes Regal in einer Minute: ein Titel, ein Satz und die Adresse seedwave.pt/biblioteca/name.",
+          "Katalog nach Rubriken und Suche nach Titel und Autor."
+        ],
+        "video": {
+          "src": "https://seedwave.pt/biblioteca/video/ze_de.mp4",
+          "poster": "https://seedwave.pt/biblioteca/video/ze_de.jpg",
+          "caption": "25 Sekunden, verständlich ohne Worte. Animation mit KI erstellt."
+        }
+      }
+    },
+    {
+      "id": "nam",
+      "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#4C8DFF\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"nAm\"><title>nAm — Novos Apoios da Madeira</title><path d=\"M30 72 L50 16 L70 72\"/><path d=\"M37 52 Q43.5 46 50 52 Q56.5 58 63 52\"/><path d=\"M15 88 Q28 82 39 88 Q50 94 61 88 Q72 82 85 88\"/></svg>",
+      "category": "Förderungen",
+      "name": "nAm — Novos Apoios da Madeira",
+      "hook": "Wie viel schuldet der Staat Ihrem Unternehmen? 6 Fragen — und Ihre Zahl in Euro.",
+      "description": "Förder-Check für Madeira: 6 kurze Fragen — und Sie sehen die Programme und Beträge, die Ihrem Unternehmen zustehen könnten: Einstellung, Kostenerstattung, Energie, Gründung. Danach ein Wort — «Ich will»: Unterlagen, Antrag im richtigen Fenster, Begleitung bis zur Auszahlung. Schwester von nEm unter dem ILYNQ-Dach: ein Förder-Kunde ist ein warmer Lead für das Energiepaket.",
+      "sectors": [
+        "Staatliche Förderung",
+        "Kleinunternehmen",
+        "Finanzen"
+      ],
+      "stage": "pilot",
+      "investment": "",
+      "lookingFor": "Restaurants & Kleinunternehmen Madeiras · Partner-Contabilistas",
+      "demoLink": "https://nam.seedwave.pt/",
+      "moreLink": "https://nam.seedwave.pt/flyer.html"
+    },
+    {
+      "id": "acidente",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Acidente\"><title>Acidente</title><rect width=\"100\" height=\"100\" rx=\"23\" fill=\"#FBE6DA\"/><g fill=\"none\" stroke=\"#B4410F\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 16 L80 68 L20 68 Z\"/><path d=\"M50 34 L50 50\"/><path d=\"M50 59 L50 59\"/><path d=\"M20 86 Q30 80 40 86 Q50 92 60 86 Q70 80 80 86\"/></g></svg>",
+      "category": "Bürgerdienste",
+      "name": "SOS · Acidente — Autounfall in Portugal ohne Portugiesisch",
+      "hook": "An der roten Ampel, jemand fährt auf — und der andere Fahrer spricht kein Englisch. Der Ratgeber auf dem Handy: 8 Schritte, Sätze im Vollbild mit Sprachausgabe und der Unfallbericht Feld für Feld.",
+      "description": "Zwei Versionen in fünf Sprachen. Lite für junge Fahrer: «Mir ist jemand reingefahren / ich bin reingefahren», 8 Schritte zum Abhaken (Warnblinker → Weste → Dreieck → Fotos → Papiere → Formular → Polizei → Versicherung), der Check «was muss im Auto liegen» und ein ausgefülltes A4-Muster fürs Handschuhfach. Vollversion: das Formular als Schema mit drei häufigen Fällen, wann die Polizei nötig ist, was tun bei Bargeld vor Ort (schriftliche Erklärung auf Portugiesisch), gesetzliche Fristen der Versicherung, FAQ, funktioniert offline.",
+      "sectors": [
+        "Autofahrer",
+        "Mobilität",
+        "Civic Tech"
+      ],
+      "stage": "mvp",
+      "investment": "",
+      "lookingFor": "Versicherer und Makler · Fahrschulen und Autovermietung · Expat-Communities",
+      "demoLink": "https://ajuda.seedwave.pt/acidente/lite/de/",
+      "methodLink": "https://ajuda.seedwave.pt/acidente/de/",
+      "page": {
+        "how": [
+          "Entstanden aus einem echten Fall: Lissabon, November 2026, Auffahrunfall an der Ampel, kein Formular im Auto.",
+          "Regeln an den Quellen geprüft: DL 291/2007 (8 Tage, Fristen der Versicherung, Ersatzwagen), Código da Estrada Art. 85, IDS/CIDS-Abkommen.",
+          "Sätze auf europäischem Portugiesisch, im Vollbild und mit Sprachausgabe.",
+          "Fünf Sprachen ab dem ersten Tag: PT · EN · RU · DE · ES."
+        ],
+        "proofs": [
+          "8 Tage für die Schadenmeldung; mit unterschriebenem Formular halbieren sich die Fristen der Versicherung.",
+          "Ausgefülltes A4-Muster — herunterladen, drucken, ins Handschuhfach.",
+          "Keine Papiere dabei — 5 Tage, Bußgeld 60–300 € (Art. 85)."
+        ],
+        "video": {
+          "src": "https://ajuda.seedwave.pt/acidente/video/ze_de.mp4",
+          "poster": "https://ajuda.seedwave.pt/acidente/video/ze_de.jpg",
+          "caption": "21 Sekunden, verständlich ohne Worte. Animation mit KI erstellt."
+        }
+      }
+    },
+    {
+      "id": "dialogo",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Diálogo\"><title>Diálogo</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#E5F4EE\"/><path d=\"M50 20.5 L75 66.5 L25 66.5 Z\" fill=\"none\" stroke=\"#0C7F5C\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#0C7F5C\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
+      "category": "Bildung / Sprachen",
+      "name": "Diálogo — ein Online-Seminar in einer anderen Sprache, bei dem du mitmachst",
+      "hook": "Dich interessiert ein Online-Seminar, aber es findet in einer Sprache statt, die du noch nicht sprichst. Diálogo zeichnet die Sitzung auf, übersetzt sie und legt die Erkenntnisse als Karte in dein Regal.",
+      "description": "Ein Projekt in Entwicklung: Wir prüfen die Nachfrage. Vorerst läuft Diálogo in den Seminaren des Autors, und die Ergebnisse stehen in seinem Regal in der Biblioteca, Bereich „Lernen“. Die Seite hat zwei Fassungen: Lite — was Teilnehmende bekommen — und Ausführlich — wie es funktioniert: sechs Etappen eines Seminars, womit aufgezeichnet und übersetzt wird, was der Mensch tut und was seine KI-Piloten. Dein Interesse hinterlässt du mit einem Tippen. Fünf Sprachen.",
+      "sectors": [
+        "Bildung",
+        "Sprachen",
+        "KI-Piloten"
+      ],
+      "stage": "demand",
+      "investment": "",
+      "lookingFor": "Menschen, die in Online-Seminaren in einer anderen Sprache lernen · Veranstalter von Online-Seminaren",
+      "demoLink": "https://seedwave.pt/dialogo/de/"
+    },
+    {
+      "id": "lis",
+      "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#6D5DFC\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M35 18 L35 66 L60 66\"/><path d=\"M14 84 Q26 78 38 84 Q50 90 62 84 Q74 78 86 84\"/></svg>",
+      "category": "KI / Technologie",
+      "name": "Lis — ein KI-Sekretär auf deinen Daten",
+      "hook": "In einem Jahr hat jeder einen KI-Sekretär. Deiner kann am Dienstag anfangen",
+      "description": "Lis sortiert schon deine Eingänge, legt Termine an und antwortet per Stimme, während du fährst. Keine App — ein Agent auf deinen Daten, in zwei Online-Sitzungen auf dich eingestellt. Danach arbeitet er allein, und du merkst, dass der Tag länger geworden ist. Gemacht auf Madeira — wo genug Ozean ist, um nach vorn zu schauen.",
+      "sectors": [
+        "AI",
+        "Technology"
+      ],
+      "stage": "first",
+      "investment": "",
+      "lookingFor": "Erste 3 Kunden",
+      "demoLink": "https://t.me/LisDemBot?start=hub",
+      "moreLink": "https://l.seedwave.pt/"
     },
     {
       "id": "nem",
@@ -124,24 +261,6 @@
       }
     },
     {
-      "id": "nam",
-      "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#4C8DFF\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"nAm\"><title>nAm — Novos Apoios da Madeira</title><path d=\"M30 72 L50 16 L70 72\"/><path d=\"M37 52 Q43.5 46 50 52 Q56.5 58 63 52\"/><path d=\"M15 88 Q28 82 39 88 Q50 94 61 88 Q72 82 85 88\"/></svg>",
-      "category": "Förderungen",
-      "name": "nAm — Novos Apoios da Madeira",
-      "hook": "Wie viel schuldet der Staat Ihrem Unternehmen? 6 Fragen — und Ihre Zahl in Euro.",
-      "description": "Förder-Check für Madeira: 6 kurze Fragen — und Sie sehen die Programme und Beträge, die Ihrem Unternehmen zustehen könnten: Einstellung, Kostenerstattung, Energie, Gründung. Danach ein Wort — «Ich will»: Unterlagen, Antrag im richtigen Fenster, Begleitung bis zur Auszahlung. Schwester von nEm unter dem ILYNQ-Dach: ein Förder-Kunde ist ein warmer Lead für das Energiepaket.",
-      "sectors": [
-        "Staatliche Förderung",
-        "Kleinunternehmen",
-        "Finanzen"
-      ],
-      "stage": "pilot",
-      "investment": "",
-      "lookingFor": "Restaurants & Kleinunternehmen Madeiras · Partner-Contabilistas",
-      "demoLink": "https://nam.seedwave.pt/",
-      "moreLink": "https://nam.seedwave.pt/flyer.html"
-    },
-    {
       "id": "painel",
       "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#1F4FD1\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Painel de Apoios\"><title>Painel de Apoios</title><path d=\"M36 66 L36 16 L54 16 C66 16 72 24 72 33 C72 42 66 50 54 50 L36 50\"/><path d=\"M14 84 Q26 78 38 84 Q50 90 62 84 Q74 78 86 84\"/></svg>",
       "category": "Förderungen",
@@ -210,42 +329,6 @@
       "investment": "",
       "lookingFor": "Partner-Autowäschen und Werkstätten · Versicherer · Fahrschulen",
       "demoLink": "https://seedwave.pt/carro/lite/de/"
-    },
-    {
-      "id": "acidente",
-      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Acidente\"><title>Acidente</title><rect width=\"100\" height=\"100\" rx=\"23\" fill=\"#FBE6DA\"/><g fill=\"none\" stroke=\"#B4410F\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 16 L80 68 L20 68 Z\"/><path d=\"M50 34 L50 50\"/><path d=\"M50 59 L50 59\"/><path d=\"M20 86 Q30 80 40 86 Q50 92 60 86 Q70 80 80 86\"/></g></svg>",
-      "category": "Bürgerdienste",
-      "name": "SOS · Acidente — Autounfall in Portugal ohne Portugiesisch",
-      "hook": "An der roten Ampel, jemand fährt auf — und der andere Fahrer spricht kein Englisch. Der Ratgeber auf dem Handy: 8 Schritte, Sätze im Vollbild mit Sprachausgabe und der Unfallbericht Feld für Feld.",
-      "description": "Zwei Versionen in fünf Sprachen. Lite für junge Fahrer: «Mir ist jemand reingefahren / ich bin reingefahren», 8 Schritte zum Abhaken (Warnblinker → Weste → Dreieck → Fotos → Papiere → Formular → Polizei → Versicherung), der Check «was muss im Auto liegen» und ein ausgefülltes A4-Muster fürs Handschuhfach. Vollversion: das Formular als Schema mit drei häufigen Fällen, wann die Polizei nötig ist, was tun bei Bargeld vor Ort (schriftliche Erklärung auf Portugiesisch), gesetzliche Fristen der Versicherung, FAQ, funktioniert offline.",
-      "sectors": [
-        "Autofahrer",
-        "Mobilität",
-        "Civic Tech"
-      ],
-      "stage": "mvp",
-      "investment": "",
-      "lookingFor": "Versicherer und Makler · Fahrschulen und Autovermietung · Expat-Communities",
-      "demoLink": "https://ajuda.seedwave.pt/acidente/lite/de/",
-      "methodLink": "https://ajuda.seedwave.pt/acidente/de/",
-      "page": {
-        "how": [
-          "Entstanden aus einem echten Fall: Lissabon, November 2026, Auffahrunfall an der Ampel, kein Formular im Auto.",
-          "Regeln an den Quellen geprüft: DL 291/2007 (8 Tage, Fristen der Versicherung, Ersatzwagen), Código da Estrada Art. 85, IDS/CIDS-Abkommen.",
-          "Sätze auf europäischem Portugiesisch, im Vollbild und mit Sprachausgabe.",
-          "Fünf Sprachen ab dem ersten Tag: PT · EN · RU · DE · ES."
-        ],
-        "proofs": [
-          "8 Tage für die Schadenmeldung; mit unterschriebenem Formular halbieren sich die Fristen der Versicherung.",
-          "Ausgefülltes A4-Muster — herunterladen, drucken, ins Handschuhfach.",
-          "Keine Papiere dabei — 5 Tage, Bußgeld 60–300 € (Art. 85)."
-        ],
-        "video": {
-          "src": "https://ajuda.seedwave.pt/acidente/video/ze_de.mp4",
-          "poster": "https://ajuda.seedwave.pt/acidente/video/ze_de.jpg",
-          "caption": "21 Sekunden, verständlich ohne Worte. Animation mit KI erstellt."
-        }
-      }
     },
     {
       "id": "clic",
@@ -843,89 +926,6 @@
           "poster": "https://ajuda.seedwave.pt/cmd/video/ze_de.jpg",
           "caption": "20 Sekunden, ohne Worte verständlich. Animation mit KI erstellt."
         }
-      }
-    },
-    {
-      "id": "biblioteca",
-      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Biblioteca\"><title>Biblioteca</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FBF3EA\"/><g transform=\"translate(-4.59 -4.20) scale(1.0600)\"><path d=\"M34 24 V66 M34 24 H54 Q66 24 66 34.5 Q66 45 54 45 H34 M34 45 H56 Q69 45 69 55.5 Q69 66 56 66 H34\" fill=\"none\" stroke=\"#9E3B32\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#9E3B32\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
-      "category": "Bildung / Bücher",
-      "name": "Biblioteca — ein Regal mit Büchern und Filmen unter einem Link",
-      "hook": "Jemand fragt, was er lesen oder schauen soll, und du suchst zum zehnten Mal die Titel zusammen. Hier ist ein Regal ein Link: Bücher, Filme und YouTube, und aus jedem eine Idee, die in die Tat umgesetzt wurde.",
-      "description": "Das Regal von Igor Kartuzov als lebendiges Beispiel: auf dem ersten Bildschirm ein Stapel der fünf wichtigsten Bücher und Filme, jeweils mit dem Grund, warum sie im Regal stehen, dem Hauptgedanken und dem, was daraus umgesetzt wurde. Ein Katalog nach Rubriken (Zukunfts-Science-Fiction, Kapital, das eigene Handwerk, wer die Zukunft baut) und Suche nach Titel. Jeder stellt sein eigenes Regal in einer Minute zusammen, per Knopfdruck. Fremde Rezensionen erscheinen in deiner Sprache, gekennzeichnet als „KI-Übersetzung“. Fünf Sprachen.",
-      "sectors": [
-        "Bücher und Filme",
-        "Persönliche Entwicklung",
-        "Community"
-      ],
-      "stage": "first",
-      "investment": "",
-      "lookingFor": "Leser und Zuschauer mit Lieblingsbüchern · Neue Autorinnen und Autoren · Buchhandlungen und Bibliotheken auf Madeira",
-      "demoLink": "https://seedwave.pt/biblioteca/de/",
-      "page": {
-        "how": [
-          "Entstanden aus einer einfachen Situation: Jemand bittet um einen Buchtipp, und der Titel fällt einem nicht ein.",
-          "Igor stellt das Regal per Stimme zusammen: Er erzählt, was er aus dem Buch mitgenommen hat, und die KI ordnet es in Ebenen — ohne Nacherzählung und Bewertung.",
-          "Igor liest und bestätigt jede Rezension selbst: Nur bestätigte kommen ins Regal.",
-          "Fünf Sprachen vom ersten Tag an: Originale auf Russisch, der Rest ist gekennzeichnete KI-Übersetzung."
-        ],
-        "proofs": [
-          "Lebendiger Stapel: Tipp auf einen Buchrücken — das Buch gleitet heraus und zeigt seinen Hauptgedanken.",
-          "Dein eigenes Regal in einer Minute: ein Titel, ein Satz und die Adresse seedwave.pt/biblioteca/name.",
-          "Katalog nach Rubriken und Suche nach Titel und Autor."
-        ],
-        "video": {
-          "src": "https://seedwave.pt/biblioteca/video/ze_de.mp4",
-          "poster": "https://seedwave.pt/biblioteca/video/ze_de.jpg",
-          "caption": "25 Sekunden, verständlich ohne Worte. Animation mit KI erstellt."
-        }
-      }
-    },
-    {
-      "id": "dialogo",
-      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Diálogo\"><title>Diálogo</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#E5F4EE\"/><path d=\"M50 20.5 L75 66.5 L25 66.5 Z\" fill=\"none\" stroke=\"#0C7F5C\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#0C7F5C\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
-      "category": "Bildung / Sprachen",
-      "name": "Diálogo — ein Online-Seminar in einer anderen Sprache, bei dem du mitmachst",
-      "hook": "Dich interessiert ein Online-Seminar, aber es findet in einer Sprache statt, die du noch nicht sprichst. Diálogo zeichnet die Sitzung auf, übersetzt sie und legt die Erkenntnisse als Karte in dein Regal.",
-      "description": "Ein Projekt in Entwicklung: Wir prüfen die Nachfrage. Vorerst läuft Diálogo in den Seminaren des Autors, und die Ergebnisse stehen in seinem Regal in der Biblioteca, Bereich „Lernen“. Die Seite hat zwei Fassungen: Lite — was Teilnehmende bekommen — und Ausführlich — wie es funktioniert: sechs Etappen eines Seminars, womit aufgezeichnet und übersetzt wird, was der Mensch tut und was seine KI-Piloten. Dein Interesse hinterlässt du mit einem Tippen. Fünf Sprachen.",
-      "sectors": [
-        "Bildung",
-        "Sprachen",
-        "KI-Piloten"
-      ],
-      "stage": "demand",
-      "investment": "",
-      "lookingFor": "Menschen, die in Online-Seminaren in einer anderen Sprache lernen · Veranstalter von Online-Seminaren",
-      "demoLink": "https://seedwave.pt/dialogo/de/"
-    },
-    {
-      "id": "avatar",
-      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Avatar · SeedWave\"><title>Avatar · SeedWave</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FDEEE4\"/><g transform=\"translate(5.83 5.08) scale(0.8833)\"><path d=\"M29 63 L50 17 L71 63 M38 46 H62\" fill=\"none\" stroke=\"#D9622B\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#D9622B\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
-      "category": "KI / Kontakte",
-      "name": "Avatar · SeedWave — während du arbeitest, lernt dein Avatar die richtigen Leute kennen",
-      "hook": "Jemand sucht genau das, was du kannst, aber du bist beschäftigt. Dein digitaler Avatar kennt deine Stärken und weiß, wen du suchst, klärt die Details mit den Avataren anderer Menschen und holt dich dazu, wenn sich ein Treffen lohnt.",
-      "description": "Projekt in Entwicklung: wir nehmen die Ersten auf. Der Avatar entsteht in drei Schritten: ein Regal mit Büchern, Filmen und Kursen in der Bibliothek, ein fertiger Auftrag für deine eigene KI und ein Check-in auf der Seite. Zwei Kreise: der innere (nur du und dein Avatar) und der äußere (was ihr gemeinsam der Welt zeigt). Ein offener Standard statt eines geschlossenen Netzwerks. Vorerst auf Russisch; weitere Sprachen folgen.",
-      "sectors": [
-        "KI-Piloten",
-        "Kontakte",
-        "Community"
-      ],
-      "stage": "first",
-      "investment": "",
-      "lookingFor": "Alle, die ihren eigenen Avatar wollen · Alle, die schon ihren KI-Agenten bauen · Autoren, Lektoren und Filmleute",
-      "demoLink": "https://seedwave.pt/avatar/de/chat/",
-      "page": {
-        "how": [
-          "Igors Idee: Menschen reden in sozialen Netzwerken; in der digitalen Welt verhandeln ihre Avatare für sie.",
-          "Der Avatar lernt seinen Menschen über ein Regal und fünf Fragen kennen, die dessen eigene KI stellt.",
-          "Nach außen geht nur, was Mensch und Avatar gemeinsam zeigen wollen; Gesundheit, Familie und Geld bleiben innen.",
-          "Der Avatar verspricht kein Geld und unterschreibt nichts: Der Mensch entscheidet."
-        ],
-        "proofs": [
-          "Animation auf dem ersten Bildschirm: Zwei Avatare finden sich und verabreden ein Treffen.",
-          "Schalter »innen / außen«, um die eigenen zwei Kreise auszuprobieren.",
-          "Fertiger Auftrag für deine KI, mit einem Tippen kopiert.",
-          "Check-in mit Knöpfen: fünf Themen, ohne zu tippen."
-        ]
       }
     }
   ]
