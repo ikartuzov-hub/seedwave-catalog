@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tenho quem! — para profissionais</title>
+<meta name="description" content="Montagem de móveis, máquinas, portas, pequenas reparações, mudanças. Só profissionais recomendados por alguém que trabalhou com eles. A mensagem segue em português. Grátis.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://seedwave.pt/quem/mestre/ficha/">
+<link rel="icon" type="image/svg+xml" href="../../quem-icon.svg">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../m/quem-mestre.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tenho quem!">
+<meta name="theme-color" content="#06141b">
+<meta property="og:title" content="Tenho quem! — para profissionais">
+<meta property="og:description" content="Montagem de móveis, máquinas, portas, pequenas reparações, mudanças. Só profissionais recomendados por alguém que trabalhou com eles. A mensagem segue em português. Grátis.">
+<meta property="og:image" content="https://seedwave.pt/quem/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://seedwave.pt/quem/mestre/ficha/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Spectral:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../engine.css?v=202612071138">
+<script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('quem.theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-mode="ficha">
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../mestre/"><img src="../../quem-icon.svg" alt="" width="36" height="36"><span>Tenho quem!</span></a>
+    <div class="tools">
+      <button class="rb" id="themeBtn" type="button" aria-label="Tema">☀</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero"><h1>A minha ficha</h1></section>
+    <div class="grid" id="mState">
+      <a class="chip small" id="mFree" href="#">Livre</a>
+      <a class="chip small" id="mBusy" href="#">Ocupado</a>
+    </div>
+    <p class="voice-note">Toca para avisar o Igor pelo WhatsApp — ele atualiza a ficha.</p>
+    <section class="card" id="mCard"></section>
+    <section class="card" id="phrases" aria-labelledby="phT">
+      <p class="label" id="phT">Frases para o cliente</p>
+      <p class="offline" id="offline"><span class="dot" aria-hidden="true"></span><span id="offlineTxt">Abra esta página uma vez com internet — depois as frases funcionam sem rede: na arrecadação, na garagem, na cave.</span></p>
+      <p class="voice-note" style="margin:0 0 12px">Toca numa frase — o telemóvel diz na língua do cliente e mostra em letra grande.</p>
+      <div class="grid four" id="phrLang"></div>
+      <div class="phr" id="phrList"></div>
+    </section>
+    <a class="btn" id="mFix" href="#">Corrigir a ficha</a>
+    <p class="more"><a id="mOut" href="#">Tirar-me da lista</a></p>
+  </main>
+
+  <footer class="sw">© <span id="year">2026</span> <a id="hubLink" href="https://seedwave.pt/hub/?lang=pt">SeedWave</a> · <a data-mad href="https://seedwave.pt/madeira/?lang=pt&amp;utm_source=quem&amp;utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/" target="_blank" rel="noopener">Igor Kartuzov</a></footer>
+</div>
+<div class="big" id="big" role="dialog" aria-modal="true"><b id="bigPt"></b><span id="bigTr"></span><button class="btn ghost" id="bigClose" type="button">Fechar</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script defer src="../../engine.js?v=202612071138"></script>
+<script defer src="https://seedwave.pt/nav/sw.js"></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a509477310442638b80e4b22319b89b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

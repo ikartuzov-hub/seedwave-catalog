@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="{{lang}}" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{mTitle}}</title>
+<meta name="description" content="{{metaDesc}}">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{canon}}">
+<link rel="icon" type="image/svg+xml" href="{{rel}}quem-icon.svg">
+<link rel="apple-touch-icon" href="{{rel}}apple-touch-icon.png">
+<link rel="manifest" href="{{rel}}m/quem-{{lang}}.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tenho quem!">
+<meta name="theme-color" content="#06141b">
+<meta property="og:title" content="{{mTitle}}">
+<meta property="og:description" content="{{metaDesc}}">
+<meta property="og:image" content="https://seedwave.pt/quem/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="{{canon}}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{{locale}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Spectral:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{rel}}engine.css?v={{v}}">
+<script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('quem.theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-mode="ficha">
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="{{rel}}mestre/"><img src="{{rel}}quem-icon.svg" alt="" width="36" height="36"><span>Tenho quem!</span></a>
+    <div class="tools">
+      <button class="rb" id="themeBtn" type="button" aria-label="{{themeLabel}}">☀</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero"><h1>{{mFichaTitle}}</h1></section>
+    <div class="grid" id="mState">
+      <a class="chip small" id="mFree" href="#">{{mFree}}</a>
+      <a class="chip small" id="mBusy" href="#">{{mBusy}}</a>
+    </div>
+    <p class="voice-note">{{mStateNote}}</p>
+    <section class="card" id="mCard"></section>
+    <section class="card" id="phrases" aria-labelledby="phT">
+      <p class="label" id="phT">{{mPhrTitle}}</p>
+      <p class="offline" id="offline"><span class="dot" aria-hidden="true"></span><span id="offlineTxt">{{offlineHint}}</span></p>
+      <p class="voice-note" style="margin:0 0 12px">{{mPhrSub}}</p>
+      <div class="grid four" id="phrLang"></div>
+      <div class="phr" id="phrList"></div>
+    </section>
+    <a class="btn" id="mFix" href="#">{{mFix}}</a>
+    <p class="more"><a id="mOut" href="#">{{mOut}}</a></p>
+  </main>
+
+  <footer class="sw">© <span id="year">2026</span> <a id="hubLink" href="https://seedwave.pt/hub/?lang={{lang}}">SeedWave</a> · <a data-mad href="https://seedwave.pt/madeira/?lang={{lang}}&amp;utm_source=quem&amp;utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/" target="_blank" rel="noopener">Igor Kartuzov</a></footer>
+</div>
+<div class="big" id="big" role="dialog" aria-modal="true"><b id="bigPt"></b><span id="bigTr"></span><button class="btn ghost" id="bigClose" type="button">{{close}}</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script defer src="{{rel}}engine.js?v={{v}}"></script>
+<script defer src="https://seedwave.pt/nav/sw.js"></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a509477310442638b80e4b22319b89b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

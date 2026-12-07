@@ -1,0 +1,61 @@
+{
+ "_readme": "Слой 3. Разговорник мастера: мастер нажимает фразу по-португальски — телефон произносит её на языке клиента (ru/en/es/de).",
+ "phrases": [
+  {
+   "pt": "Bom dia! Venho fazer o trabalho.",
+   "ru": "Добрый день! Я пришёл выполнить работу.",
+   "en": "Good morning! I'm here to do the job.",
+   "es": "¡Buenos días! Vengo a hacer el trabajo.",
+   "de": "Guten Morgen! Ich komme für die Arbeit."
+  },
+  {
+   "pt": "Onde quer que fique?",
+   "ru": "Где это должно быть?",
+   "en": "Where do you want it?",
+   "es": "¿Dónde lo quiere?",
+   "de": "Wo soll es hin?"
+  },
+  {
+   "pt": "Onde fica o quadro elétrico?",
+   "ru": "Где электрощиток?",
+   "en": "Where is the fuse box?",
+   "es": "¿Dónde está el cuadro eléctrico?",
+   "de": "Wo ist der Sicherungskasten?"
+  },
+  {
+   "pt": "Preciso de desligar a luz.",
+   "ru": "Мне нужно отключить свет.",
+   "en": "I need to switch off the power.",
+   "es": "Necesito cortar la luz.",
+   "de": "Ich muss den Strom abschalten."
+  },
+  {
+   "pt": "Falta uma peça.",
+   "ru": "Не хватает детали.",
+   "en": "A part is missing.",
+   "es": "Falta una pieza.",
+   "de": "Es fehlt ein Teil."
+  },
+  {
+   "pt": "Preciso de comprar material.",
+   "ru": "Нужно купить материал.",
+   "en": "I need to buy materials.",
+   "es": "Necesito comprar material.",
+   "de": "Ich muss Material kaufen."
+  },
+  {
+   "pt": "Volto amanhã para terminar.",
+   "ru": "Вернусь завтра, чтобы закончить.",
+   "en": "I'll come back tomorrow to finish.",
+   "es": "Vuelvo mañana para terminar.",
+   "de": "Ich komme morgen wieder, um fertig zu werden."
+  },
+  {
+   "pt": "Está pronto. Pode ver.",
+   "ru": "Готово. Можете посмотреть.",
+   "en": "It's done. Have a look.",
+   "es": "Está listo. Puede verlo.",
+   "de": "Fertig. Sie können schauen."
+  }
+ ]
+}
