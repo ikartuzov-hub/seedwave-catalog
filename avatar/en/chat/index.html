@@ -332,11 +332,13 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
    if(au&&!au.paused){au.pause();idle();return}
    if(sayNow&&sayNow!==au)sayNow.pause();
    if(au){au.currentTime=0;au.play();sayNow=au;b.textContent='Пауза';return}
+   // Safari: звук «разрешаем» в момент нажатия (тихий кадр), сам голос подставим, когда придёт
+   au=new Audio('data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAABgAAAykAWlpaWlpaWlpaWlpaWlpaWnt7e3t7e3t7e3t7e3t7e3t7nJycnJycnJycnJycnJycnL29vb29vb29vb29vb29vb293t7e3t7e3t7e3t7e3t7e3t7/////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCowAAAAAAAAMpso+sIAAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=');au.volume=window.__avol==null?1:window.__avol;var un=au.play();if(un&&un.catch)un.catch(function(){});
    b.disabled=true;b.textContent='… готовлю голос';track('avatar_chat_say');
    fetch(API+'/speak',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:s,i:i})})
     .then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){
-     au=new Audio(URL.createObjectURL(bl));au.volume=window.__avol==null?1:window.__avol;au.addEventListener('ended',idle);au.addEventListener('pause',idle);
-     sayNow=au;b.disabled=false;b.textContent='Пауза';return au.play()
+     var ready=false,on=function(){if(ready)idle()};au.src=URL.createObjectURL(bl);au.volume=window.__avol==null?1:window.__avol;au.addEventListener('ended',on);au.addEventListener('pause',on);
+     sayNow=au;b.disabled=false;b.textContent='Пауза';var pl=au.play();setTimeout(function(){ready=true},300);return pl
     }).catch(function(){au=null;b.disabled=true;b.textContent='Голос сейчас недоступен'});
   });
  }

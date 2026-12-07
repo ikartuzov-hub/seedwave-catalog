@@ -172,7 +172,9 @@ async function chat(req, env, ctx) {
   const prev = await env.KV.get("chat:" + sid, "json");
   // Механизм Игоря (04.12.2026): 1-й разговор — с шаблонами, 2-й — без, 3-й — сразу на сборку своего Аватара (бережём токены).
   // Сервер считает новые разговоры с адреса за 30 дней; страница считает у себя. Третий — не открываем.
-  if (!prev && !(await bump(env, `csess:${ip}`, CHAT_SESSIONS, 60 * 60 * 24 * 30)))
+  // 07.12.2026: сеть автора (KV "chat:testnets" — начала адресов через запятую) лимит разговоров не считает — тесты Игоря.
+  const testnet = ((await env.KV.get("chat:testnets")) || "").split(",").map(x => x.trim()).filter(Boolean).some(p => ip.startsWith(p));
+  if (!prev && !testnet && !(await bump(env, `csess:${ip}`, CHAT_SESSIONS, 60 * 60 * 24 * 30)))
     return json({ sid: null, reply: GUIDE_MSG[lang] || GUIDE_MSG.ru, limit: true, guide: true });
   const c = prev || { sid, at: new Date().toISOString(), country: req.cf?.country || "", messages: [] };
   c.lang = lang;
@@ -211,6 +213,7 @@ async function chat(req, env, ctx) {
     const body = new URLSearchParams({ topic: "Аватар · окно", name: "Окно аватара", contact: "chat " + sid, interests: "", lang, src: "seedwave.pt/avatar · окно", text: note, props: JSON.stringify(props) });
     ctx.waitUntil(fetch(env.HOOK, { method: "POST", body }).catch(() => {}));
   }
+  if (lang === "ru") ctx.waitUntil(prefetchTts(env, sid, c.messages.length - 1, reply, ip).catch(() => {}));   // голос готовится, пока гость читает
   return json({ sid, reply, more, left: CHAT_MAX_TURNS - n, i: c.messages.length - 1 });
 }
 
@@ -255,6 +258,33 @@ async function ttsCall(env, body) {
   return fetch("https://api.heygen.com/v3/models/audio/tts", { method: "POST",
     headers: { "x-api-key": env.HEYGEN_API_KEY, "content-type": "application/json" }, body: JSON.stringify(body) });
 }
+// 07.12.2026: озвучка шла 15–20 с (HeyGen отдаёт файл целиком) — гость ждал, Safari глушил звук без нажатия.
+// Теперь сервер начинает озвучку сразу после ответа Аватара (prefetchTts из chat), а /speak отдаёт готовое или дожидается его.
+async function ttsMake(env, cfg, sid, i, content) {
+  const key = "tts:a:" + sid + ":" + i, pend = "tts:p:" + sid + ":" + i;
+  const text = speakable(content);
+  if (!text) return null;
+  await env.KV.put(pend, "1", { expirationTtl: 120 });
+  try {
+    const r = await ttsCall(env, { model: cfg.model || "heygen-voice-1-turbo", voice_id: cfg.voice, text, language: "ru", output_format: { encoding: "mp3" } });
+    if (!r.ok) return { error: r.status === 402 ? "credit" : "upstream", status: r.status };
+    const out = await r.json().catch(() => ({}));
+    const audioUrl = out.audio_url || out.data?.audio_url;
+    if (!audioUrl) return { error: "no audio" };
+    const a = await fetch(audioUrl);
+    if (!a.ok) return { error: "audio " + a.status };
+    const buf = await a.arrayBuffer();
+    await env.KV.put(key, buf, { expirationTtl: TTS_TTL });
+    return { buf };
+  } finally { await env.KV.delete(pend).catch(() => {}); }
+}
+async function prefetchTts(env, sid, i, content, ip) {
+  const cfg = (await env.KV.get("tts:cfg", "json")) || {};
+  if (!env.HEYGEN_API_KEY || !cfg.on || !cfg.voice) return;
+  const day = new Date().toISOString().slice(0, 10);
+  if (!(await bump(env, "tts:ip:" + ip + ":" + day, TTS_IP_DAY * 3, 90000)) || !(await bump(env, "tts:day:" + day, TTS_DAY, 90000))) return;
+  await ttsMake(env, cfg, sid, i, content).catch(() => {});
+}
 async function speak(req, env) {
   const cfg = (await env.KV.get("tts:cfg", "json")) || {};
   if (!env.HEYGEN_API_KEY || !cfg.on || !cfg.voice) return json({ error: "off" }, 503);
@@ -267,24 +297,22 @@ async function speak(req, env) {
   if (i < 0) for (let k = c.messages.length - 1; k >= 0; k--) if (c.messages[k].role === "assistant") { i = k; break; }
   const m = c.messages[i];
   if (!m || m.role !== "assistant") return json({ error: "not found" }, 404);
-  const key = "tts:a:" + sid + ":" + i;
-  const hit = await env.KV.get(key, "arrayBuffer");
+  const key = "tts:a:" + sid + ":" + i, pend = "tts:p:" + sid + ":" + i;
+  let hit = await env.KV.get(key, "arrayBuffer");
   if (hit) return new Response(hit, { headers: AUDIO });
-  const text = speakable(m.content);
-  if (!text) return json({ error: "empty" }, 400);
+  // озвучка уже идёт (prefetch) — ждём её, а не заказываем вторую
+  for (let t = 0; t < 34 && (await env.KV.get(pend)); t++) {
+    await new Promise(r => setTimeout(r, 700));
+    hit = await env.KV.get(key, "arrayBuffer");
+    if (hit) return new Response(hit, { headers: AUDIO });
+  }
   const ip = req.headers.get("cf-connecting-ip") || "?", day = new Date().toISOString().slice(0, 10);
   if (!(await bump(env, "tts:ip:" + ip + ":" + day, TTS_IP_DAY, 90000)) || !(await bump(env, "tts:day:" + day, TTS_DAY, 90000)))
     return json({ error: "limit" }, 429);
-  const r = await ttsCall(env, { model: cfg.model || "heygen-voice-1-turbo", voice_id: cfg.voice, text, language: "ru", output_format: { encoding: "mp3" } });
-  if (!r.ok) return json({ error: r.status === 402 ? "credit" : "upstream", status: r.status }, 503);
-  const out = await r.json().catch(() => ({}));
-  const audioUrl = out.audio_url || out.data?.audio_url;
-  if (!audioUrl) return json({ error: "no audio" }, 503);
-  const a = await fetch(audioUrl);
-  if (!a.ok) return json({ error: "audio " + a.status }, 503);
-  const buf = await a.arrayBuffer();
-  await env.KV.put(key, buf, { expirationTtl: TTS_TTL });
-  return new Response(buf, { headers: AUDIO });
+  const res = await ttsMake(env, cfg, sid, i, m.content);
+  if (!res) return json({ error: "empty" }, 400);
+  if (res.error) return json(res, 503);
+  return new Response(res.buf, { headers: AUDIO });
 }
 // Служебное: /speak/admin?k=<KV tts:admin>&op=voices|voice|say — проверка голоса из сессии Claude. Нет ключа в KV — маршрута нет.
 async function ttsAdmin(url, env) {
