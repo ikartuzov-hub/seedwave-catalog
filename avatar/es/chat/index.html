@@ -280,7 +280,10 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  function vlabel(){vsnd.textContent=(vid.ended||vid.dataset.done)&&vid.paused?L.v_again:(vid.muted?L.v_on:L.v_off)}
  vline.textContent=L.hello;
  // Окно живое (07.12.2026, просьба Игоря): пока ролик играет — большое, закончился или ушли в разговор — снова маленькое.
- function vsize(){var big=!vid.paused&&!vid.ended&&!B.classList.contains('started');vwin.classList.toggle('big',big)}
+ function vsize(){var typing=document.activeElement===tin||$('tform').classList.contains('recording');
+  var big=!vid.paused&&!vid.ended&&!B.classList.contains('started')&&!typing;vwin.classList.toggle('big',big)}
+ tin.addEventListener('focus',vsize);tin.addEventListener('blur',function(){setTimeout(vsize,150)});
+ $('tform').addEventListener('click',function(){setTimeout(vsize,0)});
  ['play','playing','pause','ended','emptied'].forEach(function(e){vid.addEventListener(e,vsize)});
  // Громкость на компьютере (07.12.2026, просьба Игоря): значок динамика + ползунок под видео, как в YouTube; колесо мыши тоже крутит;
  // громкость запоминается и действует на голос в ответах. На телефоне ползунка нет — там кнопки на корпусе.
@@ -382,7 +385,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   var rec=null,on=false,fin='',live='',t0=0,tick=null,quiet=null;
   function show(){var t=(fin+' '+live).replace(/\s+/g,' ').trim();if(t){rtx.textContent=t;rtx.classList.remove('ph')}else{rtx.textContent=L.mic_on;rtx.classList.add('ph')}}
   function talk(){strip.classList.add('talk');clearTimeout(quiet);quiet=setTimeout(function(){strip.classList.remove('talk')},700)}
-  function ui(v){on=v;box.classList.toggle('recording',v);strip.hidden=!v;if(v){t0=Date.now();rtime.textContent='0:00';tick=setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);rtime.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},250)}else{clearInterval(tick);strip.classList.remove('talk')}}
+  function ui(v){on=v;box.classList.toggle('recording',v);try{vsize()}catch(e){}strip.hidden=!v;if(v){t0=Date.now();rtime.textContent='0:00';tick=setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);rtime.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},250)}else{clearInterval(tick);strip.classList.remove('talk')}}
   function begin(){
    rec=new SR();rec.lang=LOC[LANG]||'ru-RU';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
    rec.onresult=function(e){live='';for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)fin+=' '+e.results[i][0].transcript;else live+=e.results[i][0].transcript}show();talk()};
