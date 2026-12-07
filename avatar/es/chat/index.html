@@ -112,6 +112,16 @@ button,input,textarea{font:inherit}
 .empty h1{font-size:clamp(26px,5vw,34px);line-height:1.15;margin:4px 0 0;text-wrap:balance}
 .empty p{margin:0;color:var(--mute);max-width:460px}
 body.started .empty{display:none}
+/* окно видео-приветствия (07.12.2026): ролик двойника сразу, без звука; строка приветствия видна всегда */
+.vwin{position:relative;width:min(240px,62vw);aspect-ratio:1;border-radius:22px;overflow:hidden;background:#8d9299;border:1px solid var(--line);cursor:pointer}
+.vwin[hidden]{display:none}
+.vwin video{width:100%;height:100%;object-fit:cover;display:block}
+.vwin button{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:rgba(14,23,37,.82);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.vnote{font-size:12.5px;color:var(--mute)}.vnote[hidden]{display:none}
+body.hasvid .empty>svg,body.hasvid .empty h1{display:none}
+body.hasvid .empty{min-height:0;justify-content:flex-start;gap:8px}
+@media (max-width:860px){.vwin{width:min(200px,50vw)}}
+.empty .vline{color:var(--ink);font-size:16.5px;max-width:480px;min-height:4.6em}
 #tlog{display:grid;gap:14px}
 .tm{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
 .tm.u{justify-self:end;max-width:85%;background:var(--hero);padding:10px 14px;border-radius:18px}
@@ -138,8 +148,10 @@ body.started .empty{display:none}
  <div class="scroll" id="scroll"><div class="col">
   <div class="empty">
    <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0E1725"/><g transform="translate(7.55 5.54) scale(0.8491)"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round"/></svg>
+   <div class="vwin" id="vwin" hidden><video id="vid" playsinline muted preload="metadata"></video><button type="button" id="vsnd">Activar el sonido</button></div>
+   <span class="vnote" id="vnote" hidden>Rostro y voz del autor, creados con IA</span>
    <h1>Habla con un Avatar digital</h1>
-   <p>Di qué buscas o elige una sala.</p>
+   <p class="vline" id="vline"></p>
    <p class="more">¿Quieres más detalles? <a href="/avatar/es/" data-ev="avatar_chat_project">Sobre el proyecto Avatar →</a></p>
   </div>
   <div id="tlog" role="log" aria-live="polite"></div>
@@ -192,7 +204,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
 <div class="shade" id="shade"></div>
 </div>
 
-<script id="L" type="application/json">{"hello": "Hola. Soy el Avatar digital de Igor Kartuzov. No soy él, soy su representante: hablo tu idioma y sé de qué va SeedWave. Di qué buscas o elige una sala.", "writing": "El Avatar está escribiendo…", "err": "No se pudo responder. Inténtalo de nuevo en un momento.", "end_h": "¿Charlar o trabajar?", "end_t": "¿Estamos aquí para charlar o para trabajar? Para charlar — ven a Madeira. Pero un gemelo digital que trabaje para ti tiene que ser el tuyo. ¿Listo para crearlo?", "end_btn": "Crear mi Avatar", "guide_note_t": "", "m_hub": "Preparar mi idea para el Hub", "mp_hub": "Te enviamos la ficha lista para que la apruebes. Sin tu «sí», nada llega al Hub. ¿Adónde la enviamos?", "m_bib": "Saber primero cuándo sale el Relato", "mp_bib": "El primer episodio será gratis. Cuando salga recibirás un único enlace, sin boletines. ¿Adónde?", "m_own": "Quiero más: lo creamos juntos", "mp_own": "Avatar por fuera y secretario de IA por dentro, llave en mano. Deja un contacto y te enviamos tres preguntas para empezar.", "more_ph": "correo o @telegram", "more_go": "Enviar", "more_small": "Nadie te escribirá sin motivo.", "more_ok": "Recibido.", "more_err": "No se pudo enviar. Inténtalo de nuevo en un rato.", "fin": "Yo me voy a trabajar; la voz y el texto se quedan contigo. Para charlar — ven a Madeira."}</script>
+<script id="L" type="application/json">{"hello": "Hola. Soy el Avatar digital de Igor Kartuzov. No soy él, soy su representante: hablo tu idioma y sé de qué va SeedWave. Di qué buscas o elige una sala.", "writing": "El Avatar está escribiendo…", "err": "No se pudo responder. Inténtalo de nuevo en un momento.", "end_h": "¿Charlar o trabajar?", "end_t": "¿Estamos aquí para charlar o para trabajar? Para charlar — ven a Madeira. Pero un gemelo digital que trabaje para ti tiene que ser el tuyo. ¿Listo para crearlo?", "end_btn": "Crear mi Avatar", "guide_note_t": "", "m_hub": "Preparar mi idea para el Hub", "mp_hub": "Te enviamos la ficha lista para que la apruebes. Sin tu «sí», nada llega al Hub. ¿Adónde la enviamos?", "m_bib": "Saber primero cuándo sale el Relato", "mp_bib": "El primer episodio será gratis. Cuando salga recibirás un único enlace, sin boletines. ¿Adónde?", "m_own": "Quiero más: lo creamos juntos", "mp_own": "Avatar por fuera y secretario de IA por dentro, llave en mano. Deja un contacto y te enviamos tres preguntas para empezar.", "more_ph": "correo o @telegram", "more_go": "Enviar", "more_small": "Nadie te escribirá sin motivo.", "more_ok": "Recibido.", "more_err": "No se pudo enviar. Inténtalo de nuevo en un rato.", "fin": "Yo me voy a trabajar; la voz y el texto se quedan contigo. Para charlar — ven a Madeira.", "v_on": "Activar el sonido", "v_off": "Quitar el sonido", "v_again": "Ver otra vez"}</script>
 <script>
 (function(){
  var L=JSON.parse(document.getElementById('L').textContent),LANG='es',API='https://a2a.seedwave.pt';
@@ -225,7 +237,32 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  var log=$('tlog'),sc=$('scroll'),tin=$('tin');
  function fill(d,t){d.textContent='';var box=document.createElement('div');t=String(t).replace(/\*\*([^*]+)\*\*/g,'$1').replace(/^#{1,6}\s+/gm,'');String(t).split(/(https:\/\/[^\s<>"')»]+)/).forEach(function(part,i){if(i%2){var u=part.replace(/[.,;:!?]+$/,''),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=u.replace(/^https:\/\//,'').replace(/\/$/,'');box.appendChild(a);if(u!==part)box.appendChild(document.createTextNode(part.slice(u.length)))}else if(part)box.appendChild(document.createTextNode(part))});d.appendChild(box)}
  function add(t,c){var d=document.createElement('div');d.className='tm '+c;fill(d,t);log.appendChild(d);sc.scrollTop=sc.scrollHeight;return d}
- function start(){if(started)return;started=true;B.classList.remove('fresh');B.classList.add('started');add(L.hello,'a')}
+ function start(){if(started)return;started=true;B.classList.remove('fresh');B.classList.add('started');vstop();add(L.hello,'a')}
+ // Видео-приветствие (07.12.2026): ролик на языке страницы идёт сразу, без звука (браузер не даёт звук до касания);
+ // приветствие — бегущей строкой под окном; звук — касанием. Ролика нет или гость просил меньше движения — остаётся строка.
+ var vid=$('vid'),vwin=$('vwin'),vsnd=$('vsnd'),vline=$('vline'),vt=null;
+ function vtype(ms){clearInterval(vt);var s=L.hello,n=0,step=Math.max(18,ms/s.length);vline.textContent='';vt=setInterval(function(){n++;vline.textContent=s.slice(0,n);if(n>=s.length)clearInterval(vt)},step)}
+ function vstop(){clearInterval(vt);try{vid.pause()}catch(e){}}
+ function vlabel(){vsnd.textContent=vid.ended?L.v_again:(vid.muted?L.v_on:L.v_off)}
+ vline.textContent=L.hello;
+ (function(){
+  var calm=false;try{calm=matchMedia('(prefers-reduced-motion:reduce)').matches||!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
+  if(sess>=2)return;
+  var src='/avatar/v/intro-'+LANG+'.mp4';
+  fetch(src,{method:'HEAD'}).then(function(r){
+   if(!r.ok||!/video/.test(r.headers.get('content-type')||''))return;
+   vid.poster='/avatar/v/intro-'+LANG+'.jpg';vid.src=src;vwin.hidden=false;$('vnote').hidden=false;B.classList.add('hasvid');
+   vid.addEventListener('ended',vlabel);
+   vid.addEventListener('playing',function(){if(vid.currentTime<.5)vtype(((vid.duration||12)-1)*1000)});
+   vwin.addEventListener('click',function(){
+    if(vid.ended||vid.paused){vid.muted=false;vid.currentTime=0;vid.play();track('avatar_chat_video',{act:'sound'})}
+    else if(vid.muted){vid.muted=false;vid.currentTime=0;track('avatar_chat_video',{act:'sound'})}
+    else vid.muted=true;
+    vlabel()});
+   if(!calm){var p=vid.play();if(p&&p.catch)p.catch(function(){})}
+   track('avatar_chat_video',{act:'shown'});
+  }).catch(function(){});
+ })();
  function lock(v){busy=v;$('tsend').disabled=v;document.querySelectorAll('.pills button,.hall').forEach(function(b){b.disabled=v})}
  tin.addEventListener('focus',function(){B.classList.remove('fresh')});
  // финал: «поболтать или поработать?» → сборка своего Аватара
@@ -284,7 +321,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  $('newc').addEventListener('click',function(){
   if(sess>=2){nav(false);return}
   sid=null;counted=false;started=false;endShown=false;ROOM=null;document.querySelectorAll('.hall').forEach(function(b){b.removeAttribute('aria-current')});try{sessionStorage.removeItem('avatar.sid')}catch(e){}
-  log.textContent='';B.classList.remove('started','closed');B.classList.add('fresh','nopills');nav(false);
+  log.textContent='';vline.textContent=L.hello;B.classList.remove('started','closed');B.classList.add('fresh','nopills');nav(false);
  });
  // Карточка «большего» (решение Игоря 07.12.2026): Аватар контакт не просит — гость сам оставляет адрес доставки.
  function moreCard(kind){

@@ -210,8 +210,21 @@ N = {
 for _l in U: U[_l].update(N[_l])
 assert set(N["ru"]) == set(N["pt"]) == set(N["en"]) == set(N["es"]) == set(N["de"]), "ключи залов разошлись"
 
+# 07.12.2026 — окно видео-приветствия (решение Игоря «да», 11:02): ролик двойника идёт сразу при открытии на языке гостя,
+# без звука и с бегущей строкой; звук — одним касанием. Нет ролика для языка — окно не показывается, строка остаётся.
+V = {
+"ru": dict(v_on="Включить звук", v_off="Выключить звук", v_again="Ещё раз", v_note="Лицо и голос автора, созданы ИИ"),
+"pt": dict(v_on="Ligar o som", v_off="Desligar o som", v_again="Ver de novo", v_note="Rosto e voz do autor, criados por IA"),
+"en": dict(v_on="Turn sound on", v_off="Turn sound off", v_again="Play again", v_note="The author’s face and voice, made with AI"),
+"es": dict(v_on="Activar el sonido", v_off="Quitar el sonido", v_again="Ver otra vez", v_note="Rostro y voz del autor, creados con IA"),
+"de": dict(v_on="Ton einschalten", v_off="Ton ausschalten", v_again="Noch einmal", v_note="Gesicht und Stimme des Autors, mit KI erzeugt"),
+}
+for _l in V:
+    U[_l].update(V[_l])
+
 JSKEYS = ["hello", "writing", "err", "end_h", "end_t", "end_btn", "guide_note_t", "m_hub", "mp_hub", "m_bib", "mp_bib", "m_own", "mp_own",
-          "more_ph", "more_go", "more_small", "more_ok", "more_err", "fin"]
+          "more_ph", "more_go", "more_small", "more_ok", "more_err", "fin",
+          "v_on", "v_off", "v_again"]
 RAW = {"s_open_tx", "guide_note"}  # в словаре уже размечено
 
 tpl = (ROOT / "_src" / "chat" / "page.html").read_text(encoding="utf-8")
