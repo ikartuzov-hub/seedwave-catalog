@@ -26,7 +26,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Introduction: Notes of a man who always needs to be somewhere else", "inLanguage": "en", "url": "https://seedwave.pt/madeira/vvedenie/en/", "datePublished": "2026-12-05", "image": "https://seedwave.pt/madeira/img/vvedenie/hero-alpy.jpg", "author": {"@type": "Person", "name": "Igor Kartuzov", "url": "https://www.linkedin.com/in/igor-kartuzov/"}, "isPartOf": {"@type": "Blog", "name": "Madeira through my eyes", "url": "https://seedwave.pt/madeira/en/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Manrope:wght@400;600;800&display=swap&subset=cyrillic" rel="stylesheet">
-<link rel="stylesheet" href="/madeira/engine.css?v=202612071556">
+<link rel="stylesheet" href="/madeira/engine.css?v=202612071630">
 <script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('madeira.theme')||'light';document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 .vh{position:relative;height:calc(100svh - 70px);min-height:480px;overflow:hidden;background:#0b2a4a}
@@ -38,6 +38,9 @@
 @keyframes naplyv{to{opacity:1;transform:none;filter:blur(0)}}
 .vh .down{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);color:#fff;font:15px var(--body);text-decoration:none;opacity:0;animation:dn 1s 4s forwards}
 @keyframes dn{to{opacity:.9}}
+.vh .hl{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;white-space:nowrap;border:0;border-radius:999px;padding:15px 26px 15px 20px;background:rgba(255,255,255,.94);color:#0b2a4a;font:800 17px var(--body);cursor:pointer;box-shadow:0 10px 40px rgba(0,0,0,.35);opacity:0;animation:dn 1s 3.4s forwards,hlp 2.4s 4.6s ease-out 3}
+.vh .hl svg{width:22px;height:22px;fill:#2b86d6}.vh .hl span{font-weight:600;opacity:.65}
+@keyframes hlp{0%{box-shadow:0 10px 40px rgba(0,0,0,.35),0 0 0 0 rgba(255,255,255,.6)}100%{box-shadow:0 10px 40px rgba(0,0,0,.35),0 0 0 22px rgba(255,255,255,0)}}
 .vt{padding:56px 0 10px}
 .vt h1{font:800 14px var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--accent);text-align:center;margin:0 0 6px}
 .vt h2{text-align:center;font:400 clamp(28px,5vw,40px)/1.25 var(--display);margin:0 0 44px}
@@ -66,8 +69,9 @@
 .spkp input{width:120px;accent-color:var(--accent);cursor:pointer;margin:0}
 .spkw:hover .spkp,.spkw:focus-within .spkp{display:block}
 @media (max-width:600px){.au{gap:10px;padding:10px}.aup{width:46px;height:46px}.aut span{font-size:12px}}
+@media (max-width:600px){.vh .hl{font-size:15px;padding:13px 20px 13px 16px}}
 @media (max-width:600px){.vh .kick{font-size:11px;letter-spacing:.14em}.vh{height:calc(100svh - 64px)}}
-@media (prefers-reduced-motion:reduce){.vh img,.vh .q,.vh .down{animation:none;opacity:1;transform:none;filter:none}.vt .r{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.vh .hl{animation:none;opacity:1}.vh img,.vh .q,.vh .down{animation:none;opacity:1;transform:none;filter:none}.vt .r{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -86,6 +90,7 @@
   <div class="veil"></div>
   <p class="kick">Introduction</p>
   <p class="q">How did it all begin?</p>
+  <button type="button" class="hl" id="heroListen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Listen in the author&#x27;s voice<span>· 7 min</span></button>
   <a class="down" href="#text">scroll ↓</a>
 </section>
 <div class="wrap">
@@ -93,7 +98,7 @@
     <h1>Introduction</h1>
     <h2>Notes of a man who always needs to be somewhere else</h2>
     <div class="au" id="au" data-play="Play" data-pause="Pause" data-off="Mute" data-on="Unmute">
-      <audio id="auA" preload="none" src="/madeira/audio/vvedenie-en.mp3?v=1796658948"></audio>
+      <audio id="auA" preload="none" src="/madeira/audio/vvedenie-en.mp3?v=1796660954"></audio>
       <button type="button" class="aup" id="auP" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l11-6.5z"/><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
       <div class="aum"><div class="aut"><b>Listen to the Introduction</b><span>read by the author · 7 min</span></div>
         <div class="aubar"><span id="auC">0:00</span><input type="range" id="auS" min="0" max="447" step="1" value="0" aria-label="Seek"><span id="auD">7:27</span></div></div>
@@ -146,7 +151,7 @@
 <figure class="r"><img src="/madeira/img/vvedenie/6-zakat.jpg" alt="Madeira. The island is calling." loading="lazy"><figcaption>Madeira. The island is calling.</figcaption></figure>
 <p class="r">Everything begins with a dream. Mine began with one word and neon on a black-and-white screen.</p>
     <div class="final r"><p class="ask">And how did yours begin?</p>
-      <div class="row"><a class="btn" href="/madeira/en/#mechta">🌊 Start dreaming</a><button class="btn ghost" id="shareBtn" type="button" data-url="https://seedwave.pt/madeira/vvedenie/en/" data-text="Introduction: Notes of a man who always needs to be somewhere else" data-copied="Link copied ✓">Share with a friend</button></div>
+      <div class="row"><a class="btn" href="/madeira/en/">Read the diary →</a><a class="btn ghost" href="/madeira/en/#mechta">🌊 Start dreaming</a><button class="btn ghost" id="shareBtn" type="button" data-url="https://seedwave.pt/madeira/vvedenie/en/" data-text="Introduction: Notes of a man who always needs to be somewhere else" data-copied="Link copied ✓">Share with a friend</button></div>
       <p class="door">If you&#x27;d like to tell me — the <a href="/madeira/en/">diary</a> is right here. The door is open.</p></div>
   </main>
   <footer class="sw">© <span id="year">2026</span> <a id="hubLink" href="https://seedwave.pt/hub/?lang=en">SeedWave</a> · <a href="/madeira/en/">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/" target="_blank" rel="noopener">Igor Kartuzov</a></footer>
@@ -165,6 +170,8 @@ function t(x){x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+('0'+x%
 function ui(){A.volume=VOL;A.muted=MUTE||VOL===0;R.value=VOL;var m=A.muted;K.classList.toggle('mute',m);K.classList.toggle('low',!m&&VOL<0.45);var l=m?W.dataset.on:W.dataset.off;K.setAttribute('aria-label',l);K.title=l;try{localStorage.setItem('madeira.vol',VOL);localStorage.setItem('madeira.mute',MUTE?'1':'0')}catch(e){}}
 function setVol(v){VOL=Math.round(Math.min(1,Math.max(0,v))*20)/20;if(VOL>0)MUTE=false;ui()}
 ui();
+try{localStorage.setItem('madeira.intro','1')}catch(e){}
+var H=document.getElementById('heroListen');if(H)H.onclick=function(){A.play();document.getElementById('text').scrollIntoView({behavior:'smooth'})};
 P.onclick=function(){if(A.paused){A.play()}else{A.pause()}};
 A.addEventListener('play',function(){W.classList.add('on');P.setAttribute('aria-label',W.dataset.pause);P.title=W.dataset.pause});
 A.addEventListener('pause',function(){W.classList.remove('on');P.setAttribute('aria-label',W.dataset.play);P.title=W.dataset.play});
@@ -181,7 +188,7 @@ function dock(){ph.style.height=W.offsetHeight+'px';W.classList.add('dock')}A.ad
 new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting&&x.boundingClientRect.top<0&&!A.paused){dock()}else if(x.isIntersecting){ph.style.height='0';W.classList.remove('dock')}})}).observe(ph)}
 })();
 </script>
-<script defer src="/madeira/engine.js?v=202612071556"></script>
+<script defer src="/madeira/engine.js?v=202612071630"></script>
 <script defer src="https://seedwave.pt/nav/sw.js"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a509477310442638b80e4b22319b89b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

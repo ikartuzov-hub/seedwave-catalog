@@ -120,10 +120,18 @@
   function madFix() {
     var h = (document.documentElement.getAttribute('lang') || '').slice(0, 2).toLowerCase();
     var L = LANGS.indexOf(h) >= 0 ? h : lang();
+    // 07.12.2026: кто ещё не видел Введение (аудио голосом автора) — ведём на него, дальше читатель уходит в дневник сам
+    var seen = false; try { seen = localStorage.getItem('madeira.intro') === '1'; } catch (e) {}
     var a = document.querySelectorAll('a[href*="seedwave.pt/madeira/"][href*="utm_medium=footer"]');
     for (var i = 0; i < a.length; i++) {
-      var u = a[i].getAttribute('href');
-      a[i].setAttribute('href', /[?&]lang=[a-z]{2}/.test(u) ? u.replace(/([?&]lang=)[a-z]{2}/, '$1' + L) : u.replace('/madeira/?', '/madeira/?lang=' + L + '&'));
+      var u = a[i].getAttribute('data-mad') || a[i].getAttribute('href');
+      a[i].setAttribute('data-mad', u);
+      u = /[?&]lang=[a-z]{2}/.test(u) ? u.replace(/([?&]lang=)[a-z]{2}/, '$1' + L) : u.replace('/madeira/?', '/madeira/?lang=' + L + '&');
+      if (!seen && /seedwave\.pt\/madeira\/\?/.test(u)) {
+        var q = u.split('?')[1].replace(/(^|&)lang=[a-z]{2}/, '').replace(/^&/, '');
+        u = 'https://seedwave.pt/madeira/vvedenie/' + (L === 'ru' ? '' : L + '/') + (q ? '?' + q : '');
+      }
+      a[i].setAttribute('href', u);
     }
   }
 

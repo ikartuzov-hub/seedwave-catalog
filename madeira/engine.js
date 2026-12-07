@@ -18,6 +18,17 @@
   var lb = $('langBtn'), lm = $('langMenu');
   lb.addEventListener('click', function (ev) { ev.stopPropagation(); lm.classList.toggle('open'); });
   document.addEventListener('click', function () { lm.classList.remove('open'); });
+  // первый заход за сессию: меню языков раскрыто строкой и кнопка пульсирует ~6 с, потом всё возвращается
+  try {
+    if (!sessionStorage.getItem('madeira.langHint')) {
+      sessionStorage.setItem('madeira.langHint', '1');
+      setTimeout(function () {
+        var off = function () { lm.classList.remove('hint', 'open'); lb.classList.remove('pulse'); window.removeEventListener('scroll', off); };
+        lm.classList.add('open', 'hint'); lb.classList.add('pulse');
+        setTimeout(off, 6000); window.addEventListener('scroll', off, { passive: true });
+      }, 1200);
+    }
+  } catch (e) {}
 
   // «Переслать другу»: navigator.share → копирование ссылки
   var toast = function (t) { var el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(function () { el.classList.remove('on'); }, 2200); };

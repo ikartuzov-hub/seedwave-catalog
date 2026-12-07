@@ -21,7 +21,9 @@
       "au_vol": "Громкость",
       "au_off": "Выключить звук",
       "au_on": "Включить звук",
-      "au_seek": "Перемотка"
+      "au_seek": "Перемотка",
+      "au_hero": "Слушать голосом автора",
+      "toDiary": "Читать дневник →"
     },
     "pt": {
       "title": "Introdução",
@@ -43,7 +45,9 @@
       "au_vol": "Volume",
       "au_off": "Desligar o som",
       "au_on": "Ligar o som",
-      "au_seek": "Posição"
+      "au_seek": "Posição",
+      "au_hero": "Ouvir na voz do autor",
+      "toDiary": "Ler o diário →"
     },
     "en": {
       "title": "Introduction",
@@ -65,7 +69,9 @@
       "au_vol": "Volume",
       "au_off": "Mute",
       "au_on": "Unmute",
-      "au_seek": "Seek"
+      "au_seek": "Seek",
+      "au_hero": "Listen in the author's voice",
+      "toDiary": "Read the diary →"
     },
     "es": {
       "title": "Introducción",
@@ -87,7 +93,9 @@
       "au_vol": "Volumen",
       "au_off": "Silenciar",
       "au_on": "Activar el sonido",
-      "au_seek": "Posición"
+      "au_seek": "Posición",
+      "au_hero": "Escuchar con la voz del autor",
+      "toDiary": "Leer el diario →"
     },
     "de": {
       "title": "Einleitung",
@@ -109,7 +117,9 @@
       "au_vol": "Lautstärke",
       "au_off": "Ton aus",
       "au_on": "Ton an",
-      "au_seek": "Position"
+      "au_seek": "Position",
+      "au_hero": "In der Stimme des Autors hören",
+      "toDiary": "Zum Tagebuch →"
     }
   },
   "blocks": [

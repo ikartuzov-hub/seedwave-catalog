@@ -43,6 +43,14 @@ def player(lang, U):
     </div>'''
 
 
+def hero_listen(lang, U):
+    f = ROOT / "audio" / f"vvedenie-{lang}.mp3"
+    if not f.exists():
+        return ""
+    mins = max(1, round(f.stat().st_size * 8 / 96000 / 60))
+    return f'<button type="button" class="hl" id="heroListen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>{e(U["au_hero"])}<span>· {mins} {e(U["au_min"])}</span></button>'
+
+
 def build(lang):
     U, T = D["ui"][lang], UI[lang]
     out = []
@@ -100,6 +108,9 @@ def build(lang):
 @keyframes naplyv{{to{{opacity:1;transform:none;filter:blur(0)}}}}
 .vh .down{{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);color:#fff;font:15px var(--body);text-decoration:none;opacity:0;animation:dn 1s 4s forwards}}
 @keyframes dn{{to{{opacity:.9}}}}
+.vh .hl{{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;white-space:nowrap;border:0;border-radius:999px;padding:15px 26px 15px 20px;background:rgba(255,255,255,.94);color:#0b2a4a;font:800 17px var(--body);cursor:pointer;box-shadow:0 10px 40px rgba(0,0,0,.35);opacity:0;animation:dn 1s 3.4s forwards,hlp 2.4s 4.6s ease-out 3}}
+.vh .hl svg{{width:22px;height:22px;fill:#2b86d6}}.vh .hl span{{font-weight:600;opacity:.65}}
+@keyframes hlp{{0%{{box-shadow:0 10px 40px rgba(0,0,0,.35),0 0 0 0 rgba(255,255,255,.6)}}100%{{box-shadow:0 10px 40px rgba(0,0,0,.35),0 0 0 22px rgba(255,255,255,0)}}}}
 .vt{{padding:56px 0 10px}}
 .vt h1{{font:800 14px var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--accent);text-align:center;margin:0 0 6px}}
 .vt h2{{text-align:center;font:400 clamp(28px,5vw,40px)/1.25 var(--display);margin:0 0 44px}}
@@ -128,8 +139,9 @@ def build(lang):
 .spkp input{{width:120px;accent-color:var(--accent);cursor:pointer;margin:0}}
 .spkw:hover .spkp,.spkw:focus-within .spkp{{display:block}}
 @media (max-width:600px){{.au{{gap:10px;padding:10px}}.aup{{width:46px;height:46px}}.aut span{{font-size:12px}}}}
+@media (max-width:600px){{.vh .hl{{font-size:15px;padding:13px 20px 13px 16px}}}}
 @media (max-width:600px){{.vh .kick{{font-size:11px;letter-spacing:.14em}}.vh{{height:calc(100svh - 64px)}}}}
-@media (prefers-reduced-motion:reduce){{.vh img,.vh .q,.vh .down{{animation:none;opacity:1;transform:none;filter:none}}.vt .r{{opacity:1;transform:none;transition:none}}}}
+@media (prefers-reduced-motion:reduce){{.vh .hl{{animation:none;opacity:1}}.vh img,.vh .q,.vh .down{{animation:none;opacity:1;transform:none;filter:none}}.vt .r{{opacity:1;transform:none;transition:none}}}}
 </style>
 </head>
 <body>
@@ -148,6 +160,7 @@ def build(lang):
   <div class="veil"></div>
   <p class="kick">{e(U["title"])}</p>
   <p class="q">{e(U["q"])}</p>
+  {hero_listen(lang, U)}
   <a class="down" href="#text">{e(U["down"])}</a>
 </section>
 <div class="wrap">
@@ -157,7 +170,7 @@ def build(lang):
     {player(lang, U)}
 {chr(10).join(out)}
     <div class="final r"><p class="ask">{e(U["ask"])}</p>
-      <div class="row"><a class="btn" href="{blog_path(lang)}#mechta">{e(DREAM[lang])}</a><button class="btn ghost" id="shareBtn" type="button" data-url="{url}" data-text="{e(U["title"])}: {e(U["sub"])}" data-copied="{e(T["copied"])}">{e(T["share"])}</button></div>
+      <div class="row"><a class="btn" href="{blog_path(lang)}">{e(U["toDiary"])}</a><a class="btn ghost" href="{blog_path(lang)}#mechta">{e(DREAM[lang])}</a><button class="btn ghost" id="shareBtn" type="button" data-url="{url}" data-text="{e(U["title"])}: {e(U["sub"])}" data-copied="{e(T["copied"])}">{e(T["share"])}</button></div>
       <p class="door">{door}</p></div>
   </main>
   <footer class="sw">© <span id="year">2026</span> <a id="hubLink" href="https://seedwave.pt/hub/?lang={lang}">SeedWave</a> · <a href="{blog_path(lang)}">Madeira</a> · <a href="{LI}" target="_blank" rel="noopener">Igor Kartuzov</a></footer>
@@ -176,6 +189,8 @@ function t(x){{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+('0'+x
 function ui(){{A.volume=VOL;A.muted=MUTE||VOL===0;R.value=VOL;var m=A.muted;K.classList.toggle('mute',m);K.classList.toggle('low',!m&&VOL<0.45);var l=m?W.dataset.on:W.dataset.off;K.setAttribute('aria-label',l);K.title=l;try{{localStorage.setItem('madeira.vol',VOL);localStorage.setItem('madeira.mute',MUTE?'1':'0')}}catch(e){{}}}}
 function setVol(v){{VOL=Math.round(Math.min(1,Math.max(0,v))*20)/20;if(VOL>0)MUTE=false;ui()}}
 ui();
+try{{localStorage.setItem('madeira.intro','1')}}catch(e){{}}
+var H=document.getElementById('heroListen');if(H)H.onclick=function(){{A.play();document.getElementById('text').scrollIntoView({{behavior:'smooth'}})}};
 P.onclick=function(){{if(A.paused){{A.play()}}else{{A.pause()}}}};
 A.addEventListener('play',function(){{W.classList.add('on');P.setAttribute('aria-label',W.dataset.pause);P.title=W.dataset.pause}});
 A.addEventListener('pause',function(){{W.classList.remove('on');P.setAttribute('aria-label',W.dataset.play);P.title=W.dataset.play}});
