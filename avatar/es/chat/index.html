@@ -274,7 +274,9 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  document.addEventListener('click',function(e){var a=e.target.closest('[data-ev]');if(a)track(a.dataset.ev)});
 
  // ── механизм разговоров: 1-й — с кнопками, 2-й — без, 3-й — сразу на сборку своего Аватара ──
- var sess=0;try{sess=parseInt(localStorage.getItem('avatar.sess')||'0',10)||0}catch(e){}
+ // Ключ автора (07.12.2026): личная ссылка ?tk=… один раз — браузер запоминает ключ, лимит разговоров на этом устройстве не действует.
+ var TK='';try{var tq=new URLSearchParams(location.search).get('tk');if(tq){localStorage.setItem('avatar.tk',tq);history.replaceState(null,'',location.pathname)}TK=localStorage.getItem('avatar.tk')||''}catch(e){}
+ var sess=0;try{sess=TK?0:(parseInt(localStorage.getItem('avatar.sess')||'0',10)||0)}catch(e){}
  if(sess>=1)B.classList.add('nopills');
  var sid=null,busy=false,started=false,counted=false,endShown=false,ROOM=null;
  function setRoom(r){ROOM=r;document.querySelectorAll('.hall').forEach(function(b){b.dataset.room===r?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});track('avatar_chat_room',{room:r})}
@@ -349,6 +351,10 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   c.querySelector('b').textContent=L.end_h;c.querySelector('a').textContent=L.end_btn+' →';
   c.querySelector('p').textContent=L.end_t+(L.guide_note_t?' '+L.guide_note_t:'');
   c.querySelector('a').addEventListener('click',function(){track('avatar_chat_guide',{from:'end'})});
+  // Выходы из карточки окончания (07.12.2026, просьба Игоря): не один «Собрать», а ещё Хаб, Библиотека и страница проекта.
+  [['hub','/hub/?lang='+LANG],['bib','/biblioteca/'+LANG+'/'],['own','/avatar/'+LANG+'/']].forEach(function(g){if(!L['go_'+g[0]])return;
+   var a=document.createElement('a');a.className='go ghost';a.href=g[1];a.target='_blank';a.rel='noopener';a.textContent=L['go_'+g[0]];
+   a.addEventListener('click',function(){track('avatar_chat_endgo',{to:g[0]})});c.appendChild(a)});
   log.appendChild(c);sc.scrollTop=sc.scrollHeight;track('avatar_chat_end',{closed:!!closed});
   if(closed)B.classList.add('closed');
  }
@@ -386,12 +392,12 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  function ask(text,room){
   text=(text||'').trim();if(room)setRoom(room);if(busy||!text||B.classList.contains('closed'))return;nav(false);
   start();add(text,'u');lock(true);
-  if(!counted&&!sid){counted=true;sess++;try{localStorage.setItem('avatar.sess',String(sess))}catch(e){}track('avatar_chat_start',{n:sess})}
+  if(!counted&&!sid){counted=true;if(!TK){sess++;try{localStorage.setItem('avatar.sess',String(sess))}catch(e){}}track('avatar_chat_start',{n:sess})}
   var w=add(L.writing,'a w');track('avatar_chat_msg');
   // Пока ответ готовится (2–5 с) — живые фразы по залу вместо одного «пишет…» (07.12.2026, просьба Игоря)
   var wf=(L['wait_'+(room||ROOM||'any')]||L.wait_any||'').split('|').filter(Boolean),wk=0,wt=null;
   if(wf.length){fill(w,wf[0]);wt=setInterval(function(){wk=(wk+1)%wf.length;if(w.classList.contains('w'))fill(w,wf[wk]);else clearInterval(wt)},1400)}
-  fetch(API+'/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:sid,text:text,lang:LANG,room:ROOM})})
+  fetch(API+'/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:sid,text:text,lang:LANG,room:ROOM,tk:TK||undefined})})
    .then(function(r){return r.json()}).then(function(j){
     w.className='tm a';
     if(j.guide){w.remove();endCard(true);lock(false);return}

@@ -46,7 +46,7 @@ const GUIDE_MSG = {
   es: "Ya hemos hablado dos veces: ahora es más interesante con tu propio Avatar. Créalo en tres pasos: https://seedwave.pt/avatar/es/guia/",
   de: "Wir haben schon zweimal gesprochen — mit deinem eigenen Avatar wird es spannender. Bau ihn in drei Schritten: https://seedwave.pt/avatar/de/guia/"
 };
-const CHAT_MAX_TURNS = 12, CHAT_MAX_CHARS = 1000, CHAT_IP_HOUR = 40, CHAT_DAY = 400, CHAT_TTL = 60 * 60 * 24 * 90;
+const CHAT_MAX_TURNS = 17, CHAT_MAX_CHARS = 1000, CHAT_IP_HOUR = 40, CHAT_DAY = 400, CHAT_TTL = 60 * 60 * 24 * 90;
 const SYSTEM = `Ты — цифровой Аватар, ИИ-представитель человека в открытом интернете, в окне разговора на сайте SeedWave (seedwave.pt/avatar). Тебя собрал Игорь Картузов из SeedWave, но ты не он и никогда не пишешь от его первого лица.
 
 ГЛАВНОЕ: В ЦЕНТРЕ — ГОСТЬ (решение Игоря 04.12.2026)
@@ -173,7 +173,9 @@ async function chat(req, env, ctx) {
   // Механизм Игоря (04.12.2026): 1-й разговор — с шаблонами, 2-й — без, 3-й — сразу на сборку своего Аватара (бережём токены).
   // Сервер считает новые разговоры с адреса за 30 дней; страница считает у себя. Третий — не открываем.
   // 07.12.2026: сеть автора (KV "chat:testnets" — начала адресов через запятую) лимит разговоров не считает — тесты Игоря.
-  const testnet = ((await env.KV.get("chat:testnets")) || "").split(",").map(x => x.trim()).filter(Boolean).some(p => ip.startsWith(p));
+  const testnet = ((await env.KV.get("chat:testnets")) || "").split(",").map(x => x.trim()).filter(Boolean).some(p => ip.startsWith(p))
+    // 07.12.2026: ключ автора (KV "chat:testkey") — страница шлёт его в поле tk после открытия личной ссылки ?tk=…; работает в любой сети (телефон).
+    || (typeof b?.tk === "string" && b.tk.length >= 16 && b.tk === (await env.KV.get("chat:testkey")));
   if (!prev && !testnet && !(await bump(env, `csess:${ip}`, CHAT_SESSIONS, 60 * 60 * 24 * 30)))
     return json({ sid: null, reply: GUIDE_MSG[lang] || GUIDE_MSG.ru, limit: true, guide: true });
   const c = prev || { sid, at: new Date().toISOString(), country: req.cf?.country || "", messages: [] };
@@ -251,7 +253,7 @@ async function claim(req, env, ctx) {
 // POST /speak {sid, i?} — озвучивает ответ Аватара из разговора sid (текст берётся с сервера, чужой текст озвучить нельзя).
 // Клон голоса Игоря — HeyGen Voice API (секрет HEYGEN_API_KEY). Настройка без выкладки — KV "tts:cfg": {on, voice, model}.
 // Готовый звук кладётся в KV на сутки (повторное нажатие не тратит генерацию). Пометка «голос синтезирован ИИ» — на странице.
-const TTS_MAX_CHARS = 700, TTS_IP_DAY = 8, TTS_DAY = 80, TTS_TTL = 60 * 60 * 24;
+const TTS_MAX_CHARS = 700, TTS_IP_DAY = 20, TTS_DAY = 80, TTS_TTL = 60 * 60 * 24;
 const speakable = s => String(s).replace(/https?:\/\/\S+/g, " ").replace(/[*#_]/g, "").replace(/\s+/g, " ").trim().slice(0, TTS_MAX_CHARS);
 const AUDIO = { "content-type": "audio/mpeg", "cache-control": "private, max-age=3600", ...CORS };
 async function ttsCall(env, body) {
