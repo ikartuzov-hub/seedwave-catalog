@@ -385,7 +385,7 @@
         </div>
       </section>
 
-      <footer>© ${new Date().getFullYear()} <a class="author-link" href="${esc(withLang(manifest.hubUrl || "https://seedwave.pt/hub/"))}">${esc(ui.brand || "SeedWave")}</a> · <a class="author-link" href="${esc(withLang("https://seedwave.pt/madeira/?utm_source=hub&utm_medium=footer"))}">Madeira</a> · <a class="author-link" href="${esc(manifest.authorUrl)}" target="_blank" rel="noopener">Igor Kartuzov</a></footer>`;
+      <footer>© ${new Date().getFullYear()} <a class="author-link" href="${esc(withLang(manifest.hubUrl || "https://seedwave.pt/hub/"))}">${esc(ui.brand || "SeedWave")}</a> · <a class="author-link" href="${esc(("https://seedwave.pt/madeira/vvedenie/" + (lang === "ru" ? "" : lang + "/") + "?utm_source=hub&utm_medium=footer&theme=" + theme))}">Madeira</a> · <a class="author-link" href="${esc(manifest.authorUrl)}" target="_blank" rel="noopener">Igor Kartuzov</a></footer>`;
   }
 
   // ---- language menu (как в Хабе; смена языка сохраняет id и тему) ----
