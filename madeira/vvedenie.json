@@ -12,7 +12,16 @@
       "diary": "дневник",
       "back": "← К дневнику",
       "desc": "Введение в книгу о Мадейре: записки человека, которому куда-то надо. С чего всё началось — и почему остров.",
-      "heroAlt": "Над Альпами, по дороге на остров"
+      "heroAlt": "Над Альпами, по дороге на остров",
+      "au_t": "Послушать Введение",
+      "au_by": "читает автор",
+      "au_min": "мин",
+      "au_play": "Слушать",
+      "au_pause": "Пауза",
+      "au_vol": "Громкость",
+      "au_off": "Выключить звук",
+      "au_on": "Включить звук",
+      "au_seek": "Перемотка"
     },
     "pt": {
       "title": "Introdução",
@@ -25,7 +34,16 @@
       "diary": "diário",
       "back": "← Voltar ao diário",
       "desc": "Introdução ao livro sobre a Madeira: notas de um homem que precisa sempre de ir a algum lado. Como tudo começou — e porquê a ilha.",
-      "heroAlt": "Sobre os Alpes, a caminho da ilha"
+      "heroAlt": "Sobre os Alpes, a caminho da ilha",
+      "au_t": "Ouvir a Introdução",
+      "au_by": "lida pelo autor",
+      "au_min": "min",
+      "au_play": "Ouvir",
+      "au_pause": "Pausa",
+      "au_vol": "Volume",
+      "au_off": "Desligar o som",
+      "au_on": "Ligar o som",
+      "au_seek": "Posição"
     },
     "en": {
       "title": "Introduction",
@@ -38,7 +56,16 @@
       "diary": "diary",
       "back": "← Back to the diary",
       "desc": "Introduction to the book about Madeira: notes of a man who always needs to be somewhere else. How it all began — and why the island.",
-      "heroAlt": "Above the Alps, on the way to the island"
+      "heroAlt": "Above the Alps, on the way to the island",
+      "au_t": "Listen to the Introduction",
+      "au_by": "read by the author",
+      "au_min": "min",
+      "au_play": "Play",
+      "au_pause": "Pause",
+      "au_vol": "Volume",
+      "au_off": "Mute",
+      "au_on": "Unmute",
+      "au_seek": "Seek"
     },
     "es": {
       "title": "Introducción",
@@ -51,7 +78,16 @@
       "diary": "diario",
       "back": "← Volver al diario",
       "desc": "Introducción al libro sobre Madeira: apuntes de un hombre que siempre necesita ir a alguna parte. Cómo empezó todo y por qué la isla.",
-      "heroAlt": "Sobre los Alpes, camino de la isla"
+      "heroAlt": "Sobre los Alpes, camino de la isla",
+      "au_t": "Escuchar la Introducción",
+      "au_by": "leída por el autor",
+      "au_min": "min",
+      "au_play": "Escuchar",
+      "au_pause": "Pausa",
+      "au_vol": "Volumen",
+      "au_off": "Silenciar",
+      "au_on": "Activar el sonido",
+      "au_seek": "Posición"
     },
     "de": {
       "title": "Einleitung",
@@ -64,7 +100,16 @@
       "diary": "Tagebuch",
       "back": "← Zurück zum Tagebuch",
       "desc": "Einleitung zum Buch über Madeira: Aufzeichnungen eines Mannes, den es immer irgendwohin zieht. Wie alles anfing — und warum die Insel.",
-      "heroAlt": "Über den Alpen, auf dem Weg zur Insel"
+      "heroAlt": "Über den Alpen, auf dem Weg zur Insel",
+      "au_t": "Die Einleitung anhören",
+      "au_by": "gelesen vom Autor",
+      "au_min": "Min.",
+      "au_play": "Abspielen",
+      "au_pause": "Pause",
+      "au_vol": "Lautstärke",
+      "au_off": "Ton aus",
+      "au_on": "Ton an",
+      "au_seek": "Position"
     }
   },
   "blocks": [

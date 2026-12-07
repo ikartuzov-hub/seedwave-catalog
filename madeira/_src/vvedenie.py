@@ -21,6 +21,28 @@ def rich(s):
     return re.sub(r"\*([^*]+)\*", r"<i>\1</i>", html.escape(s))
 
 
+SPK = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk1" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/>'
+       '<path class="w1" d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M18 7a7 7 0 0 1 0 10"/>'
+       '<path class="x" d="M16 9.5l5 5m0-5l-5 5"/></svg>')
+
+
+def player(lang, U):
+    """Аудио-плеер Введения: голос автора + гитара. Файл madeira/audio/vvedenie-{lang}.mp3 (96 kbps)."""
+    f = ROOT / "audio" / f"vvedenie-{lang}.mp3"
+    if not f.exists():
+        return ""
+    sec = round(f.stat().st_size * 8 / 96000)
+    mins = max(1, round(sec / 60))
+    dur = f"{sec // 60}:{sec % 60:02d}"
+    return f'''<div class="au" id="au" data-play="{e(U["au_play"])}" data-pause="{e(U["au_pause"])}" data-off="{e(U["au_off"])}" data-on="{e(U["au_on"])}">
+      <audio id="auA" preload="none" src="/madeira/audio/vvedenie-{lang}.mp3?v={int(f.stat().st_mtime)}"></audio>
+      <button type="button" class="aup" id="auP" aria-label="{e(U["au_play"])}" title="{e(U["au_play"])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l11-6.5z"/><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+      <div class="aum"><div class="aut"><b>{e(U["au_t"])}</b><span>{e(U["au_by"])} · {mins} {e(U["au_min"])}</span></div>
+        <div class="aubar"><span id="auC">0:00</span><input type="range" id="auS" min="0" max="{sec}" step="1" value="0" aria-label="{e(U["au_seek"])}"><span id="auD">{dur}</span></div></div>
+      <span class="spkw" id="spkw"><span class="spkp"><div><input type="range" id="tvol" min="0" max="1" step="0.05" aria-label="{e(U["au_vol"])}"></div></span><button type="button" id="tspk" class="spk" aria-label="{e(U["au_off"])}" title="{e(U["au_off"])}">{SPK}</button></span>
+    </div>'''
+
+
 def build(lang):
     U, T = D["ui"][lang], UI[lang]
     out = []
@@ -90,6 +112,22 @@ def build(lang):
 .vt .final{{text-align:center;margin:56px 0 10px}}.vt .final .ask{{font-size:clamp(30px,6vw,46px);line-height:1.2;margin:0 0 26px}}
 .vt .final .row{{justify-content:center}}
 .vt .door{{font:16px var(--body);color:var(--ink-soft);margin-top:20px}}
+.au{{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:-18px 0 40px;box-shadow:0 8px 28px rgba(11,42,74,.08)}}
+.au.dock{{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(680px,calc(100% - 20px));margin:0;z-index:40;box-shadow:0 10px 34px rgba(0,0,0,.22)}}
+.aup{{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;cursor:pointer}}
+.aup svg{{width:24px;height:24px;fill:currentColor}}.aup .pa{{display:none}}.au.on .aup .pa{{display:inline}}.au.on .aup .pl{{display:none}}
+.aum{{flex:1;min-width:0}}.aut{{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font:14px/1.3 var(--body)}}.aut b{{font-weight:800}}.aut span{{color:var(--ink-soft)}}
+.aubar{{display:flex;align-items:center;gap:8px;font:12px var(--body);color:var(--ink-soft);font-variant-numeric:tabular-nums;margin-top:6px}}
+.aubar input{{flex:1;min-width:0;accent-color:var(--accent);margin:0;cursor:pointer}}
+.spkw{{position:relative;flex:none;display:flex}}
+.spk{{width:44px;height:44px;border-radius:50%;background:transparent;color:var(--ink);border:1.5px solid var(--line);display:grid;place-items:center;cursor:pointer;padding:0}}
+.spk svg{{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}}
+.spk .spk1{{fill:currentColor}}.spk .x{{display:none}}.spk.mute .x{{display:inline}}.spk.mute .w1,.spk.mute .w2{{display:none}}.spk.low .w2{{display:none}}.spk.mute{{color:var(--ink-soft)}}
+.spkp{{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);padding-bottom:10px}}
+.spkp div{{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 14px;box-shadow:0 6px 20px rgba(0,0,0,.14);display:flex}}
+.spkp input{{width:120px;accent-color:var(--accent);cursor:pointer;margin:0}}
+.spkw:hover .spkp,.spkw:focus-within .spkp{{display:block}}
+@media (max-width:600px){{.au{{gap:10px;padding:10px}}.aup{{width:46px;height:46px}}.aut span{{font-size:12px}}}}
 @media (max-width:600px){{.vh .kick{{font-size:11px;letter-spacing:.14em}}.vh{{height:calc(100svh - 64px)}}}}
 @media (prefers-reduced-motion:reduce){{.vh img,.vh .q,.vh .down{{animation:none;opacity:1;transform:none;filter:none}}.vt .r{{opacity:1;transform:none;transition:none}}}}
 </style>
@@ -116,6 +154,7 @@ def build(lang):
   <main class="vt" id="text">
     <h1>{e(U["title"])}</h1>
     <h2>{e(U["sub"])}</h2>
+    {player(lang, U)}
 {chr(10).join(out)}
     <div class="final r"><p class="ask">{e(U["ask"])}</p>
       <div class="row"><a class="btn" href="{blog_path(lang)}#mechta">{e(DREAM[lang])}</a><button class="btn ghost" id="shareBtn" type="button" data-url="{url}" data-text="{e(U["title"])}: {e(U["sub"])}" data-copied="{e(T["copied"])}">{e(T["share"])}</button></div>
@@ -129,6 +168,29 @@ def build(lang):
 var els=document.querySelectorAll('.vt .r');if(!('IntersectionObserver' in window)){{els.forEach(function(x){{x.classList.add('v')}});return}}
 var io=new IntersectionObserver(function(es){{es.forEach(function(x){{if(x.isIntersecting){{x.target.classList.add('v');io.unobserve(x.target)}}}})}},{{threshold:.12}});
 els.forEach(function(x){{io.observe(x)}})}})();
+</script>
+<script>
+(function(){{var W=document.getElementById('au');if(!W)return;var A=document.getElementById('auA'),P=document.getElementById('auP'),S=document.getElementById('auS'),C=document.getElementById('auC'),Dd=document.getElementById('auD'),K=document.getElementById('tspk'),R=document.getElementById('tvol'),SW=document.getElementById('spkw');
+var VOL=0.8,MUTE=false;try{{var v=parseFloat(localStorage.getItem('madeira.vol'));if(!isNaN(v))VOL=v;MUTE=localStorage.getItem('madeira.mute')==='1'}}catch(e){{}}
+function t(x){{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+('0'+x%60).slice(-2)}}
+function ui(){{A.volume=VOL;A.muted=MUTE||VOL===0;R.value=VOL;var m=A.muted;K.classList.toggle('mute',m);K.classList.toggle('low',!m&&VOL<0.45);var l=m?W.dataset.on:W.dataset.off;K.setAttribute('aria-label',l);K.title=l;try{{localStorage.setItem('madeira.vol',VOL);localStorage.setItem('madeira.mute',MUTE?'1':'0')}}catch(e){{}}}}
+function setVol(v){{VOL=Math.round(Math.min(1,Math.max(0,v))*20)/20;if(VOL>0)MUTE=false;ui()}}
+ui();
+P.onclick=function(){{if(A.paused){{A.play()}}else{{A.pause()}}}};
+A.addEventListener('play',function(){{W.classList.add('on');P.setAttribute('aria-label',W.dataset.pause);P.title=W.dataset.pause}});
+A.addEventListener('pause',function(){{W.classList.remove('on');P.setAttribute('aria-label',W.dataset.play);P.title=W.dataset.play}});
+A.addEventListener('ended',function(){{W.classList.remove('dock')}});
+A.addEventListener('loadedmetadata',function(){{if(isFinite(A.duration)){{S.max=Math.round(A.duration);Dd.textContent=t(A.duration)}}}});
+var drag=false;A.addEventListener('timeupdate',function(){{if(!drag)S.value=A.currentTime;C.textContent=t(A.currentTime)}});
+S.addEventListener('input',function(){{drag=true;C.textContent=t(S.value)}});
+S.addEventListener('change',function(){{drag=false;if(A.preload==='none'&&A.readyState===0){{A.preload='metadata';A.load()}}A.currentTime=+S.value}});
+K.onclick=function(){{if(A.muted){{MUTE=false;if(VOL===0)VOL=0.5}}else{{MUTE=true}}ui()}};
+R.addEventListener('input',function(){{setVol(+R.value)}});
+SW.addEventListener('wheel',function(ev){{ev.preventDefault();setVol(VOL+(ev.deltaY<0?0.05:-0.05))}},{{passive:false}});
+if('IntersectionObserver' in window){{var ph=document.createElement('div');W.parentNode.insertBefore(ph,W);
+function dock(){{ph.style.height=W.offsetHeight+'px';W.classList.add('dock')}}A.addEventListener('play',function(){{if(ph.getBoundingClientRect().top<0)dock()}});
+new IntersectionObserver(function(es){{es.forEach(function(x){{if(!x.isIntersecting&&x.boundingClientRect.top<0&&!A.paused){{dock()}}else if(x.isIntersecting){{ph.style.height='0';W.classList.remove('dock')}}}})}}).observe(ph)}}
+}})();
 </script>
 <script defer src="/madeira/engine.js?v={V}"></script>
 <script defer src="https://seedwave.pt/nav/sw.js"></script>
