@@ -62,7 +62,7 @@ button,input,textarea{font:inherit}
   <details class="it" name="s"><summary>🔓 <span data-t="s_open">Открытость</span></summary><div class="tx"><div data-h="s_open_tx"></div><button class="sact" type="button" data-qk="s_open_q"><span data-t="s_open_btn"></span> →</button></div></details>
   <details class="it" name="s"><summary>📚 <span data-t="s_shelf">Полка в Библиотеке</span></summary><div class="tx"><b data-t="expl"></b><button class="sact" type="button" data-qk="p4" data-gift="1"><span data-t="s_shelf_btn"></span> →</button><a id="libLink" href="https://seedwave.pt/biblioteca/ru/" target="_blank" rel="noopener"><span data-t="s_shelf_open"></span> ↗</a><div class="secs" id="secs"><div class="slab" style="padding-left:0" data-t="s_shelf_example"></div></div></div></details>
   <details class="it" name="s" id="handIt"><summary>🎁 <span data-t="s_hand"></span></summary><div class="tx"><span data-t="s_hand_tx"></span><button class="sact" type="button" id="openHand"><span data-t="s_hand_btn"></span> →</button></div></details>
-  <details class="it" name="s"><summary>🧭 <span data-t="s_build"></span></summary><div class="tx"><span data-t="s_build_tx"></span><br><a id="guideLink" href="https://seedwave.pt/avatar/ru/guia/" target="_blank" rel="noopener"><span data-t="s_build_guide"></span> ↗</a><span data-h="guide_note"></span> · <a id="aboutLink" href="https://seedwave.pt/avatar/ru/chat/" target="_blank" rel="noopener"><span data-t="s_build_about"></span> ↗</a></div></details>
+  <details class="it" name="s"><summary>🧭 <span data-t="s_build"></span></summary><div class="tx"><span data-t="s_build_tx"></span><br><a id="guideLink" href="https://seedwave.pt/avatar/ru/guia/" target="_blank" rel="noopener"><span data-t="s_build_guide"></span> ↗</a><span data-h="guide_note"></span> · <a id="aboutLink" href="https://seedwave.pt/avatar/ru/about/" target="_blank" rel="noopener"><span data-t="s_build_about"></span> ↗</a></div></details>
  </nav>
  <div class="sfoot">
   <span>© <span id="yr">2026</span> <a href="https://seedwave.pt/hub/?lang=ru" target="_blank" rel="noopener">SeedWave</a> · <a href="https://seedwave.pt/madeira/vvedenie/?utm_source=avatar&utm_medium=lite" target="_blank" rel="noopener">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/" target="_blank" rel="noopener">Igor Kartuzov</a></span>
@@ -178,7 +178,7 @@ function apply(){
   for(const b of document.querySelectorAll('.langb'))b.textContent=LANG.toUpperCase();
   for(const m of document.querySelectorAll('.menu'))m.innerHTML=LANGS.map(l=>`<button type="button" data-l="${l}"${l===LANG?' aria-current="true"':''}>${NAMES[l]} <small>${l.toUpperCase()}</small></button>`).join('');
   $('libLink').href='https://seedwave.pt/biblioteca/'+(LANG==='pt'?'':LANG+'/');
-  $('aboutLink').href='https://seedwave.pt/avatar/'+LANG+'/';$('guideLink').href='https://seedwave.pt/avatar/'+LANG+'/guia/';
+  $('aboutLink').href='https://seedwave.pt/avatar/'+LANG+'/about/';$('guideLink').href='https://seedwave.pt/avatar/'+LANG+'/guia/';
   const on=D.shelf;
   const SECS=[[L.books,on.filter(s=>s.type==='book').map(s=>row(s.t,s.url))],[L.films,on.filter(s=>s.type==='film'||s.type==='series').map(s=>row(s.t,s.url))],[L.yt,on.filter(s=>s.type==='video').map(s=>row(s.t,s.url))],[L.learn,[...D.learn.map(l=>row(LANG==='ru'?l.t:(l.t_en||l.t),l.url)),...on.filter(s=>s.type==='other'&&s.learn).map(s=>row(s.t,s.url))]]].filter(x=>x[1].length);
   if(LANG==='ru')SECS.unshift(['📰 Новости',D.news.map(n=>row(n.t,IG+'#n-'+n.id))]);

@@ -1,10 +1,10 @@
 {
-  "id": "/avatar/ru/",
+  "id": "/avatar/ru/about/",
   "name": "Avatar · SeedWave",
   "short_name": "Avatar",
   "description": "Пока ты занят своим делом, твой Аватар знакомится с нужными людьми.",
   "lang": "ru",
-  "start_url": "/avatar/ru/",
+  "start_url": "/avatar/ru/about/",
   "scope": "/avatar/",
   "display": "standalone",
   "background_color": "#FBFAF7",

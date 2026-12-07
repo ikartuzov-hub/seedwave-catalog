@@ -249,7 +249,7 @@ assert set(U["ru"]) == set(U["pt"]) == set(U["en"]) == set(U["es"]) == set(U["de
 
 
 def tools(lang, d):
-    menu = "".join(f'<a href="/avatar/{l}/chat/" hreflang="{l}"{" aria-current=true" if l == lang else ""}>{NAMES[l]} <small>{l.upper()}</small></a>' for l in LANGS)
+    menu = "".join(f'<a href="/avatar/{l}/" hreflang="{l}"{" aria-current=true" if l == lang else ""}>{NAMES[l]} <small>{l.upper()}</small></a>' for l in LANGS)
     return (f'<button class="rb langb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="{html.escape(d["lang_lab"])}">{lang.upper()}</button>'
             f'<div class="menu" hidden>{menu}</div>'
             f'<button class="rb themeb" type="button" aria-label="{html.escape(d["theme_lab"])}">☾</button>')
@@ -260,19 +260,19 @@ for lang in LANGS:
     out = tpl
     rep = {k: (v if k in RAW else html.escape(v, quote=True)) for k, v in d.items()}
     rep.update(lang=lang, bl=BL[lang] or "", icon=ICON, icon_big=ICON, tools=tools(lang, d), tools_m=tools(lang, d),
-               hreflang="\n".join([f'<link rel="alternate" hreflang="{l}" href="https://seedwave.pt/avatar/{l}/chat/">' for l in LANGS]
-                                  + ['<link rel="alternate" hreflang="x-default" href="https://seedwave.pt/avatar/chat/">']),
+               hreflang="\n".join([f'<link rel="alternate" hreflang="{l}" href="https://seedwave.pt/avatar/{l}/">' for l in LANGS]
+                                  + ['<link rel="alternate" hreflang="x-default" href="https://seedwave.pt/avatar/">']),
                L=json.dumps({k: d[k] for k in JSKEYS}, ensure_ascii=False).replace("<", "\\u003c"))
     if not BL[lang]:
         out = out.replace("https://seedwave.pt/biblioteca/{{bl}}/", "https://seedwave.pt/biblioteca/")
     for k, v in rep.items():
         out = out.replace("{{" + k + "}}", v)
     assert "{{" not in out, (lang, out[out.index("{{"):out.index("{{") + 40])
-    dest = ROOT / lang / "chat" / "index.html"
+    dest = ROOT / lang / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(out, encoding="utf-8")
-    man = {"id": f"/avatar/{lang}/chat/", "name": "Avatar · SeedWave", "short_name": "Avatar", "description": d["man_desc"], "lang": lang,
-           "start_url": f"/avatar/{lang}/chat/", "scope": "/avatar/", "display": "standalone", "background_color": "#FBFAF7", "theme_color": "#0E1725",
+    man = {"id": f"/avatar/{lang}/", "name": "Avatar · SeedWave", "short_name": "Avatar", "description": d["man_desc"], "lang": lang,
+           "start_url": f"/avatar/{lang}/", "scope": "/avatar/", "display": "standalone", "background_color": "#FBFAF7", "theme_color": "#0E1725",
            "icons": [{"src": "/avatar/icon-192.png", "sizes": "192x192", "type": "image/png"},
                      {"src": "/avatar/icon-512.png", "sizes": "512x512", "type": "image/png"},
                      {"src": "/avatar/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
@@ -280,14 +280,24 @@ for lang in LANGS:
     low = sum(1 for w in out.split() if w.lower().startswith("аватар") and w.startswith("а"))
     print("ok", lang, len(out), "строчных «аватар»:", low)
 
-# /avatar/chat/ — выбор языка: сохранённый → браузер → русский
+# /avatar/chat/ и /avatar/{lang}/chat/ — старые адреса чата (до 07.12.2026): чат теперь главная /avatar/{lang}/
+STUB = """<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8"><title>Avatar · SeedWave</title><meta name="robots" content="noindex">
+<link rel="canonical" href="https://seedwave.pt/avatar/{lang}/"><link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
+<meta http-equiv="refresh" content="0;url=/avatar/{lang}/">
+<script>location.replace('/avatar/{lang}/'+location.search+location.hash)</script></head>
+<body><a href="/avatar/{lang}/">Avatar · SeedWave</a></body></html>
+"""
+for lang in LANGS:
+    (ROOT / lang / "chat").mkdir(exist_ok=True)
+    (ROOT / lang / "chat" / "index.html").write_text(STUB.replace("{lang}", lang), encoding="utf-8")
 (ROOT / "chat").mkdir(exist_ok=True)
 (ROOT / "chat" / "index.html").write_text("""<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><title>Avatar · SeedWave</title><meta name="robots" content="noindex">
-<link rel="canonical" href="https://seedwave.pt/avatar/ru/chat/"><link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
+<link rel="canonical" href="https://seedwave.pt/avatar/"><link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
 <script>(function(){var L=['pt','en','ru','es','de'],l=null;try{l=localStorage.getItem('avatar.lang')}catch(e){}
 if(L.indexOf(l)<0){l=(navigator.language||'ru').slice(0,2).toLowerCase();if(L.indexOf(l)<0)l='ru'}
-location.replace('/avatar/'+l+'/chat/'+location.search+location.hash)})();</script></head>
-<body><a href="/avatar/ru/chat/">Avatar · SeedWave</a></body></html>
+location.replace('/avatar/'+l+'/'+location.search+location.hash)})();</script></head>
+<body><a href="/avatar/ru/">Avatar · SeedWave</a></body></html>
 """, encoding="utf-8")
-print("ok /avatar/chat/")
+print("ok старые адреса чата → /avatar/{lang}/")

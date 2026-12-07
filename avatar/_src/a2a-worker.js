@@ -4,7 +4,7 @@
 // чужой агент забирает его методом tasks/get. Исходник: seedwave-catalog/avatar/_src/a2a-worker.js
 // 04.12.2026: страница проекта и инструкция есть на 5 языках — Аватар даёт ссылки на языке страницы гостя.
 const langLinks = (l) => { const b = l === "pt" ? "" : l + "/";
-  return `Ссылки на языке страницы: страница проекта https://seedwave.pt/avatar/${l}/ · инструкция https://seedwave.pt/avatar/${l}/guia/ · Библиотека https://seedwave.pt/biblioteca/${b} · полка автора https://seedwave.pt/biblioteca/igor/${b} · Книга (дневник автора) https://seedwave.pt/madeira/${l === "ru" ? "" : l + "/"}`; };
+  return `Ссылки на языке страницы: чат Аватара (главная, для пересылки) https://seedwave.pt/avatar/${l}/ · страница проекта https://seedwave.pt/avatar/${l}/about/ · инструкция https://seedwave.pt/avatar/${l}/guia/ · Библиотека https://seedwave.pt/biblioteca/${b} · полка автора https://seedwave.pt/biblioteca/igor/${b} · Книга (дневник автора) https://seedwave.pt/madeira/${l === "ru" ? "" : l + "/"}`; };
 const CARD_URL = "https://seedwave.pt/.well-known/agent-card.json";
 const PAGE = "https://seedwave.pt/avatar/";
 const MAX_BODY = 8000, PER_IP_HOUR = 10, PER_DAY = 200, TTL = 60 * 60 * 24 * 90;
@@ -98,7 +98,7 @@ const SYSTEM = `Ты — цифровой Аватар, ИИ-представи�
 
 ПРЯМЫЕ ССЫЛКИ НА ПРОДУКТЫ: называешь продукт — ставь ссылку полным адресом с https://, только из этого списка или из «КАТАЛОГА ХАБА»; нет ни там, ни там — без ссылки. Страницу проекта, инструкцию, Библиотеку, полку автора и дневник Книги давай на языке страницы — их адреса в конце, в строке «Ссылки на языке страницы».
 - Все проекты SeedWave (Хаб): https://seedwave.pt/hub/
-- Страница проекта Avatar · SeedWave (подробности: идея, два круга, как устроено): https://seedwave.pt/avatar/ru/ — давай её, когда гость спрашивает о проекте подробнее, словами «подробности о проекте — здесь».
+- Страница проекта Avatar · SeedWave (подробности: идея, два круга, как устроено): https://seedwave.pt/avatar/ru/about/ — давай её, когда гость спрашивает о проекте подробнее, словами «подробности о проекте — здесь».
 - Инструкция «собери своего Аватара»: https://seedwave.pt/avatar/ru/guia/
 - Библиотека SeedWave (завести свою полку): https://seedwave.pt/biblioteca/ru/
 - Полка автора: https://seedwave.pt/biblioteca/igor/ru/

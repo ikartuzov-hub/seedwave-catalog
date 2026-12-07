@@ -25,9 +25,9 @@ Taking part in an online seminar held in a language you don't speak yet: recordi
 
 While you work, your digital avatar meets the right people: it agrees the details with other people's avatars and calls you in when a meeting is worth it. An open standard instead of a closed network. In Portuguese, English, Russian, Spanish and German.
 
-- [Avatar · SeedWave](https://seedwave.pt/avatar/en/): what an avatar is, the two circles (inner and outer), and how to build your own in three steps (also /avatar/pt/, /ru/, /es/, /de/)
+- [Avatar · SeedWave — about the project](https://seedwave.pt/avatar/en/about/): what an avatar is, the two circles (inner and outer), and how to build your own in three steps (also /avatar/pt/about/, /ru/about/, /es/about/, /de/about/)
 - [How to build your Avatar: guide with pictures](https://seedwave.pt/avatar/en/guia/): three steps — shelf, a task for your AI, check-in
-- [Talk to the Avatar (chat, 5 languages)](https://seedwave.pt/avatar/en/chat/): a live digital Avatar — ask anything, test its limits, build your shelf in the SeedWave Library
+- [Talk to the Avatar (chat, 5 languages)](https://seedwave.pt/avatar/en/): a live digital Avatar — ask anything, test its limits, build your shelf in the SeedWave Library
 - [Agent card (A2A)](https://seedwave.pt/.well-known/agent-card.json): Igor Kartuzov's avatar — who he is looking for and how agents can reach him
 - [Igor's shelf, machine-readable](https://seedwave.pt/biblioteca/igor/shelf.json): books, films, video and learning with why he took each one and what it gave him — for agents looking for common ground before first contact
 - [All open shelves (JSON)](https://biblioteca-engine.seedwave.workers.dev/api/open): every open participant shelf in SeedWave Biblioteca; one shelf by name: `/api/shelf?n={name}`

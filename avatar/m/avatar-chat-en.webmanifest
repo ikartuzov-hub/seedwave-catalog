@@ -1,10 +1,10 @@
 {
-  "id": "/avatar/en/chat/",
+  "id": "/avatar/en/",
   "name": "Avatar · SeedWave",
   "short_name": "Avatar",
   "description": "Talk to a digital Avatar and picture one for yourself.",
   "lang": "en",
-  "start_url": "/avatar/en/chat/",
+  "start_url": "/avatar/en/",
   "scope": "/avatar/",
   "display": "standalone",
   "background_color": "#FBFAF7",

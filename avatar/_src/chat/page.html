@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
 <meta name="description" content="{{desc}}">
-<link rel="canonical" href="https://seedwave.pt/avatar/{{lang}}/chat/">
+<link rel="canonical" href="https://seedwave.pt/avatar/{{lang}}/">
 {{hreflang}}
 <link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
 <link rel="apple-touch-icon" href="/avatar/apple-touch-icon.png">
@@ -15,13 +15,13 @@
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{desc}}">
 <meta property="og:image" content="https://seedwave.pt/avatar/og-image.png">
-<meta property="og:url" content="https://seedwave.pt/avatar/{{lang}}/chat/">
+<meta property="og:url" content="https://seedwave.pt/avatar/{{lang}}/">
 <meta property="og:site_name" content="Avatar · SeedWave">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/json" title="A2A agent card" href="/.well-known/agent-card.json">
 <script>
-/* тема: ?theme= → сохранённый выбор → светлая; язык страницы запоминается для /avatar/chat/ */
+/* тема: ?theme= → сохранённый выбор → светлая; язык страницы запоминается для /avatar/ (главная = чат) */
 (function(){var t=null;try{t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('avatar.theme');localStorage.setItem('avatar.lang','{{lang}}')}catch(e){}
  document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();
 </script>
@@ -80,7 +80,7 @@ button,input,textarea{font:inherit}
 <div class="app">
 <aside class="side" id="side" aria-label="{{halls}}">
  <div class="sbrand">
-  <a href="/avatar/{{lang}}/chat/">{{icon}}<span>Avatar</span></a>
+  <a href="/avatar/{{lang}}/">{{icon}}<span>Avatar</span></a>
   <div class="stools">{{tools}}</div>
  </div>
  <button class="newc" type="button" id="newc">{{newc}}</button>
@@ -90,7 +90,7 @@ button,input,textarea{font:inherit}
   <button class="hall" type="button" data-room="bib" data-q="{{h_bib_q}}"><b>{{h_bib}}</b><small>{{h_bib_s}}</small></button>
   <button class="hall" type="button" data-room="own" data-q="{{h_own_q}}"><b>{{h_own}}</b><small>{{h_own_s}}</small></button>
  </nav>
- <a class="about" href="/avatar/{{lang}}/" data-ev="avatar_chat_project">{{about}}</a>
+ <a class="about" href="/avatar/{{lang}}/about/" data-ev="avatar_chat_project">{{about}}</a>
  <div class="sfoot">© <span id="yr">2026</span> <a href="https://seedwave.pt/hub/?lang={{lang}}">SeedWave</a> · <a data-mad href="https://seedwave.pt/madeira/?lang={{lang}}&utm_source=avatar&utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/">Igor Kartuzov</a></div>
 </aside>
 
@@ -175,7 +175,7 @@ body.hasvid .empty{min-height:0;justify-content:flex-start;gap:8px}
    <span class="vnote" id="vnote" hidden>{{v_note}}</span>
    <h1>{{h1}}</h1>
    <p class="vline" id="vline"></p>
-   <p class="more">{{more_q}} <a href="/avatar/{{lang}}/" data-ev="avatar_chat_project">{{more_a}} →</a>{{guide_note}}</p>
+   <p class="more">{{more_q}} <a href="/avatar/{{lang}}/about/" data-ev="avatar_chat_project">{{more_a}} →</a>{{guide_note}}</p>
   </div>
   <div id="tlog" role="log" aria-live="polite"></div>
  </div></div>
@@ -238,7 +238,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
    <button type="button" data-room="bib">{{p4}}</button>
   </div>
   <div id="off">{{offline}}</div>
-  <div class="hint">{{hint}} · <a href="/avatar/{{lang}}/" data-ev="avatar_chat_project">{{more_a}} →</a></div>
+  <div class="hint">{{hint}} · <a href="/avatar/{{lang}}/about/" data-ev="avatar_chat_project">{{more_a}} →</a></div>
  </div></div>
 </main>
 <div class="shade" id="shade"></div>
@@ -347,7 +347,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   c.querySelector('p').textContent=L.end_t+(L.guide_note_t?' '+L.guide_note_t:'');
   c.querySelector('a').addEventListener('click',function(){track('avatar_chat_guide',{from:'end'})});
   // Выходы из карточки окончания (07.12.2026, просьба Игоря): не один «Собрать», а ещё Хаб, Библиотека и страница проекта.
-  [['hub','/hub/?lang='+LANG],['bib','/biblioteca/'+LANG+'/'],['own','/avatar/'+LANG+'/']].forEach(function(g){if(!L['go_'+g[0]])return;
+  [['hub','/hub/?lang='+LANG],['bib','/biblioteca/'+LANG+'/'],['own','/avatar/'+LANG+'/about/']].forEach(function(g){if(!L['go_'+g[0]])return;
    var a=document.createElement('a');a.className='go ghost';a.href=g[1];a.target='_blank';a.rel='noopener';a.textContent=L['go_'+g[0]];
    a.addEventListener('click',function(){track('avatar_chat_endgo',{to:g[0]})});c.appendChild(a)});
   log.appendChild(c);sc.scrollTop=sc.scrollHeight;track('avatar_chat_end',{closed:!!closed});
@@ -460,7 +460,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   v.addEventListener('ended',function(){clearInterval(tt);tx.textContent=S;w.classList.remove('big');v.load();lab();settle()});
   w.addEventListener('click',function(){if(v.paused){v.muted=UMUTE;v.currentTime=0;v.play()}else if(v.muted)soundOn();else soundOff()});
   // Кнопка-ссылка в сам Зал (07.12.2026, вопрос Игоря): после рассказа гость одним нажатием открывает Хаб, Библиотеку или страницу проекта.
-  var GO={hub:'/hub/?lang='+LANG,bib:'/biblioteca/'+LANG+'/',own:'/avatar/'+LANG+'/'}[room];
+  var GO={hub:'/hub/?lang='+LANG,bib:'/biblioteca/'+LANG+'/',own:'/avatar/'+LANG+'/about/'}[room];
   if(GO&&L['go_'+room]){var ga=document.createElement('a');ga.href=GO;ga.target='_blank';ga.rel='noopener';ga.textContent=L['go_'+room];ga.addEventListener('click',function(){track('avatar_chat_hallgo',{room:room})});nx.appendChild(ga)}
   if(room==='own'&&k==='own1')['own2','own3','own4'].forEach(function(q){if(!HV[q])return;var b=document.createElement('button');b.type='button';b.textContent=L['ht_'+q];b.addEventListener('click',function(){hallVideo(q,'own',b)});nx.appendChild(b)});
   v.src='/avatar/v/'+k+'-'+LANG+'.mp4';v.volume=VOL;v.muted=UMUTE;lab();

@@ -1,10 +1,10 @@
 {
-  "id": "/avatar/pt/",
+  "id": "/avatar/pt/about/",
   "name": "Avatar · SeedWave",
   "short_name": "Avatar",
   "description": "Enquanto se ocupa do seu trabalho, o seu Avatar conhece as pessoas certas.",
   "lang": "pt",
-  "start_url": "/avatar/pt/",
+  "start_url": "/avatar/pt/about/",
   "scope": "/avatar/",
   "display": "standalone",
   "background_color": "#FBFAF7",

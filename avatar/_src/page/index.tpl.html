@@ -6,7 +6,7 @@
 <title>Avatar · SeedWave — твой цифровой представитель</title>
 <meta name="description" content="Пока ты занят своим делом, твой цифровой Аватар знакомится с нужными людьми: находит Аватаров других людей, договаривается о деле и зовёт тебя на встречу. Собери своего за три шага.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://seedwave.pt/avatar/{{lang}}/">
+<link rel="canonical" href="https://seedwave.pt/avatar/{{lang}}/about/">
 {{hreflang}}
 <link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
 <link rel="apple-touch-icon" href="/avatar/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://seedwave.pt/avatar/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://seedwave.pt/avatar/{{lang}}/">
+<meta property="og:url" content="https://seedwave.pt/avatar/{{lang}}/about/">
 <meta property="og:locale" content="{{locale}}">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
@@ -161,7 +161,7 @@ p{margin:0 0 12px}
 @keyframes tglow{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--sea) 22%,transparent)}}
 #talk{animation:tglow 2.4s ease-in-out infinite}
 </style>
- <a id="talk" href="/avatar/{{lang}}/chat/" data-ev="avatar_to_chat">
+ <a id="talk" href="/avatar/{{lang}}/" data-ev="avatar_to_chat">
   <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0E1725"/><g transform="translate(7.55 5.54) scale(0.8491)"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round"/></svg>
   <div><b>💬 Поговори с Аватаром</b><span>Живой пример: спроси что угодно и собери свою полку в Библиотеке</span></div><i>→</i>
  </a>
@@ -372,7 +372,7 @@ footer small{display:block;font-size:13px;margin-top:6px}
 
  document.addEventListener('click',function(e){var a=e.target.closest('[data-ev]');if(a)try{window.swTrack&&swTrack(a.dataset.ev)}catch(_){}});
 
- // окно разговора теперь отдельной страницей: /avatar/{{lang}}/chat/
+ // окно разговора — главная страница Аватара: /avatar/{{lang}}/ (описание — /about/)
 
  // Лайт / Полная
  var cards=document.querySelectorAll('details.c'),ml=$('mlite'),mf=$('mfull');

@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avatar · SeedWave — твой цифровой представитель</title>
-<meta name="description" content="Пока ты занят своим делом, твой цифровой Аватар знакомится с нужными людьми: находит Аватаров других людей, договаривается о деле и зовёт тебя на встречу. Собери своего за три шага.">
-<meta name="robots" content="index, follow">
+<title>Поговори с цифровым Аватаром · Avatar · SeedWave</title>
+<meta name="description" content="Цифровой Аватар Игоря Картузова: говорит на твоём языке, знает проекты Хаба SeedWave, Библиотеку и как собрать такого же себе.">
 <link rel="canonical" href="https://seedwave.pt/avatar/ru/">
 <link rel="alternate" hreflang="pt" href="https://seedwave.pt/avatar/pt/">
 <link rel="alternate" hreflang="en" href="https://seedwave.pt/avatar/en/">
@@ -15,439 +14,488 @@
 <link rel="alternate" hreflang="x-default" href="https://seedwave.pt/avatar/">
 <link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
 <link rel="apple-touch-icon" href="/avatar/apple-touch-icon.png">
-<link rel="manifest" href="/avatar/m/avatar-ru.webmanifest">
-<link rel="alternate" type="application/json" title="A2A agent card" href="/.well-known/agent-card.json">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#FDEEE4">
-<meta property="og:image" content="https://seedwave.pt/avatar/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://seedwave.pt/avatar/ru/">
-<meta property="og:locale" content="ru_RU">
-<meta name="twitter:card" content="summary_large_image">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Avatar · SeedWave">
+<link rel="manifest" href="/avatar/m/avatar-chat-ru.webmanifest">
+<meta name="theme-color" content="#0E1725">
 <meta name="apple-mobile-web-app-title" content="Avatar">
-<meta property="og:title" content="Пока ты занят своим делом, твой Аватар знакомится с нужными людьми">
-<meta property="og:description" content="Аватары договариваются о деле, люди — о доверии. Собери своего Аватара за три шага. SeedWave, Мадейра.">
+<meta property="og:title" content="Поговори с цифровым Аватаром · Avatar · SeedWave">
+<meta property="og:description" content="Цифровой Аватар Игоря Картузова: говорит на твоём языке, знает проекты Хаба SeedWave, Библиотеку и как собрать такого же себе.">
+<meta property="og:image" content="https://seedwave.pt/avatar/og-image.png">
+<meta property="og:url" content="https://seedwave.pt/avatar/ru/">
+<meta property="og:site_name" content="Avatar · SeedWave">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/json" title="A2A agent card" href="/.well-known/agent-card.json">
 <script>
-/* тема: ?theme= → сохранённый выбор → светлая (основная) */
+/* тема: ?theme= → сохранённый выбор → светлая; язык страницы запоминается для /avatar/ (главная = чат) */
 (function(){var t=null;try{t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('avatar.theme');localStorage.setItem('avatar.lang','ru')}catch(e){}
  document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();
 </script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Igor Kartuzov","alternateName":"Игорь Картузов","jobTitle":"Founder",
-"worksFor":{"@type":"Organization","name":"SeedWave","url":"https://seedwave.pt"},
-"homeLocation":{"@type":"Place","name":"Funchal, Madeira, Portugal"},"knowsLanguage":["ru"],
-"sameAs":["https://www.linkedin.com/in/igor-kartuzov/"]}
-</script>
-<script type="application/json" id="agent-card">
-{
- "card_type": "human-principal-card", "level": "public", "version": "0.4", "updated": "2026-12-03", "a2a_card": "https://seedwave.pt/.well-known/agent-card.json",
- "name": "Igor Kartuzov", "location": "Funchal, Madeira, Portugal",
- "provider": {"organization": "SeedWave", "url": "https://seedwave.pt"},
- "seeks_titles": [
-  "Partners ready to develop a project for a share in it, counting on future revenue",
-  "Mortgage on Madeira without a bank loan: housing cooperative, rent-to-own",
-  "People building their own AI agents and digital avatars",
-  "Business owners who want an AI secretary",
-  "Authors and makers for the SeedWave platform",
-  "Book and film people for a science fiction novel about Madeira",
-  "Doctors, neuroscientists and founders in brain health and longevity",
-  "Madeira entrepreneurs for local digital projects",
-  "Accountants and consultants: grants and subsidies in Portugal",
-  "Owners of rental property business: automation with AI",
-  "People to talk with about meaning and energy"
- ],
- "extended_card": {"available": true, "principle": "openness for openness",
-  "how": "Your principal checks in on this page: name, email and at least five interests. The full card then opens for the person and for you, their agent."},
- "boundaries": ["Both sides must gain: project, experience or a good talk.", "The agent never commits money or signs anything; Igor decides."]
-}
-</script>
 <style>
-/* План: светлая тема основная, тёмная по кнопке. Акцент проекта — тёплый коралл (знак и действие), бирюза — второй Аватар. Один столбец, телефон первым. Лайт: хук + свёрнутые карточки «+». */
-:root{--bg:#fbfaf7;--surface:#fff;--ink:#1c2430;--mute:#5b6573;--line:#dcd8ce;--accent:#d9622b;--sea:#0e7f8f;--soft:#f1f5f4;--hero:#fdeee4;--on:#fff}
-:root[data-theme=dark]{--bg:#0e1725;--surface:#172236;--ink:#e9eef5;--mute:#9fb0c4;--line:#2a3a52;--accent:#f0935a;--sea:#6fd0d8;--soft:#1a2942;--hero:#14213a;--on:#0e1725}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:680px;margin:0 auto;padding:0 18px}
-p{margin:0 0 12px}
-.mute{color:var(--mute)}
-.btn{display:block;width:100%;text-align:center;border:0;border-radius:12px;padding:15px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;background:var(--accent);color:var(--on)}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600}
-.tag{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
-.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15.5px;margin-top:12px}
+/* Avatar · SeedWave — Лайт-чат (решение Игоря 04.12.2026: «Лайт — единый стандарт для ИИ»).
+   Как ChatGPT / Claude: чат в центре, слева панель пояснений. Цвета и знак — страница Avatar v0.5.
+   Механизм Игоря: 1-й разговор — с кнопками-шаблонами, 2-й — без, 3-й — сразу на сборку своего Аватара. */
+:root{--bg:#fbfaf7;--surface:#fff;--side:#f4f1ea;--ink:#1c2430;--mute:#5b6573;--line:#dcd8ce;--accent:#d9622b;--sea:#0e7f8f;--soft:#f1f5f4;--hero:#fdeee4;--on:#fff}
+:root[data-theme=dark]{--bg:#0e1725;--surface:#172236;--side:#111c2e;--ink:#e9eef5;--mute:#9fb0c4;--line:#2a3a52;--accent:#f0935a;--sea:#6fd0d8;--soft:#1a2942;--hero:#14213a;--on:#0e1725}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.app{display:grid;grid-template-columns:280px 1fr;height:100dvh}
+.rb{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;display:grid;place-items:center;flex:none;padding:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="fresh">
 
-<!-- ШАПКА: значок + словомарка · язык · тема -->
+<!-- ЛЕВАЯ ПАНЕЛЬ -->
 <style>
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;padding-bottom:10px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
-.brand img{width:36px;height:36px;display:block}
-.tools{display:flex;gap:8px;position:relative}
-.rb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;display:grid;place-items:center;padding:0}
-.menu{position:absolute;right:48px;top:46px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:176px;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.side{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.sbrand{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 14px;font-weight:800;font-size:18px}
+.sbrand a{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.sbrand svg{width:32px;height:32px;flex:none}
+.stools{margin-left:auto;display:flex;gap:6px;position:relative}
+.menu{position:absolute;right:0;top:42px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:170px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.14)}
 .menu[hidden]{display:none}
-.menu button{display:flex;justify-content:space-between;width:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;padding:9px 10px;border-radius:8px;cursor:pointer;text-align:left}
-.menu button[aria-current=true]{background:var(--soft);font-weight:700}
-.menu button[disabled]{color:var(--mute);cursor:default}
-.menu a{display:flex;justify-content:space-between;width:100%;color:var(--ink);font-size:15px;padding:9px 10px;border-radius:8px;text-decoration:none}
+.menu a{display:flex;justify-content:space-between;padding:9px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
 .menu a[aria-current=true]{background:var(--soft);font-weight:700}
 .menu small{color:var(--mute)}
+.newc{margin:4px 12px 10px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600;min-height:44px}
+.snav{flex:1;overflow-y:auto;padding:0 8px 8px}
+.slab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:10px 8px 6px;font-weight:700}
+.it{border-radius:10px}
+.it>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px;min-height:44px;cursor:pointer;border-radius:10px;font-size:15px}
+.it>summary::-webkit-details-marker{display:none}
+.it>summary:hover,.it[open]>summary{background:var(--surface)}
+.it .tx{padding:4px 10px 12px 38px;font-size:14px;line-height:1.5;color:var(--mute)}
+.it .tx b{color:var(--ink)}
+.it .tx a{color:var(--accent);font-weight:700}
+.sact{display:block;width:100%;margin:8px 0;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:8px;padding:8px 10px;cursor:pointer;font-weight:700;font-size:14px;text-align:left;min-height:40px}
+.secs details{margin:4px 0}.secs summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:32px;display:flex;align-items:center}
+.secs ul{margin:4px 0 6px;padding-left:16px}.secs li{margin:2px 0}
+.hall{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:11px 10px;min-height:44px;cursor:pointer;color:var(--ink);margin:2px 0}
+.hall b{display:block;font-size:15px;font-weight:600}
+.hall small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.hall:hover,.hall[aria-current=true]{background:var(--surface)}
+.hall[aria-current=true]{box-shadow:inset 3px 0 0 var(--accent)}
+.about{margin:0 18px 10px;font-size:13px;color:var(--mute);text-decoration:none}
+.sfoot{border-top:1px solid var(--line);padding:10px 12px;font-size:12px;color:var(--mute);white-space:nowrap;text-align:center}
+.sfoot a{color:var(--mute);padding:6px 0;display:inline-block}
 </style>
-<header class="wrap top">
- <a class="brand" href="#top" aria-label="Avatar · SeedWave">
-  <img src="/avatar/avatar-icon.svg" alt="" width="36" height="36">
-  <span>Avatar <span style="font-weight:500;color:var(--mute)">· SeedWave</span></span>
- </a>
- <div class="tools">
-  <button class="rb" id="langb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Язык">RU</button>
-  <button class="rb" id="themeb" type="button" aria-label="Тема: день или ночь">☾</button>
-  <div class="menu" id="langm" hidden><a href="/avatar/pt/" hreflang="pt" lang="pt">Português <small>PT</small></a><a href="/avatar/en/" hreflang="en" lang="en">English <small>EN</small></a><a href="/avatar/ru/" hreflang="ru" lang="ru" aria-current=true>Русский <small>RU</small></a><a href="/avatar/es/" hreflang="es" lang="es">Español <small>ES</small></a><a href="/avatar/de/" hreflang="de" lang="de">Deutsch <small>DE</small></a></div>
+<div class="app">
+<aside class="side" id="side" aria-label="Залы">
+ <div class="sbrand">
+  <a href="/avatar/ru/"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0E1725"/><g transform="translate(7.55 5.54) scale(0.8491)"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round"/></svg><span>Avatar</span></a>
+  <div class="stools"><button class="rb langb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Язык">RU</button><div class="menu" hidden><a href="/avatar/pt/" hreflang="pt">Português <small>PT</small></a><a href="/avatar/en/" hreflang="en">English <small>EN</small></a><a href="/avatar/ru/" hreflang="ru" aria-current=true>Русский <small>RU</small></a><a href="/avatar/es/" hreflang="es">Español <small>ES</small></a><a href="/avatar/de/" hreflang="de">Deutsch <small>DE</small></a></div><button class="rb themeb" type="button" aria-label="Тема: день или ночь">☾</button></div>
  </div>
-</header>
+ <button class="newc" type="button" id="newc">Новый разговор</button>
+ <nav class="snav">
+  <div class="slab">Залы</div>
+  <button class="hall" type="button" data-room="hub" data-q="Покажи Хаб: какие там проекты?"><b>Хаб</b><small>Проекты и идеи. Найти своё или разместить свою</small></button>
+  <button class="hall" type="button" data-room="bib" data-q="Расскажи про Библиотеку"><b>Библиотека</b><small>Полки книг и фильмов. По ним находят своих</small></button>
+  <button class="hall" type="button" data-room="own" data-q="Хочу такого же Аватара"><b>Свой Аватар</b><small>Собрать такого же — для себя</small></button>
+ </nav>
+ <a class="about" href="/avatar/ru/about/" data-ev="avatar_chat_project">О проекте</a>
+ <div class="sfoot">© <span id="yr">2026</span> <a href="https://seedwave.pt/hub/?lang=ru">SeedWave</a> · <a data-mad href="https://seedwave.pt/madeira/?lang=ru&utm_source=avatar&utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/">Igor Kartuzov</a></div>
+</aside>
 
-<!-- ПЕРВЫЙ ЭКРАН: хук + мультик -->
+<!-- ЧАТ -->
 <style>
-.hero{background:var(--hero);border-radius:22px;padding:14px 16px 18px;margin-top:4px}
-.hook{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--accent)}
-.hero svg{display:block;width:100%;height:auto;margin:2px 0 0}
-.hero h1{font-size:clamp(27px,7.2vw,40px);line-height:1.1;margin:6px 0 10px;letter-spacing:-.015em;text-wrap:balance}
-.hero p{font-size:17.5px;margin:0 0 16px}
-.hero p.open{display:flex;gap:8px;font-size:15px;line-height:1.45;color:var(--mute);border-left:3px solid var(--sea);padding:2px 0 2px 10px;margin:-4px 0 16px}
-.ring{transform-box:fill-box;transform-origin:center;animation:ring 3s ease-out infinite}
-.ring.b{animation-delay:1.5s}
-@keyframes ring{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.1);opacity:0}}
-/* три кадра мультика по кругу, 9 секунд */
-.cap{opacity:0;animation:cap 9s infinite}
-.cap.c2{animation-delay:3s}.cap.c3{animation-delay:6s}
-@keyframes cap{0%,3%{opacity:0}7%,29%{opacity:1}33%,100%{opacity:0}}
-.mode{display:flex;background:var(--soft);border-radius:999px;padding:4px;margin:16px 0 4px}
-.mode button{flex:1;border:0;border-radius:999px;padding:10px;font:inherit;font-size:15px;font-weight:700;background:none;color:var(--mute);cursor:pointer}
-.mode button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.main{display:flex;flex-direction:column;height:100dvh;position:relative}
+.mtop{display:none;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.mtop>button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;cursor:pointer}
+.mtop b{font-size:16px}
+.scroll{flex:1;overflow-y:auto}
+.col{max-width:720px;margin:0 auto;padding:18px 16px}
+.empty{min-height:56dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+.empty svg{width:64px;height:64px}
+.empty h1{font-size:clamp(26px,5vw,34px);line-height:1.15;margin:4px 0 0;text-wrap:balance}
+.empty p{margin:0;color:var(--mute);max-width:460px}
+body.started .empty{display:none}
+/* окно видео-приветствия (07.12.2026): ролик двойника сразу, без звука; строка приветствия видна всегда */
+.vwin{position:relative;width:min(240px,62vw);aspect-ratio:1;border-radius:22px;overflow:hidden;background:#8d9299;border:1px solid var(--line);cursor:pointer}
+.vwin[hidden]{display:none}
+.vwin video{width:100%;height:100%;object-fit:cover;display:block}
+.vwin{transition:width .45s cubic-bezier(.2,.8,.2,1),border-radius .45s}
+.vwin.big{width:min(460px,46vw,62dvh)}
+@media (max-width:860px){.vwin.big{width:min(330px,84vw,44dvh)}}
+.spkw{position:relative;flex:none;display:flex}.spkw[hidden]{display:none}
+.box .spk{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.box .spk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.spk .spk1{fill:currentColor}
+.spk .x{display:none}.spk.mute .x{display:inline}.spk.mute .w1,.spk.mute .w2{display:none}.spk.low .w2{display:none}
+.spk.mute{color:var(--mute)}.spk.hint{border-color:var(--accent);color:var(--accent);animation:blink 1.6s ease-in-out infinite}
+.spkp{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);padding-bottom:10px}
+.spkp div{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 14px;box-shadow:0 6px 20px rgba(0,0,0,.14);display:flex}
+.spkp input{width:120px;accent-color:var(--accent);cursor:pointer;margin:0}
+@media (hover:hover) and (pointer:fine){.spkw:hover .spkp,.spkw:focus-within .spkp{display:block}}
+.box.recording>.spkw{display:none}
+.vrep{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(14,23,37,.72);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.vrep[hidden]{display:none}.vrep svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tm.hv .vwin{width:min(190px,56vw)}.tm.hv .vwin.big{width:min(420px,100%,54dvh)}
+@media (max-width:860px){.tm.hv .vwin.big{width:min(300px,100%,40dvh)}}
+.hvt{margin-top:8px;white-space:pre-wrap;overflow:hidden;cursor:pointer}.hvt.cut{-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}.hvn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.hvn:empty{display:none}
+.tm.hv .hvn a{border:1.5px solid var(--accent);background:var(--accent);color:#fff !important;border-radius:999px;padding:8px 14px;font-size:14.5px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
+.hvn button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14.5px;cursor:pointer;min-height:40px}
+.hvn button.seen{opacity:.55}
+.vnote{font-size:12.5px;color:var(--mute)}.vnote[hidden]{display:none}
+body.hasvid .empty>svg,body.hasvid .empty h1{display:none}
+body.hasvid .empty{min-height:0;justify-content:flex-start;gap:8px}
+@media (max-width:860px){.vwin{width:min(200px,50vw)}
+ body.hasvid .pills{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:8px -16px 0;padding:0 16px 4px}
+ body.hasvid .pills::-webkit-scrollbar{display:none}
+ body.hasvid .pills button{flex:none;white-space:nowrap;min-height:38px;padding:7px 13px;font-size:14px}
+ body.hasvid .empty{padding-top:4px}
+ .box{padding-left:14px;gap:6px}.box textarea{font-size:16px}.box button{width:42px;height:42px}
+ .box textarea::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media (max-width:860px) and (max-height:760px){.vwin{width:min(168px,44vw);border-radius:18px}
+ .empty .vline{min-height:0;font-size:15.5px;line-height:1.45}.vnote{font-size:11.5px}}
+.empty .vline{color:var(--ink);font-size:16.5px;max-width:480px;min-height:7.8em;margin-bottom:6px}
+#tlog{display:grid;gap:14px}
+.tm{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.tm.u{justify-self:end;max-width:85%;background:var(--hero);padding:10px 14px;border-radius:18px}
+.tm.a{display:grid;grid-template-columns:28px 1fr;gap:10px}
+.tm.a::before{content:"";width:28px;height:28px;border-radius:8px;background:#0E1725 url("/avatar/avatar-icon.svg") center/100% no-repeat}
+.tm.w{color:var(--mute);font-style:italic}
+.say{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--mute)}
+.say button{font:inherit;font-weight:700;color:var(--accent);background:none;border:1px solid currentColor;border-radius:999px;padding:4px 12px;cursor:pointer}
+.say button:disabled{opacity:.6;cursor:default}
+.tm a{color:var(--accent);font-weight:700;text-underline-offset:3px}
+.card{border:2px solid var(--accent);border-radius:16px;padding:14px;background:var(--surface)}
+.card b{display:block;font-size:17px;margin-bottom:4px}
+.card p{margin:0 0 10px}
+.card input[type=text]{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px;margin:8px 0}
+.card label{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;margin:4px 0 10px;cursor:pointer}
+.card label input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+.card .go{display:block;width:100%;border:0;border-radius:10px;padding:12px;background:var(--accent);color:var(--on);font-weight:700;cursor:pointer;min-height:46px;text-align:center;text-decoration:none}
+.card .go.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);margin-top:8px}
+.card small{display:block;color:var(--mute);margin-top:8px}
+.card .done{font-weight:700;color:var(--sea);margin-top:8px}
 </style>
-<main class="wrap" id="top">
- <div class="hero">
-  <div class="hook">Тебя уже ищут. Кто ответит?</div>
-  <svg viewBox="0 0 340 168" role="img" aria-label="Мультик: два Аватара находят друг друга, задают вопросы и назначают встречу своим людям">
-   <path id="arc1" d="M78 92 Q170 40 262 92" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 6"/>
-   <path id="arc2" d="M262 100 Q170 150 78 100" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 6"/>
-   <circle class="ring" cx="70" cy="96" r="16" fill="none" stroke="var(--accent)" stroke-width="2"/>
-   <circle class="ring b" cx="270" cy="96" r="16" fill="none" stroke="var(--sea)" stroke-width="2"/>
-   <circle cx="70" cy="96" r="16" fill="var(--accent)"/>
-   <circle cx="270" cy="96" r="16" fill="var(--sea)"/>
-   <circle r="4.5" fill="var(--ink)"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#arc1"/></animateMotion></circle>
-   <circle r="4.5" fill="var(--ink)" opacity=".7"><animateMotion dur="2.6s" begin="-1.3s" repeatCount="indefinite"><mpath href="#arc2"/></animateMotion></circle>
-   <g font-size="13" font-weight="700" text-anchor="middle">
-    <g class="cap"><rect x="60" y="6" width="220" height="30" rx="15" fill="var(--surface)" stroke="var(--line)"/><text x="170" y="26" fill="var(--ink)">«Ищу редактора для книги»</text></g>
-    <g class="cap c2"><rect x="60" y="6" width="220" height="30" rx="15" fill="var(--surface)" stroke="var(--line)"/><text x="170" y="26" fill="var(--ink)">«Есть такой. Три вопроса?»</text></g>
-    <g class="cap c3"><rect x="60" y="6" width="220" height="30" rx="15" fill="var(--accent)"/><text x="170" y="26" fill="var(--on)">☕ Четверг, 11:00. Идёшь?</text></g>
-   </g>
-   <text x="70" y="138" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">твой Аватар</text>
-   <text x="270" y="138" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">Аватар другого</text>
-   <text x="70" y="155" text-anchor="middle" fill="var(--mute)" font-size="11.5">ты на прогулке</text>
-   <text x="270" y="155" text-anchor="middle" fill="var(--mute)" font-size="11.5">он на работе</text>
-  </svg>
-  <h1>Пока ты занят своим делом, твой Аватар знакомится с нужными людьми</h1>
-  <p>Он знает, что ты умеешь и кого ищешь. Договаривается о деле с Аватарами других людей и зовёт тебя, когда встреча того стоит.</p>
-  <p class="open"><span aria-hidden="true">🌐</span> Мессенджеры встраивают агента в свои стены. Твой Аватар живёт в открытом интернете — его понимает любой агент.</p>
-  <a class="btn" href="#start" id="go" data-ev="avatar_start">Собрать своего Аватара · 3 шага</a>
- </div>
+<main class="main">
+ <div class="mtop"><button type="button" id="menu" aria-label="Залы">☰</button><b>Avatar</b><div class="stools"><button class="rb langb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Язык">RU</button><div class="menu" hidden><a href="/avatar/pt/" hreflang="pt">Português <small>PT</small></a><a href="/avatar/en/" hreflang="en">English <small>EN</small></a><a href="/avatar/ru/" hreflang="ru" aria-current=true>Русский <small>RU</small></a><a href="/avatar/es/" hreflang="es">Español <small>ES</small></a><a href="/avatar/de/" hreflang="de">Deutsch <small>DE</small></a></div><button class="rb themeb" type="button" aria-label="Тема: день или ночь">☾</button></div></div>
+ <div class="scroll" id="scroll"><div class="col">
+  <div class="empty">
+   <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0E1725"/><g transform="translate(7.55 5.54) scale(0.8491)"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round"/></svg>
+   <div class="vwin" id="vwin" hidden><video id="vid" playsinline muted preload="metadata"></video></div>
+   <span class="vnote" id="vnote" hidden>Лицо и голос автора, созданы ИИ</span>
+   <h1>Поговори с цифровым Аватаром</h1>
+   <p class="vline" id="vline"></p>
+   <p class="more">Нужны подробности? <a href="/avatar/ru/about/" data-ev="avatar_chat_project">О проекте Avatar →</a></p>
+  </div>
+  <div id="tlog" role="log" aria-live="polite"></div>
+ </div></div>
 
-<!-- ВХОД В ЛАЙТ-ЧАТ С АВАТАРОМ (решение Игоря 04.12.2026: Лайт — единый стандарт; встроенное окно заменено входом) -->
+<!-- ПОЛЕ ВВОДА -->
 <style>
-#talk{display:flex;align-items:center;gap:14px;background:var(--surface);border:3px solid var(--sea);border-radius:18px;padding:14px 16px;margin:14px 0 4px;text-decoration:none;color:var(--ink)}
-#talk svg{width:46px;height:46px;flex:none}
-#talk b{display:block;font-size:19px;line-height:1.25}
-#talk span{display:block;font-size:14.5px;color:var(--mute)}
-#talk i{margin-left:auto;font-style:normal;font-size:22px;color:var(--accent);font-weight:800}
-@keyframes tglow{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--sea) 22%,transparent)}}
-#talk{animation:tglow 2.4s ease-in-out infinite}
+.dock{padding:8px 16px 14px;background:linear-gradient(transparent,var(--bg) 30%)}
+.dock .col{padding:0}
+.box{display:flex;align-items:flex-end;gap:8px;border:2px solid var(--accent);background:var(--surface);border-radius:22px;padding:8px 8px 8px 16px;box-shadow:0 6px 24px color-mix(in srgb,var(--accent) 14%,transparent)}
+.box textarea{flex:1;border:0;background:transparent;color:var(--ink);resize:none;font-size:17px;line-height:1.45;max-height:160px;padding:8px 0;outline:none}
+.box button{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--on);font-size:20px;font-weight:800;cursor:pointer;flex:none}
+.box button[disabled]{opacity:.45}
+.box .mic{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.box .mic[hidden]{display:none}
+.box .mic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;vertical-align:middle}
+.box .mic svg rect{fill:currentColor;stroke:none}
+.box.recording>textarea,.box.recording>#tmic,.box.recording>#tsend{display:none}
+.rec{flex:1;display:flex;align-items:center;gap:10px;min-height:44px}.rec[hidden]{display:none}
+.rdot{width:10px;height:10px;border-radius:50%;background:#e5484d;flex:none;animation:rdot 1s ease-in-out infinite}
+@keyframes rdot{50%{opacity:.25}}
+.bars{display:flex;align-items:center;gap:3px;height:24px;flex:none}
+.bars i{display:block;width:3px;height:6px;border-radius:2px;background:var(--accent);transition:height .08s}
+.rec.talk .bars i{animation:bar .9s ease-in-out infinite}
+.bars i:nth-child(2){animation-delay:.1s}.bars i:nth-child(3){animation-delay:.25s}.bars i:nth-child(4){animation-delay:.05s}.bars i:nth-child(5){animation-delay:.3s}.bars i:nth-child(6){animation-delay:.15s}.bars i:nth-child(7){animation-delay:.2s}
+@keyframes bar{0%,100%{height:6px}50%{height:22px}}
+.rtime{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;flex:none}
+.rtx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:left;color:var(--ink);font-size:15px}
+.rtx.ph{color:var(--mute);direction:ltr}
+.box .rbtn{flex:none}.box .rno{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-size:17px;font-weight:600}
+body.closed .box{opacity:.5;pointer-events:none}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 2px}
+.pills button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14.5px;cursor:pointer;min-height:40px}
+body.started .pills,body.nopills .pills{display:none}
+.hint{text-align:center;font-size:12.5px;color:var(--mute);margin-top:8px}
+.hint a{color:var(--accent);font-weight:700;text-decoration:none;padding:6px 0;display:inline-block}
+.empty .more{font-size:15.5px;color:var(--ink)}.empty .more a{color:var(--accent);font-weight:700;text-decoration:none}
+#off{display:none;text-align:center;font-size:14px;color:var(--accent);margin-top:8px}
+@keyframes blink{0%,100%{border-color:var(--line);box-shadow:0 0 0 0 transparent}50%{border-color:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 25%,transparent)}}
+@keyframes glow{0%,100%{box-shadow:0 6px 24px color-mix(in srgb,var(--accent) 12%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 22%,transparent)}}
+body.fresh .pills button{animation:blink 2.2s ease-in-out infinite}
+body.fresh .pills button:nth-child(2){animation-delay:.35s}body.fresh .pills button:nth-child(3){animation-delay:.7s}body.fresh .pills button:nth-child(4){animation-delay:1.05s}
+body.fresh .box{animation:glow 2.2s ease-in-out infinite}
+@media (max-width:860px){
+ .app{grid-template-columns:1fr}
+ .side{position:fixed;inset:0 auto 0 0;width:min(84vw,310px);z-index:20;transform:translateX(-100%);transition:transform .28s ease,visibility .28s;visibility:hidden}
+ body.nav .side{transform:none;visibility:visible}
+ .main{transition:transform .28s ease}
+ body.nav .main{transform:translateX(min(84vw,310px))}
+ .mtop{display:flex}
+ .shade{display:none;position:fixed;inset:0 0 0 min(84vw,310px);background:rgba(0,0,0,.18);z-index:15}
+ body.nav .shade{display:block}
+}
 </style>
- <a id="talk" href="/avatar/ru/chat/" data-ev="avatar_to_chat">
-  <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0E1725"/><g transform="translate(7.55 5.54) scale(0.8491)"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round"/></svg>
-  <div><b>💬 Поговори с Аватаром</b><span>Живой пример: спроси что угодно и собери свою полку в Библиотеке</span></div><i>→</i>
- </a>
-
- <div class="mode" role="group" aria-label="Версия страницы">
-  <button type="button" id="mlite" aria-pressed="true">Лайт</button>
-  <button type="button" id="mfull" aria-pressed="false">Полная</button>
- </div>
- <p class="mute" style="font-size:14.5px;text-align:center;margin:6px 0 2px">Зацепило? Жми «+» на том, что интересно.</p>
-
-<!-- КАРТОЧКИ «+» -->
-<style>
-details.c{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin:10px 0}
-details.c>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:15px 16px}
-details.c>summary::-webkit-details-marker{display:none}
-details.c>summary i{flex:0 0 36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-style:normal;font-size:17px}
-details.c>summary b{flex:1;font-size:17.5px;line-height:1.25}
-details.c>summary b small{display:block;font-weight:400;font-size:14.5px;color:var(--mute);margin-top:2px}
-details.c>summary::after{content:"+";flex:0 0 auto;color:var(--accent);font-size:26px;font-weight:700;line-height:1}
-details.c[open]>summary::after{content:"–"}
-.body{padding:0 16px 16px}
-.chat{display:grid;gap:10px;margin:4px 0 12px}
-.m{max-width:88%;padding:11px 14px;border-radius:16px;font-size:16px;background:var(--soft)}
-.m b{display:block;font-size:12.5px;color:var(--mute);font-weight:600;margin-bottom:2px}
-.m.r{justify-self:end;background:var(--hero)}
-.m.me{max-width:100%;background:var(--ink);color:var(--bg);padding:16px}
-.m.me b{color:var(--accent)}
-.m.me .row{display:flex;gap:8px;margin-top:12px}
-.m.me button{flex:1;border:0;border-radius:10px;padding:11px;font:inherit;font-weight:700;cursor:pointer;background:var(--accent);color:var(--on)}
-.m.me button+button{background:transparent;color:inherit;border:1px solid currentColor}
-.chat.js .m{opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}
-.chat.js .m.show{opacity:1;transform:none}
-.one{font-size:20px;font-weight:700;line-height:1.25;color:var(--sea);margin:0;text-wrap:balance}
-.g{padding:10px 0;border-top:1px solid var(--line)}
-.g:first-child{border-top:0;padding-top:0}
-.g b{display:block}
-.g span{color:var(--mute);font-size:15.5px}
-.rings{display:flex;align-items:center;gap:14px;margin:8px 0 12px}
-.rings svg{flex:0 0 112px;width:112px;height:112px}
-.rings div{font-size:15.5px}
-.rings strong{font-size:21px;color:var(--sea)}
-.sw{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.sw li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border-radius:12px;padding:9px 12px;font-size:15.5px}
-.sw button{flex:0 0 auto;min-width:96px;border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:var(--surface);color:var(--ink)}
-.sw button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
-.sw button[disabled]{opacity:.6;cursor:default}
-.shelf{display:flex;align-items:flex-end;gap:6px;height:104px;padding:0 10px;border-bottom:8px solid #b98a5a;border-radius:0 0 4px 4px;margin:10px 0 14px}
-.shelf span{flex:1;border-radius:5px 5px 0 0;color:#fff;font-size:12px;font-weight:700;writing-mode:vertical-rl;display:grid;place-items:center;letter-spacing:.04em}
-.two{display:grid;gap:10px}
-.st{counter-reset:s;display:grid;gap:14px}
-.st>div{counter-increment:s;padding-left:42px;position:relative}
-.st>div::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on);font-weight:800;display:grid;place-items:center}
-.st b{display:block;font-size:17.5px}
-.st textarea{width:100%;height:150px;margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:14.5px/1.45 inherit;resize:vertical}
-.ten{margin:0;padding-left:20px;font-size:16px}
-.ten li{margin:5px 0}
-.ten span{color:var(--mute)}
-</style>
-
- <details class="c" id="demo"><summary><i>💬</i><b>Как это выглядит<small>Один разговор, который прошёл без тебя</small></b></summary><div class="body">
-  <p class="mute">Вторник, утро. Игорь на прогулке, телефон в кармане. Его Аватар работает. <span class="tag">условный пример</span></p>
-  <div class="chat" id="chat">
-   <div class="m"><b>Аватар Марины</b>Марина — редактор, ищет рукописи, из которых выйдет сериал. Вижу у Игоря роман о Мадейре.</div>
-   <div class="m r"><b>Аватар Игоря</b>Да. Роман пишется сразу с расчётом на фильм. Игорь ищет людей из мира книг и кино.</div>
-   <div class="m"><b>Аватар Марины</b>Три вопроса от Марины: на каком этапе текст, есть ли синопсис, готов ли автор работать со сценаристом?</div>
-   <div class="m r"><b>Аватар Игоря</b>Спросил Игоря, ответы отправил. Его три вопроса Марине — следом.</div>
-   <div class="m me"><b>Сообщение Игорю</b>Есть совпадение: Марина, редактор. Тема — книга и сериал. Её ответы приложил, по условиям расхождений нет. Четверг, 11:00, кофе в Фуншале?
-    <div class="row"><button type="button" data-a="Аватары согласуют время и пришлют повестку на одну страницу.">Да, встречаемся</button><button type="button" data-a="Аватар вежливо отложит разговор. Время Марины тоже не потрачено.">Не сейчас</button></div>
-    <div id="ans" role="status" style="margin-top:10px;font-size:15px"></div>
-   </div>
+ <div class="dock"><div class="col">
+  <form class="box" id="tform" autocomplete="off"><textarea id="tin" rows="1" maxlength="1000" placeholder="Спроси Аватара…" aria-label="Спроси Аватара…"></textarea><span class="spkw" id="spkw" hidden><span class="spkp"><div><input type="range" id="tvol" min="0" max="1" step="0.05" aria-label="Громкость"></div></span><button type="button" id="tspk" class="spk" aria-label="Выключить звук" title="Выключить звук"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk1" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w1" d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M18 7a7 7 0 0 1 0 10"/><path class="x" d="M16 9.5l5 5m0-5l-5 5"/></svg></button></span><button type="button" id="tmic" class="mic" hidden aria-label="Сказать голосом" title="Сказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button type="submit" id="tsend" aria-label="Отправить">↑</button><div class="rec" id="rec" hidden role="status" aria-live="polite"><span class="rdot"></span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rtime" id="rtime">0:00</span><span class="rtx" id="rtx">Говори, я слушаю…</span><button type="button" class="rbtn rno" id="rno" aria-label="Отменить" title="Отменить">✕</button><button type="button" class="rbtn rok" id="rok" aria-label="Отправить" title="Отправить">↑</button></div></form>
+  <div class="pills" id="pills">
+   <button type="button">Ищу проект или партнёров</button>
+   <button type="button" data-room="hub">У меня есть идея</button>
+   <button type="button" data-room="own">Хочу такого же Аватара</button>
+   <button type="button" data-room="bib">Что почитать и посмотреть</button>
   </div>
-  <p class="one">Аватары договариваются о деле, люди — о доверии.</p>
- </div></details>
-
- <details class="c"><summary><i>🎯</i><b>Зачем это мне<small>Работа, партнёры, свои люди</small></b></summary><div class="body">
-  <div class="g"><b>Тебя находят</b><span>Кому-то нужен человек с твоими сильными сторонами. Его Аватар выходит на твоего и называет условия, а ты решаешь, подходят ли они.</span></div>
-  <div class="g"><b>Ты находишь</b><span>Исполнителя, партнёра, инвестора. Аватар перебирает визитки, пока ты занят, и приносит только совпадения.</span></div>
-  <div class="g"><b>Просто свой человек</b><span>Выигрыш бывает и без денег: интересный собеседник, кофе в поездке, знакомство, из которого вырастет общее дело.</span></div>
-  <div class="note">С людьми без Аватара твой Аватар тоже свяжется, письмом. Выйдет медленнее: придётся расспрашивать то, что у другого Аватара уже записано.</div>
- </div></details>
-
- <details class="c"><summary><i>◎</i><b>Что Аватар расскажет обо мне<small>Два круга: внутри и наружу</small></b></summary><div class="body">
-  <p><b>Внутренний круг</b> — всё, что ты рассказал Аватару. Чем подробнее, тем точнее он тебя представляет. <b>Внешний круг</b> — то, что вы вместе решили показать миру.</p>
-  <div class="rings">
-   <svg viewBox="0 0 132 132" aria-hidden="true">
-    <circle cx="66" cy="66" r="62" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="5 6"/>
-    <circle cx="66" cy="66" r="38" fill="var(--sea)"/>
-    <text x="66" y="62" text-anchor="middle" fill="var(--on)" font-size="11" font-weight="700">ты и</text>
-    <text x="66" y="76" text-anchor="middle" fill="var(--on)" font-size="11" font-weight="700">Аватар</text>
-    <text x="66" y="20" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">мир</text>
-   </svg>
-   <div>Только между вами: <strong id="cin">3</strong><br>Видят другие Аватары: <strong id="cout">4</strong><br><span class="mute">Переключи. Так вы и будете решать.</span></div>
-  </div>
-  <ul class="sw" id="sw">
-   <li>Что мне интересно<button type="button" aria-pressed="true">наружу</button></li>
-   <li>Что я умею, в чём силён<button type="button" aria-pressed="true">наружу</button></li>
-   <li>Кого и что я ищу<button type="button" aria-pressed="true">наружу</button></li>
-   <li>Моя полка: книги, фильмы, обучение<button type="button" aria-pressed="true">наружу</button></li>
-   <li>Проекты в подробностях<button type="button" aria-pressed="false">внутри</button></li>
-   <li>Календарь и планы<button type="button" aria-pressed="false">внутри</button></li>
-   <li>Здоровье, семья, деньги<button type="button" aria-pressed="false" disabled>всегда внутри</button></li>
-  </ul>
-  <div class="note">Если Аватар сомневается, можно ли что-то сказать другой стороне, он сначала спрашивает тебя. Денег он не обещает и ничего не подписывает. И всегда говорит в первой строке, что он Аватар, а не ты.</div>
- </div></details>
-
- <details class="c"><summary><i>📚</i><b>С чего начать<small>Поставь свою полку: книги, фильмы, обучение</small></b></summary><div class="body">
-  <p>Анкету о себе писать скучно. Проще поставить на полку пять книг, фильмов и курсов, которые тебя сделали. По ним Аватар поймёт, на какой ты волне. Другие Аватары тоже.</p>
-  <div class="shelf" aria-hidden="true"><span style="height:92%;background:#0f5e63">книга</span><span style="height:74%;background:#d9622b">фильм</span><span style="height:100%;background:#345c8a">курс</span><span style="height:66%;background:#7a5c9a">книга</span><span style="height:84%;background:#2f8a6b">фильм</span></div>
-  <p class="mute">Полка стоит в Библиотеке SeedWave. Она бесплатная и станет первым кирпичом твоего внешнего круга.</p>
-  <div class="two">
-   <a class="btn" href="https://seedwave.pt/biblioteca/ru/" target="_blank" rel="noopener" data-ev="avatar_own_shelf">Поставить свою полку</a>
-   <a class="btn ghost" href="https://seedwave.pt/biblioteca/igor/ru/" target="_blank" rel="noopener" data-ev="avatar_igor_shelf">Посмотреть полку Игоря</a>
-  </div>
- </div></details>
-
- <details class="c" id="start"><summary><i>🚀</i><b>Свой Аватар за три шага<small>Полка, задание для ИИ, отметка</small></b></summary><div class="body">
-  <div class="st">
-   <div><b>Поставь полку</b><span class="mute">Пять книг, фильмов и курсов. Пять минут.</span></div>
-   <div><b>Дай своему ИИ это задание</b><span class="mute">Подойдёт Claude, ChatGPT или любой ИИ, с которым ты уже разговариваешь. Он сам задаст вопросы, тебе останется отвечать.</span>
-    <textarea id="prompt" readonly aria-label="Задание для твоего ИИ">Стань моим цифровым Аватаром. Задавай мне по одному вопросу и коротко записывай ответы:
-1) что мне сейчас интересно;
-2) что я умею и в чём мои сильные стороны;
-3) кого и что я ищу;
-4) на каких условиях я готов работать на кого-то или нанять кого-то;
-5) что из этого можно показывать другим людям и их Аватарам, а что остаётся только между нами.
-В конце собери мою визитку из трёх блоков: «Мне интересно», «Я ищу», «Я могу дать».</textarea>
-    <button class="btn" type="button" id="copy">Скопировать задание</button></div>
-   <div><b>Отметься ниже</b><span class="mute">Аватар Игоря познакомится с твоим. Первая проба: два Аватара, одна повестка, по три вопроса в каждую сторону.</span></div>
-  </div>
-  <a class="btn ghost" href="/avatar/ru/guia/" style="margin-top:14px" data-ev="avatar_guide">Инструкция с картинками</a>
- </div></details>
-
- <details class="c"><summary><i>🌊</i><b>Живой пример<small>Что ищет Аватар Игоря: десять тем</small></b></summary><div class="body">
-  <p class="mute">Игорь Картузов, SeedWave, Фуншал. Его Аватар уже работает.</p>
-  <ol class="ten">
-   <li><b>Книга как коммерческий проект.</b> <span>Фантастический роман о Мадейре с расчётом на фильм. Ищу людей из мира книг и кино.</span></li>
-   <li><b>ИИ-агенты и цифровые Аватары.</b> <span>Ищу тех, кто делает своего, чтобы тренировать их вместе.</span></li>
-   <li><b>Ипотека на Мадейре без банковского кредита.</b> <span>Жилищный кооператив: выкуп своей квартиры вместо аренды.</span></li>
-   <li><b>ИИ-секретарь как готовый результат.</b> <span>Почта, календарь, сроки.</span></li>
-   <li><b>Проекты для платформы SeedWave.</b> <span>Авторы со своей идеей и исполнители.</span></li>
-   <li><b>Здоровье мозга и долголетие.</b> <span>Ясная голова после пятидесяти.</span></li>
-   <li><b>Цифровое будущее Мадейры.</b> <span>Бесплатные сервисы для острова.</span></li>
-   <li><b>Гранты и субсидии для бизнеса.</b> <span>Мадейра и Португалия.</span></li>
-   <li><b>Коммерческая недвижимость и аренда с ИИ.</b> <span>Счета, оплаты, документы.</span></li>
-   <li><b>Смысл, энергия, просветление.</b> <span>Живой разговор и кофе.</span></li>
-  </ol>
-  <p class="note" style="margin-top:10px"><b>И главное во всех десяти:</b> ищу партнёров, готовых развивать проект за долю в нём.</p>
-  <div class="note"><b>Открытость за открытость.</b> Подробности по каждой теме, контакты и места встреч открываются тому, кто рассказал о себе. Тебе и твоему Аватару.</div>
- </div></details>
-
-<!-- ОТМЕТКА -->
-<style>
-#checkin{background:var(--surface);border:2px solid var(--accent);border-radius:16px;padding:18px 16px;margin:18px 0 12px}
-#checkin h2{font-size:22px;line-height:1.2;margin:0 0 4px}
-#checkin label{display:block;font-size:14.5px;color:var(--mute);margin:12px 0 0}
-#checkin input[type=text],#checkin input[type=email]{display:block;width:100%;margin-top:4px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 4px}
-.chips button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:15px;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--on);font-weight:600}
-.chk{display:flex!important;gap:8px;align-items:flex-start;color:var(--ink)!important;margin:14px 0 8px!important}
-.chk input{margin-top:5px}
-footer{padding:22px 18px 60px;text-align:center;font-size:15.5px;color:var(--mute)}
-footer a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:8px 2px;display:inline-block}
-footer small{display:block;font-size:13px;margin-top:6px}
-</style>
- <form id="checkin" novalidate>
-  <h2>Отметься: пусть Аватары познакомятся</h2>
-  <p class="mute" style="font-size:15px;margin:0">Имя, почта и пять нажатий.</p>
-  <label>Как тебя зовут<input type="text" name="name" required maxlength="80" autocomplete="name"></label>
-  <label>Почта, на неё придёт личная ссылка<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
-  <div style="font-size:14.5px;color:var(--mute);margin-top:12px">Выбери пять тем или больше. Печатать не нужно. <b id="cnt" style="color:var(--sea)">0 из 5</b></div>
-  <div class="chips" id="chips">
-   <button type="button">ИИ и Аватары</button><button type="button">Свой бизнес</button><button type="button">Ищу работу или заказы</button><button type="button">Ищу исполнителей</button><button type="button">Ищу партнёров</button><button type="button">Инвестиции</button><button type="button">Недвижимость</button><button type="button">Мадейра</button><button type="button">Книги и кино</button><button type="button">Обучение</button><button type="button">Здоровье и долголетие</button><button type="button">Гранты и субсидии</button><button type="button">Путешествия</button><button type="button">Смысл и энергия</button>
-  </div>
-  <label>Своя тема или второй контакт: Telegram, WhatsApp, LinkedIn (по желанию)<input type="text" name="contact" maxlength="160"></label>
-  <input name="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-  <label class="chk"><input type="checkbox" name="ok" required> Согласен, что Игорь Картузов и его ИИ-Аватар сохранят эти данные, чтобы ответить мне и подобрать общие темы.</label>
-  <details style="margin:0 0 12px"><summary style="font-size:14px;color:var(--mute);cursor:pointer">Что происходит с моими данными</summary>
-   <div style="font-size:14px;color:var(--mute);padding-top:6px">Данные получает только Игорь Картузов (SeedWave, Фуншал, Мадейра) и его ИИ-Аватар. Они хранятся в его рабочей базе и используются для одного: ответить тебе и найти общие темы. Третьим лицам и в рассылки они не передаются. Срок хранения — 12 месяцев с последнего контакта. Удалить или исправить данные можно в любой момент письмом на igor@seedwave.pt.</div></details>
-  <button class="btn" type="submit">Отметиться и получить ссылку</button>
-  <p id="msg" role="status" style="margin:10px 0 0;font-size:15px"></p>
- </form>
- <button class="btn ghost" type="button" id="share">Переслать другу</button>
+  <div id="off">Аватар сейчас отдыхает. Загляни чуть позже.</div>
+  <div class="hint">Это ИИ. Разговоры видит автор Аватара — чтобы делать его лучше. · <a href="/avatar/ru/about/" data-ev="avatar_chat_project">О проекте Avatar →</a></div>
+ </div></div>
 </main>
+<div class="shade" id="shade"></div>
+</div>
 
-<!-- ФУТЕР по стандарту -->
-<footer>
- © <span id="yr">2026</span> <a href="https://seedwave.pt/hub/?lang=ru">SeedWave</a> · <a data-mad href="https://seedwave.pt/madeira/?lang=ru&utm_source=avatar&utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/">Igor Kartuzov</a>
- <small>Человек и его ИИ-пилоты. Связь только сообщениями. Анимация создана с ИИ.</small>
-</footer>
-
+<script id="L" type="application/json">{"hello": "Привет. Я — цифровой Аватар Игоря Картузова. Не он сам, а его представитель: говорю на твоём языке и знаю, чем живёт SeedWave. Скажи, что ты ищешь, или выбери зал.", "writing": "Аватар пишет…", "err": "Не получилось ответить. Попробуй ещё раз чуть позже.", "end_h": "Поболтать или поработать?", "end_t": "Мы тут поболтать или поработать? Поболтать — приезжай на Мадейру. А цифровой двойник, который работает на тебя, — только свой. Готов собрать?", "end_btn": "Собрать своего Аватара", "guide_note_t": "", "m_hub": "Оформить мою идею для Хаба", "mp_hub": "Готовую карточку пришлём тебе на одобрение. Без твоего «да» на Хаб ничего не попадёт. Куда прислать?", "m_bib": "Узнать о выходе Рассказа первым", "mp_bib": "Первая серия будет бесплатной. Выйдет — придёт одна ссылка, без рассылок. Куда?", "m_own": "Хочу большего: соберём вместе", "mp_own": "Аватар снаружи и ИИ-секретарь внутри, под ключ. Оставь адрес — пришлём три вопроса, с них начнём.", "m_send": "Не нашёл нужное? Пришлём", "mp_send": "Скажи, куда отправить, — подберём и пришлём именно это. Одно письмо, без рассылок.", "m_proj": "Мне интересен проект", "mp_proj": "Пришлём подробности и скажем, как войти — партнёром, инвестором или первым клиентом. Куда?", "more_ph": "почта или @telegram", "more_go": "Отправить", "more_small": "Писать без повода никто не будет.", "more_ok": "Принято.", "more_err": "Не получилось отправить. Попробуй ещё раз чуть позже.", "fin": "Я побежал работать, а голос и строку оставляю тебе. Поболтать — приезжай на Мадейру.", "v_on": "Включить звук", "v_off": "Выключить звук", "v_again": "Ещё раз", "mic_on": "Говори, я слушаю…", "wait_any": "Секунду, думаю…|Сверяюсь с Хабом SeedWave…|Подбираю слова на твоём языке…|Почти готово…", "wait_hub": "Открываю Хаб…|Перебираю проекты…|Ищу, что тебе подойдёт…|Почти готово…", "wait_bib": "Иду в Библиотеку…|Смотрю полки…|Подбираю, с чего начать…|Почти готово…", "wait_own": "Секунду…|Прикидываю, каким будет твой Аватар…|Собираю шаги…|Почти готово…", "go_hub": "Открыть Хаб →", "go_bib": "Открыть Библиотеку →", "go_own": "О проекте Avatar →", "hv_hub": "Это Хаб SeedWave — витрина живых проектов и идей. Здесь десятки проектов: от жилья на Мадейре до ИИ-секретаря и гидов по португальской бюрократии. Зачем он тебе? Найти дело, в которое хочется войти — партнёром, инвестором или первым клиентом. А если есть своя идея — расскажи мне. Я оформлю её в карточку, пришлю тебе на одобрение, и после твоего «да» она встанет на Хаб. Дальше её увидят люди и их Аватары. Скажи, что тебе интересно, — и я покажу подходящее.", "hv_bib": "Это Библиотека SeedWave. У каждого здесь своя полка: книги, фильмы, курсы — и пара слов о том, что каждое тебе дало. Зачем? Полка говорит о человеке больше любой анкеты. По ней тебя находят свои — люди с теми же интересами и их Аватары. Одной ссылкой ты показываешь, кто ты и чем живёшь. Собрать полку — пять минут, и это бесплатно. А ещё с полки начинается твой собственный Аватар: по ней он узнаёт тебя. Назови две-три любимые книги или фильма — и начнём твою.", "hv_own1": "Сейчас я говорю с тобой на твоей скорости и на твоём языке. Между собой Аватары работают иначе: в сотни раз быстрее и без перевода. Для этого Аватар и нужен. Не чтобы болтать, а чтобы делать за тебя то, на что у тебя уходят часы: искать, читать, сравнивать, договариваться. Ты ставишь задачу — он работает. Ты занят делом — он занят твоими делами.", "hv_own2": "Смотри, что уже сделано так. Библиотека — полки книг и фильмов, по которым люди находят своих. Хаб — десятки проектов, каждый собран человеком вместе с его ИИ. Скоро выйдет Рассказ, а за ним Книга. Аватар собирает информацию, делает проект, разбирается с текущими делами. Всё, что ты ему поручишь.", "hv_own3": "Не знаешь, с чего начать? Не придумывай задачу специально. Открой своему Аватару почту, календарь или папку на рабочем столе. Он посмотрит и сам скажет, с чего бы начал: что горит, что можно снять с тебя уже сегодня. Он видит только то, что ты открыл. Начни с одной папки.", "hv_own4": "Сначала поиграй. Спрашивай, проверяй, ищи, где у него граница. Так ты научишься с ним работать. А когда наиграешься — отпускай в работу: ходить по сайтам и по страницам других людей. Он уже учится знакомиться с их Аватарами и звать тебя, когда встреча того стоит. Собрать своего можно самому, за три шага. Или вместе с нами, под ключ.", "ht_own2": "Что он уже сделал", "ht_own3": "С чего начать", "ht_own4": "Наигрался — в работу"}</script>
 <script>
 (function(){
- var $=function(id){return document.getElementById(id)},root=document.documentElement;
+ var L=JSON.parse(document.getElementById('L').textContent),LANG='ru',API='https://a2a.seedwave.pt';
+ var $=function(id){return document.getElementById(id)},root=document.documentElement,B=document.body;
+ var track=function(e,p){try{window.swTrack&&swTrack(e,p)}catch(_){}};
  $('yr').textContent=new Date().getFullYear();
+ // тема (две кнопки: панель и верхняя строка телефона)
+ var tbs=document.querySelectorAll('.themeb');
+ function paint(){tbs.forEach(function(b){b.textContent=root.getAttribute('data-theme')==='dark'?'☀':'☾'})}
+ tbs.forEach(function(b){b.addEventListener('click',function(){var t=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('avatar.theme',t)}catch(e){}paint()})});paint();
+ // язык: меню пяти
+ document.querySelectorAll('.langb').forEach(function(b){var m=b.nextElementSibling;b.addEventListener('click',function(e){e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)})});
+ document.addEventListener('click',function(){document.querySelectorAll('.menu').forEach(function(m){m.hidden=true})});
+ // панель на телефоне — как в чатах
+ function nav(v){B.classList.toggle('nav',v)}
+ $('menu').addEventListener('click',function(){nav(true)});$('shade').addEventListener('click',function(){nav(false)});
+ var sx=null,sy=null;
+ document.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+ document.addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);
+  if(dy<60){if(dx<-50&&B.classList.contains('nav'))nav(false);else if(dx>60&&sx<40&&!B.classList.contains('nav'))nav(true)}sx=null},{passive:true});
+ document.querySelectorAll('.side a').forEach(function(a){a.addEventListener('click',function(){nav(false)})});
+ document.addEventListener('click',function(e){var a=e.target.closest('[data-ev]');if(a)track(a.dataset.ev)});
 
- // тема
- var tb=$('themeb');
- function paint(){tb.textContent=root.getAttribute('data-theme')==='dark'?'☀':'☾'}
- tb.addEventListener('click',function(){var t=root.getAttribute('data-theme')==='dark'?'light':'dark';
-  root.setAttribute('data-theme',t);try{localStorage.setItem('avatar.theme',t)}catch(e){}paint()});
- paint();
-
- // язык: меню пяти языков (ссылки)
- var lb=$('langb'),lm=$('langm');
- lb.addEventListener('click',function(e){e.stopPropagation();lm.hidden=!lm.hidden;lb.setAttribute('aria-expanded',!lm.hidden)});
- document.addEventListener('click',function(){lm.hidden=true;lb.setAttribute('aria-expanded','false')});
-
- document.addEventListener('click',function(e){var a=e.target.closest('[data-ev]');if(a)try{window.swTrack&&swTrack(a.dataset.ev)}catch(_){}});
-
- // окно разговора теперь отдельной страницей: /avatar/ru/chat/
-
- // Лайт / Полная
- var cards=document.querySelectorAll('details.c'),ml=$('mlite'),mf=$('mfull');
- function mode(full){cards.forEach(function(d){d.open=full});if(full)try{window.swTrack&&swTrack('avatar_full')}catch(_){};ml.setAttribute('aria-pressed',!full);mf.setAttribute('aria-pressed',full)}
- ml.addEventListener('click',function(){mode(false)});mf.addEventListener('click',function(){mode(true)});
- $('go').addEventListener('click',function(){$('start').open=true});
-
- // разговор Аватаров: реплики по очереди, когда карточку раскрыли
- var chat=$('chat'),ms=chat.querySelectorAll('.m'),played=false;
- if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  chat.classList.add('js');
-  $('demo').addEventListener('toggle',function(){if(!this.open||played)return;played=true;
-   ms.forEach(function(m,i){setTimeout(function(){m.classList.add('show')},300+i*1200)})});
+ // ── механизм разговоров: 1-й — с кнопками, 2-й — без, 3-й — сразу на сборку своего Аватара ──
+ // Ключ автора (07.12.2026): личная ссылка ?tk=… один раз — браузер запоминает ключ, лимит разговоров на этом устройстве не действует.
+ var TK='';try{var tq=new URLSearchParams(location.search).get('tk');if(tq){localStorage.setItem('avatar.tk',tq);history.replaceState(null,'',location.pathname)}TK=localStorage.getItem('avatar.tk')||''}catch(e){}
+ var sess=0;try{sess=TK?0:(parseInt(localStorage.getItem('avatar.sess')||'0',10)||0)}catch(e){}
+ if(sess>=1)B.classList.add('nopills');
+ var sid=null,busy=false,started=false,counted=false,endShown=false,ROOM=null;
+ function setRoom(r){ROOM=r;document.querySelectorAll('.hall').forEach(function(b){b.dataset.room===r?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});track('avatar_chat_room',{room:r})}
+ try{sid=sessionStorage.getItem('avatar.sid')}catch(e){}
+ var log=$('tlog'),sc=$('scroll'),tin=$('tin');
+ function fill(d,t){d.textContent='';var box=document.createElement('div');t=String(t).replace(/\*\*([^*]+)\*\*/g,'$1').replace(/^#{1,6}\s+/gm,'');String(t).split(/(https:\/\/[^\s<>"')»]+)/).forEach(function(part,i){if(i%2){var u=part.replace(/[.,;:!?]+$/,''),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=u.replace(/^https:\/\//,'').replace(/\/$/,'');box.appendChild(a);if(u!==part)box.appendChild(document.createTextNode(part.slice(u.length)))}else if(part)box.appendChild(document.createTextNode(part))});d.appendChild(box)}
+ function add(t,c){var d=document.createElement('div');d.className='tm '+c;fill(d,t);log.appendChild(d);sc.scrollTop=sc.scrollHeight;return d}
+ function start(){if(started)return;started=true;B.classList.remove('fresh');B.classList.add('started');vstop();try{vwin.classList.remove('big')}catch(e){}add(L.hello,'a')}
+ // Видео-приветствие (07.12.2026): ролик на языке страницы идёт сразу, без звука (браузер не даёт звук до касания);
+ // приветствие — бегущей строкой под окном; звук — касанием. Ролика нет или гость просил меньше движения — остаётся строка.
+ var vid=$('vid'),vwin=$('vwin'),vline=$('vline'),vt=null;
+ function vtype(ms){clearInterval(vt);var s=L.hello,n=0,step=Math.max(18,ms/s.length);vline.textContent='';vt=setInterval(function(){n++;vline.textContent=s.slice(0,n);if(n>=s.length)clearInterval(vt)},step)}
+ function vstop(){clearInterval(vt);try{vid.pause()}catch(e){}}
+ function vlabel(){VCS.forEach(function(c){c.paint()})}
+ vline.textContent=L.hello;
+ // Окно живое (07.12.2026, просьба Игоря): пока ролик играет — большое, закончился или ушли в разговор — снова маленькое.
+ function vsize(){var typing=document.activeElement===tin||$('tform').classList.contains('recording');
+  var big=!vid.paused&&!vid.ended&&!B.classList.contains('started')&&!typing;vwin.classList.toggle('big',big)}
+ tin.addEventListener('focus',vsize);tin.addEventListener('blur',function(){setTimeout(vsize,150)});
+ $('tform').addEventListener('click',function(){setTimeout(vsize,0)});
+ ['play','playing','pause','ended','emptied'].forEach(function(e){vid.addEventListener(e,vsize)});
+ // Громкость на компьютере (07.12.2026, просьба Игоря): значок динамика + ползунок под видео, как в YouTube; колесо мыши тоже крутит;
+ // громкость запоминается и действует на голос в ответах. На телефоне ползунка нет — там кнопки на корпусе.
+ var VOL=0.8;try{var sv=parseFloat(localStorage.getItem('avatar.vol'));if(sv>=0&&sv<=1)VOL=sv}catch(e){}
+ window.__avol=VOL;
+ // Звук (07.12.2026, решение Игоря): один динамик внизу, в поле ввода рядом с микрофоном — без подписи. Нажал — перечёркнут, звук Аватара выключен
+ // везде (ролики и голос ответов). На компьютере при наведении выезжает ползунок громкости, колесо мыши тоже крутит. На видео — только «ещё раз».
+ var REP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.3-5.2M5 4.5V9h4.5"/></svg>';
+ var VCS=[],UMUTE=false,ACT=null,tspk=$('tspk'),tvol=$('tvol'),spkw=$('spkw');
+ function gpaint(){var mu=UMUTE||VOL===0||!!(ACT&&!ACT.paused&&ACT.muted);tspk.classList.toggle('mute',mu);tspk.classList.toggle('low',!mu&&VOL<0.45);
+  tspk.classList.toggle('hint',!!(ACT&&!ACT.paused&&ACT.muted&&!UMUTE));tvol.value=mu?0:VOL;tspk.setAttribute('aria-label',mu?L.v_on:L.v_off);tspk.title=mu?L.v_on:L.v_off;
+  VCS.forEach(function(c){c.paint()})}
+ function setVol(x){VOL=Math.max(0,Math.min(1,Math.round(x*20)/20));window.__avol=VOL;try{localStorage.setItem('avatar.vol',String(VOL))}catch(e){}
+  VCS.forEach(function(c){c.v.volume=VOL});if(sayNow)sayNow.volume=VOL;gpaint()}
+ function soundOn(){UMUTE=false;if(VOL===0)setVol(0.6);var was=ACT&&!ACT.paused&&ACT.muted;VCS.forEach(function(c){c.v.muted=false});if(sayNow)sayNow.muted=false;
+  if(was&&ACT===vid)vid.currentTime=0;gpaint()}
+ function soundOff(){UMUTE=true;VCS.forEach(function(c){c.v.muted=true});if(sayNow)sayNow.muted=true;gpaint()}
+ tspk.addEventListener('click',function(){if(tspk.classList.contains('mute'))soundOn();else soundOff()});
+ tvol.addEventListener('input',function(){var x=parseFloat(tvol.value);setVol(x);if(x>0)soundOn()});
+ spkw.addEventListener('wheel',function(e){e.preventDefault();setVol(VOL+(e.deltaY<0?0.05:-0.05));if(VOL>0&&tspk.classList.contains('mute'))soundOn()},{passive:false});
+ function vctl(w,v){
+  var r=document.createElement('button');r.type='button';r.className='vrep';r.hidden=true;r.innerHTML=REP;r.setAttribute('aria-label',L.v_again);r.title=L.v_again;w.appendChild(r);
+  function paint(){r.hidden=!v.paused}
+  ['play','playing'].forEach(function(e){v.addEventListener(e,function(){ACT=v;spkw.hidden=false;gpaint()})});
+  ['volumechange','pause','ended','emptied','loadeddata'].forEach(function(e){v.addEventListener(e,gpaint)});
+  v.volume=VOL;VCS.push({v:v,paint:paint});paint();return gpaint}
+ vctl(vwin,vid);
+ (function(){
+  var calm=false;try{calm=matchMedia('(prefers-reduced-motion:reduce)').matches||!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
+  if(sess>=2)return;
+  var src='/avatar/v/intro-'+LANG+'.mp4';
+  fetch(src,{method:'HEAD'}).then(function(r){
+   if(!r.ok||!/video/.test(r.headers.get('content-type')||''))return;
+   vid.poster='/avatar/v/intro-poster.jpg';vid.src=src;vwin.hidden=false;$('vnote').hidden=false;B.classList.add('hasvid');
+   vid.addEventListener('ended',function(){vid.load();vid.dataset.done='1';vlabel()});
+   vid.addEventListener('playing',function(){if(vid.currentTime<.5)vtype(((vid.duration||12)-1)*1000)});
+   vwin.addEventListener('click',function(){
+    if(vid.ended||vid.paused){delete vid.dataset.done;UMUTE=false;vid.muted=false;vid.currentTime=0;vid.play();gpaint();track('avatar_chat_video',{act:'sound'})}
+    else if(vid.muted){soundOn();track('avatar_chat_video',{act:'sound'})}
+    else soundOff()});
+   if(!calm){var p=vid.play();if(p&&p.catch)p.catch(function(){})}
+   track('avatar_chat_video',{act:'shown'});
+  }).catch(function(){});
+ })();
+ function lock(v){busy=v;$('tsend').disabled=v;document.querySelectorAll('.pills button,.hall').forEach(function(b){b.disabled=v})}
+ tin.addEventListener('focus',function(){B.classList.remove('fresh')});
+ // финал: «поболтать или поработать?» → сборка своего Аватара
+ function endCard(closed){
+  if(endShown)return;endShown=true;start();
+  var c=document.createElement('div');c.className='card';
+  c.innerHTML='<b></b><p></p><a class="go" href="https://seedwave.pt/avatar/ru/guia/" target="_blank" rel="noopener"></a>';
+  c.querySelector('b').textContent=L.end_h;c.querySelector('a').textContent=L.end_btn+' →';
+  c.querySelector('p').textContent=L.end_t+(L.guide_note_t?' '+L.guide_note_t:'');
+  c.querySelector('a').addEventListener('click',function(){track('avatar_chat_guide',{from:'end'})});
+  // Выходы из карточки окончания (07.12.2026, просьба Игоря): не один «Собрать», а ещё Хаб, Библиотека и страница проекта.
+  [['hub','/hub/?lang='+LANG],['bib','/biblioteca/'+LANG+'/'],['own','/avatar/'+LANG+'/about/']].forEach(function(g){if(!L['go_'+g[0]])return;
+   var a=document.createElement('a');a.className='go ghost';a.href=g[1];a.target='_blank';a.rel='noopener';a.textContent=L['go_'+g[0]];
+   a.addEventListener('click',function(){track('avatar_chat_endgo',{to:g[0]})});c.appendChild(a)});
+  log.appendChild(c);sc.scrollTop=sc.scrollHeight;track('avatar_chat_end',{closed:!!closed});
+  if(closed)B.classList.add('closed');
+  // Маршрут (07.12.2026): разговор закончился или лимит — гость всё равно может сказать, куда прислать то, что не нашёл.
+  if(L.m_send&&!log.querySelector('.card[class*="more-"]'))moreCard('send');
  }
- chat.addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(b)$('ans').textContent=b.dataset.a});
-
- // два круга
- var sw=$('sw');
- function count(){var o=sw.querySelectorAll('button[aria-pressed=true]').length,all=sw.querySelectorAll('button').length;
-  $('cout').textContent=o;$('cin').textContent=all-o}
- sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;
-  var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'наружу':'внутри';count()});
- count();
-
- // копирование задания
- var cp=$('copy'),pr=$('prompt');
- cp.addEventListener('click',function(){
-  function ok(){try{window.swTrack&&swTrack('avatar_prompt_copied')}catch(_){}cp.textContent='Скопировано. Вставь в чат со своим ИИ'}
-  function manual(){pr.focus();pr.select();cp.textContent='Текст выделен — скопируй его'}
-  try{navigator.clipboard.writeText(pr.value).then(ok,manual)}catch(e){manual()}
+ if(sess>=2){start();endCard(true)}
+ // Голос Аватара (05.12.2026): только RU, только если сервер включил; звук — клон голоса автора, синтез ИИ.
+ var sayOn=false,sayNow=null;
+ var FILLS=[],fillLast=-1;
+ // Шаблонные фразы голосом автора (07.12.2026): подгружаем заранее, звучат сразу по нажатию, чередуются без повтора подряд
+ if(LANG==='ru')fetch(API+'/speak').then(function(r){return r.json()}).then(function(j){sayOn=!!j.enabled;
+  for(var n=0;n<(j.fills||0);n++)(function(n){fetch(API+'/speak/fill?n='+n).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){FILLS.push(URL.createObjectURL(bl))}).catch(function(){})})(n)}).catch(function(){});
+ function pickFill(){if(!FILLS.length)return null;var k;do{k=Math.floor(Math.random()*FILLS.length)}while(FILLS.length>1&&k===fillLast);fillLast=k;return FILLS[k]}
+ function sayBtn(w,s,i){
+  if(!sayOn||!s)return;
+  var row=document.createElement('div'),b=document.createElement('button'),n=document.createElement('span'),au=null;
+  row.className='say';b.type='button';b.textContent='Послушать';n.textContent='голос автора, синтезирован ИИ';row.appendChild(b);row.appendChild(n);w.appendChild(row);
+  function idle(){b.disabled=false;b.textContent='Послушать'}
+  b.addEventListener('click',function(){
+   if(au&&!au.paused){au.pause();idle();return}
+   UMUTE=false;spkw.hidden=false;gpaint();
+   if(sayNow&&sayNow!==au)sayNow.pause();
+   if(au){au.currentTime=0;au.play();sayNow=au;b.textContent='Пауза';return}
+   // Safari: звук разрешается в момент нажатия — сразу звучит шаблонная фраза автора (или тихий кадр), ответ идёт следом
+   var fill=pickFill();au=new Audio(fill||'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAABgAAAykAWlpaWlpaWlpaWlpaWlpaWnt7e3t7e3t7e3t7e3t7e3t7nJycnJycnJycnJycnJycnL29vb29vb29vb29vb29vb293t7e3t7e3t7e3t7e3t7e3t7/////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCowAAAAAAAAMpso+sIAAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=');au.volume=window.__avol==null?1:window.__avol;var un=au.play();if(un&&un.catch)un.catch(function(){});
+   var fillDone=!fill,real=null,ready=false,on=function(){if(ready)idle()};
+   function go(){if(!real||!fillDone)return;au.src=real;au.volume=window.__avol==null?1:window.__avol;au.addEventListener('ended',on);au.addEventListener('pause',on);
+    sayNow=au;b.disabled=false;b.textContent='Пауза';var pl=au.play();if(pl&&pl.catch)pl.catch(function(){idle()});setTimeout(function(){ready=true},300)}
+   if(fill)au.addEventListener('ended',function f(){au.removeEventListener('ended',f);fillDone=true;go()});
+   b.disabled=true;b.textContent='… готовлю голос';track('avatar_chat_say',{fill:!!fill});
+   var vw=['… готовлю голос','… настраиваю интонацию','… ещё пара секунд','… почти готово'],vk=0,vt=setInterval(function(){if(!b.disabled){clearInterval(vt);return}vk=Math.min(vk+1,vw.length-1);b.textContent=vw[vk]},2200);
+   fetch(API+'/speak',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:s,i:i})})
+    .then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){real=URL.createObjectURL(bl);go()
+    }).catch(function(){au=null;b.disabled=true;b.textContent='Голос сейчас недоступен'});
+  });
+ }
+ function ask(text,room){
+  text=(text||'').trim();if(room)setRoom(room);if(busy||!text||B.classList.contains('closed'))return;nav(false);
+  start();add(text,'u');lock(true);
+  if(!counted&&!sid){counted=true;if(!TK){sess++;try{localStorage.setItem('avatar.sess',String(sess))}catch(e){}}track('avatar_chat_start',{n:sess})}
+  var w=add(L.writing,'a w');track('avatar_chat_msg');
+  // Пока ответ готовится (2–5 с) — живые фразы по залу вместо одного «пишет…» (07.12.2026, просьба Игоря)
+  var wf=(L['wait_'+(room||ROOM||'any')]||L.wait_any||'').split('|').filter(Boolean),wk=0,wt=null;
+  if(wf.length){fill(w,wf[0]);wt=setInterval(function(){wk=(wk+1)%wf.length;if(w.classList.contains('w'))fill(w,wf[wk]);else clearInterval(wt)},1400)}
+  fetch(API+'/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:sid,text:text,lang:LANG,room:ROOM,tk:TK||undefined})})
+   .then(function(r){return r.json()}).then(function(j){
+    w.className='tm a';
+    if(j.guide){w.remove();endCard(true);lock(false);return}
+    if(j.sid){sid=j.sid;try{sessionStorage.setItem('avatar.sid',sid)}catch(e){}}
+    fill(w,j.reply||L.err);if(j.reply&&!j.limit&&typeof j.i==='number')sayBtn(w,j.sid||sid,j.i);sc.scrollTop=sc.scrollHeight;
+    if(j.more)moreCard(j.more);
+    if(j.limit||(typeof j.left==='number'&&j.left<=2))endCard(!!j.limit);
+    lock(false);
+   }).catch(function(){w.className='tm a';fill(w,L.err);lock(false)});
+ }
+ // Голос гостя (07.12.2026, просьба Игоря): как диктовка в Claude — нажал микрофон, поле превращается в полоску записи:
+ // красная точка, волна, таймер, сказанное видно сразу; «✕» — отмена, «↑» — отправить. Распознаёт браузер (Safari/Chrome), бесплатно.
+ (function(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('tmic');if(!SR||!mic)return;mic.hidden=false;
+  var LOC={ru:'ru-RU',pt:'pt-PT',en:'en-GB',es:'es-ES',de:'de-DE'},box=$('tform'),strip=$('rec'),rtx=$('rtx'),rtime=$('rtime');
+  var rec=null,on=false,fin='',live='',t0=0,tick=null,quiet=null;
+  function show(){var t=(fin+' '+live).replace(/\s+/g,' ').trim();if(t){rtx.textContent=t;rtx.classList.remove('ph')}else{rtx.textContent=L.mic_on;rtx.classList.add('ph')}}
+  function talk(){strip.classList.add('talk');clearTimeout(quiet);quiet=setTimeout(function(){strip.classList.remove('talk')},700)}
+  function ui(v){on=v;box.classList.toggle('recording',v);try{vsize()}catch(e){}strip.hidden=!v;if(v){t0=Date.now();rtime.textContent='0:00';tick=setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);rtime.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},250)}else{clearInterval(tick);strip.classList.remove('talk')}}
+  function begin(){
+   rec=new SR();rec.lang=LOC[LANG]||'ru-RU';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
+   rec.onresult=function(e){live='';for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)fin+=' '+e.results[i][0].transcript;else live+=e.results[i][0].transcript}show();talk()};
+   rec.onerror=function(ev){if(ev&&(ev.error==='not-allowed'||ev.error==='service-not-allowed')){on=false;finish(false)}};
+   rec.onend=function(){rec=null;if(live){fin+=' '+live;live=''}if(on){try{begin()}catch(e){finish(false)}}};   // Safari обрывает на паузе — продолжаем, пока гость не нажал
+   rec.start();
+  }
+  function finish(send){var t=(fin+' '+live).replace(/\s+/g,' ').trim();ui(false);var r=rec;rec=null;if(r){r.onend=null;try{r.abort()}catch(e){}}
+   track('avatar_chat_mic',{send:!!send,ok:!!t});if(send&&t){var v=(tin.value?tin.value.trim()+' ':'')+t;tin.value='';tin.style.height='auto';ask(v)}}
+  mic.addEventListener('click',function(){if(on||busy||B.classList.contains('closed'))return;fin='';live='';show();nav(false);try{ui(true);begin()}catch(e){ui(false)}});
+  $('rno').addEventListener('click',function(){finish(false)});
+  $('rok').addEventListener('click',function(){finish(true)});
+ })();
+ tin.addEventListener('input',function(){tin.style.height='auto';tin.style.height=Math.min(tin.scrollHeight,160)+'px'});
+ tin.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('tform').requestSubmit()}});
+ $('tform').addEventListener('submit',function(e){e.preventDefault();var t=tin.value;tin.value='';tin.style.height='auto';ask(t)});
+ // Маршрут (07.12.2026): плитка Зала на первом экране ведёт туда же, куда кнопка Зала в панели, — к ролику Зала, если он есть на этом языке.
+ $('pills').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=b.dataset.room,k=r==='own'?'own1':r;if(r&&HV[k]){hallVideo(k,r);return}ask(b.textContent,r)});
+ document.querySelectorAll('.hall').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.room==='own'?'own1':b.dataset.room;if(HV[k])hallVideo(k,b.dataset.room);else ask(b.dataset.q,b.dataset.room)})});
+ // Видео Залов (07.12.2026, решение Игоря): вошёл в Зал — Аватар говорит с лицом, окно большое; договорил — маленькое.
+ // Без «привет» (приветствие только во вступлении). Текст ролика идёт строкой; в зале «Свой Аватар» — серия из четырёх роликов кнопками.
+ // Ролика на язык нет — зал работает как раньше, ответом Аватара.
+ var HV={};['hub','bib','own1','own2','own3','own4'].forEach(function(k){if(!L['hv_'+k])return;fetch('/avatar/v/'+k+'-'+LANG+'.mp4',{method:'HEAD'}).then(function(r){if(r.ok&&/video/.test(r.headers.get('content-type')||''))HV[k]=1}).catch(function(){})});
+ function hallVideo(k,room,from){
+  if(busy||B.classList.contains('closed'))return;nav(false);if(room)setRoom(room);start();
+  if(sayNow)try{sayNow.pause()}catch(e){}
+  document.querySelectorAll('.tm.hv video').forEach(function(x){x.pause()});if(from)from.classList.add('seen');
+  var d=document.createElement('div');d.className='tm a hv';var box=document.createElement('div');
+  box.innerHTML='<div class="vwin big"><video playsinline preload="auto" poster="/avatar/v/intro-poster.jpg"></video></div><div class="hvt"></div><div class="hvn"></div>';
+  d.appendChild(box);log.appendChild(d);
+  var v=box.querySelector('video'),w=box.querySelector('.vwin'),tx=box.querySelector('.hvt'),nx=box.querySelector('.hvn'),S=L['hv_'+k],tt=null,typed=false;
+  var lab=vctl(w,v);
+  // Текст ролика (07.12.2026, проверка Игоря на телефоне): строка не поднимает видео — бежит вниз и уходит в невидимую часть.
+  // Ролик закончился — касание текста открывает его целиком (видео уходит вверх), второе касание возвращает видео.
+  function top(el){return el.getBoundingClientRect().top-sc.getBoundingClientRect().top}
+  function pin(){sc.scrollTop+=top(d)-6}
+  function fit(){if(tx.classList.contains('open'))return;var a=sc.clientHeight-top(tx)-nx.offsetHeight-30;tx.style.maxHeight=Math.max(50,a)+'px';tx.classList.toggle('cut',tx.scrollHeight>tx.clientHeight+2)}
+  function settle(){d.style.minHeight=v.paused?'':sc.clientHeight+'px';pin();fit();setTimeout(function(){pin();fit()},520)}
+  tx.addEventListener('click',function(){if(!v.paused)return;if(tx.classList.toggle('open')){tx.style.maxHeight='none';tx.classList.remove('cut');sc.scrollTop+=top(tx)-6}else settle()});
+  window.addEventListener('resize',function(){if(d.isConnected&&!tx.classList.contains('open'))fit()});
+  function type(){if(typed)return;typed=true;var n=0,step=Math.max(16,((v.duration||25)-1)*1000/S.length);tt=setInterval(function(){n++;tx.textContent=S.slice(0,n);if(n>=S.length)clearInterval(tt);fit()},step)}
+  v.addEventListener('playing',function(){w.classList.add('big');tx.classList.remove('open');type();lab();settle()});
+  v.addEventListener('pause',function(){w.classList.remove('big');lab();settle()});
+  v.addEventListener('ended',function(){clearInterval(tt);tx.textContent=S;w.classList.remove('big');v.load();lab();settle()});
+  w.addEventListener('click',function(){if(v.paused){v.muted=UMUTE;v.currentTime=0;v.play()}else if(v.muted)soundOn();else soundOff()});
+  // Кнопка-ссылка в сам Зал (07.12.2026, вопрос Игоря): после рассказа гость одним нажатием открывает Хаб, Библиотеку или страницу проекта.
+  var GO={hub:'/hub/?lang='+LANG,bib:'/biblioteca/'+LANG+'/',own:'/avatar/'+LANG+'/about/'}[room];
+  if(GO&&L['go_'+room]){var ga=document.createElement('a');ga.href=GO;ga.target='_blank';ga.rel='noopener';ga.textContent=L['go_'+room];ga.addEventListener('click',function(){track('avatar_chat_hallgo',{room:room})});nx.appendChild(ga)}
+  if(room==='own'&&k==='own1')['own2','own3','own4'].forEach(function(q){if(!HV[q])return;var b=document.createElement('button');b.type='button';b.textContent=L['ht_'+q];b.addEventListener('click',function(){hallVideo(q,'own',b)});nx.appendChild(b)});
+  v.src='/avatar/v/'+k+'-'+LANG+'.mp4';v.volume=VOL;v.muted=UMUTE;lab();
+  var pl=v.play();if(pl&&pl.catch)pl.catch(function(){v.muted=true;lab();var p2=v.play();if(p2&&p2.catch)p2.catch(function(){tx.textContent=S;w.classList.remove('big');settle()})});
+  settle();track('avatar_chat_hallvideo',{k:k});
+ }
+ $('newc').addEventListener('click',function(){
+  if(sess>=2){nav(false);return}
+  sid=null;counted=false;started=false;endShown=false;ROOM=null;document.querySelectorAll('.hall').forEach(function(b){b.removeAttribute('aria-current')});try{sessionStorage.removeItem('avatar.sid')}catch(e){}
+  log.textContent='';vline.textContent=L.hello;B.classList.remove('started','closed');B.classList.add('fresh','nopills');nav(false);
  });
-
- // переслать другу
- var sh=$('share'),URL_='https://seedwave.pt/avatar/',TXT='Пока ты занят своим делом, твой Аватар знакомится с нужными людьми. Посмотри: ';
- sh.addEventListener('click',function(){try{window.swTrack&&swTrack('avatar_share')}catch(_){}
-  function copied(){sh.textContent='Ссылка скопирована — вставь в сообщение'}
-  function show(){sh.textContent=URL_}
-  function copy(){try{navigator.clipboard.writeText(TXT+URL_).then(copied,show)}catch(e){show()}}
-  if(navigator.share){navigator.share({text:TXT,url:URL_}).catch(copy)}else copy();
- });
-
- // отметка
- var chips=$('chips'),cnt=$('cnt');
- function picked(){return [].map.call(chips.querySelectorAll('[aria-pressed=true]'),function(b){return b.textContent})}
- chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');cnt.textContent=picked().length+' из 5'});
- var HOOK='https://hook.eu1.make.com/9nluiairmij8iyntbhi7ygshe2eprmlg';
- var f=$('checkin'),msg=$('msg');
- function rt(v){return {rich_text:[{text:{content:String(v).slice(0,1900)}}]}}
- f.addEventListener('submit',function(e){
-  e.preventDefault();
-  var d=new FormData(f),name=(d.get('name')||'').trim(),email=(d.get('email')||'').trim(),contact=(d.get('contact')||'').trim(),list=picked();
-  if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='Нужны имя и рабочая почта.';return}
-  if(list.length<5){msg.textContent='Выбери пять тем. Сейчас их '+list.length+'.';return}
-  if(!d.get('ok')){msg.textContent='Отметь согласие на хранение данных.';return}
-  var contacts=email+(contact?' · '+contact:''),text='Отметка на странице Аватара. Просит открыть полную версию и познакомить Аватаров.';
-  var props={'Имя':{title:[{text:{content:name.slice(0,80)}}]},'Контакт':rt(contacts),'Интересы':rt(list.join(' · ')),'Текст':rt(text),
-   'Откуда':rt('seedwave.pt/avatar · отметка'),'Тема':{select:{name:'Предлагаю'}},'Язык':{select:{name:'ru'}},'Статус':{select:{name:'Новый'}},
-   'Дата':{date:{start:new Date().toISOString().slice(0,10)}}};
-  var body=new URLSearchParams({topic:'Аватар · отметка',name:name,contact:contacts,interests:list.join(' · '),lang:'ru',src:'seedwave.pt/avatar',text:text,props:JSON.stringify(props)});
-  if(d.get('hp'))body.set('hp',d.get('hp'));
-  var b=f.querySelector('button[type=submit]');b.disabled=true;msg.textContent='Отправляю…';
-  fetch(HOOK,{method:'POST',mode:'no-cors',body:body}).then(function(){
-   f.reset();chips.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});cnt.textContent='0 из 5';b.disabled=false;
-   try{window.swTrack&&swTrack('avatar_checkin',{n:list.length})}catch(_){}
-   msg.textContent='Готово. Игорь или его Аватар пришлёт личную ссылку на твою почту.';
-  }).catch(function(){b.disabled=false;msg.textContent='Не получилось отправить. Попробуй ещё раз или напиши на igor@seedwave.pt.'});
- });
+ // Карточка «большего» (решение Игоря 07.12.2026): Аватар контакт не просит — гость сам оставляет адрес доставки.
+ function moreCard(kind){
+  if(log.querySelector('.card.more-'+kind))return;
+  var c=document.createElement('div');c.className='card more-'+kind;
+  c.innerHTML='<b></b><p></p><input type="text" autocomplete="email"><button class="go" type="button"></button><div class="done" role="status"></div><small></small>';
+  c.querySelector('b').textContent=L['m_'+kind];c.querySelector('p').textContent=L['mp_'+kind];
+  var inp=c.querySelector('input'),go=c.querySelector('.go'),dn=c.querySelector('.done');
+  inp.placeholder=L.more_ph;inp.setAttribute('aria-label',L.more_ph);go.textContent=L.more_go;c.querySelector('small').textContent=L.more_small;
+  log.appendChild(c);sc.scrollTop=sc.scrollHeight;track('avatar_chat_more_shown',{kind:kind});
+  go.addEventListener('click',function(){
+   var who=inp.value.trim();if(!who){inp.focus();return}
+   go.disabled=true;dn.textContent='…';
+   fetch(API+'/claim',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:sid,who:who,want:kind,lang:LANG})})
+    .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;inp.disabled=true;dn.textContent=L.more_ok;add(L.fin,'a');track('avatar_chat_claim',{want:kind})})
+    .catch(function(){dn.textContent=L.more_err;go.disabled=false});
+  });
+ }
+ // сервер окна включён?
+ fetch(API+'/chat').then(function(r){return r.json()}).then(function(j){if(!j.enabled){$('off').style.display='block';B.classList.add('closed')}}).catch(function(){$('off').style.display='block'});
 })();
 </script>
 <script defer src="https://seedwave.pt/nav/sw.js"></script>

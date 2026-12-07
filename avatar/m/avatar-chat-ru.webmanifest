@@ -1,10 +1,10 @@
 {
-  "id": "/avatar/ru/chat/",
+  "id": "/avatar/ru/",
   "name": "Avatar · SeedWave",
   "short_name": "Avatar",
   "description": "Поговори с цифровым Аватаром и примерь такого себе.",
   "lang": "ru",
-  "start_url": "/avatar/ru/chat/",
+  "start_url": "/avatar/ru/",
   "scope": "/avatar/",
   "display": "standalone",
   "background_color": "#FBFAF7",

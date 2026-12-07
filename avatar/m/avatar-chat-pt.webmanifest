@@ -1,10 +1,10 @@
 {
-  "id": "/avatar/pt/chat/",
+  "id": "/avatar/pt/",
   "name": "Avatar · SeedWave",
   "short_name": "Avatar",
   "description": "Fale com um Avatar digital e imagine um assim para si.",
   "lang": "pt",
-  "start_url": "/avatar/pt/chat/",
+  "start_url": "/avatar/pt/",
   "scope": "/avatar/",
   "display": "standalone",
   "background_color": "#FBFAF7",

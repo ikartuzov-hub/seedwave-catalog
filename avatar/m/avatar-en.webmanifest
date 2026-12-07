@@ -1,10 +1,10 @@
 {
-  "id": "/avatar/en/",
+  "id": "/avatar/en/about/",
   "name": "Avatar · SeedWave",
   "short_name": "Avatar",
   "description": "While you get on with your work, your Avatar meets the right people.",
   "lang": "en",
-  "start_url": "/avatar/en/",
+  "start_url": "/avatar/en/about/",
   "scope": "/avatar/",
   "display": "standalone",
   "background_color": "#FBFAF7",

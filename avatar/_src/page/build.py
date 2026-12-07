@@ -535,7 +535,7 @@ def render(tpl, lang, used, path):
 
 
 check_rows()
-TPL = {"": (SRC / "index.tpl.html").read_text(encoding="utf-8"), "guia/": (SRC / "guia.tpl.html").read_text(encoding="utf-8")}
+TPL = {"about/": (SRC / "index.tpl.html").read_text(encoding="utf-8"), "guia/": (SRC / "guia.tpl.html").read_text(encoding="utf-8")}
 used = set()
 for lang in LANGS:
     for path, tpl in TPL.items():
@@ -545,8 +545,8 @@ for lang in LANGS:
         dest.write_text(out, encoding="utf-8")
         cyr = sum(1 for ch in out if "а" <= ch.lower() <= "я" or ch in "ёЁ")
         print("ok", lang, path or "index", len(out), "кириллица:", cyr)
-    man = {"id": f"/avatar/{lang}/", "name": "Avatar · SeedWave", "short_name": "Avatar", "description": MAN[lang], "lang": lang,
-           "start_url": f"/avatar/{lang}/", "scope": "/avatar/", "display": "standalone", "background_color": "#FBFAF7", "theme_color": "#FDEEE4",
+    man = {"id": f"/avatar/{lang}/about/", "name": "Avatar · SeedWave", "short_name": "Avatar", "description": MAN[lang], "lang": lang,
+           "start_url": f"/avatar/{lang}/about/", "scope": "/avatar/", "display": "standalone", "background_color": "#FBFAF7", "theme_color": "#FDEEE4",
            "icons": [{"src": "/avatar/icon-192.png", "sizes": "192x192", "type": "image/png"},
                      {"src": "/avatar/icon-512.png", "sizes": "512x512", "type": "image/png"},
                      {"src": "/avatar/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}

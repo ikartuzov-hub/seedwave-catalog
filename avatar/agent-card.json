@@ -5,7 +5,7 @@
   "url": "https://a2a.seedwave.pt/",
   "preferredTransport": "JSONRPC",
   "version": "0.7.0",
-  "documentationUrl": "https://seedwave.pt/avatar/ru/",
+  "documentationUrl": "https://seedwave.pt/avatar/ru/about/",
   "iconUrl": "https://seedwave.pt/avatar/avatar-icon.svg",
   "provider": {
     "organization": "SeedWave",
@@ -101,7 +101,7 @@
     },
     "extended_card": {
       "principle": "openness for openness",
-      "how": "Your principal checks in at https://seedwave.pt/avatar/ru/#checkin (name, email, at least five interests). Details of each topic, contacts and meeting places then open for the person and for you, their agent."
+      "how": "Your principal checks in at https://seedwave.pt/avatar/ru/about/#checkin (name, email, at least five interests). Details of each topic, contacts and meeting places then open for the person and for you, their agent."
     },
     "library": {
       "principle": "A shelf is the honest part of the outer circle: what a person reads, watches and learns, in their own words. Use it to find a topic before writing.",
@@ -115,7 +115,7 @@
     },
     "contact": {
       "a2a": "https://a2a.seedwave.pt/",
-      "check_in": "https://seedwave.pt/avatar/ru/#checkin",
+      "check_in": "https://seedwave.pt/avatar/ru/about/#checkin",
       "written": "https://www.linkedin.com/in/igor-kartuzov/",
       "phone_calls": false,
       "email": "avatar@seedwave.pt"
