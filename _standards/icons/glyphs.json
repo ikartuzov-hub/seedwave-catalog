@@ -120,7 +120,8 @@
   "letter": "<path d=\"M50 20.5 L75 66.5 L25 66.5 Z\" fill=\"none\" stroke=\"C\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
  },
  {
-  "id": "avatar", "primary": "dark",
+  "id": "avatar",
+  "primary": "dark",
   "name": "Avatar · SeedWave",
   "unit": 100,
   "light": "#D9622B",
@@ -129,5 +130,15 @@
   "now": null,
   "letter": "<path d=\"M29 63 L50 17 L71 63 M38 46 H62\" fill=\"none\" stroke=\"C\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   "bottom": 62
+ },
+ {
+  "id": "quem",
+  "name": "Tenho quem!",
+  "unit": 64,
+  "light": "#c9780c",
+  "light_bg": "#fff6e6",
+  "dark": "#f5a83a",
+  "now": "quem/quem-icon.svg",
+  "letter": "<path d=\"M11 15h20M21 15v26\" fill=\"none\" stroke=\"C\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"42\" cy=\"31\" r=\"8\" fill=\"none\" stroke=\"C\" stroke-width=\"5.5\"/><path d=\"M50 26v19\" fill=\"none\" stroke=\"C\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>"
  }
 ]
