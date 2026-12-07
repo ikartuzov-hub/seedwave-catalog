@@ -323,6 +323,20 @@ async function ttsAdmin(url, env) {
   if (g("op") === "voices") { const q = new URLSearchParams(); for (const p of ["type", "language", "query", "limit", "gender"]) if (g(p)) q.set(p, g(p));
     return pass(await fetch("https://api.heygen.com/v3/models/audio/voices?" + q, { headers: H })); }
   if (g("op") === "voice") return pass(await fetch("https://api.heygen.com/v3/models/audio/voices/" + encodeURIComponent(g("id") || ""), { headers: H }));
+  // 07.12.2026: шаблонные фразы голосом автора («Секундочку…») — звучат сразу по нажатию «Послушать», пока готовится ответ
+  if (g("op") === "makefill") {
+    const cfg = (await env.KV.get("tts:cfg", "json")) || {}, n = parseInt(g("n") || "-1", 10), text = speakable(g("text") || "");
+    if (!(n >= 0 && n < 10) || !text || !cfg.voice) return json({ error: "args" }, 400);
+    const r = await ttsCall(env, { model: cfg.model || "heygen-voice-1-turbo", voice_id: cfg.voice, text, language: "ru", output_format: { encoding: "mp3" } });
+    if (!r.ok) return json({ error: "upstream", status: r.status }, 503);
+    const out = await r.json().catch(() => ({})), au = out.audio_url || out.data?.audio_url;
+    if (!au) return json({ error: "no audio" }, 503);
+    const buf = await (await fetch(au)).arrayBuffer();
+    await env.KV.put("tts:fill:" + n, buf);
+    const cnt = Math.max(parseInt((await env.KV.get("tts:fills")) || "0", 10), n + 1);
+    await env.KV.put("tts:fills", String(cnt));
+    return json({ ok: true, n, bytes: buf.byteLength, fills: cnt });
+  }
   if (g("op") === "say") return pass(await ttsCall(env, { model: g("model") || "heygen-voice-1-turbo-free", voice_id: g("voice"), text: speakable(g("text") || ""), language: "ru", output_format: { encoding: "mp3" } }));
   return json({ error: "op" }, 400);
 }
@@ -333,8 +347,13 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     if (url.pathname === "/claim" && req.method === "POST") return claim(req, env, ctx);
     if (url.pathname === "/speak/admin" && req.method === "GET") return ttsAdmin(url, env);
+    if (url.pathname === "/speak/fill" && req.method === "GET") {
+      const n = parseInt(url.searchParams.get("n") || "-1", 10);
+      const buf = n >= 0 && n < 10 ? await env.KV.get("tts:fill:" + n, "arrayBuffer") : null;
+      return buf ? new Response(buf, { headers: { ...AUDIO, "cache-control": "public, max-age=86400" } }) : json({ error: "not found" }, 404);
+    }
     if (url.pathname === "/speak") {
-      if (req.method === "GET") { const cfg = (await env.KV.get("tts:cfg", "json")) || {}; return json({ enabled: !!(env.HEYGEN_API_KEY && cfg.on && cfg.voice), lang: "ru" }); }
+      if (req.method === "GET") { const cfg = (await env.KV.get("tts:cfg", "json")) || {}; return json({ enabled: !!(env.HEYGEN_API_KEY && cfg.on && cfg.voice), lang: "ru", fills: parseInt((await env.KV.get("tts:fills")) || "0", 10) }); }
       if (req.method === "POST") return speak(req, env);
     }
     if (url.pathname === "/chat") {

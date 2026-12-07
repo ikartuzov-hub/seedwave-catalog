@@ -328,7 +328,11 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  if(sess>=2){start();endCard(true)}
  // Голос Аватара (05.12.2026): только RU, только если сервер включил; звук — клон голоса автора, синтез ИИ.
  var sayOn=false,sayNow=null;
- if(LANG==='ru')fetch(API+'/speak').then(function(r){return r.json()}).then(function(j){sayOn=!!j.enabled}).catch(function(){});
+ var FILLS=[],fillLast=-1;
+ // Шаблонные фразы голосом автора (07.12.2026): подгружаем заранее, звучат сразу по нажатию, чередуются без повтора подряд
+ if(LANG==='ru')fetch(API+'/speak').then(function(r){return r.json()}).then(function(j){sayOn=!!j.enabled;
+  for(var n=0;n<(j.fills||0);n++)(function(n){fetch(API+'/speak/fill?n='+n).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){FILLS.push(URL.createObjectURL(bl))}).catch(function(){})})(n)}).catch(function(){});
+ function pickFill(){if(!FILLS.length)return null;var k;do{k=Math.floor(Math.random()*FILLS.length)}while(FILLS.length>1&&k===fillLast);fillLast=k;return FILLS[k]}
  function sayBtn(w,s,i){
   if(!sayOn||!s)return;
   var row=document.createElement('div'),b=document.createElement('button'),n=document.createElement('span'),au=null;
@@ -338,14 +342,16 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
    if(au&&!au.paused){au.pause();idle();return}
    if(sayNow&&sayNow!==au)sayNow.pause();
    if(au){au.currentTime=0;au.play();sayNow=au;b.textContent='Пауза';return}
-   // Safari: звук «разрешаем» в момент нажатия (тихий кадр), сам голос подставим, когда придёт
-   au=new Audio('data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAABgAAAykAWlpaWlpaWlpaWlpaWlpaWnt7e3t7e3t7e3t7e3t7e3t7nJycnJycnJycnJycnJycnL29vb29vb29vb29vb29vb293t7e3t7e3t7e3t7e3t7e3t7/////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCowAAAAAAAAMpso+sIAAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=');au.volume=window.__avol==null?1:window.__avol;var un=au.play();if(un&&un.catch)un.catch(function(){});
-   b.disabled=true;b.textContent='… готовлю голос';track('avatar_chat_say');
+   // Safari: звук разрешается в момент нажатия — сразу звучит шаблонная фраза автора (или тихий кадр), ответ идёт следом
+   var fill=pickFill();au=new Audio(fill||'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAABgAAAykAWlpaWlpaWlpaWlpaWlpaWnt7e3t7e3t7e3t7e3t7e3t7nJycnJycnJycnJycnJycnL29vb29vb29vb29vb29vb293t7e3t7e3t7e3t7e3t7e3t7/////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCowAAAAAAAAMpso+sIAAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=');au.volume=window.__avol==null?1:window.__avol;var un=au.play();if(un&&un.catch)un.catch(function(){});
+   var fillDone=!fill,real=null,ready=false,on=function(){if(ready)idle()};
+   function go(){if(!real||!fillDone)return;au.src=real;au.volume=window.__avol==null?1:window.__avol;au.addEventListener('ended',on);au.addEventListener('pause',on);
+    sayNow=au;b.disabled=false;b.textContent='Пауза';var pl=au.play();if(pl&&pl.catch)pl.catch(function(){idle()});setTimeout(function(){ready=true},300)}
+   if(fill)au.addEventListener('ended',function f(){au.removeEventListener('ended',f);fillDone=true;go()});
+   b.disabled=true;b.textContent='… готовлю голос';track('avatar_chat_say',{fill:!!fill});
    var vw=['… готовлю голос','… настраиваю интонацию','… ещё пара секунд','… почти готово'],vk=0,vt=setInterval(function(){if(!b.disabled){clearInterval(vt);return}vk=Math.min(vk+1,vw.length-1);b.textContent=vw[vk]},2200);
    fetch(API+'/speak',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:s,i:i})})
-    .then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){
-     var ready=false,on=function(){if(ready)idle()};au.src=URL.createObjectURL(bl);au.volume=window.__avol==null?1:window.__avol;au.addEventListener('ended',on);au.addEventListener('pause',on);
-     sayNow=au;b.disabled=false;b.textContent='Пауза';var pl=au.play();setTimeout(function(){ready=true},300);return pl
+    .then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){real=URL.createObjectURL(bl);go()
     }).catch(function(){au=null;b.disabled=true;b.textContent='Голос сейчас недоступен'});
   });
  }
