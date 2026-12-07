@@ -166,7 +166,7 @@ async function chat(req, env, ctx) {
   // Щит платного адреса (решение Игоря 06.12.2026): сигнал автору, когда ушла половина дневного лимита.
   if (env.HOOK && parseInt((await env.KV.get(`cday:${day}`)) || "0", 10) === CHAT_DAY / 2 && (await bump(env, `chalf:${day}`, 1, 90000))) {
     const t = `РАСХОД: за сутки ${day} Аватар получил ${CHAT_DAY / 2} сообщений — половина дневного лимита. Проверь, не робот ли.`;
-    ctx.waitUntil(fetch(env.HOOK, { method: "POST", body: new URLSearchParams({ topic: "Аватар · расход", name: "ТЕСТ · служебное: расход Аватара", contact: "i.kartuzov@gmail.com", interests: "", lang: "ru", src: "seedwave.pt/avatar · щит", text: t }) }).catch(() => {}));
+    ctx.waitUntil(fetch(env.HOOK, { method: "POST", body: new URLSearchParams({ topic: "Аватар · расход", name: "ТЕСТ · служебное: расход Аватара", contact: "служебное", interests: "", lang: "ru", src: "seedwave.pt/avatar · щит", text: t }) }).catch(() => {}));
   }
   const lang = ["ru","pt","en","es","de"].includes(b?.lang) ? b.lang : "ru";
   const prev = await env.KV.get("chat:" + sid, "json");
