@@ -267,6 +267,7 @@ box-shadow:0 1px 0 #e4ddcd,0 2px 0 #cfc7b6,0 3px 0 #e9e2d2,0 4px 0 #c9c1af,0 9px
 .ft{min-width:0;overflow:hidden;text-overflow:ellipsis;font:700 14.5px/34px Lora,Georgia,serif}
 .fnew{position:absolute;right:8px;top:9px;font:800 11px/1 Manrope,sans-serif;color:#fff;background:#b3261e;border-radius:2px;padding:4px 5px 3px;animation:fblink 1.15s 1.6s steps(1) infinite}
 @keyframes fdrop{from{opacity:0;transform:translateY(-36px) rotate(-6deg)}to{opacity:1;transform:rotate(-1deg)}}@keyframes fblink{50%{opacity:.15}}
+.feed.onbk{width:76%;margin:10px 0 -14px 4%;z-index:5}
 @media (prefers-reduced-motion:reduce){.feed,.fnew{animation:none}.fi{transition:none}}"""
 FEED_JS = """<script>(()=>{const f=document.getElementById("feed");if(!f)return;const it=[...f.querySelectorAll(".fi")];let i=0;if(!it.length)return;
 setTimeout(()=>it[0].classList.add("on"),500);if(it.length<2)return;
@@ -288,12 +289,12 @@ def news_items(l):
     return sorted(out, key=lambda t: t[0], reverse=True)
 
 
-def feed(l):
+def feed(l, cls=""):
     items = news_items(l)
     if not items:
         return ""
     spans = "".join(f'<span class="fi"><span class="fw">🗞 {e(w)}</span><span class="fd">{e(d)}</span><span class="ft">{e(t)}</span></span>' for _, w, d, t in items[:8])
-    return (f'<style>{FEED_CSS}</style><a class="feed" id="feed" href="#news" aria-label="{e(NL[l]["h"])}">{spans}<span class="fnew">News</span></a>{FEED_JS}')
+    return (f'<style>{FEED_CSS}</style><a class="feed{cls}" id="feed" href="#news" aria-label="{e(NL[l]["h"])}">{spans}<span class="fnew">News</span></a>{FEED_JS}')
 
 
 def news_block(l):
@@ -462,7 +463,7 @@ def catalog_page(src, shelves, l, preview, mine5=(), users=()):
     search = (f'<input class="q" id="q" type="search" placeholder="🔍 {e(T["ph"])}" aria-label="{e(T["ph"])}">'
               f'<p id="none" class="sub">{e(T["none"])} → <a href="{igor(l)}?utm_source=biblioteca&amp;utm_medium=search#anketa">{e(T["add"])}</a></p>'
               f'<ul class="list" id="hits"></ul>')
-    author_blk = (f'<span class="tag">{e(T["author"])} · Igor Kartuzov</span>{stack(mine5, l)}'
+    author_blk = (f'<span class="tag">{e(T["author"])} · Igor Kartuzov</span>{feed(l, " onbk")}{stack(mine5, l)}'
                   f'<p><a href="{igor(l)}" style="font-weight:800">{e(T["authorOpen"])}</a></p>') if mine5 else ""
     users_blk = (f'<h2>{e(T["newSh"])}</h2><div class="chips">'
                  + "".join(f'<a href="/biblioteca/{e(u)}/">{e(" ".join(w.capitalize() for w in u.split("-")))}</a>' for u in users) + '</div>') if users else ""
@@ -470,7 +471,7 @@ def catalog_page(src, shelves, l, preview, mine5=(), users=()):
     tabs = ('<div class="tys" role="tablist">' + "".join(
         f'<button class="ty" data-ty="{k}" aria-selected="{str(k == "all").lower()}">{e(KSEC[l][k])}'
         f'<small>{len(src) if k == "all" else sum(1 for s in src.values() if kind(s["type"]) == k)}</small></button>' for k in ["all", *have]) + '</div>')
-    body = (f'<div id="all">{feed(l)}<h1>{e(T["cat"])}</h1><p class="sub">{e(T["catSub"])}</p>{author_blk}{tabs}'
+    body = (f'<div id="all">{"" if mine5 else feed(l)}<h1>{e(T["cat"])}</h1><p class="sub">{e(T["catSub"])}</p>{author_blk}{tabs}'
             + (f'<h2>{e(T["waveH"])}</h2><ul class="list">{"".join(li(s) for s in wave)}</ul>' if wave else "")
             + (f'<h2>{e(T["baseH"])}</h2><ul class="list">{"".join(li(s) for s in many)}</ul>' if many else "")
             + news_block(l)
