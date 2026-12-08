@@ -17,7 +17,7 @@ OUT = BIB / "k"
 LANGS = ["pt", "en", "ru", "es", "de"]
 BASE = "https://seedwave.pt/biblioteca/k/"
 SKIP = {"xmas"}
-STACK, USERS = [], []  # снято с полки решением Игоря 19.11
+STACK, USERS, NEWS_USERS, NEWS_IGOR = [], [], [], []  # снято с полки решением Игоря 19.11
 
 L = {
  "pt": {"nowH": "🌊 Nas estantes agora", "libH": "📚 Nas bibliotecas", "wave": "onda", "waveH": "🌊 Na onda agora", "baseH": "📚 A base — está em muitas bibliotecas", "nowS": "agora", "libS": "bibl.", "author": "Estante do autor", "authorOpen": "Abrir a estante do Igor →", "newSh": "Estantes novas", "ph": "Procurar por título ou autor", "none": "Nada encontrado — ponha-o na sua estante", "cat": "Biblioteca de todos", "catSub": "Livros, filmes e canais — e em que estantes estão.",
@@ -59,7 +59,11 @@ L = {
 e = lambda s: html.escape(str(s or ""), quote=True)
 
 
+TR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюя", ["a","b","v","g","d","e","e","zh","z","i","i","k","l","m","n","o","p","r","s","t","u","f","h","ts","ch","sh","sch","","y","","e","yu","ya"]))
+
+
 def slug(s):
+    s = "".join(TR.get(c, c) for c in (s or "").lower())
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
     s = re.sub(r"['’`]", "", s)
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:60]
@@ -79,6 +83,9 @@ def load():
     ids = json.loads(re.search(r"^const STACK0=(\[.*?\]);", page, re.M).group(1))
     stack_ids = set(ids)
     STACK = [x for i in ids for x in shelf if x["id"] == i]
+    global NEWS_IGOR
+    nm = re.search(r"^const NEWS=(\{.*\});$", page, re.M)
+    NEWS_IGOR = [x for x in json.loads(nm.group(1)).get("items", []) if x.get("shelf")] if nm else []
     for it in shelf:
         if it["id"] in SKIP or not it.get("orig"):
             continue
@@ -104,12 +111,40 @@ def add_participants(src, api):
             keys[norm(t)] = k
     global USERS
     USERS = [sh["name"] for sh in sorted(data.get("shelves", []), key=lambda x: x.get("created") or "", reverse=True)][:12]
-    for sh in data.get("shelves", []):
+    global NEWS_USERS
+    NEWS_USERS = [dict(sh["news"], name=sh["name"], dn=sh.get("dn") or "") for sh in data.get("shelves", []) if (sh.get("news") or {}).get("url")]
+    NEWS_USERS.sort(key=lambda x: x.get("created") or "", reverse=True)
+    for sh in sorted(data.get("shelves", []), key=lambda x: x.get("created") or ""):
         for it in sh.get("items", []):
-            k = keys.get(norm(it.get("title")))
-            if k:
-                # полка участника (места 1–5) = «сейчас», его библиотека = «в библиотеках»; старый ответ без pos — всё «сейчас»
+            if it.get("type") == "news":
+                continue
+            t0, a0 = split_title(it.get("title"))
+            k = keys.get(norm(it.get("title"))) or keys.get(norm(t0))
+            if not k:
+                # 08.12.2026: вещи участников, которых нет в каталоге, становятся новыми карточками Общей — «принёс(ла) в Общую: имя»
+                if not t0 or len(t0) < 2:
+                    continue
+                k = base = slug((a0 + " " + t0) if a0 else t0) or "item"
+                i = 2
+                while k in src:
+                    k = f"{base}-{i}"; i += 1
+                typ = it.get("type") if it.get("type") in ("book", "film", "yt") else "other"
+                src[k] = {"id": k, "type": typ, "orig": t0, "a": a0, "a_ru": a0, "t": {}, "on": [], "by": sh["name"], "by_dn": sh.get("dn") or ""}
+                for x in (it.get("title"), t0):
+                    keys.setdefault(norm(x), k)
+            # полка участника (места 1–5) = «сейчас», его библиотека = «в библиотеках»; старый ответ без pos — всё «сейчас»
+            if not any(o.get("name") == sh["name"] for o in src[k]["on"]):
                 src[k]["on"].append({"kind": "user", "now": bool(it.get("pos")) if "pos" in it else True, "name": sh["name"], "dn": sh.get("dn") or ""})
+
+
+QUOTE_RE = re.compile(r"^(.{2,80}?)\s+[—–-]\s+[«“\"„](.+?)[»”\"“]?\s*$")
+
+
+def split_title(t):
+    """«Автор — «Название»» (так пишет «Вставить списком» и мастер) → (название, автор); иначе (t, "")."""
+    t = (t or "").strip()
+    m = QUOTE_RE.match(t)
+    return (m.group(2).strip(), m.group(1).strip()) if m else (t.strip("«»\"“” "), "")
 
 
 def write_match(src, shelves):
@@ -120,7 +155,7 @@ def write_match(src, shelves):
         for x in [s["orig"], *s["t"].values()]:
             if norm(x):
                 keys.setdefault(norm(x), k)
-        t[k] = dict(s["t"], orig=s["orig"], ty=s["type"])  # ty — для кнопок мастера «Своя полка» (quick.js)
+        t[k] = dict(s["t"], orig=s["orig"], ty=s["type"], **({"by": s["by"]} if s.get("by") else {}))  # ty — для кнопок мастера «Своя полка» (quick.js)
     igor = {k: (1 if o["now"] else 0) for k, s in src.items() for o in s["on"] if o["kind"] == "igor" and not o.get("plan")}
     people = [{"k": "igor", "n": {"ru": "Игорь", "*": "Igor"}, "url": "/biblioteca/igor/", "items": igor}]
     people += [{"k": sh["name"], "n": {"ru": sh["person_ru"], "*": sh["person"]}, "url": (plink(sh, "pt") if sh.get("slug") else "/biblioteca/#" + sh["name"]),
@@ -199,6 +234,44 @@ q.addEventListener("input",go);const p=new URLSearchParams(location.search).get(
 
 
 LANGREDIR = (pathlib.Path(__file__).resolve().parent / "langredir.js").read_text(encoding="utf-8").strip()  # 25.11.2026: язык по браузеру
+
+
+# 08.12.2026: «Новости на полках» в Общей, «Вставить свой список», «принёс в Общую»
+NL = {"ru": {"h": "🗞 Новости на полках", "sub": "Одна свежая новость у каждого — то, о чём человек думает сегодня.", "igor": "Игорь", "by": "🌱 В Общую принёс(ла)",
+             "paste": "Есть свой список книг и фильмов — в заметках или в ChatGPT? Вставь целиком: что новое — пополнит Общую для всех."},
+      "pt": {"h": "🗞 Notícias nas estantes", "sub": "Uma notícia fresca por pessoa — aquilo em que anda a pensar hoje.", "igor": "Igor", "by": "🌱 Trazido para a Biblioteca por",
+             "paste": "Tem a sua lista de livros e filmes — nas notas ou no ChatGPT? Cole-a inteira: o que for novo enriquece a Biblioteca de todos."},
+      "en": {"h": "🗞 News on the shelves", "sub": "One fresh piece of news each — what the person is thinking about today.", "igor": "Igor", "by": "🌱 Brought to the Library by",
+             "paste": "Got your own list of books and films — in notes or in ChatGPT? Paste it whole: anything new enriches the Library for everyone."},
+      "es": {"h": "🗞 Noticias en las estanterías", "sub": "Una noticia fresca por persona — en lo que está pensando hoy.", "igor": "Igor", "by": "🌱 Traído a la Biblioteca por",
+             "paste": "¿Tienes tu lista de libros y películas — en notas o en ChatGPT? Pégala entera: lo nuevo enriquece la Biblioteca de todos."},
+      "de": {"h": "🗞 Nachrichten in den Regalen", "sub": "Eine frische Nachricht pro Person — woran sie heute denkt.", "igor": "Igor", "by": "🌱 In die Bibliothek gebracht von",
+             "paste": "Du hast eine eigene Liste mit Büchern und Filmen — in Notizen oder in ChatGPT? Füg sie ganz ein: Neues bereichert die Bibliothek für alle."}}
+PASTE_JS = ('\n<script defer src="/biblioteca/share.js"></script><script defer src="/biblioteca/suggest.js"></script><script defer src="/biblioteca/quick.js"></script>'
+            '<script defer src="/biblioteca/paste.js"></script>'
+            '<script>addEventListener("DOMContentLoaded",()=>{const h=document.getElementById("pasteBtn");if(h&&window.bibPaste)bibPaste.button(h,{from:"catalog"})})</script>')
+
+
+def host(u):
+    m = re.match(r"https?://(?:www\.)?([^/]+)", u or "")
+    return m.group(1) if m else ""
+
+
+def news_block(l):
+    N, items = NL[l], []
+    for x in NEWS_IGOR[:1]:
+        t = x["t"].get(l) or x["t"].get("ru")
+        href = (igor(l) + "#n-" + x["id"])
+        q = (x.get("echo") or {}).get(l) or ""
+        items.append(f'<div class="card"><b><a href="{href}">{e(t)}</a></b><br><small class="who">{e(N["igor"])} · {e(x.get("date", ""))}</small>'
+                     + (f'<p class="why">💭 {e(q)}</p>' if q else "") + '</div>')
+    for x in NEWS_USERS[:12]:
+        nm = x["dn"] or " ".join(w.capitalize() for w in x["name"].split("-"))
+        d = (x.get("created") or "")[:10].split("-")
+        items.append(f'<div class="card"><b><a href="{e(x["url"])}" rel="nofollow noopener" target="_blank">{e(x.get("title") or host(x["url"]))} ↗</a></b><br>'
+                     f'<small class="who"><a href="/biblioteca/{e(x["name"])}/">{e(nm)}</a> · {e(host(x["url"]))}{" · " + ".".join(reversed(d)) if len(d) == 3 else ""}</small>'
+                     + (f'<p class="why">💭 {e(x["thought"])}</p>' if x.get("thought") else "") + '</div>')
+    return (f'<h2 id="news">{e(N["h"])}</h2><p class="sub">{e(N["sub"])}</p>' + "".join(items)) if items else ""
 
 
 def doc(l, path, ttl, desc, body, preview, search="", tab="", ld="", js=""):
@@ -284,7 +357,8 @@ def source_page(s, l, preview):
     wlab = WANT_L[l][0 if s["type"] == "book" else 1]
     body = (f'<a href="{link("", l)}">{e(T["back"])}</a>'
             f'<h1>{e(t)}</h1><p class="sub">{sub}</p>'
-            f'{blocks}'
+            + (f'<p class="sub">{e(NL[l]["by"])}: <a href="/biblioteca/{e(s["by"])}/">{e(s.get("by_dn") or s["by"].capitalize())}</a></p>' if s.get("by") else "")
+            + f'{blocks}'
             f'<h2>{e(T["yours"])}</h2><p class="sub">{e(T["yoursSub"])}</p><a class="btn" href="{add}">{e(T["add"])} →</a> '
             f'<a class="btn ghost" href="{want}">＋ {e(wlab)}</a>')
     names = ", ".join(person(o["shelf"], l) for o in on if o["kind"] == "auth")
@@ -360,10 +434,12 @@ def catalog_page(src, shelves, l, preview, mine5=(), users=()):
     body = (f'<div id="all"><h1>{e(T["cat"])}</h1><p class="sub">{e(T["catSub"])}</p>{author_blk}{tabs}'
             + (f'<h2>{e(T["waveH"])}</h2><ul class="list">{"".join(li(s) for s in wave)}</ul>' if wave else "")
             + (f'<h2>{e(T["baseH"])}</h2><ul class="list">{"".join(li(s) for s in many)}</ul>' if many else "")
+            + news_block(l)
+            + f'<div class="card" style="margin-top:22px"><p class="sub" style="margin:0 0 4px">{e(NL[l]["paste"])}</p><div id="pasteBtn"></div></div>'
             + users_blk + f'<h2>{e(T["builders"])}</h2><p class="sub">{e(T["buildersSub"])}</p>{blocks}'
             + f'<h2>{e(T["home"])} · A–Z</h2><ul class="list">{"".join(li(s) for s in sorted(items, key=lambda s: title(s, l).lower()))}</ul>'
             + f'<h2>{e(T["yours"])}</h2><p class="sub">{e(T["yoursSub"])}</p><a class="btn" href="{igor(l)}?utm_source=biblioteca&amp;utm_medium=catalog#anketa">{e(T["add"])} →</a></div>' + JS)
-    return doc(l, "", T["cat"] + " — Biblioteca", T["catSub"], body, preview, search, "all", ld=home_ld(shelves, l))
+    return doc(l, "", T["cat"] + " — Biblioteca", T["catSub"], body, preview, search, "all", ld=home_ld(shelves, l), js=PASTE_JS)
 
 
 # ---------- страницы основателей «Что читает … — с источниками» (25.11.2026, GEO: страница, на которую может сослаться ИИ) ----------
@@ -520,9 +596,9 @@ def main():
     ap.add_argument("--preview", action="store_true")
     a = ap.parse_args()
     src, shelves = load()
-    write_match(src, shelves)
     if a.api:
         add_participants(src, a.api)
+    write_match(src, shelves)   # 08.12.2026: после участников — их новые вещи тоже ключи Общей (by — кто принёс)
     if OUT.exists():
         shutil.rmtree(OUT)
     for l in LANGS:

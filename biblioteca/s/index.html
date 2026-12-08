@@ -14,6 +14,7 @@
 <script defer src="/biblioteca/match.js"></script>
 <script defer src="/biblioteca/suggest.js"></script>
 <script defer src="/biblioteca/quick.js"></script>
+<script defer src="/biblioteca/paste.js"></script>
 <link rel="stylesheet" href="/biblioteca/spines.css">
 <link rel="apple-touch-icon" href="/biblioteca/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,6 +68,9 @@ footer a{color:inherit}
 .fr{font-size:13px;color:var(--ink-soft);margin-left:6px}.fr a{color:inherit}
 .wact{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.wact .chip{padding:8px 12px}
 .wgv{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.news{border-left:4px solid var(--accent)}.news .nt{display:block;font:700 18px/1.3 var(--head);color:var(--ink);text-decoration:none;margin:2px 0 4px}.news .nt:hover{text-decoration:underline}
+.news .ns{font-size:13px;color:var(--ink-soft)}.news .nq{margin:8px 0 0;font-size:15px}.news .nq::before{content:"💭 "}.news .nlbl{font:800 12px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.news .nwhy{font-size:14px;color:var(--ink-soft);margin:0 0 10px}.narch li a{color:var(--ink);font-weight:600}.contrib{display:inline-block;margin:0 0 14px;font:700 14px/1.3 var(--body);color:#2e7d4f}
 select.where{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;background:var(--bg);color:var(--ink);margin-bottom:10px}
 </style>
 </head>
@@ -108,6 +112,35 @@ const WS={
  en:{want:{book:"Want to read",film:"Want to watch",yt:"Want to watch",other:"Want"},was:{book:"Read",film:"Watched",yt:"Watched",other:"Done"},from:n=>"from the shelf · "+n,start:"▶ Started",done:"✓ Done",gq:"What did it give you? — one or two taps",gok:"Save",url:"YouTube link — the title fills in by itself",urlBad:"That doesn’t look like a YouTube link."},
  es:{want:{book:"Quiero leer",film:"Quiero ver",yt:"Quiero ver",other:"Quiero"},was:{book:"Leído",film:"Visto",yt:"Visto",other:"Hecho"},from:n=>"de la estantería · "+n,start:"▶ Empecé",done:"✓ Hecho",gq:"¿Qué te dio? — uno o dos toques",gok:"Guardar",url:"Enlace de YouTube — el título aparece solo",urlBad:"No parece un enlace de YouTube."},
  de:{want:{book:"Will ich lesen",film:"Will ich sehen",yt:"Will ich sehen",other:"Will ich"},was:{book:"Gelesen",film:"Gesehen",yt:"Gesehen",other:"Erledigt"},from:n=>"aus dem Regal · "+n,start:"▶ Angefangen",done:"✓ Fertig",gq:"Was hat es dir gegeben? — ein, zwei Tipps",gok:"Speichern",url:"YouTube-Link — der Titel kommt von selbst",urlBad:"Das sieht nicht nach einem YouTube-Link aus."}};
+// «Моя новость» (08.12.2026): одна свежая новость на полке — то, что волнует сегодня; прежние — в архиве. Это и для обучения своего Аватара.
+const NS={
+ ru:{h:"🗞 Моя новость",lbl:"новость на полке",why:"Одна свежая новость, которая волнует тебя сегодня. Пришла новая — положи её, прежняя уйдёт в архив. Так полка остаётся живой, а твой будущий Аватар узнаёт, что тебе важно сейчас.",empty:"Пока без новости. Вставь ссылку на статью, видео или пост — заголовок подтянется сам.",url:"Ссылка на новость",th:"Чем отозвалось — одна фраза (по желанию)",go:"Положить на полку",upd:"Положить новую",arch:n=>"Были на полке · "+n,bad:"Не похоже на ссылку — проверь адрес.",ok:"✓ Новость на полке",guest:n=>n+" сейчас думает о",del:"убрать"},
+ pt:{h:"🗞 A minha notícia",lbl:"notícia na estante",why:"Uma notícia fresca que o mexe hoje. Chegou outra — ponha-a, a anterior vai para o arquivo. Assim a estante fica viva e o seu futuro Avatar percebe o que lhe importa agora.",empty:"Ainda sem notícia. Cole a ligação de um artigo, vídeo ou publicação — o título aparece sozinho.",url:"Ligação da notícia",th:"O que lhe disse — uma frase (opcional)",go:"Pôr na estante",upd:"Pôr uma nova",arch:n=>"Estiveram na estante · "+n,bad:"Não parece uma ligação — verifique o endereço.",ok:"✓ Notícia na estante",guest:n=>n+" anda a pensar em",del:"tirar"},
+ en:{h:"🗞 My news",lbl:"news on the shelf",why:"One fresh piece of news that moves you today. A new one arrives — put it up, the previous one goes to the archive. The shelf stays alive, and your future Avatar learns what matters to you right now.",empty:"No news yet. Paste a link to an article, video or post — the title fills in by itself.",url:"Link to the news",th:"What it stirred — one sentence (optional)",go:"Put it on the shelf",upd:"Put up a new one",arch:n=>"Were on the shelf · "+n,bad:"That doesn’t look like a link — check the address.",ok:"✓ News on the shelf",guest:n=>n+" is thinking about",del:"remove"},
+ es:{h:"🗞 Mi noticia",lbl:"noticia en la estantería",why:"Una noticia fresca que te mueve hoy. Llega otra — ponla, la anterior pasa al archivo. Así la estantería sigue viva y tu futuro Avatar aprende qué te importa ahora.",empty:"Aún sin noticia. Pega el enlace de un artículo, vídeo o publicación — el título aparece solo.",url:"Enlace de la noticia",th:"Qué te removió — una frase (opcional)",go:"Ponerla en la estantería",upd:"Poner una nueva",arch:n=>"Estuvieron en la estantería · "+n,bad:"No parece un enlace — revisa la dirección.",ok:"✓ Noticia en la estantería",guest:n=>n+" está pensando en",del:"quitar"},
+ de:{h:"🗞 Meine Nachricht",lbl:"Nachricht im Regal",why:"Eine frische Nachricht, die dich heute bewegt. Kommt eine neue — stell sie hinein, die vorige wandert ins Archiv. So bleibt das Regal lebendig, und dein künftiger Avatar erfährt, was dir gerade wichtig ist.",empty:"Noch keine Nachricht. Füg den Link zu einem Artikel, Video oder Post ein — der Titel kommt von selbst.",url:"Link zur Nachricht",th:"Was sie in dir bewegt hat — ein Satz (optional)",go:"Ins Regal stellen",upd:"Neue hineinstellen",arch:n=>"Standen im Regal · "+n,bad:"Das sieht nicht nach einem Link aus — prüf die Adresse.",ok:"✓ Nachricht im Regal",guest:n=>n+" denkt gerade an",del:"entfernen"}};
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(_){return""}};
+const dd=s=>{const d=new Date(s);return isNaN(d)?"":String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear()};
+function newsBox(m,mmsg){const N=NS[lang],nw=shelf.news||[],cur=nw[0];if(!cur&&!shelf.owner)return;
+  const b=el("div","box news");b.id="news";b.append(el("p","nlbl",shelf.owner?N.h:N.guest(nice(shelf))));
+  if(cur){const a=el("a","nt",cur.title);a.href=cur.url;a.target="_blank";a.rel="noopener";a.addEventListener("click",()=>trk("biblioteca_news_open",{own:shelf.owner?1:0}));
+    b.append(a,el("span","ns",host(cur.url)+" · "+dd(cur.created)));if(cur.thought)b.append(el("p","nq",cur.thought))}
+  else b.append(el("p","nwhy",N.empty));
+  if(shelf.owner){const f=el("details","fold");f.append(el("summary","",cur?N.upd:N.go));if(!cur)f.open=true;
+    const u=el("input"),t=el("input"),go=el("button","btn",N.go),nm=el("p","note","");u.type="url";u.placeholder=N.url;u.inputMode="url";t.placeholder=N.th;t.maxLength=280;
+    u.addEventListener("change",()=>{const v=u.value.trim();if(!v)return;fetch(API+"/api/meta?u="+encodeURIComponent(v)).then(r=>r.json()).then(j=>{nm.textContent=j.ok?"↗ "+j.title:N.bad}).catch(()=>{})});
+    go.addEventListener("click",()=>{const v=u.value.trim();if(!/^https?:\/\/\S+\.\S+/.test(v)&&!/^\S+\.\S+\/?/.test(v)){nm.textContent=N.bad;u.focus();return}go.disabled=true;
+      fetch(API+"/api/news",{method:"POST",body:new URLSearchParams({n:NAME,k:KEY,url:/^https?:/.test(v)?v:"https://"+v,thought:t.value.trim()})}).then(r=>r.json()).then(j=>{go.disabled=false;
+        if(j.ok){shelf=j.shelf;trk("biblioteca_news_add",{first:cur?0:1,th:t.value.trim()?1:0});render();setTimeout(()=>{const x=document.getElementById("news");if(x)x.scrollIntoView({block:"center"})},60)}else nm.textContent=j.err==="link"?T.errLink:j.err==="url"?N.bad:T.err}).catch(()=>{go.disabled=false;nm.textContent=T.err})});
+    f.append(el("p","nwhy",N.why),u,t,go,nm);b.append(f)}
+  if(nw.length>1){const ar=el("details","fold narch");ar.append(el("summary","",N.arch(nw.length-1)));const ul=el("ul","lib");
+    nw.slice(1).forEach(x=>{const li=el("li"),a=el("a","",x.title);a.href=x.url;a.target="_blank";a.rel="noopener";li.append(a,el("span","la",host(x.url)+" · "+dd(x.created)));
+      if(shelf.owner){const d=el("button","link",N.del);d.style.marginLeft="8px";d.addEventListener("click",()=>post("/api/move",{id:x.id,del:"1"},mmsg));li.append(d)}ul.append(li)});ar.append(ul);b.append(ar)}
+  m.append(b)}
+// «Вставить списком» — хозяину; список, вставленный до появления полки, ждёт в этом браузере
+function pasteBox(m){if(!window.bibPaste)return;const pq=bibPaste.pending(),b=el("details","box fold");b.id="paste";
+  b.append(el("summary","",bibPaste.label("h")+(pq?" · ⏳":"")));if(pq||location.hash==="#paste")b.open=true;const h=el("div");b.append(h);m.append(b);
+  bibPaste.box(h,{n:NAME,k:KEY,text:pq?pq.text:"",onDone:sh=>{shelf=sh;render()}})}
 const WG=["view","energy","act","close","joy"];
 const P=new URLSearchParams(location.search),NAME=(P.get("n")||"").toLowerCase(),KEY=P.get("k")||(()=>{try{const m=JSON.parse(localStorage.getItem("biblioteca.mine")||"null");return m&&m.n===NAME&&m.k?m.k:""}catch(_){return""}})();
 // ключ не держим в адресной строке, если он есть в этом браузере: так его не скопируют вместе со ссылкой
@@ -146,6 +179,7 @@ function render(){
   const m=$("#main");m.textContent="";document.title=T.title(nice(shelf))+" · Biblioteca";
   if(shelf.owner){document.documentElement.dataset.lib="mine";const t=document.querySelector(".libtabs a:nth-child(2)");if(t)t.setAttribute("aria-current","page")}
   if(shelf.owner)m.append(el("h1","",T.title(nice(shelf))),el("p","muted",T.sub));
+  if(shelf.owner&&window.bibPaste){const cb=el("span","contrib");m.append(cb);bibPaste.contrib(shelf.items,n=>{if(n)cb.textContent=bibPaste.label("contrib")(n);else cb.remove()},NAME)}
   else m.append(el("p","rec",T.rec(nice(shelf))),el("h1","",T.recH),el("p","muted",T.recSub));
   if(shelf.owner&&shelf.status!=="open")m.append(el("p","flag",shelf.status==="pending"?T.pend:T.hid));
   if(shelf.owner&&shelf.status==="open"){const sb=el("button","btn big",T.shareBtn),ok=el("p","note","");
@@ -168,6 +202,8 @@ function render(){
       st.append(th)}
     if(shelf.owner&&it.id)st.append(mover(it,mmsg))});
   m.append(st,el("div","lboard"),mmsg);
+  newsBox(m,mmsg);
+  if(shelf.owner)pasteBox(m);
   // «Что из этого ты знаешь?» — гость отмечает вещи чужой полки и сохраняет их как свою (quick.js)
   if(!shelf.owner&&stk.length){const kb=el("div");m.append(kb);const kn=()=>bibQuick.knowBox(kb,{owner:nice(shelf),key:NAME,items:stk.map(it=>({k:"",title:it.title,type:it.type}))});
     if(window.bibQuick)kn();else addEventListener("load",()=>{if(window.bibQuick)kn()})}

@@ -5,6 +5,7 @@
 // Схема «Хочу» (решение Игоря 24.11.2026): items.st — now (на полке) · want («Хочу») · done («Было»); from_name — чья полка дала вещь; url — ссылка (YouTube через oEmbed).
 //   /api/want — вещь в «Хочу» (дубль не ставится), /api/state — «Начал» (на полку на место своего типа) / «Готово» (в «Было» + что дала).
 //   Весточка хозяину: Игорю — сразу в бот (HOOK), остальным — копится в wants_notify для рассылки. Полка Игоря в D1 — «igor» (скрытая, только его «Хочу»).
+// 08.12.2026: /api/bulk — «Вставить списком» (до 80 строк за раз в библиотеку); /api/news и /api/meta — «Моя новость» участника (items.type=news, url; свежая = последняя).
 // Статусы полки: open (видна всем; с 22.11.2026 полка открывается сразу) · hidden · blocked · pending (старые полки).
 const RESERVED = ["igor","olga","max","anton","anastasia","griselda","tetiana","elena","luidmila","liudmila","ludmila","ze",
   "admin","seedwave","biblioteca","catalogo","hub","madeira","lis","piloto","capsula","pt","en","ru","es","de",
@@ -42,12 +43,14 @@ async function body(req) {
 }
 
 async function shelfOut(env, s, owner) {
-  const it = await env.DB.prepare("SELECT i.id,i.type,i.title,i.thought,i.lang,i.pos,i.gives,i.st,i.from_name,i.url,f.dn from_dn FROM items i LEFT JOIN shelves f ON f.name=i.from_name WHERE i.shelf=? ORDER BY i.pos IS NULL, i.pos, i.id DESC").bind(s.name).all();
-  const rows = it.results.map(i => ({...i, st: stOf(i), from_dn: i.from_dn || (i.from_name === "igor" ? (s.lang === "ru" ? "Игорь" : "Igor") : "")}));
+  const it = await env.DB.prepare("SELECT i.id,i.type,i.title,i.thought,i.lang,i.pos,i.gives,i.st,i.from_name,i.url,i.created,f.dn from_dn FROM items i LEFT JOIN shelves f ON f.name=i.from_name WHERE i.shelf=? ORDER BY i.pos IS NULL, i.pos, i.id DESC").bind(s.name).all();
+  // 08.12.2026: новость участника — items.type='news' (одна свежая «на полке», прежние — архив); в счётчики, «Совпало» и библиотеку не идёт
+  const news = it.results.filter(i => i.type === "news").sort((a, b) => b.id - a.id).map(({id, title, thought, url, created}) => ({id, title, thought, url, created}));
+  const rows = it.results.filter(i => i.type !== "news").map(i => ({...i, st: stOf(i), from_dn: i.from_dn || (i.from_name === "igor" ? (s.lang === "ru" ? "Игорь" : "Igor") : "")}));
   const have = rows.filter(i => i.st !== "want");
   // items — только то, что прочитано/смотрю (для «Совпало»); «Хочу» — отдельным списком want
   const out = {name: s.name, dn: s.dn || "", lang: s.lang, status: s.status, gives: s.gives ? s.gives.split(",") : [], created: s.created, owner: !!owner,
-    shelf: have.filter(i => i.pos), library: have.filter(i => !i.pos), want: rows.filter(i => i.st === "want"), items: have};
+    shelf: have.filter(i => i.pos), library: have.filter(i => !i.pos), want: rows.filter(i => i.st === "want"), items: have, news};
   if (owner) {
     // хозяину: есть ли почта (без почты полку легко потерять) и кто ответил своей полкой на его полку
     out.hasMail = !!s.email;
@@ -80,6 +83,26 @@ async function ytMeta(u) {
     return {url, title: clean(j.title, 120), author: clean(j.author_name, 60)};
   } catch (e) { return null; }
 }
+// новость участника по ссылке: заголовок и источник берём со страницы (og:title / <title>), без ключей
+const webUrl = u => { try { const x = new URL(String(u || "").trim()); return /^https?:$/.test(x.protocol) && x.hostname.includes(".") && !/^(localhost|127\.|10\.|192\.168\.)/.test(x.hostname) ? x.toString().slice(0, 500) : ""; } catch (e) { return ""; } };
+const unent = s => String(s || "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));
+async function pageMeta(u) {
+  const url = webUrl(u); if (!url) return null;
+  const host = new URL(url).hostname.replace(/^www\./, "");
+  const yt = ytUrl(url) ? await ytMeta(url) : null;
+  if (yt) return {url, title: ytTitle(yt), site: "YouTube"};
+  try {
+    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 5000);
+    const r = await fetch(url, {signal: ac.signal, redirect: "follow", headers: {"User-Agent": "Mozilla/5.0 (compatible; SeedWaveBiblioteca/1.0)", "Accept": "text/html"}, cf: {cacheTtl: 3600}});
+    clearTimeout(tm);
+    const h = (await r.text()).slice(0, 200000);
+    const meta = p => { const m = h.match(new RegExp('<meta[^>]+(?:property|name)=["\']' + p + '["\'][^>]*content=["\']([^"\']+)', "i")) || h.match(new RegExp('<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\']' + p + '["\']', "i")); return m ? unent(m[1]) : ""; };
+    const t = meta("og:title") || meta("twitter:title") || unent((h.match(/<title[^>]*>([^<]{2,300})<\/title>/i) || [])[1] || "");
+    return {url, title: clean(t, 160) || host, site: clean(meta("og:site_name"), 60) || host};
+  } catch (e) { return {url, title: host, site: host}; }
+}
+// «Вставить списком»: строки списка → вещи библиотеки (одним запросом, до 80 за раз)
+const BULK = 80;
 const ytTitle = m => clean(m.author && !m.title.toLowerCase().includes(m.author.toLowerCase()) ? m.title + " · " + m.author : m.title, 120);
 // «Начал»: вещь встаёт на полку на место своего типа — перед первой вещью того же типа (как у Игоря: новая книга наверх книг);
 // полка полна → уходит последняя вещь того же типа (в «Было»); такого типа на полке нет → первое свободное место, иначе место 5
@@ -197,7 +220,7 @@ export default {
         if (hasLink(title) || hasLink(thought)) return json({ok: false, err: "link"}, 400);
         if (b.url) { const m = await ytMeta(b.url); if (!m) return json({ok: false, err: "url"}, 400); url = m.url; type = "yt"; if (!title) title = ytTitle(m); }
         if (!title) return json({ok: false, err: "title"}, 400);
-        const c = await env.DB.prepare("SELECT COUNT(*) c FROM items WHERE shelf=?").bind(n).first();
+        const c = await env.DB.prepare("SELECT COUNT(*) c FROM items WHERE shelf=? AND type<>'news'").bind(n).first();
         if (c.c >= MAX_LIB) return json({ok: false, err: "full"}, 409);
         if (await dupOf(env, n, title)) return json({ok: false, err: "dup"}, 409);
         const on = await onShelfCount(env, n);
@@ -210,13 +233,58 @@ export default {
           env.DB.prepare("UPDATE shelves SET updated=? WHERE name=?").bind(now(), n)]);
         return json({ok: true, shelf: await shelfOut(env, s, true)});
       }
+      // «Вставить списком» (08.12.2026): items=[{title,type}] → в библиотеку как «Было» (st=done) или «Хочу» (st=want); дубли пропускаются
+      if (p === "/api/bulk" && req.method === "POST") {
+        const b = await body(req), s = await owned(env, b);
+        if (!s) return json({ok: false, err: "none"}, 404);
+        const n = s.name, st = b.st === "want" ? "want" : "done";
+        let list = b.items; if (typeof list === "string") { try { list = JSON.parse(list); } catch (e) { list = []; } }
+        if (!Array.isArray(list) || !list.length) return json({ok: false, err: "empty"}, 400);
+        const have = new Set((await env.DB.prepare("SELECT title FROM items WHERE shelf=?").bind(n).all()).results.map(r => String(r.title).toLowerCase()));
+        const cnt = (await env.DB.prepare("SELECT COUNT(*) c FROM items WHERE shelf=? AND type<>'news'").bind(n).first()).c;
+        let room = MAX_LIB - cnt, added = 0, dup = 0, skipped = 0, full = 0;
+        const stmts = [], ts = now();
+        for (const x of list.slice(0, BULK)) {
+          const title = clean(x && x.title, 120), type = TYPES.includes(x && x.type) ? x.type : "other";
+          if (!title || hasLink(title)) { skipped++; continue; }
+          const key = title.toLowerCase();
+          if (have.has(key)) { dup++; continue; }
+          if (room <= 0) { full++; continue; }
+          have.add(key); room--; added++;
+          stmts.push(env.DB.prepare("INSERT INTO items(shelf,type,title,thought,lang,pos,created,st) VALUES(?,?,?,'',?,NULL,?,?)").bind(n, type, title, s.lang, ts, st));
+        }
+        if (stmts.length) await env.DB.batch([...stmts, env.DB.prepare("UPDATE shelves SET updated=? WHERE name=?").bind(ts, n)]);
+        return json({ok: true, added, dup, skipped, full, shelf: await shelfOut(env, s, true)});
+      }
+      // «Моя новость» (08.12.2026): ссылка + чем отозвалось → новая свежая новость на полке, прежняя уходит в архив (храним до 30)
+      if (p === "/api/news" && req.method === "POST") {
+        const b = await body(req), s = await owned(env, b);
+        if (!s) return json({ok: false, err: "none"}, 404);
+        const n = s.name, thought = clean(b.thought, 280);
+        if (hasLink(thought)) return json({ok: false, err: "link"}, 400);
+        const m = await pageMeta(b.url);
+        if (!m) return json({ok: false, err: "url"}, 400);
+        const title = clean(b.title, 160) || m.title;
+        const old = (await env.DB.prepare("SELECT id FROM items WHERE shelf=? AND type='news' ORDER BY id DESC").bind(n).all()).results.slice(29).map(r => r.id);
+        await env.DB.batch([
+          env.DB.prepare("INSERT INTO items(shelf,type,title,thought,lang,pos,created,st,url,from_name) VALUES(?,'news',?,?,?,NULL,?,'news',?,?)").bind(n, title, thought, s.lang, now(), m.url, null),
+          ...old.map(id => env.DB.prepare("DELETE FROM items WHERE id=?").bind(id)),
+          env.DB.prepare("UPDATE shelves SET updated=? WHERE name=?").bind(now(), n)]);
+        return json({ok: true, site: m.site, shelf: await shelfOut(env, s, true)});
+      }
+      // предпросмотр новости по ссылке (заголовок и источник — до сохранения)
+      if (p === "/api/meta") {
+        const m = await pageMeta(q.get("u"));
+        return m ? json({ok: true, ...m}) : json({ok: false, err: "url"}, 400);
+      }
       // хозяин переставляет вещь: pos 1–5 — на полку на это место, lib — в библиотеку; del=1 — убрать вещь совсем
       if (p === "/api/move" && req.method === "POST") {
         const b = await body(req), n = String(b.n || "").toLowerCase(), id = parseInt(b.id, 10);
         const s = await env.DB.prepare("SELECT * FROM shelves WHERE name=?").bind(n).first();
         if (!s || !b.k || b.k !== s.k || s.status === "blocked") return json({ok: false, err: "none"}, 404);
-        const it = await env.DB.prepare("SELECT id,pos,st FROM items WHERE shelf=? AND id=?").bind(n, id || 0).first();
+        const it = await env.DB.prepare("SELECT id,pos,st,type FROM items WHERE shelf=? AND id=?").bind(n, id || 0).first();
         if (!it) return json({ok: false, err: "item"}, 404);
+        if (it.type === "news" && b.del !== "1") return json({ok: false, err: "pos"}, 400);   // новость не встаёт на полку из 5 мест — только удалить
         const out = it.pos ? [env.DB.prepare("UPDATE items SET pos=pos-1 WHERE shelf=? AND pos>?").bind(n, it.pos)] : [];
         const touch = env.DB.prepare("UPDATE shelves SET updated=? WHERE name=?").bind(now(), n);
         if (b.del === "1") {
@@ -247,7 +315,7 @@ export default {
         if (!okName(from) || from === n || !(from === "igor" || await env.DB.prepare("SELECT 1 x FROM shelves WHERE name=? AND status='open'").bind(from).first())) from = "";
         const dup = await dupOf(env, n, title);
         if (dup) return json({ok: true, dup: true, shelf: await shelfOut(env, s, true)});
-        const c = await env.DB.prepare("SELECT COUNT(*) c FROM items WHERE shelf=?").bind(n).first();
+        const c = await env.DB.prepare("SELECT COUNT(*) c FROM items WHERE shelf=? AND type<>'news'").bind(n).first();
         if (c.c >= MAX_LIB) return json({ok: false, err: "full"}, 409);
         await env.DB.batch([
           env.DB.prepare("INSERT INTO items(shelf,type,title,thought,lang,pos,created,st,from_name,url) VALUES(?,?,?,'',?,NULL,?,'want',?,?)").bind(n, type, title, s.lang, now(), from || null, url),
@@ -327,10 +395,13 @@ export default {
       if (p === "/api/open") {
         const sh = await env.DB.prepare("SELECT name,dn,lang,gives,created,updated FROM shelves WHERE status='open' AND name<>'igor' ORDER BY created").all();
         // «Хочу» в счётчики и «Совпало» не идёт — только то, что на полке или в «Было»
-        const it = await env.DB.prepare("SELECT i.shelf,i.type,i.title,i.thought,i.pos,i.gives,i.st,i.from_name,i.url FROM items i JOIN shelves s ON s.name=i.shelf WHERE s.status='open' AND s.name<>'igor' AND COALESCE(i.st,'')<>'want' ORDER BY i.pos IS NULL, i.pos, i.id DESC").all();
+        const it = await env.DB.prepare("SELECT i.shelf,i.type,i.title,i.thought,i.pos,i.gives,i.st,i.from_name,i.url FROM items i JOIN shelves s ON s.name=i.shelf WHERE s.status='open' AND s.name<>'igor' AND COALESCE(i.st,'')<>'want' AND i.type<>'news' ORDER BY i.pos IS NULL, i.pos, i.id DESC").all();
         // «Хочу» Игоря — для его статичной полки (publish.py кладёт в biblioteca/igor/want.json)
         const iw = await env.DB.prepare("SELECT i.id,i.type,i.title,i.from_name,i.url,i.created,f.dn from_dn FROM items i LEFT JOIN shelves f ON f.name=i.from_name WHERE i.shelf='igor' AND i.st='want' ORDER BY i.id DESC LIMIT 100").all();
-        return json({ok: true, shelves: sh.results.map(s => ({...s, dn: s.dn || "", items: it.results.filter(i => i.shelf === s.name).map(({shelf, ...r}) => ({...r, st: stOf(r), now: r.pos ? 1 : 0}))})),
+        // свежая новость каждой открытой полки — для раздела «Новости на полках» в Общей
+        const nw = await env.DB.prepare("SELECT i.shelf,i.title,i.thought,i.url,i.created FROM items i JOIN shelves s ON s.name=i.shelf WHERE s.status='open' AND s.name<>'igor' AND i.type='news' ORDER BY i.id DESC").all();
+        return json({ok: true, shelves: sh.results.map(s => ({...s, dn: s.dn || "", news: (({shelf, ...r}) => r)(nw.results.find(x => x.shelf === s.name) || {shelf: 0}),
+          items: it.results.filter(i => i.shelf === s.name).map(({shelf, ...r}) => ({...r, st: stOf(r), now: r.pos ? 1 : 0}))})),
           igor_want: iw.results.map(i => ({...i, from_dn: i.from_dn || ""}))});
       }
       // подписка на дневник почтой

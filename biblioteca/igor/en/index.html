@@ -320,6 +320,7 @@ footer a{display:inline-block;padding:8px 4px;text-decoration:underline;text-dec
 <script defer="" src="/biblioteca/match.js"></script>
 <script defer="" src="/biblioteca/suggest.js"></script>
 <script defer="" src="/biblioteca/quick.js"></script>
+<script defer="" src="/biblioteca/paste.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -357,6 +358,7 @@ footer a{display:inline-block;padding:8px 4px;text-decoration:underline;text-dec
   <p class="cnt" id="cnt">On the shelf: 27 · with my own words: 9. Tap a spine.</p>
   <!-- 25.11.2026, разбор глазами гостя: сначала игра «Что из этого ты знаешь?», потом «Поделиться» (гость сперва сравнивает, потом зовёт других) -->
   <div id="knowbox"></div>
+  <div id="pasteBtn" style="margin:6px 0 4px"></div>
   <div class="share sharetop">
     <button class="btn big" id="shareBtn" data-i="shareBtn">Share my shelf ↗</button>
     <span class="muted" id="shareOk"></span>
@@ -909,6 +911,7 @@ ${c.book?`<p class="nbook">${esc(L.book)}${c.bookNote?` <span>· ${esc(pick(c.bo
 <p class="lbl">${esc(L.links)}</p><ul>${c.links.map(l=>`<li><a href="${l[0]}" target="_blank" rel="noopener">${esc(l[1])} ↗</a></li>`).join("")}</ul>
 ${c.note?`<p class="draft">${esc(pick(c.note))}</p>`:""}<p class="nfoot">${esc(L.pub)} ${esc(c.date)} · ${esc(L.added)} ${esc(c.added)}${c.was?` · ${esc(L.was)} ${esc(c.was)}`:""}</p></div></details>`).join("")+`<p class="arch">${esc(L.arch)}</p>`}
 function openNewsHash(){const h=location.hash;if(!h||h.indexOf("#n-")!==0)return;const c=document.getElementById(h.slice(1));if(!c)return;$("#fNews").open=true;c.open=true;setTimeout(()=>c.scrollIntoView({block:"start"}),60)}
+function renderPaste(){const h=$("#pasteBtn");if(!h||mode==="author"||!window.bibPaste||h.childElementCount)return;bibPaste.button(h,{from:"igor"})}
 function renderKnow(){if(mode==="author"||!window.bibQuick||!$("#knowbox"))return;$("#ctabox").hidden=true;bibQuick.knowBox($("#knowbox"),{owner:lang==="ru"?"Игорь":"Igor",key:"igor",items:NOW.map(byId).filter(Boolean).map(b=>({k:"",title:title(b),type:["series","book","yt","doc"].includes(b.type)?b.type:"film"}))})}
 function renderAll(){renderStatic();renderStack();renderKnow();renderList();renderResult();renderRevs();renderLearn();renderNews();if(view==="cat")renderCat();showName()}
 // один каталог на всю Библиотеку — Общий (/biblioteca/k/): все полки, поиск, страница у каждой книги
@@ -988,7 +991,7 @@ document.documentElement.dataset.theme=theme;
 if(GIFT){$("#fName").value=GIFT.n;$("#fDn").value=niceName(GIFT.n)}
 $("#fDn").addEventListener("input",()=>{dnTouched=!!$("#fDn").value.trim()});
 // подсказки названий: Общая библиотека → Open Library (книги) / Википедия (фильмы)
-addEventListener("DOMContentLoaded",()=>{renderKnow();if(window.bibSuggest)bibSuggest.attach($("#fTitle"),{type:()=>fType})});
+addEventListener("DOMContentLoaded",()=>{renderKnow();renderPaste();if(window.bibSuggest)bibSuggest.attach($("#fTitle"),{type:()=>fType})});
 renderAll();
 if(GIFT)setTimeout(()=>{checkRemote();if(location.hash==="#anketa"){$("#fForm").open=true;}if(location.hash==="#anketa")$("#anketa").scrollIntoView({block:"start"})},300);
 // со страницы книги в каталоге: ?add=название&type=book — анкета открывается с готовым названием
