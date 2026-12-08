@@ -267,7 +267,8 @@ box-shadow:0 1px 0 #e4ddcd,0 2px 0 #cfc7b6,0 3px 0 #e9e2d2,0 4px 0 #c9c1af,0 9px
 .ft{min-width:0;overflow:hidden;text-overflow:ellipsis;font:700 14.5px/34px Lora,Georgia,serif}
 .fnew{position:absolute;right:8px;top:9px;font:800 11px/1 Manrope,sans-serif;color:#fff;background:#b3261e;border-radius:2px;padding:4px 5px 3px;animation:fblink 1.15s 1.6s steps(1) infinite}
 @keyframes fdrop{from{opacity:0;transform:translateY(-36px) rotate(-6deg)}to{opacity:1;transform:rotate(-1deg)}}@keyframes fblink{50%{opacity:.15}}
-.feed.onbk{width:76%;margin:10px 0 -14px 4%;z-index:5}
+.feed.onbk{width:74%;margin:10px 1% -14px auto;z-index:5}
+.feed.onbk~.lstack .bk.top::after{right:auto;left:14px;background:#d9a441;color:#2a1e10;transform:rotate(-3deg);border-radius:3px 3px 0 3px}
 @media (prefers-reduced-motion:reduce){.feed,.fnew{animation:none}.fi{transition:none}}"""
 FEED_JS = """<script>(()=>{const f=document.getElementById("feed");if(!f)return;const it=[...f.querySelectorAll(".fi")];let i=0;if(!it.length)return;
 setTimeout(()=>it[0].classList.add("on"),500);if(it.length<2)return;

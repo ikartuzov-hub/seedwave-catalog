@@ -60,6 +60,15 @@ footer a{color:inherit}
 .lib a.lt{color:var(--accent);text-decoration:none}
 .gv{display:inline-block;font-size:13px;color:var(--accent);font-weight:700;margin-right:6px}
 .lstack .th a{color:var(--accent)}
+.np{display:flex;align-items:baseline;gap:8px;width:74%;height:34px;margin:10px 1% -14px auto;padding:0 62px 0 10px;border-radius:2px;white-space:nowrap;overflow:hidden;position:relative;z-index:5;text-decoration:none;color:#2a2622;
+background:linear-gradient(90deg,rgba(0,0,0,.06),rgba(0,0,0,0) 2.5%,rgba(0,0,0,0) 97.5%,rgba(0,0,0,.05)),repeating-linear-gradient(180deg,rgba(60,50,40,.04) 0 1px,transparent 1px 4px),#f3eee2;
+box-shadow:0 1px 0 #e4ddcd,0 2px 0 #cfc7b6,0 3px 0 #e9e2d2,0 4px 0 #c9c1af,0 9px 12px rgba(0,0,0,.22);transform:rotate(-1deg);animation:npdrop .6s .2s cubic-bezier(.2,.9,.3,1.2) both}
+.np .fw{flex:none;font:800 11px/34px Manrope,sans-serif;color:#9e3b32}.np .fd{flex:none;font:700 10.5px/34px Manrope,sans-serif;opacity:.6}.np .ft{min-width:0;overflow:hidden;text-overflow:ellipsis;font:700 14.5px/34px Lora,Georgia,serif}
+.np.empty .ft{font-style:italic;font-weight:600;opacity:.75}
+.np .fnew{position:absolute;right:8px;top:9px;font:800 11px/1 Manrope,sans-serif;color:#fff;background:#b3261e;border-radius:2px;padding:4px 5px 3px;animation:npblink 1.15s 1.6s steps(1) infinite}
+.np~.lstack .bk.top::after{right:auto;left:14px;background:#d9a441;color:#2a1e10;transform:rotate(-3deg);border-radius:3px 3px 0 3px}
+@keyframes npdrop{from{opacity:0;transform:translateY(-36px) rotate(-6deg)}to{opacity:1;transform:rotate(-1deg)}}@keyframes npblink{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.np,.np .fnew{animation:none}}
 .mv{display:block;margin:2px 0 10px auto;width:auto;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:600 13px/1.2 var(--body);background:var(--surface);color:var(--ink-soft)}
 .lib{list-style:none;margin:0;padding:0}.lib li{border-top:1px solid var(--line);padding:10px 0}.lib li:first-child{border-top:0}
 .lib .lt{font-weight:700}.lib .la{font-size:13px;color:var(--ink-soft);margin-left:6px}.lib .lth{font-size:14px;color:var(--ink-soft);margin:2px 0 0}
@@ -186,6 +195,15 @@ function render(){
     sb.addEventListener("click",()=>{const u=pubUrl()+"?utm_source=biblioteca&utm_medium=share";trk("biblioteca_share",{own:1});
       if(window.bibShare){window.bibShare({title:T.title(nice(shelf)),text:T.share(nice(shelf)),url:u,btn:sb,nudge:false});return}
       try{navigator.clipboard.writeText(u)}catch(_){}ok.textContent=T.shareOk});m.append(sb,ok)}
+  const cur=(shelf.news||[])[0];
+  if(cur||shelf.owner){const np=el("a","np"+(cur?"":" empty"));np.href="#news";
+    const NP={pt:"A tua notícia →",en:"Your news →",ru:"Твоя новость →",es:"Tu noticia →",de:"Deine News →"};
+    np.append(el("span","fw","🗞 "+nice(shelf)));
+    if(cur){const d=(cur.created||"").slice(0,10).split("-");np.append(el("span","fd",d.length===3?d[2]+"."+d[1]:""),el("span","ft",cur.title))}
+    else np.append(el("span","ft",NP[lang]||NP.pt));
+    np.append(el("span","fnew","News"));
+    np.addEventListener("click",e=>{e.preventDefault();trk("biblioteca_paper_click",{has:cur?1:0});const x=document.getElementById("news");if(x)x.scrollIntoView({behavior:"smooth",block:"center"})});
+    m.append(np)}
   const st=el("div","lstack");
   const stk=onShelf(),mmsg=el("p","note","");
   stk.forEach((it,i)=>{const h=hsh(it.title+i),yt=it.type==="yt",film=it.type!=="book"&&!yt,p=yt?["#C4302B","#ffffff","#ffffff"]:film?["#171717","#f2f2f2","#e0806f"]:PAL[h%PAL.length];
