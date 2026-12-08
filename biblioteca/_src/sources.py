@@ -257,6 +257,45 @@ def host(u):
     return m.group(1) if m else ""
 
 
+# 08.12.2026 (решение Игоря — «вау»): наверху Общей — газета-лента: свежие новости всех полок по очереди, бегущей строкой
+FEED_CSS = """.feed{display:block;width:100%;height:34px;margin:4px 0 18px;padding:0 10px;border:0;border-radius:2px;overflow:hidden;text-align:left;color:#2a2622;cursor:pointer;position:relative;text-decoration:none;
+background:linear-gradient(90deg,rgba(0,0,0,.06),rgba(0,0,0,0) 2.5%,rgba(0,0,0,0) 97.5%,rgba(0,0,0,.05)),repeating-linear-gradient(180deg,rgba(60,50,40,.04) 0 1px,transparent 1px 4px),#f3eee2;
+box-shadow:0 1px 0 #e4ddcd,0 2px 0 #cfc7b6,0 3px 0 #e9e2d2,0 4px 0 #c9c1af,0 9px 12px rgba(0,0,0,.22);transform:rotate(-1deg);animation:fdrop .6s .2s cubic-bezier(.2,.9,.3,1.2) both}
+.fi{position:absolute;inset:0 62px 0 10px;display:flex;align-items:baseline;gap:8px;white-space:nowrap;opacity:0;transform:translateX(60%);transition:transform 1.4s cubic-bezier(.15,.6,.25,1),opacity .5s}
+.fi.on{opacity:1;transform:none}.fi.off{opacity:0;transform:translateX(-30%)}
+.fw{flex:none;font:800 11px/34px Manrope,sans-serif;color:#9e3b32}.fd{flex:none;font:700 10.5px/34px Manrope,sans-serif;opacity:.6}
+.ft{min-width:0;overflow:hidden;text-overflow:ellipsis;font:700 14.5px/34px Lora,Georgia,serif}
+.fnew{position:absolute;right:8px;top:9px;font:800 11px/1 Manrope,sans-serif;color:#fff;background:#b3261e;border-radius:2px;padding:4px 5px 3px;animation:fblink 1.15s 1.6s steps(1) infinite}
+@keyframes fdrop{from{opacity:0;transform:translateY(-36px) rotate(-6deg)}to{opacity:1;transform:rotate(-1deg)}}@keyframes fblink{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.feed,.fnew{animation:none}.fi{transition:none}}"""
+FEED_JS = """<script>(()=>{const f=document.getElementById("feed");if(!f)return;const it=[...f.querySelectorAll(".fi")];let i=0;if(!it.length)return;
+setTimeout(()=>it[0].classList.add("on"),500);if(it.length<2)return;
+setInterval(()=>{const a=it[i];a.classList.remove("on");a.classList.add("off");setTimeout(()=>a.classList.remove("off"),700);i=(i+1)%it.length;it[i].classList.add("on")},5200);
+f.addEventListener("click",()=>{try{window.swTrack&&swTrack("biblioteca_feed_click",{n:it.length})}catch(e){}})})()</script>"""
+
+
+def news_items(l):
+    """Свежие новости всех полок (Игорь + участники), новые сверху: (ключ сортировки, кто, дата ДД.ММ, заголовок)."""
+    out = []
+    for x in NEWS_IGOR[:1]:
+        d = x.get("date", "")
+        k = "-".join(reversed(d.split("."))) if d.count(".") == 2 else ""
+        out.append((k, NL[l]["igor"], d[:5], x["t"].get(l) or x["t"].get("ru")))
+    for x in NEWS_USERS[:12]:
+        c = (x.get("created") or "")[:10]
+        nm = x["dn"] or " ".join(w.capitalize() for w in x["name"].split("-"))
+        out.append((c, nm, ".".join(reversed(c.split("-")))[:5] if c else "", x.get("title") or host(x["url"])))
+    return sorted(out, key=lambda t: t[0], reverse=True)
+
+
+def feed(l):
+    items = news_items(l)
+    if not items:
+        return ""
+    spans = "".join(f'<span class="fi"><span class="fw">🗞 {e(w)}</span><span class="fd">{e(d)}</span><span class="ft">{e(t)}</span></span>' for _, w, d, t in items[:8])
+    return (f'<style>{FEED_CSS}</style><a class="feed" id="feed" href="#news" aria-label="{e(NL[l]["h"])}">{spans}<span class="fnew">News</span></a>{FEED_JS}')
+
+
 def news_block(l):
     N, items = NL[l], []
     for x in NEWS_IGOR[:1]:
@@ -431,7 +470,7 @@ def catalog_page(src, shelves, l, preview, mine5=(), users=()):
     tabs = ('<div class="tys" role="tablist">' + "".join(
         f'<button class="ty" data-ty="{k}" aria-selected="{str(k == "all").lower()}">{e(KSEC[l][k])}'
         f'<small>{len(src) if k == "all" else sum(1 for s in src.values() if kind(s["type"]) == k)}</small></button>' for k in ["all", *have]) + '</div>')
-    body = (f'<div id="all"><h1>{e(T["cat"])}</h1><p class="sub">{e(T["catSub"])}</p>{author_blk}{tabs}'
+    body = (f'<div id="all">{feed(l)}<h1>{e(T["cat"])}</h1><p class="sub">{e(T["catSub"])}</p>{author_blk}{tabs}'
             + (f'<h2>{e(T["waveH"])}</h2><ul class="list">{"".join(li(s) for s in wave)}</ul>' if wave else "")
             + (f'<h2>{e(T["baseH"])}</h2><ul class="list">{"".join(li(s) for s in many)}</ul>' if many else "")
             + news_block(l)

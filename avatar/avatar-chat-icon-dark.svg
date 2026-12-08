@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Аватар · чат с участником (вариант 1): «А» говорит в пузыре + единая волна -->
+  <rect width="100" height="100" rx="22" fill="#0E1725"/>
+  <path d="M27 18 H73 Q81 18 81 26 V54 Q81 62 73 62 H46 L35 71 V62 H27 Q19 62 19 54 V26 Q19 18 27 18 Z" fill="none" stroke="#F0935A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M39 53 L50 28 L61 53 M43.5 44 H56.5" fill="none" stroke="#F0935A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 84 Q30 78 40 84 Q50 90 60 84 Q70 78 80 84" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round"/>
+</svg>
