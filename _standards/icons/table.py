@@ -13,6 +13,10 @@ for g in G:
     rows+=f'''<tr><td class="n"><b>{g["name"]}</b><br><span>{g["light"]} · {g["dark"]}</span></td><td>{now}</td>
 <td>{inl(open(O/(f"{i}-icon-light.svg" if g.get("primary")=="dark" else f"{i}-icon.svg")).read(),72)}{"<br><small>основная — тёмная</small>" if g.get("primary")=="dark" else ""}</td><td class="dk">{inl(open(O/f"{i}-icon-dark.svg").read(),72)}</td>
 <td class="dk">{inl(open(O/f"{i}-icon-dark.svg").read(),60,True)}</td></tr>'''
+# Значки Аватара для Telegram (решение Игоря 08.12.2026): бот @AvatarSeedWaveBot и чаты Аватара с участниками
+EX=[("Бот Аватара · @AvatarSeedWaveBot","аватарка бота = тёмная плитка Avatar, PNG 640 (avatar-avatar-dark-640.png)",open(O/'avatar-icon-dark.svg').read()),
+    ("Чат Аватара с участником","группа «Имя · Игорь · Аватар»: «А» в пузыре + волна (avatar/avatar-chat-icon-dark.svg), PNG 640",open(R+'avatar/avatar-chat-icon-dark.svg').read())]
+ext=''.join(f'<tr><td class="n"><b>{a}</b><br><span>{b}</span></td><td class="dk">{inl(c,72)}</td><td class="dk">{inl(c,60,True)}</td></tr>' for a,b,c in EX)
 html=f'''<!doctype html><html lang="ru"><meta charset="utf-8"><title>Стандарт значков SeedWave · 17.11.2026</title>
 <style>body{{font-family:-apple-system,Segoe UI,Roboto,sans-serif;margin:32px;color:#14202e;background:#fff;max-width:900px}}
 h1{{font-size:26px;margin:0 0 4px}}.sub{{color:#5b6775;margin:0 0 18px}}
@@ -27,5 +31,7 @@ td.dk{{background:#f4f6f9}}ol{{line-height:1.6;font-size:14px;padding-left:20px}
 <li><b>Исключение — Avatar</b> (решение Игоря 07.12.2026): основная плитка тёмная, «А» и волна <code>#F0935A</code> — флагман линейки.</li>
 <li><b>Новый проект</b>: значок собирается сборщиком <code>build.py</code> по этому стандарту и сразу вносится в эту таблицу, в Стандарты (Drive <code>_standards</code>) и в Медиатеку.</li></ol>
 <table><tr><th>Проект · светлый · тёмный</th><th>Было</th><th>Светлая</th><th>Тёмная</th><th>Кружок канала</th></tr>{rows}</table>
+<h2 style="font-size:19px;margin:26px 0 6px">Значки Аватара в Telegram · 08.12.2026</h2><p class="sub">Бот и групповые чаты Аватара с участниками (вариант 1 — выбор Игоря)</p>
+<table><tr><th>Где</th><th>Плитка</th><th>Кружок Telegram</th></tr>{ext}</table>
 <p class="sub" style="margin-top:16px">Apoios: в колонке «Было» — оригинальный аватар канала; справа — векторная копия по стандарту.</p></html>'''
 open(O/'seedwave-icons-standard.html','w').write(html)
