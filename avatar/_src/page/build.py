@@ -558,13 +558,14 @@ assert not missing, ("строки словаря не нашлись в шаб�
 # /avatar/ — выбор языка: сохранённый → язык браузера → PT
 (ROOT / "index.html").write_text("""<!doctype html>
 <html lang="pt"><head><meta charset="utf-8"><title>Avatar · SeedWave</title><meta name="robots" content="noindex">
-<link rel="canonical" href="https://seedwave.pt/avatar/pt/"><link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
+<link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
 <meta property="og:site_name" content="Avatar · SeedWave">
-<meta property="og:title" content="Tu tratas do essencial. O Avatar trata do resto">
-<meta property="og:description" content="Afogado em rotina e mensagens? Trabalha no que é teu. O Avatar fica com a rotina: notícias, mensagens, contactos, línguas estrangeiras. E não deixa escapar o importante: um cliente, um parceiro, o saber do teu tema.">
-<meta property="og:image" content="https://seedwave.pt/avatar/preview/avatar-preview-pt.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:video" content="https://seedwave.pt/avatar/preview/avatar-preview-pt.mp4"><meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="1200"><meta property="og:video:height" content="630">
+<meta property="og:title" content="Ты — о главном. Аватар — обо всём остальном">
+<meta property="og:description" content="Рутину Аватар заберёт. Важное не пропустит.">
+<meta property="og:image" content="https://seedwave.pt/avatar/preview/avatar-vertical.jpg">
+<meta property="og:image:width" content="720"><meta property="og:image:height" content="1280">
+<meta property="og:video" content="https://seedwave.pt/avatar/preview/avatar-vertical.mp4"><meta property="og:video:secure_url" content="https://seedwave.pt/avatar/preview/avatar-vertical.mp4"><meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="720"><meta property="og:video:height" content="1280">
+<!-- 08.12.2026 решение Игоря: основные получатели короткой ссылки — русскоязычные в Telegram → превью RU вертикальное -->
 <meta property="og:url" content="https://seedwave.pt/avatar/">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var L=['pt','en','ru','es','de'],l=null;try{l=localStorage.getItem('avatar.lang')}catch(e){}
