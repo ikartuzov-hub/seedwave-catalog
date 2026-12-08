@@ -6,6 +6,8 @@
 //   /api/want — вещь в «Хочу» (дубль не ставится), /api/state — «Начал» (на полку на место своего типа) / «Готово» (в «Было» + что дала).
 //   Весточка хозяину: Игорю — сразу в бот (HOOK), остальным — копится в wants_notify для рассылки. Полка Игоря в D1 — «igor» (скрытая, только его «Хочу»).
 // 08.12.2026: /api/bulk — «Вставить списком» (до 80 строк за раз в библиотеку); /api/news и /api/meta — «Моя новость» участника (items.type=news, url; свежая = последняя).
+// 08.12.2026: после действия участника (полка, вещь, список, новость, «Хочу», перестановка, подпись) — сразу запуск публикатора в GitHub
+//   (workflow_dispatch biblioteca-publish.yml; секрет GH — ключ только «Actions: запуск» на seedwave-catalog); не чаще раза в 2 минуты (метка в _cf_KV не трогаем — своя таблица pub).
 // Статусы полки: open (видна всем; с 22.11.2026 полка открывается сразу) · hidden · blocked · pending (старые полки).
 const RESERVED = ["igor","olga","max","anton","anastasia","griselda","tetiana","elena","luidmila","liudmila","ludmila","ze",
   "admin","seedwave","biblioteca","catalogo","hub","madeira","lis","piloto","capsula","pt","en","ru","es","de",
@@ -142,6 +144,21 @@ const placeStmts = (env, n, pos) => [
   env.DB.prepare("UPDATE items SET pos=NULL WHERE shelf=? AND pos>?").bind(n, SHELF)];
 const wantPos = v => { const x = parseInt(v, 10); return x >= 1 && x <= SHELF ? x : (String(v) === "lib" || String(v) === "0" ? 0 : null); };
 
+
+// запуск публикатора: сайт обновляется за ~2 минуты после действия участника (расписание GitHub срабатывает редко)
+async function publishSoon(env, ctx) {
+  if (!env.GH) return;
+  try {
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS pub(k TEXT PRIMARY KEY, at INTEGER)").run();
+    const t = Date.now(), r = await env.DB.prepare("SELECT at FROM pub WHERE k='dispatch'").first();
+    if (r && t - r.at < 120000) return;
+    await env.DB.prepare("INSERT INTO pub(k,at) VALUES('dispatch',?) ON CONFLICT(k) DO UPDATE SET at=excluded.at").bind(t).run();
+    ctx.waitUntil(fetch("https://api.github.com/repos/ikartuzov-hub/seedwave-catalog/actions/workflows/biblioteca-publish.yml/dispatches", {method: "POST",
+      headers: {"Authorization": "Bearer " + env.GH, "Accept": "application/vnd.github+json", "User-Agent": "biblioteca-engine", "X-GitHub-Api-Version": "2022-11-28"},
+      body: JSON.stringify({ref: "main"})}).catch(() => {}));
+  } catch (e) {}
+}
+
 function notify(env, ctx, s, item, origin) {
   if (!env.HOOK) return;
   const mod = `${origin}/api/mod?n=${s.name}&t=${env.ADMIN}`;
@@ -160,6 +177,14 @@ export default {
   async fetch(req, env, ctx) {
     const u = new URL(req.url), p = u.pathname, q = u.searchParams;
     if (req.method === "OPTIONS") return new Response(null, {headers: CORS});
+    const res = await route(req, env, ctx, u, p, q);
+    if (req.method === "POST" && res.status === 200 && ["/api/shelf","/api/item","/api/bulk","/api/news","/api/move","/api/want","/api/state","/api/dn","/api/delete"].includes(p)) await publishSoon(env, ctx);
+    if (p === "/api/mod" && req.method === "POST") await publishSoon(env, ctx);
+    return res;
+  }
+};
+
+async function route(req, env, ctx, u, p, q) {
     try {
       // имя свободно?
       if (p === "/api/name") {
@@ -433,5 +458,4 @@ export default {
     } catch (e) {
       return json({ok: false, err: "server"}, 500);
     }
-  }
-};
+}
