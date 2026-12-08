@@ -18,7 +18,7 @@ def page(lang, path, target_js):
     t, d = (html.escape(x, quote=True) for x in T[lang])
     return f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><title>{t} · Avatar · SeedWave</title>
-<meta name="description" content="{d}"><link rel="canonical" href="https://seedwave.pt/avatar/{lang}/">
+<meta name="description" content="{d}"><meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
 <meta property="og:site_name" content="Avatar · SeedWave"><meta property="og:type" content="website">
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}">
