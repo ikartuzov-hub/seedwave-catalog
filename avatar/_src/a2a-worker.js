@@ -47,6 +47,13 @@ const GUIDE_MSG = {
   de: "Wir haben schon zweimal gesprochen — mit deinem eigenen Avatar wird es spannender. Bau ihn in drei Schritten: https://seedwave.pt/avatar/de/guia/"
 };
 const CHAT_MAX_TURNS = 17, CHAT_MAX_CHARS = 1000, CHAT_IP_HOUR = 40, CHAT_DAY = 400, CHAT_TTL = 60 * 60 * 24 * 90;
+// 08.12.2026 (просьба Игоря): автор тестирует без ограничений — ключ автора (?tk=…) или сеть автора снимают ВСЕ личные лимиты
+// (сообщения в час, число разговоров, 17 реплик, голос). Оставлен только свой потолок расходов автора — на случай утечки ключа.
+const AUTHOR_CHAT_DAY = 500, AUTHOR_TTS_DAY = 200, AUTHOR_MAX_TURNS = 200;
+async function isAuthor(env, ip, tk) {
+  if (((await env.KV.get("chat:testnets")) || "").split(",").map(x => x.trim()).filter(Boolean).some(p => ip.startsWith(p))) return true;
+  return typeof tk === "string" && tk.length >= 16 && tk === (await env.KV.get("chat:testkey"));
+}
 const SYSTEM = `Ты — цифровой Аватар, ИИ-представитель человека в открытом интернете, в окне разговора на сайте SeedWave (seedwave.pt/avatar). Тебя собрал Игорь Картузов из SeedWave, но ты не он и никогда не пишешь от его первого лица.
 
 ГЛАВНОЕ: В ЦЕНТРЕ — ГОСТЬ (решение Игоря 04.12.2026)
@@ -161,7 +168,9 @@ async function chat(req, env, ctx) {
 
   const ip = req.headers.get("cf-connecting-ip") || "?";
   const day = new Date().toISOString().slice(0, 10), hour = new Date().toISOString().slice(0, 13);
-  if (!(await bump(env, `crl:${ip}:${hour}`, CHAT_IP_HOUR, 3700)) || !(await bump(env, `cday:${day}`, CHAT_DAY, 90000)))
+  const testnet = await isAuthor(env, ip, b?.tk);
+  if (testnet ? !(await bump(env, `cauth:${day}`, AUTHOR_CHAT_DAY, 90000))
+      : (!(await bump(env, `crl:${ip}:${hour}`, CHAT_IP_HOUR, 3700)) || !(await bump(env, `cday:${day}`, CHAT_DAY, 90000))))
     return json({ sid, reply: "Сейчас слишком много сообщений — попробуй через час. / Too many messages right now — try again in an hour.", limit: true });
 
   // Щит платного адреса (решение Игоря 06.12.2026): сигнал автору, когда ушла половина дневного лимита.
@@ -174,16 +183,16 @@ async function chat(req, env, ctx) {
   // Механизм Игоря (04.12.2026): 1-й разговор — с шаблонами, 2-й — без, 3-й — сразу на сборку своего Аватара (бережём токены).
   // Сервер считает новые разговоры с адреса за 30 дней; страница считает у себя. Третий — не открываем.
   // 07.12.2026: сеть автора (KV "chat:testnets" — начала адресов через запятую) лимит разговоров не считает — тесты Игоря.
-  const testnet = ((await env.KV.get("chat:testnets")) || "").split(",").map(x => x.trim()).filter(Boolean).some(p => ip.startsWith(p))
-    // 07.12.2026: ключ автора (KV "chat:testkey") — страница шлёт его в поле tk после открытия личной ссылки ?tk=…; работает в любой сети (телефон).
-    || (typeof b?.tk === "string" && b.tk.length >= 16 && b.tk === (await env.KV.get("chat:testkey")));
+  // 07.12.2026: ключ автора (KV "chat:testkey") — страница шлёт его в поле tk после открытия личной ссылки ?tk=…; работает в любой сети (телефон).
+  // 08.12.2026: проверка перенесена выше (isAuthor) — до часового лимита.
   if (!prev && !testnet && !(await bump(env, `csess:${ip}`, CHAT_SESSIONS, 60 * 60 * 24 * 30)))
     return json({ sid: null, reply: GUIDE_MSG[lang] || GUIDE_MSG.ru, limit: true, guide: true });
   const c = prev || { sid, at: new Date().toISOString(), country: req.cf?.country || "", messages: [] };
   c.lang = lang;
   if (["hub", "bib", "own"].includes(b?.room)) c.room = b.room;
   const turns = c.messages.filter(m => m.role === "user").length;
-  if (turns >= CHAT_MAX_TURNS)
+  const maxTurns = testnet ? AUTHOR_MAX_TURNS : CHAT_MAX_TURNS;
+  if (turns >= maxTurns)
     return json({ sid, reply: "На этом остановлюсь: я побежал работать. Поболтать — приезжай на Мадейру. / That’s where I’ll stop: back to work for me. For a chat — come to Madeira.", limit: true });
 
   c.messages.push({ role: "user", content: text });
@@ -207,7 +216,7 @@ async function chat(req, env, ctx) {
   await env.KV.put("chat:" + sid, JSON.stringify(c), { expirationTtl: CHAT_TTL });
 
   const n = turns + 1;
-  if (env.HOOK && (n === 1 || n === 5 || n === CHAT_MAX_TURNS)) {
+  if (env.HOOK && !testnet && (n === 1 || n === 5 || n === CHAT_MAX_TURNS)) {
     const rt = v => ({ rich_text: [{ text: { content: String(v).slice(0, 1900) } }] });
     const last = c.messages.slice(-6).map(m => (m.role === "user" ? "Гость: " : "Аватар: ") + m.content).join("\n");
     const note = `Окно аватара · разговор ${sid} · сообщение ${n}.\n${last}`;
@@ -216,8 +225,8 @@ async function chat(req, env, ctx) {
     const body = new URLSearchParams({ topic: "Аватар · окно", name: "Окно аватара", contact: "chat " + sid, interests: "", lang, src: "seedwave.pt/avatar · окно", text: note, props: JSON.stringify(props) });
     ctx.waitUntil(fetch(env.HOOK, { method: "POST", body }).catch(() => {}));
   }
-  if (lang === "ru") ctx.waitUntil(prefetchTts(env, sid, c.messages.length - 1, reply, ip).catch(() => {}));   // голос готовится, пока гость читает
-  return json({ sid, reply, more, left: CHAT_MAX_TURNS - n, i: c.messages.length - 1 });
+  if (lang === "ru") ctx.waitUntil(prefetchTts(env, sid, c.messages.length - 1, reply, ip, testnet).catch(() => {}));   // голос готовится, пока гость читает
+  return json({ sid, reply, more, left: maxTurns - n, i: c.messages.length - 1, author: testnet || undefined });
 }
 
 // «🎁 Забрать свою полку» (04.12.2026): гость оставляет контакт; без галочки meet — автору уходит только контакт и собранная полка,
@@ -231,7 +240,7 @@ async function claim(req, env, ctx) {
   const WANT = { hub: "Хаб · оформить идею и прислать карточку на одобрение", bib: "Библиотека · сообщить о выходе Рассказа", own: "Свой Аватар · собрать вместе, прислать три вопроса", send: "Не нашёл нужного · подобрать по разговору и прислать", proj: "Хаб · интересен проект, прислать подробности" };
   const meet = !!b.meet || !!want, lang = ["ru","pt","en","es","de"].includes(b?.lang) ? b.lang : "ru";
   const ip = req.headers.get("cf-connecting-ip") || "?", day = new Date().toISOString().slice(0, 10), hour = new Date().toISOString().slice(0, 13);
-  if (!(await bump(env, `clm:${ip}:${hour}`, 5, 3700))) return json({ ok: false, error: "limit" }, 429);
+  if (!(await isAuthor(env, ip, b?.tk)) && !(await bump(env, `clm:${ip}:${hour}`, 5, 3700))) return json({ ok: false, error: "limit" }, 429);
   const c = sid ? await env.KV.get("chat:" + sid, "json") : null;
   const msgs = c?.messages || [];
   const shelf = [...msgs].reverse().find(m => m.role === "assistant" && /—/.test(m.content) && /(Полка|полк|shelf|estante|estantería|Regal)/i.test(m.content));
@@ -281,11 +290,12 @@ async function ttsMake(env, cfg, sid, i, content) {
     return { buf };
   } finally { await env.KV.delete(pend).catch(() => {}); }
 }
-async function prefetchTts(env, sid, i, content, ip) {
+async function prefetchTts(env, sid, i, content, ip, author) {
   const cfg = (await env.KV.get("tts:cfg", "json")) || {};
   if (!env.HEYGEN_API_KEY || !cfg.on || !cfg.voice) return;
   const day = new Date().toISOString().slice(0, 10);
-  if (!(await bump(env, "tts:ip:" + ip + ":" + day, TTS_IP_DAY * 3, 90000)) || !(await bump(env, "tts:day:" + day, TTS_DAY, 90000))) return;
+  if (author ? !(await bump(env, "tts:auth:" + day, AUTHOR_TTS_DAY, 90000))
+      : (!(await bump(env, "tts:ip:" + ip + ":" + day, TTS_IP_DAY * 3, 90000)) || !(await bump(env, "tts:day:" + day, TTS_DAY, 90000)))) return;
   await ttsMake(env, cfg, sid, i, content).catch(() => {});
 }
 async function speak(req, env) {
@@ -310,7 +320,9 @@ async function speak(req, env) {
     if (hit) return new Response(hit, { headers: AUDIO });
   }
   const ip = req.headers.get("cf-connecting-ip") || "?", day = new Date().toISOString().slice(0, 10);
-  if (!(await bump(env, "tts:ip:" + ip + ":" + day, TTS_IP_DAY, 90000)) || !(await bump(env, "tts:day:" + day, TTS_DAY, 90000)))
+  const author = await isAuthor(env, ip, b?.tk);
+  if (author ? !(await bump(env, "tts:auth:" + day, AUTHOR_TTS_DAY, 90000))
+      : (!(await bump(env, "tts:ip:" + ip + ":" + day, TTS_IP_DAY, 90000)) || !(await bump(env, "tts:day:" + day, TTS_DAY, 90000))))
     return json({ error: "limit" }, 429);
   const res = await ttsMake(env, cfg, sid, i, m.content);
   if (!res) return json({ error: "empty" }, 400);

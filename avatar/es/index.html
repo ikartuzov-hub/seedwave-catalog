@@ -394,7 +394,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
    if(fill)au.addEventListener('ended',function f(){au.removeEventListener('ended',f);fillDone=true;go()});
    b.disabled=true;b.textContent='… готовлю голос';track('avatar_chat_say',{fill:!!fill});
    var vw=['… готовлю голос','… настраиваю интонацию','… ещё пара секунд','… почти готово'],vk=0,vt=setInterval(function(){if(!b.disabled){clearInterval(vt);return}vk=Math.min(vk+1,vw.length-1);b.textContent=vw[vk]},2200);
-   fetch(API+'/speak',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:s,i:i})})
+   fetch(API+'/speak',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:s,i:i,tk:TK||undefined})})
     .then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){real=URL.createObjectURL(bl);go()
     }).catch(function(){au=null;b.disabled=true;b.textContent='Голос сейчас недоступен'});
   });
@@ -497,7 +497,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   go.addEventListener('click',function(){
    var who=inp.value.trim();if(!who){inp.focus();return}
    go.disabled=true;dn.textContent='…';
-   fetch(API+'/claim',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:sid,who:who,want:kind,lang:LANG})})
+   fetch(API+'/claim',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:sid,who:who,want:kind,lang:LANG,tk:TK||undefined})})
     .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;inp.disabled=true;dn.textContent=L.more_ok;add(L.fin,'a');track('avatar_chat_claim',{want:kind})})
     .catch(function(){dn.textContent=L.more_err;go.disabled=false});
   });
