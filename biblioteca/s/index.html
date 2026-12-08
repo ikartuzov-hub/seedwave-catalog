@@ -60,6 +60,8 @@ footer a{color:inherit}
 .lib a.lt{color:var(--accent);text-decoration:none}
 .gv{display:inline-block;font-size:13px;color:var(--accent);font-weight:700;margin-right:6px}
 .lstack .th a{color:var(--accent)}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 18px}.act{font:700 14px/1.2 var(--body);padding:12px 6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}.act:hover{border-color:var(--accent);color:var(--accent)}
+.learnb{border-left:4px solid #2e7d4f}.learnb .lth{color:#2e7d4f}.learnb .nlbl{font:800 12px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#2e7d4f;margin:0 0 6px}.learnb .nwhy{font-size:14px;color:var(--ink-soft);margin:0 0 10px}
 .np{display:flex;align-items:baseline;gap:8px;width:74%;height:34px;margin:10px 1% -14px auto;padding:0 62px 0 10px;border-radius:2px;white-space:nowrap;overflow:hidden;position:relative;z-index:5;text-decoration:none;color:#2a2622;
 background:linear-gradient(90deg,rgba(0,0,0,.06),rgba(0,0,0,0) 2.5%,rgba(0,0,0,0) 97.5%,rgba(0,0,0,.05)),repeating-linear-gradient(180deg,rgba(60,50,40,.04) 0 1px,transparent 1px 4px),#f3eee2;
 box-shadow:0 1px 0 #e4ddcd,0 2px 0 #cfc7b6,0 3px 0 #e9e2d2,0 4px 0 #c9c1af,0 9px 12px rgba(0,0,0,.22);transform:rotate(-1deg);animation:npdrop .6s .2s cubic-bezier(.2,.9,.3,1.2) both}
@@ -135,7 +137,7 @@ function newsBox(m,mmsg){const N=NS[lang],nw=shelf.news||[],cur=nw[0];if(!cur&&!
   if(cur){const a=el("a","nt",cur.title);a.href=cur.url;a.target="_blank";a.rel="noopener";a.addEventListener("click",()=>trk("biblioteca_news_open",{own:shelf.owner?1:0}));
     b.append(a,el("span","ns",host(cur.url)+" · "+dd(cur.created)));if(cur.thought)b.append(el("p","nq",cur.thought))}
   else b.append(el("p","nwhy",N.empty));
-  if(shelf.owner){const f=el("details","fold");f.append(el("summary","",cur?N.upd:N.go));if(!cur)f.open=true;
+  if(shelf.owner){const f=el("details","fold");f.id="newsf";f.append(el("summary","",cur?N.upd:N.go));if(!cur)f.open=true;
     const u=el("input"),t=el("input"),go=el("button","btn",N.go),nm=el("p","note","");u.type="url";u.placeholder=N.url;u.inputMode="url";t.placeholder=N.th;t.maxLength=280;
     u.addEventListener("change",()=>{const v=u.value.trim();if(!v)return;fetch(API+"/api/meta?u="+encodeURIComponent(v)).then(r=>r.json()).then(j=>{nm.textContent=j.ok?"↗ "+j.title:N.bad}).catch(()=>{})});
     go.addEventListener("click",()=>{const v=u.value.trim();if(!/^https?:\/\/\S+\.\S+/.test(v)&&!/^\S+\.\S+\/?/.test(v)){nm.textContent=N.bad;u.focus();return}go.disabled=true;
@@ -146,6 +148,39 @@ function newsBox(m,mmsg){const N=NS[lang],nw=shelf.news||[],cur=nw[0];if(!cur&&!
     nw.slice(1).forEach(x=>{const li=el("li"),a=el("a","",x.title);a.href=x.url;a.target="_blank";a.rel="noopener";li.append(a,el("span","la",host(x.url)+" · "+dd(x.created)));
       if(shelf.owner){const d=el("button","link",N.del);d.style.marginLeft="8px";d.addEventListener("click",()=>post("/api/move",{id:x.id,del:"1"},mmsg));li.append(d)}ul.append(li)});ar.append(ul);b.append(ar)}
   m.append(b)}
+// 08.12.2026 (решение Игоря): ряд больших кнопок под стопкой — всё, что участник может поставить, в одно нажатие; «🎓 Обучение» — свой раздел полки (в Общую не идёт)
+const AS={
+ ru:{book:"📖 Книга",film:"🎬 Фильм",yt:"▶ YouTube",news:"🗞 Новость",learn:"🎓 Обучение",paste:"📋 Списком",q:"Что поставить?"},
+ pt:{book:"📖 Livro",film:"🎬 Filme",yt:"▶ YouTube",news:"🗞 Notícia",learn:"🎓 Formação",paste:"📋 Em lista",q:"O que quer pôr?"},
+ en:{book:"📖 Book",film:"🎬 Film",yt:"▶ YouTube",news:"🗞 News",learn:"🎓 Learning",paste:"📋 As a list",q:"What to add?"},
+ es:{book:"📖 Libro",film:"🎬 Película",yt:"▶ YouTube",news:"🗞 Noticia",learn:"🎓 Formación",paste:"📋 En lista",q:"¿Qué poner?"},
+ de:{book:"📖 Buch",film:"🎬 Film",yt:"▶ YouTube",news:"🗞 Nachricht",learn:"🎓 Lernen",paste:"📋 Als Liste",q:"Was hinzufügen?"}};
+const LS={
+ ru:{h:"🎓 Обучение",gh:n=>"🎓 "+n+" учится",why:"Курс, семинар, язык — чему учишься сейчас. Название, ссылка и одна строка: что уже применил(а). Это видно только на твоей полке.",t:"Название: курс, семинар, язык",u:"Ссылка на курс (необязательно)",a:"Что применил(а) — одна строка",go:"Добавить в Обучение",add:"＋ Добавить ещё",ap:"применил(а): ",del:"убрать",empty:"Пока пусто — добавь то, чему учишься сейчас."},
+ pt:{h:"🎓 Formação",gh:n=>"🎓 "+n+" está a aprender",why:"Curso, seminário, língua — o que está a aprender agora. Título, ligação e uma linha: o que já aplicou. Só aparece na sua estante.",t:"Título: curso, seminário, língua",u:"Ligação do curso (opcional)",a:"O que aplicou — uma linha",go:"Juntar à Formação",add:"＋ Juntar outra",ap:"aplicou: ",del:"retirar",empty:"Ainda vazio — junte o que está a aprender agora."},
+ en:{h:"🎓 Learning",gh:n=>"🎓 "+n+" is learning",why:"A course, seminar or language — what you are learning now. Title, link and one line: what you have already applied. It shows only on your shelf.",t:"Title: course, seminar, language",u:"Course link (optional)",a:"What you applied — one line",go:"Add to Learning",add:"＋ Add another",ap:"applied: ",del:"remove",empty:"Empty for now — add what you are learning."},
+ es:{h:"🎓 Formación",gh:n=>"🎓 "+n+" está aprendiendo",why:"Curso, seminario, idioma — lo que aprendes ahora. Título, enlace y una línea: qué ya aplicaste. Solo se ve en tu estantería.",t:"Título: curso, seminario, idioma",u:"Enlace del curso (opcional)",a:"Qué aplicaste — una línea",go:"Añadir a Formación",add:"＋ Añadir otra",ap:"aplicó: ",del:"quitar",empty:"Aún vacío — añade lo que aprendes ahora."},
+ de:{h:"🎓 Lernen",gh:n=>"🎓 "+n+" lernt",why:"Kurs, Seminar, Sprache — was du gerade lernst. Titel, Link und eine Zeile: was du schon angewendet hast. Nur in deinem Regal sichtbar.",t:"Titel: Kurs, Seminar, Sprache",u:"Link zum Kurs (optional)",a:"Was du angewendet hast — eine Zeile",go:"Zu Lernen hinzufügen",add:"＋ Noch eins",ap:"angewendet: ",del:"entfernen",empty:"Noch leer — füg hinzu, was du gerade lernst."}};
+function learnBox(m,mmsg){const L=LS[lang]||LS.pt,ls=shelf.learn||[];if(!ls.length&&!shelf.owner)return;
+  const b=el("div","box learnb");b.id="learn";b.append(el("p","nlbl",shelf.owner?L.h:L.gh(nice(shelf))));
+  if(ls.length){const ul=el("ul","lib");ls.forEach(x=>{const li=el("li"),a=el(x.url?"a":"span","lt",x.title);if(x.url){a.href=x.url;a.target="_blank";a.rel="noopener"}li.append(a);
+    if(x.url)li.append(el("span","la",host(x.url)));if(x.thought)li.append(el("p","lth","✅ "+L.ap+x.thought));
+    if(shelf.owner){const d=el("button","link",L.del);d.style.marginLeft="8px";d.addEventListener("click",()=>post("/api/move",{id:x.id,del:"1"},mmsg));li.append(d)}ul.append(li)});b.append(ul)}
+  else if(shelf.owner)b.append(el("p","nwhy",L.empty));
+  if(shelf.owner){const f=el("details","fold");f.id="learnf";f.append(el("summary","",ls.length?L.add:L.go));if(!ls.length)f.open=true;
+    const t=el("input"),u=el("input"),a=el("input"),go=el("button","btn",L.go),nm=el("p","note","");t.placeholder=L.t;t.maxLength=120;u.type="url";u.inputMode="url";u.placeholder=L.u;a.placeholder=L.a;a.maxLength=280;
+    u.addEventListener("change",()=>{const v=u.value.trim();if(!v||t.value.trim())return;fetch(API+"/api/meta?u="+encodeURIComponent(v)).then(r=>r.json()).then(j=>{if(j.ok&&!t.value.trim())t.value=j.title.slice(0,120)}).catch(()=>{})});
+    go.addEventListener("click",()=>{const tt=t.value.trim(),v=u.value.trim();if(!tt&&!v){nm.textContent=T.need;t.focus();return}go.disabled=true;
+      fetch(API+"/api/item",{method:"POST",body:new URLSearchParams(Object.assign({n:NAME,k:KEY,type:"learn",title:tt,thought:a.value.trim()},v?{url:/^https?:/.test(v)?v:"https://"+v}:{}))}).then(r=>r.json())
+        .then(j=>{go.disabled=false;if(j.ok){shelf=j.shelf;trk("biblioteca_learn_add",{url:v?1:0,ap:a.value.trim()?1:0});render();setTimeout(()=>{const x=document.getElementById("learn");if(x)x.scrollIntoView({block:"center"})},60)}
+          else nm.textContent=j.err==="link"?T.errLink:j.err==="dup"?T.dup:j.err==="url"?(NS[lang]||NS.pt).bad:T.err}).catch(()=>{go.disabled=false;nm.textContent=T.err})});
+    f.append(el("p","nwhy",L.why),t,u,a,go,nm);b.append(f)}
+  m.append(b)}
+function actRow(m){const A=AS[lang]||AS.pt,r=el("div","acts");r.setAttribute("aria-label",A.q);
+  const go=(id,open)=>{const x=document.getElementById(id);if(!x)return;if(x.tagName==="DETAILS")x.open=true;const f=open&&document.getElementById(open);if(f)f.open=true;x.scrollIntoView({behavior:"smooth",block:"start"});const i=x.querySelector("input");if(i)setTimeout(()=>i.focus({preventScroll:true}),400)};
+  [["book"],["film"],["yt"],["news"],["learn"],["paste"]].forEach(([k])=>{const c=el("button","act",A[k]);c.addEventListener("click",()=>{trk("biblioteca_act",{a:k});
+    if(k==="book"||k==="film"||k==="yt"){ftype=k;render();setTimeout(()=>go("add"),30)}else if(k==="news")go("news","newsf");else if(k==="learn")go("learn","learnf");else go("paste")});r.append(c)});
+  m.append(r)}
 // «Вставить списком» — хозяину; список, вставленный до появления полки, ждёт в этом браузере
 function pasteBox(m){if(!window.bibPaste)return;const pq=bibPaste.pending(),b=el("details","box fold");b.id="paste";
   b.append(el("summary","",bibPaste.label("h")+(pq?" · ⏳":"")));if(pq||location.hash==="#paste")b.open=true;const h=el("div");b.append(h);m.append(b);
@@ -220,7 +255,9 @@ function render(){
       st.append(th)}
     if(shelf.owner&&it.id)st.append(mover(it,mmsg))});
   m.append(st,el("div","lboard"),mmsg);
+  if(shelf.owner)actRow(m);
   newsBox(m,mmsg);
+  learnBox(m,mmsg);
   if(shelf.owner)pasteBox(m);
   // «Что из этого ты знаешь?» — гость отмечает вещи чужой полки и сохраняет их как свою (quick.js)
   if(!shelf.owner&&stk.length){const kb=el("div");m.append(kb);const kn=()=>bibQuick.knowBox(kb,{owner:nice(shelf),key:NAME,items:stk.map(it=>({k:"",title:it.title,type:it.type}))});
@@ -263,7 +300,7 @@ function render(){
         if(j.ok){shelf=j.shelf;trk("biblioteca_email_add",{});render()}else em.textContent=j.err==="email_used"?T.emUsed:j.err==="email"?T.emBad:T.err}).catch(()=>{es.disabled=false;em.textContent=T.err})});
     eb.append(el("h3","",T.emH),el("p","muted",T.emSub),ei,es,em);m.append(eb)}
   if(shelf.owner){
-    const box=el("details","box fold");box.append(el("summary","",T.addH));
+    const box=el("details","box fold");box.id="add";box.append(el("summary","",T.addH));
     if(shelf.items.length>=100)box.append(el("p","note",T.full));
     else{const ch=el("div","chips");Object.keys(T.types).forEach(k=>{const c=el("button","chip",T.types[k]);c.setAttribute("aria-pressed",ftype===k);c.addEventListener("click",()=>{ftype=k;ch.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c))});ch.append(c)});
       const t1=el("input"),t2=el("input"),msg=el("p","note",""),bt=el("button","btn",T.add),wh=el("select","where"),n0=onShelf().length,tu=el("input");

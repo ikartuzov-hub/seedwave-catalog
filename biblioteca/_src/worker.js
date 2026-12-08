@@ -6,13 +6,14 @@
 //   /api/want — вещь в «Хочу» (дубль не ставится), /api/state — «Начал» (на полку на место своего типа) / «Готово» (в «Было» + что дала).
 //   Весточка хозяину: Игорю — сразу в бот (HOOK), остальным — копится в wants_notify для рассылки. Полка Игоря в D1 — «igor» (скрытая, только его «Хочу»).
 // 08.12.2026: /api/bulk — «Вставить списком» (до 80 строк за раз в библиотеку); /api/news и /api/meta — «Моя новость» участника (items.type=news, url; свежая = последняя).
+// 08.12.2026: «Обучение» участника — /api/item с type=learn (+ url страницы курса), удаление — /api/move del=1.
 // 08.12.2026: после действия участника (полка, вещь, список, новость, «Хочу», перестановка, подпись) — сразу запуск публикатора в GitHub
 //   (workflow_dispatch biblioteca-publish.yml; секрет GH — ключ только «Actions: запуск» на seedwave-catalog); не чаще раза в 2 минуты (метка в _cf_KV не трогаем — своя таблица pub).
 // Статусы полки: open (видна всем; с 22.11.2026 полка открывается сразу) · hidden · blocked · pending (старые полки).
 const RESERVED = ["igor","olga","max","anton","anastasia","griselda","tetiana","elena","luidmila","liudmila","ludmila","ze",
   "admin","seedwave","biblioteca","catalogo","hub","madeira","lis","piloto","capsula","pt","en","ru","es","de",
   "s","m","k","video","api","src","_src","index","www","null","undefined"];
-const TYPES = ["book","film","yt","other"];
+const TYPES = ["book","film","yt","other","learn"];   // learn — «Обучение» участника (08.12.2026): курс/семинар/язык + что применил; только на его полке, в Общую не идёт
 const GIVES = ["energy","brave","dream","calm","laugh","know","dir"];
 // 24.11.2026: «что дала» у каждой вещи — одно нажатие вместо рецензии (слой Волны); ответ полкой — shelves.ref (на чью полку ответили)
 const IGIVES = ["view","energy","act","close","joy"];
@@ -48,11 +49,13 @@ async function shelfOut(env, s, owner) {
   const it = await env.DB.prepare("SELECT i.id,i.type,i.title,i.thought,i.lang,i.pos,i.gives,i.st,i.from_name,i.url,i.created,f.dn from_dn FROM items i LEFT JOIN shelves f ON f.name=i.from_name WHERE i.shelf=? ORDER BY i.pos IS NULL, i.pos, i.id DESC").bind(s.name).all();
   // 08.12.2026: новость участника — items.type='news' (одна свежая «на полке», прежние — архив); в счётчики, «Совпало» и библиотеку не идёт
   const news = it.results.filter(i => i.type === "news").sort((a, b) => b.id - a.id).map(({id, title, thought, url, created}) => ({id, title, thought, url, created}));
-  const rows = it.results.filter(i => i.type !== "news").map(i => ({...i, st: stOf(i), from_dn: i.from_dn || (i.from_name === "igor" ? (s.lang === "ru" ? "Игорь" : "Igor") : "")}));
+  // «Обучение» (08.12.2026): items.type='learn' — отдельный раздел полки; не в полку из 5, не в «Совпало», не в Общую
+  const learn = it.results.filter(i => i.type === "learn").sort((a, b) => b.id - a.id).map(({id, title, thought, url, created}) => ({id, title, thought, url, created}));
+  const rows = it.results.filter(i => i.type !== "news" && i.type !== "learn").map(i => ({...i, st: stOf(i), from_dn: i.from_dn || (i.from_name === "igor" ? (s.lang === "ru" ? "Игорь" : "Igor") : "")}));
   const have = rows.filter(i => i.st !== "want");
   // items — только то, что прочитано/смотрю (для «Совпало»); «Хочу» — отдельным списком want
   const out = {name: s.name, dn: s.dn || "", lang: s.lang, status: s.status, gives: s.gives ? s.gives.split(",") : [], created: s.created, owner: !!owner,
-    shelf: have.filter(i => i.pos), library: have.filter(i => !i.pos), want: rows.filter(i => i.st === "want"), items: have, news};
+    shelf: have.filter(i => i.pos), library: have.filter(i => !i.pos), want: rows.filter(i => i.st === "want"), items: have, news, learn};
   if (owner) {
     // хозяину: есть ли почта (без почты полку легко потерять) и кто ответил своей полкой на его полку
     out.hasMail = !!s.email;
@@ -243,13 +246,14 @@ async function route(req, env, ctx, u, p, q) {
         if (!s || !b.k || b.k !== s.k || s.status === "blocked") return json({ok: false, err: "none"}, 404);
         let title = clean(b.title, 120), thought = clean(b.thought, 280), type = TYPES.includes(b.type) ? b.type : "other", url = null;
         if (hasLink(title) || hasLink(thought)) return json({ok: false, err: "link"}, 400);
-        if (b.url) { const m = await ytMeta(b.url); if (!m) return json({ok: false, err: "url"}, 400); url = m.url; type = "yt"; if (!title) title = ytTitle(m); }
+        if (type === "learn") { if (b.url) { const m = await pageMeta(b.url); if (!m) return json({ok: false, err: "url"}, 400); url = m.url; if (!title) title = clean(m.title, 120); } }
+        else if (b.url) { const m = await ytMeta(b.url); if (!m) return json({ok: false, err: "url"}, 400); url = m.url; type = "yt"; if (!title) title = ytTitle(m); }
         if (!title) return json({ok: false, err: "title"}, 400);
         const c = await env.DB.prepare("SELECT COUNT(*) c FROM items WHERE shelf=? AND type<>'news'").bind(n).first();
         if (c.c >= MAX_LIB) return json({ok: false, err: "full"}, 409);
         if (await dupOf(env, n, title)) return json({ok: false, err: "dup"}, 409);
         const on = await onShelfCount(env, n);
-        let pos = wantPos(b.pos);
+        let pos = type === "learn" ? 0 : wantPos(b.pos);
         if (pos === null) pos = on < SHELF ? on + 1 : 0;
         if (pos) pos = Math.min(pos, on + 1);
         await env.DB.batch([
@@ -309,11 +313,11 @@ async function route(req, env, ctx, u, p, q) {
         if (!s || !b.k || b.k !== s.k || s.status === "blocked") return json({ok: false, err: "none"}, 404);
         const it = await env.DB.prepare("SELECT id,pos,st,type FROM items WHERE shelf=? AND id=?").bind(n, id || 0).first();
         if (!it) return json({ok: false, err: "item"}, 404);
-        if (it.type === "news" && b.del !== "1") return json({ok: false, err: "pos"}, 400);   // новость не встаёт на полку из 5 мест — только удалить
+        if ((it.type === "news" || it.type === "learn") && b.del !== "1") return json({ok: false, err: "pos"}, 400);   // новость не встаёт на полку из 5 мест — только удалить
         const out = it.pos ? [env.DB.prepare("UPDATE items SET pos=pos-1 WHERE shelf=? AND pos>?").bind(n, it.pos)] : [];
         const touch = env.DB.prepare("UPDATE shelves SET updated=? WHERE name=?").bind(now(), n);
         if (b.del === "1") {
-          if ((await env.DB.prepare("SELECT COUNT(*) c FROM items WHERE shelf=?").bind(n).first()).c <= 1) return json({ok: false, err: "last"}, 409);
+          if (it.type !== "news" && it.type !== "learn" && (await env.DB.prepare("SELECT COUNT(*) c FROM items WHERE shelf=? AND type NOT IN ('news','learn')").bind(n).first()).c <= 1) return json({ok: false, err: "last"}, 409);
           await env.DB.batch([env.DB.prepare("DELETE FROM items WHERE id=?").bind(it.id), ...out, touch]);
         } else {
           let pos = wantPos(b.pos);
@@ -420,7 +424,7 @@ async function route(req, env, ctx, u, p, q) {
       if (p === "/api/open") {
         const sh = await env.DB.prepare("SELECT name,dn,lang,gives,created,updated FROM shelves WHERE status='open' AND name<>'igor' ORDER BY created").all();
         // «Хочу» в счётчики и «Совпало» не идёт — только то, что на полке или в «Было»
-        const it = await env.DB.prepare("SELECT i.shelf,i.type,i.title,i.thought,i.pos,i.gives,i.st,i.from_name,i.url FROM items i JOIN shelves s ON s.name=i.shelf WHERE s.status='open' AND s.name<>'igor' AND COALESCE(i.st,'')<>'want' AND i.type<>'news' ORDER BY i.pos IS NULL, i.pos, i.id DESC").all();
+        const it = await env.DB.prepare("SELECT i.shelf,i.type,i.title,i.thought,i.pos,i.gives,i.st,i.from_name,i.url FROM items i JOIN shelves s ON s.name=i.shelf WHERE s.status='open' AND s.name<>'igor' AND COALESCE(i.st,'')<>'want' AND i.type NOT IN ('news','learn') ORDER BY i.pos IS NULL, i.pos, i.id DESC").all();
         // «Хочу» Игоря — для его статичной полки (publish.py кладёт в biblioteca/igor/want.json)
         const iw = await env.DB.prepare("SELECT i.id,i.type,i.title,i.from_name,i.url,i.created,f.dn from_dn FROM items i LEFT JOIN shelves f ON f.name=i.from_name WHERE i.shelf='igor' AND i.st='want' ORDER BY i.id DESC LIMIT 100").all();
         // свежая новость каждой открытой полки — для раздела «Новости на полках» в Общей
