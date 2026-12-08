@@ -218,6 +218,39 @@ N = {
  man_desc="Sprich mit einem digitalen Avatar und stell dir deinen eigenen vor."),
 }
 for _l in U: U[_l].update(N[_l])
+
+# 08.12.2026 — зал «Личный секретарь · Лис» (решение Игоря 19:04 и 20:16): сразу после Хаба; пока голосом и строкой, видео позже.
+# Одна основа — утренняя сводка; целевое действие «Хочу такого секретаря» → 3 вопроса кнопками → адрес. lq* — 4 кнопки-вопроса зала;
+# lisq* — «Вопрос|вариант|вариант…» для карточки; go_lis — Лис в деле (демо-бот).
+LIS = {
+"ru": dict(h_lis="Личный секретарь · Лис", h_lis_s="Почта, мессенджеры, календарь — заберёт рутину", h_lis_q="Тону в рутине. Что может забрать твой секретарь?",
+ p5="Нужен ИИ-секретарь", lq1="Что он делает за меня?", lq2="Что нужно от меня?", lq3="А мои данные?", lq4="Сколько стоит?",
+ m_lis="Хочу такого секретаря", mp_lis="Три коротких ответа — и автор подберёт старт под тебя. Начнём с утренней сводки, первая неделя только на чтение.",
+ lisq1="Какая у тебя почта?|Gmail|Outlook|Другая", lisq2="Где основная переписка?|Telegram|WhatsApp|Почта", lisq3="Что съедает больше всего?|Почта|Мессенджеры|Встречи и сроки|Всё сразу",
+ go_lis="Посмотреть Лиса в деле →", wait_lis="Секунду…|Смотрю, что можно снять с тебя…|Прикидываю утреннюю сводку…|Почти готово…"),
+"pt": dict(h_lis="Secretário pessoal · Lis", h_lis_s="E-mail, mensagens, agenda — fica com a rotina", h_lis_q="Estou afogado em rotina. O que o seu secretário pode tirar-me de cima?",
+ p5="Preciso de um secretário de IA", lq1="O que faz por mim?", lq2="O que precisa de mim?", lq3="E os meus dados?", lq4="Quanto custa?",
+ m_lis="Quero um secretário assim", mp_lis="Três respostas curtas — e o autor escolhe o arranque para si. Começamos pelo resumo da manhã; na primeira semana, só leitura.",
+ lisq1="Que e-mail usa?|Gmail|Outlook|Outro", lisq2="Onde está a maior parte das conversas?|Telegram|WhatsApp|E-mail", lisq3="O que lhe rouba mais tempo?|E-mail|Mensagens|Reuniões e prazos|Tudo junto",
+ go_lis="Ver o Lis a trabalhar →", wait_lis="Um segundo…|A ver o que lhe posso tirar de cima…|A preparar o resumo da manhã…|Quase pronto…"),
+"en": dict(h_lis="Personal secretary · Lis", h_lis_s="Email, messengers, calendar — takes the routine off you", h_lis_q="I’m drowning in routine. What can your secretary take off my plate?",
+ p5="I need an AI secretary", lq1="What does it do for me?", lq2="What do you need from me?", lq3="What about my data?", lq4="How much does it cost?",
+ m_lis="I want a secretary like this", mp_lis="Three quick answers — and the author will pick the right start for you. We begin with a morning briefing; the first week is read-only.",
+ lisq1="Which email do you use?|Gmail|Outlook|Other", lisq2="Where do most of your conversations happen?|Telegram|WhatsApp|Email", lisq3="What eats most of your time?|Email|Messengers|Meetings and deadlines|All of it",
+ go_lis="See Lis at work →", wait_lis="One moment…|Looking at what I can take off you…|Sketching your morning briefing…|Almost there…"),
+"es": dict(h_lis="Secretario personal · Lis", h_lis_s="Correo, mensajería, agenda — se queda con la rutina", h_lis_q="Me ahoga la rutina. ¿Qué puede quitarme de encima tu secretario?",
+ p5="Necesito un secretario de IA", lq1="¿Qué hace por mí?", lq2="¿Qué necesitas de mí?", lq3="¿Y mis datos?", lq4="¿Cuánto cuesta?",
+ m_lis="Quiero un secretario así", mp_lis="Tres respuestas cortas y el autor elige el arranque para ti. Empezamos con el resumen de la mañana; la primera semana, solo lectura.",
+ lisq1="¿Qué correo usas?|Gmail|Outlook|Otro", lisq2="¿Dónde está la mayor parte de tus conversaciones?|Telegram|WhatsApp|Correo", lisq3="¿Qué te roba más tiempo?|Correo|Mensajería|Reuniones y plazos|Todo a la vez",
+ go_lis="Ver a Lis trabajando →", wait_lis="Un segundo…|Mirando qué puedo quitarte de encima…|Preparando el resumen de la mañana…|Casi listo…"),
+"de": dict(h_lis="Persönlicher Sekretär · Lis", h_lis_s="E-Mail, Messenger, Kalender — nimmt dir die Routine ab", h_lis_q="Ich ertrinke in Routine. Was kann mir dein Sekretär abnehmen?",
+ p5="Ich brauche einen KI-Sekretär", lq1="Was erledigt er für mich?", lq2="Was brauchst du von mir?", lq3="Und meine Daten?", lq4="Was kostet das?",
+ m_lis="Ich will so einen Sekretär", mp_lis="Drei kurze Antworten — und der Autor wählt den passenden Start für dich. Wir beginnen mit dem Morgenbriefing; die erste Woche nur lesend.",
+ lisq1="Welche E-Mail nutzt du?|Gmail|Outlook|Andere", lisq2="Wo läuft der Großteil deiner Kommunikation?|Telegram|WhatsApp|E-Mail", lisq3="Was frisst die meiste Zeit?|E-Mail|Messenger|Termine und Fristen|Alles zusammen",
+ go_lis="Lis bei der Arbeit sehen →", wait_lis="Einen Moment…|Ich schaue, was ich dir abnehmen kann…|Ich skizziere dein Morgenbriefing…|Gleich fertig…"),
+}
+assert set(LIS["ru"]) == set(LIS["pt"]) == set(LIS["en"]) == set(LIS["es"]) == set(LIS["de"]), "ключи зала Лиса разошлись"
+for _l in U: U[_l].update(LIS[_l])
 # 08.12.2026 — превью ссылки (решение Игоря): боль рутины и перегруза; картинка и ролик «Всё на тебе… → Ты — о главном»
 OG = {'ru': ('Ты — о главном. Аватар — обо всём остальном', 'Утонул в рутине и сообщениях? Работай над своим делом. Рутину Аватар заберёт: новости, переписку, знакомства, чужие языки. И важное не пропустит: клиента, партнёра, знание по твоей теме.'), 'pt': ('Tu tratas do essencial. O Avatar trata do resto', 'Afogado em rotina e mensagens? Trabalha no que é teu. O Avatar fica com a rotina: notícias, mensagens, contactos, línguas estrangeiras. E não deixa escapar o importante: um cliente, um parceiro, o saber do teu tema.'), 'en': ('You focus on what matters. Avatar handles the rest', 'Drowning in routine and messages? Work on your own thing. Avatar takes the routine: news, messages, networking, foreign languages. And never misses what matters: a client, a partner, knowledge in your field.'), 'es': ('Tú, a lo importante. Avatar, a todo lo demás', '¿Ahogado en rutina y mensajes? Trabaja en lo tuyo. Avatar se queda con la rutina: noticias, mensajes, contactos, idiomas. Y no deja escapar lo importante: un cliente, un socio, saber de tu tema.'), 'de': ('Du kümmerst dich ums Wesentliche. Avatar um den Rest', 'Versinkst du in Routine und Nachrichten? Arbeite an deiner Sache. Avatar übernimmt die Routine: News, Nachrichten, Kontakte, Fremdsprachen. Und verpasst nichts Wichtiges: einen Kunden, einen Partner, Wissen zu deinem Thema.')}
 for _l in U: U[_l].update(og_title=OG[_l][0], og_desc=OG[_l][1])
@@ -244,7 +277,7 @@ for _l in U:
 JSKEYS = ["hello", "writing", "err", "end_h", "end_t", "end_btn", "guide_note_t", "m_hub", "mp_hub", "m_bib", "mp_bib", "m_own", "mp_own", "m_send", "mp_send", "m_proj", "mp_proj",
           "more_ph", "more_go", "more_small", "more_ok", "more_err", "fin",
           "v_on", "v_off", "v_again", "mic_on", "wait_any", "wait_hub", "wait_bib", "wait_own",
-          "go_hub", "go_bib", "go_own", "hv_hub", "hv_bib", "hv_own1", "hv_own2", "hv_own3", "hv_own4", "ht_own2", "ht_own3", "ht_own4"]
+          "go_hub", "go_bib", "go_own", "go_lis", "h_lis_q", "lq1", "lq2", "lq3", "lq4", "m_lis", "mp_lis", "lisq1", "lisq2", "lisq3", "wait_lis", "hv_hub", "hv_bib", "hv_own1", "hv_own2", "hv_own3", "hv_own4", "ht_own2", "ht_own3", "ht_own4"]
 RAW = {"s_open_tx", "guide_note"}  # в словаре уже размечено
 
 tpl = (ROOT / "_src" / "chat" / "page.html").read_text(encoding="utf-8")
