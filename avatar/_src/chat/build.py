@@ -218,6 +218,9 @@ N = {
  man_desc="Sprich mit einem digitalen Avatar und stell dir deinen eigenen vor."),
 }
 for _l in U: U[_l].update(N[_l])
+# 08.12.2026 — превью ссылки (решение Игоря): боль рутины и перегруза; картинка и ролик «Всё на тебе… → Ты — о главном»
+OG = {'ru': ('Ты — о главном. Аватар — обо всём остальном', 'Утонул в рутине и сообщениях? Работай над своим делом. Рутину Аватар заберёт: новости, переписку, знакомства, чужие языки. И важное не пропустит: клиента, партнёра, знание по твоей теме.'), 'pt': ('Tu tratas do essencial. O Avatar trata do resto', 'Afogado em rotina e mensagens? Trabalha no que é teu. O Avatar fica com a rotina: notícias, mensagens, contactos, línguas estrangeiras. E não deixa escapar o importante: um cliente, um parceiro, o saber do teu tema.'), 'en': ('You focus on what matters. Avatar handles the rest', 'Drowning in routine and messages? Work on your own thing. Avatar takes the routine: news, messages, networking, foreign languages. And never misses what matters: a client, a partner, knowledge in your field.'), 'es': ('Tú, a lo importante. Avatar, a todo lo demás', '¿Ahogado en rutina y mensajes? Trabaja en lo tuyo. Avatar se queda con la rutina: noticias, mensajes, contactos, idiomas. Y no deja escapar lo importante: un cliente, un socio, saber de tu tema.'), 'de': ('Du kümmerst dich ums Wesentliche. Avatar um den Rest', 'Versinkst du in Routine und Nachrichten? Arbeite an deiner Sache. Avatar übernimmt die Routine: News, Nachrichten, Kontakte, Fremdsprachen. Und verpasst nichts Wichtiges: einen Kunden, einen Partner, Wissen zu deinem Thema.')}
+for _l in U: U[_l].update(og_title=OG[_l][0], og_desc=OG[_l][1])
 assert set(N["ru"]) == set(N["pt"]) == set(N["en"]) == set(N["es"]) == set(N["de"]), "ключи залов разошлись"
 
 # 07.12.2026 — окно видео-приветствия (решение Игоря «да», 11:02): ролик двойника идёт сразу при открытии на языке гостя,

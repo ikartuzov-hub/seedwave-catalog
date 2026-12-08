@@ -560,9 +560,11 @@ assert not missing, ("строки словаря не нашлись в шаб�
 <html lang="pt"><head><meta charset="utf-8"><title>Avatar · SeedWave</title><meta name="robots" content="noindex">
 <link rel="canonical" href="https://seedwave.pt/avatar/pt/"><link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
 <meta property="og:site_name" content="Avatar · SeedWave">
-<meta property="og:title" content="Avatar · SeedWave">
-<meta property="og:description" content="Enquanto se ocupa do seu trabalho, o seu Avatar conhece as pessoas certas. While you work, your Avatar meets the right people.">
-<meta property="og:image" content="https://seedwave.pt/avatar/og-image.png">
+<meta property="og:title" content="Tu tratas do essencial. O Avatar trata do resto">
+<meta property="og:description" content="Afogado em rotina e mensagens? Trabalha no que é teu. O Avatar fica com a rotina: notícias, mensagens, contactos, línguas estrangeiras. E não deixa escapar o importante: um cliente, um parceiro, o saber do teu tema.">
+<meta property="og:image" content="https://seedwave.pt/avatar/preview/avatar-preview-pt.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:video" content="https://seedwave.pt/avatar/preview/avatar-preview-pt.mp4"><meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="1200"><meta property="og:video:height" content="630">
 <meta property="og:url" content="https://seedwave.pt/avatar/">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var L=['pt','en','ru','es','de'],l=null;try{l=localStorage.getItem('avatar.lang')}catch(e){}
