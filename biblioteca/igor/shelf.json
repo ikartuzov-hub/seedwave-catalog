@@ -175,6 +175,24 @@
    "has_full_review": false
   },
   {
+   "id": "matias",
+   "type": "video",
+   "title": "Йоси Матиас, глава Google Research: вы мыслите об ИИ слишком мелко",
+   "original_title": "Google’s Head of Research: You’re Thinking Too Small About AI",
+   "author": "Марина Могилко · Marina Mogilko",
+   "section": "people building the future (video)",
+   "status": "read / watched",
+   "what_it_gave": [
+    "new knowledge",
+    "direction",
+    "courage to decide"
+   ],
+   "why_ru": "Посмотрел, потому что Йоси Матиас ведёт тысячи учёных Google и говорит ровно о том, чем я живу каждый день: человек ставит вопрос — ИИ делает остальное. Выпуск от 8 декабря 2026 года.",
+   "why_en": "I watched it because Yossi Matias leads thousands of Google scientists and talks about exactly what I live with every day: a person asks the question, AI does the rest. Episode of 8 December 2026.",
+   "has_full_review": true,
+   "url": "https://www.youtube.com/watch?v=W4TATlqBD0A"
+  },
+  {
    "id": "sokolov",
    "type": "video",
    "title": "Артём Соколов: продал SOKOLOV и вложил $100 млн в роботов",
