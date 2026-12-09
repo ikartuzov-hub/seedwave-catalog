@@ -402,6 +402,17 @@
    "title_ru": "Команда агентов начинается не с агентов, а с написанного",
    "what_igor_applied_en": "I didn’t ask a question on air — the answer came by itself, in the “internal or external agent” slide: that is exactly how my AI secretary already works — it prepares everything, and whatever goes outside waits for my “yes”; the dossiers, the control board and the session log it keeps on its own. My dossiers and “knowledge blocks” are that same wiki; my skills, the same “ways of doing things”. That same evening every knowledge block got “Owner” and “Review” fields, and an “agent card” template appeared — goal, access, autonomy level, when to call me, a log and a switch-off rule. Next up: “Personas” and “Company-customer profile” pages for SeedWave, a monthly check of the dossiers against the three signs that “the wiki isn’t working”, cards for Lis and Piloto (“the pilot prepares — you decide”), and a comparison of the tools Catarina mentioned with my own set.",
    "source": "https://academiapme.iapmei.pt/"
+  },
+  {
+   "id": "ser-encontrado",
+   "kind": "workshop",
+   "series": "IA.COM · Academia de PME (IAPMEI)",
+   "speaker": "Catarina Antunes",
+   "date": "09.12.2026",
+   "title_en": "AI doesn’t trust what we say about ourselves — it trusts what others say about us",
+   "title_ru": "ИИ верит не тому, что мы говорим о себе, а тому, что говорят о нас",
+   "what_igor_applied_en": "That same evening — one face everywhere: my real photo is now on Zoom too, as on Facebook, Telegram and WhatsApp; LinkedIn keeps the business look, and my Avatar has its own face. I adopted the 90-day plan from the slides: month 1 — one SeedWave entity card in three languages and an indexing check of the guides; month 2 — citable pages, image captions and a glossary in five languages; month 3 — a monthly check of whether ChatGPT, Claude, Gemini and Perplexity see us, and the first pieces in Madeira’s newspapers. The bots will ask “How did you hear about us?” — so the return is counted by the formula, not by eye.",
+   "source": "https://academiapme.iapmei.pt/"
   }
  ]
 }
