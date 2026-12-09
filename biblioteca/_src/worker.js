@@ -163,18 +163,29 @@ async function publishSoon(env, ctx) {
   } catch (e) {}
 }
 
+// 09.12.2026: уведомление уходит через ~20 с — мастер за это время доставляет остальные вещи, и Игорь (и ИИ-рекомендация в Make) видят всю полку
 function notify(env, ctx, s, item, origin) {
   if (!env.HOOK) return;
+  ctx.waitUntil(notifyLater(env, s, item, origin).catch(() => {}));
+}
+async function notifyLater(env, s, item, origin) {
+  await new Promise(r => setTimeout(r, 20000));
+  let more = [];
+  try {
+    const it = await env.DB.prepare("SELECT type,title,thought,st FROM items WHERE shelf=? ORDER BY pos IS NULL, pos, id LIMIT 16").bind(s.name).all();
+    if (it.results.length > 1) more = ["Вся полка (" + it.results.length + (it.results.length === 16 ? "+" : "") + "):",
+      ...it.results.slice(0, 15).map((i, n) => (n + 1) + ". [" + i.type + (i.st === "want" ? ", хочу" : "") + "] " + String(i.title).slice(0, 70) + (i.thought ? " — " + String(i.thought).slice(0, 60) : ""))];
+  } catch (e) {}
   const mod = `${origin}/api/mod?n=${s.name}&t=${env.ADMIN}`;
   const txt = [s.status === "pending" ? "📚 Biblioteca — новая полка ЖДЁТ ПОДТВЕРЖДЕНИЯ (видна только хозяину)" : "📚 Biblioteca — новая полка (подарочное имя, открыта сразу)", "Адрес: seedwave.pt/biblioteca/" + s.name, "Подпись: " + (s.dn || "—"),
     ...(s.ref ? ["↩ Ответ полкой на: seedwave.pt/biblioteca/" + s.ref + (s.mt ? " · совпало " + s.mt : "")] : []),
     "Почта: " + (s.email ? "есть" : "не оставили"),
-    "Тип: " + item.type, "Название: " + item.title, "Мысль: " + (item.thought || "—"),
+    "Тип: " + item.type, "Название: " + item.title, "Мысль: " + (item.thought || "—"), ...more,
     "Что дало: " + (s.gives || "—"), "Язык страницы: " + s.lang,
     "Посмотреть: https://seedwave.pt/biblioteca/s/?n=" + s.name + "&k=" + s.k,
     (s.status === "pending" ? "✅ Открыть / 🚫 Блок: " : "Скрыть или заблокировать: ") + mod].join("\n");
-  ctx.waitUntil(fetch(env.HOOK, {method: "POST", body: new URLSearchParams({k: "", lang: s.lang, topic: "biblioteca", text: txt,
-    name: s.name, email: s.email || "", consent: "no", post: "biblioteca", website2: "", page: "/biblioteca/"})}).catch(() => {}));
+  await fetch(env.HOOK, {method: "POST", body: new URLSearchParams({k: "", lang: s.lang, topic: "biblioteca", text: txt,
+    name: s.name, email: s.email || "", consent: "no", post: "biblioteca", website2: "", page: "/biblioteca/"})});
 }
 
 export default {
