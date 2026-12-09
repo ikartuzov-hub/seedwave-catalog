@@ -152,8 +152,10 @@ body.started .empty{display:none}
 .box.recording>.spkw{display:none}
 .vrep{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(14,23,37,.72);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
 .vrep[hidden]{display:none}.vrep svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tm.a.hv.play{grid-template-columns:1fr;gap:0}.tm.a.hv.play::before{display:none}.tm.hv.play .vwin{margin:0 auto}
+#scroll{overflow-anchor:none}
 .tm.hv .vwin{width:min(190px,56vw)}.tm.hv .vwin.big{width:min(420px,100%,54dvh)}
-@media (max-width:860px){.tm.hv .vwin.big{width:min(300px,100%,40dvh)}}
+@media (max-width:860px){.tm.hv .vwin.big{width:min(340px,100%,44dvh)}}
 .hvt{margin-top:8px;white-space:pre-wrap;overflow:hidden;cursor:pointer}.hvt.cut{-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}.hvn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.hvn:empty{display:none}
 .tm.hv .hvn a{border:1.5px solid var(--accent);background:var(--accent);color:#fff !important;border-radius:999px;padding:8px 14px;font-size:14.5px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
 .hvn button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14.5px;cursor:pointer;min-height:40px}
@@ -334,7 +336,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  try{sid=sessionStorage.getItem('avatar.sid')}catch(e){}
  var log=$('tlog'),sc=$('scroll'),tin=$('tin');
  function fill(d,t){d.textContent='';var box=document.createElement('div');t=String(t).replace(/\*\*([^*]+)\*\*/g,'$1').replace(/^#{1,6}\s+/gm,'');String(t).split(/(https:\/\/[^\s<>"')»]+)/).forEach(function(part,i){if(i%2){var u=part.replace(/[.,;:!?]+$/,''),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=u.replace(/^https:\/\//,'').replace(/\/$/,'');box.appendChild(a);if(u!==part)box.appendChild(document.createTextNode(part.slice(u.length)))}else if(part)box.appendChild(document.createTextNode(part))});d.appendChild(box)}
- function add(t,c){var d=document.createElement('div');d.className='tm '+c;fill(d,t);log.appendChild(d);sc.scrollTop=sc.scrollHeight;return d}
+ function add(t,c){document.querySelectorAll('.tm.hv').forEach(function(x){var vv=x.querySelector('video');if(vv&&vv.paused)x.style.minHeight=''});var d=document.createElement('div');d.className='tm '+c;fill(d,t);log.appendChild(d);sc.scrollTop=sc.scrollHeight;return d}
  function start(){if(started)return;started=true;B.classList.remove('fresh');B.classList.add('started');vstop();try{vwin.classList.remove('big')}catch(e){}add(L.hello,'a')}
  // Видео-приветствие (07.12.2026): ролик на языке страницы идёт сразу, без звука (браузер не даёт звук до касания);
  // приветствие — бегущей строкой под окном; звук — касанием. Ролика нет или гость просил меньше движения — остаётся строка.
@@ -500,24 +502,27 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  function hallVideo(k,room,from){
   if(busy||B.classList.contains('closed'))return;nav(false);if(room)setRoom(room);start();
   if(sayNow)try{sayNow.pause()}catch(e){}
-  document.querySelectorAll('.tm.hv video').forEach(function(x){x.pause()});if(from)from.classList.add('seen');
+  document.querySelectorAll('.tm.hv video').forEach(function(x){x.pause();try{x.dispatchEvent(new Event('hvfull'))}catch(e){}});if(from)from.classList.add('seen');
   var d=document.createElement('div');d.className='tm a hv';var box=document.createElement('div');
   box.innerHTML='<div class="vwin big"><video playsinline preload="auto" poster="/avatar/v/intro-poster.jpg"></video></div><div class="hvt"></div><div class="hvn"></div>';
   d.appendChild(box);log.appendChild(d);
   var v=box.querySelector('video'),w=box.querySelector('.vwin'),tx=box.querySelector('.hvt'),nx=box.querySelector('.hvn'),S=L['hv_'+k],tt=null,typed=false;
   var lab=vctl(w,v);
+  v.addEventListener('hvfull',function(){full()});
   // Текст ролика (07.12.2026, проверка Игоря на телефоне): строка не поднимает видео — бежит вниз и уходит в невидимую часть.
   // Ролик закончился — касание текста открывает его целиком (видео уходит вверх), второе касание возвращает видео.
   function top(el){return el.getBoundingClientRect().top-sc.getBoundingClientRect().top}
   function pin(){sc.scrollTop+=top(d)-6}
   function fit(){if(tx.classList.contains('open'))return;var a=sc.clientHeight-top(tx)-nx.offsetHeight-30;tx.style.maxHeight=Math.max(50,a)+'px';tx.classList.toggle('cut',tx.scrollHeight>tx.clientHeight+2)}
-  function settle(){d.style.minHeight=v.paused?'':sc.clientHeight+'px';pin();fit();setTimeout(function(){pin();fit()},520)}
+  function settle(){d.style.minHeight=(v.paused&&d.nextSibling)?'':sc.clientHeight+'px';pin();fit();setTimeout(function(){pin();fit()},520)}
   tx.addEventListener('click',function(){if(!v.paused)return;if(tx.classList.toggle('open')){tx.style.maxHeight='none';tx.classList.remove('cut');sc.scrollTop+=top(tx)-6}else settle()});
   window.addEventListener('resize',function(){if(d.isConnected&&!tx.classList.contains('open'))fit()});
-  function type(){if(typed)return;typed=true;var n=0,step=Math.max(16,((v.duration||25)-1)*1000/S.length);tt=setInterval(function(){n++;tx.textContent=S.slice(0,n);if(n>=S.length)clearInterval(tt);fit()},step)}
-  v.addEventListener('playing',function(){w.classList.add('big');tx.classList.remove('open');type();lab();settle()});
-  v.addEventListener('pause',function(){w.classList.remove('big');lab();settle()});
-  v.addEventListener('ended',function(){clearInterval(tt);tx.textContent=S;w.classList.remove('big');v.load();lab();settle()});
+  function type(){if(typed)return;typed=true;var n=0,step=Math.max(16,((v.duration||25)-1)*1000/S.length);tt=setInterval(function(){n++;tx.textContent=S.slice(0,n);if(n>=S.length)clearInterval(tt);fit();if(!v.paused)pin()},step)}
+  function full(){clearInterval(tt);tx.textContent=S;fit()}
+  function mode(){var on=!v.paused&&!v.ended;d.classList.toggle('play',on)}
+  v.addEventListener('playing',function(){w.classList.add('big');tx.classList.remove('open');type();mode();lab();settle()});
+  v.addEventListener('pause',function(){w.classList.remove('big');if(!v.ended&&d.nextSibling)full();mode();lab();settle()});
+  v.addEventListener('ended',function(){full();w.classList.remove('big');v.load();mode();lab();settle()});
   w.addEventListener('click',function(){if(v.paused){v.muted=UMUTE;v.currentTime=0;v.play()}else if(v.muted)soundOn();else soundOff()});
   // Кнопка-ссылка в сам Зал (07.12.2026, вопрос Игоря): после рассказа гость одним нажатием открывает Хаб, Библиотеку или страницу проекта.
   var GO={hub:'/hub/?lang='+LANG,bib:'/biblioteca/'+LANG+'/',own:'/avatar/'+LANG+'/about/'}[room];
