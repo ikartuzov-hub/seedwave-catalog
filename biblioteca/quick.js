@@ -21,7 +21,7 @@
       more: "Показать ещё", own: "Нет в списке? Начни вводить название", add: "Добавить", picked: function (n) { return "Выбрано: " + n; }, retry: "Список не загрузился — ещё раз ↻", needOne: "Выбери хотя бы одну книгу или фильм.",
       nH: "Как подписать полку?", dnPh: "Твоё имя, например: Мария", addr: "Адрес полки", nFree: "✓ свободно", nBusy: "занято — попробуй ", nBad: "латиница, цифры, дефис · 3–20 знаков", nRes: "это имя в резерве",
       mH: "Последний шаг — почта", mSub: "Одна почта — одна полка: так полку не займёт никто другой. Писем без твоего согласия не шлём.", mPh: "твоя@почта", go: "Создать полку 🎉",
-      wait: "Ставлю книги на полку…", doneH: "Полка готова!", doneSub: "Вот твоя ссылка — отправь её тому, кто спросит «что почитать?».", openMine: "Открыть мою полку", share: "Поделиться ↗",
+      wait: "Ставлю книги на полку…", doneH: "Полка готова!", donePend: "Она уже твоя: наполняй и переставляй. В общей Библиотеке появится после подтверждения — обычно в течение дня.", doneSub: "Вот твоя ссылка — отправь её тому, кто спросит «что почитать?».", openMine: "Открыть мою полку", share: "Поделиться ↗",
       shareTxt: function (n) { return "Моя полка в Библиотеке — что я читаю и смотрю (" + n + "):"; },
       have: "У тебя уже есть полка в этом браузере.", haveGo: "Открыть мою полку →", haveNew: "Завести ещё одну",
       errMail: "Проверь почту — кажется, в ней опечатка.", errUsed: "На эту почту полка уже заведена.", errLink: "Ссылки в названиях нельзя.", errLimit: "Сегодня с этого адреса уже много новых полок — попробуй завтра.", errNet: "Нет связи с сервером — попробуй ещё раз.",
@@ -37,7 +37,7 @@
       more: "Mostrar mais", own: "Não está na lista? Comece a escrever o título", add: "Adicionar", picked: function (n) { return "Escolhidos: " + n; }, retry: "A lista não carregou — tentar de novo ↻", needOne: "Escolha pelo menos um livro ou filme.",
       nH: "Como assinamos a estante?", dnPh: "O seu nome, por exemplo: Maria", addr: "Endereço da estante", nFree: "✓ livre", nBusy: "ocupado — experimente ", nBad: "letras latinas, números, hífen · 3–20", nRes: "este nome está reservado",
       mH: "Último passo — o e-mail", mSub: "Um e-mail, uma estante: assim ninguém fica com a sua. Não enviamos mensagens sem o seu consentimento.", mPh: "o.seu@email", go: "Criar a estante 🎉",
-      wait: "A pôr os livros na estante…", doneH: "A estante está pronta!", doneSub: "Aqui está o seu link — envie-o a quem lhe perguntar «o que hei de ler?».", openMine: "Abrir a minha estante", share: "Partilhar ↗",
+      wait: "A pôr os livros na estante…", doneH: "A estante está pronta!", donePend: "Já é sua: pode enchê-la e arrumá-la. Aparece na Biblioteca comum depois de confirmada — normalmente no próprio dia.", doneSub: "Aqui está o seu link — envie-o a quem lhe perguntar «o que hei de ler?».", openMine: "Abrir a minha estante", share: "Partilhar ↗",
       shareTxt: function (n) { return "A minha estante na Biblioteca — o que leio e vejo (" + n + "):"; },
       have: "Já tem uma estante neste navegador.", haveGo: "Abrir a minha estante →", haveNew: "Criar outra",
       errMail: "Verifique o e-mail — parece ter um erro.", errUsed: "Este e-mail já tem uma estante.", errLink: "Não são permitidos links nos títulos.", errLimit: "Hoje já foram criadas muitas estantes a partir deste endereço — tente amanhã.", errNet: "Sem ligação ao servidor — tente de novo.",
@@ -53,7 +53,7 @@
       more: "Show more", own: "Not on the list? Start typing the title", add: "Add", picked: function (n) { return "Picked: " + n; }, retry: "The list didn't load — try again ↻", needOne: "Pick at least one book or film.",
       nH: "How should we sign the shelf?", dnPh: "Your name, e.g. Maria", addr: "Shelf address", nFree: "✓ free", nBusy: "taken — try ", nBad: "latin letters, digits, hyphen · 3–20", nRes: "this name is reserved",
       mH: "Last step — email", mSub: "One email, one shelf: so nobody else can take yours. No emails without your consent.", mPh: "you@email", go: "Create my shelf 🎉",
-      wait: "Putting the books on the shelf…", doneH: "Your shelf is ready!", doneSub: "Here's your link — send it to whoever asks “what should I read?”.", openMine: "Open my shelf", share: "Share ↗",
+      wait: "Putting the books on the shelf…", doneH: "Your shelf is ready!", donePend: "It is already yours: fill it and rearrange it. It will appear in the shared Library once confirmed — usually within a day.", doneSub: "Here's your link — send it to whoever asks “what should I read?”.", openMine: "Open my shelf", share: "Share ↗",
       shareTxt: function (n) { return "My shelf in the Biblioteca — what I read and watch (" + n + "):"; },
       have: "You already have a shelf in this browser.", haveGo: "Open my shelf →", haveNew: "Make another one",
       errMail: "Check the email — looks like a typo.", errUsed: "This email already has a shelf.", errLink: "No links in titles, please.", errLimit: "Many shelves were created from this address today — try tomorrow.", errNet: "No connection to the server — try again.",
@@ -69,7 +69,7 @@
       more: "Ver más", own: "¿No está en la lista? Empieza a escribir el título", add: "Añadir", picked: function (n) { return "Elegidos: " + n; }, retry: "La lista no cargó — reintentar ↻", needOne: "Elige al menos un libro o una película.",
       nH: "¿Cómo firmamos la estantería?", dnPh: "Tu nombre, por ejemplo: María", addr: "Dirección de la estantería", nFree: "✓ libre", nBusy: "ocupado — prueba ", nBad: "letras latinas, números, guion · 3–20", nRes: "este nombre está reservado",
       mH: "Último paso — el correo", mSub: "Un correo, una estantería: así nadie se queda con la tuya. No enviamos correos sin tu permiso.", mPh: "tu@correo", go: "Crear mi estantería 🎉",
-      wait: "Poniendo los libros en la estantería…", doneH: "¡Tu estantería está lista!", doneSub: "Aquí tienes tu enlace — envíaselo a quien te pregunte «¿qué leo?».", openMine: "Abrir mi estantería", share: "Compartir ↗",
+      wait: "Poniendo los libros en la estantería…", doneH: "¡Tu estantería está lista!", donePend: "Ya es tuya: llénala y ordénala. Aparecerá en la Biblioteca común tras la confirmación — normalmente en el día.", doneSub: "Aquí tienes tu enlace — envíaselo a quien te pregunte «¿qué leo?».", openMine: "Abrir mi estantería", share: "Compartir ↗",
       shareTxt: function (n) { return "Mi estantería en la Biblioteca — lo que leo y veo (" + n + "):"; },
       have: "Ya tienes una estantería en este navegador.", haveGo: "Abrir mi estantería →", haveNew: "Crear otra",
       errMail: "Revisa el correo — parece que hay un error.", errUsed: "Este correo ya tiene una estantería.", errLink: "No se permiten enlaces en los títulos.", errLimit: "Hoy ya se crearon muchas estanterías desde esta dirección — prueba mañana.", errNet: "Sin conexión con el servidor — inténtalo de nuevo.",
@@ -85,7 +85,7 @@
       more: "Mehr zeigen", own: "Nicht in der Liste? Titel eintippen", add: "Hinzufügen", picked: function (n) { return "Ausgewählt: " + n; }, retry: "Liste nicht geladen — nochmal ↻", needOne: "Wähle mindestens ein Buch oder einen Film.",
       nH: "Wie unterschreiben wir das Regal?", dnPh: "Dein Name, z. B. Maria", addr: "Adresse des Regals", nFree: "✓ frei", nBusy: "vergeben — versuch ", nBad: "lateinische Buchstaben, Ziffern, Bindestrich · 3–20", nRes: "dieser Name ist reserviert",
       mH: "Letzter Schritt — E-Mail", mSub: "Eine E-Mail, ein Regal: so kann niemand deins übernehmen. Keine Mails ohne deine Zustimmung.", mPh: "du@email", go: "Regal erstellen 🎉",
-      wait: "Stelle die Bücher ins Regal…", doneH: "Dein Regal ist fertig!", doneSub: "Hier ist dein Link — schick ihn allen, die fragen: „Was soll ich lesen?“", openMine: "Mein Regal öffnen", share: "Teilen ↗",
+      wait: "Stelle die Bücher ins Regal…", doneH: "Dein Regal ist fertig!", donePend: "Es gehört schon dir: füll es und sortier es. In der gemeinsamen Bibliothek erscheint es nach der Bestätigung — meist am selben Tag.", doneSub: "Hier ist dein Link — schick ihn allen, die fragen: „Was soll ich lesen?“", openMine: "Mein Regal öffnen", share: "Teilen ↗",
       shareTxt: function (n) { return "Mein Regal in der Biblioteca — was ich lese und schaue (" + n + "):"; },
       have: "Du hast in diesem Browser schon ein Regal.", haveGo: "Mein Regal öffnen →", haveNew: "Noch eins anlegen",
       errMail: "Prüf die E-Mail — da scheint ein Tippfehler zu sein.", errUsed: "Für diese E-Mail gibt es schon ein Regal.", errLink: "Keine Links in Titeln, bitte.", errLimit: "Heute wurden von dieser Adresse schon viele Regale angelegt — versuch es morgen.", errNet: "Keine Verbindung zum Server — bitte noch einmal.",
@@ -395,14 +395,16 @@
           track("biblioteca_quick_done", {from: S && S.from, picks: picks.length, want: picks.filter(function (p) { return p.want; }).length, ref: S && S.ref ? 1 : 0, mail: email ? 1 : 0,
             gives: picks.filter(function (p) { return p.gives && p.gives.length; }).length});
           track("biblioteca_sent", {type: first.type, via: "quick"});
-          done(m, dn || name);
+          done(m, dn || name, j.status);
         });
       }).catch(function () { go.disabled = false; msg.className = "bqmsg bad"; msg.textContent = t.errNet; });
   }
-  function done(m, dn) {
+  function done(m, dn, st) {
     if (!S) return; var t = T(); S.step = 5; S.box.innerHTML = "";
     var top = el("div", "bqtop"); top.appendChild(el("span", "bqst", "✓")); var x = el("button", "bqx", "×"); x.addEventListener("click", close); top.appendChild(x); S.box.appendChild(top);
-    S.box.appendChild(el("h3", "", t.doneH)); S.box.appendChild(el("p", "bqsub", S.refName ? t.doneReply(S.refName) + " " + t.doneSub : t.doneSub));
+    S.box.appendChild(el("h3", "", t.doneH)); var pend = st && st !== "open";
+    S.box.appendChild(el("p", "bqsub", pend ? t.donePend : (S.refName ? t.doneReply(S.refName) + " " + t.doneSub : t.doneSub)));
+    if (pend) { var op0 = el("a", "bqb bqfull", t.openMine); op0.href = mineUrl(m); S.box.appendChild(op0); return; }
     var pub = "https://seedwave.pt/biblioteca/" + m.n + "/";
     // видимая ссылка — публичная, без ключа: её раздают; ключ — только в кнопке «Открыть мою полку»
     var a = el("a", "bqlink", "seedwave.pt/biblioteca/" + m.n); a.href = pub; a.target = "_blank"; a.rel = "noopener"; S.box.appendChild(a);

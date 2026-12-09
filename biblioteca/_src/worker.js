@@ -9,7 +9,8 @@
 // 08.12.2026: «Обучение» участника — /api/item с type=learn (+ url страницы курса), удаление — /api/move del=1.
 // 08.12.2026: после действия участника (полка, вещь, список, новость, «Хочу», перестановка, подпись) — сразу запуск публикатора в GitHub
 //   (workflow_dispatch biblioteca-publish.yml; секрет GH — ключ только «Actions: запуск» на seedwave-catalog); не чаще раза в 2 минуты (метка в _cf_KV не трогаем — своя таблица pub).
-// Статусы полки: open (видна всем; с 22.11.2026 полка открывается сразу) · hidden · blocked · pending (старые полки).
+// Статусы полки: pending (с 09.12.2026 новая полка ждёт подтверждения Игоря: видит только хозяин по ключу) · open (видна всем) · hidden · blocked.
+// Сразу open — только подарочные имена (семья, по коду). Если с того же адреса (iph) уже есть заблокированная полка — новая сразу blocked, без уведомления.
 const RESERVED = ["igor","olga","max","anton","anastasia","griselda","tetiana","elena","luidmila","liudmila","ludmila","ze",
   "admin","seedwave","biblioteca","catalogo","hub","madeira","lis","piloto","capsula","pt","en","ru","es","de",
   "s","m","k","video","api","src","_src","index","www","null","undefined"];
@@ -165,13 +166,13 @@ async function publishSoon(env, ctx) {
 function notify(env, ctx, s, item, origin) {
   if (!env.HOOK) return;
   const mod = `${origin}/api/mod?n=${s.name}&t=${env.ADMIN}`;
-  const txt = ["📚 Biblioteca — новая полка (уже открыта всем)", "Адрес: seedwave.pt/biblioteca/" + s.name, "Подпись: " + (s.dn || "—"),
+  const txt = [s.status === "pending" ? "📚 Biblioteca — новая полка ЖДЁТ ПОДТВЕРЖДЕНИЯ (видна только хозяину)" : "📚 Biblioteca — новая полка (подарочное имя, открыта сразу)", "Адрес: seedwave.pt/biblioteca/" + s.name, "Подпись: " + (s.dn || "—"),
     ...(s.ref ? ["↩ Ответ полкой на: seedwave.pt/biblioteca/" + s.ref + (s.mt ? " · совпало " + s.mt : "")] : []),
     "Почта: " + (s.email ? "есть" : "не оставили"),
     "Тип: " + item.type, "Название: " + item.title, "Мысль: " + (item.thought || "—"),
     "Что дало: " + (s.gives || "—"), "Язык страницы: " + s.lang,
     "Посмотреть: https://seedwave.pt/biblioteca/s/?n=" + s.name + "&k=" + s.k,
-    "Скрыть или заблокировать: " + mod].join("\n");
+    (s.status === "pending" ? "✅ Открыть / 🚫 Блок: " : "Скрыть или заблокировать: ") + mod].join("\n");
   ctx.waitUntil(fetch(env.HOOK, {method: "POST", body: new URLSearchParams({k: "", lang: s.lang, topic: "biblioteca", text: txt,
     name: s.name, email: s.email || "", consent: "no", post: "biblioteca", website2: "", page: "/biblioteca/"})}).catch(() => {}));
 }
@@ -223,11 +224,13 @@ async function route(req, env, ctx, u, p, q) {
         const iph = (await hmac(env.ADMIN, "ip:" + (req.headers.get("CF-Connecting-IP") || ""))).slice(0, 16);
         const day = await env.DB.prepare("SELECT COUNT(*) c FROM shelves WHERE iph=? AND created>?").bind(iph, new Date(Date.now() - 864e5).toISOString()).first();
         if (day && day.c >= 5) return json({ok: false, err: "limit"}, 429);
-        const s = {name, dn, lang, email: email || null, status: name === "igor" ? "hidden" : "open", k: rnd(12), gives, ref, mt, created: now()};  // решение Игоря 22.11: полка открыта сразу, Игорь может скрыть или заблокировать
+        const bad = await env.DB.prepare("SELECT 1 x FROM shelves WHERE iph=? AND status='blocked' LIMIT 1").bind(iph).first();
+        // решение Игоря 09.12.2026: новая полка ждёт его подтверждения (кнопка в боте); подарочные имена открыты сразу; адрес с блоком — сразу в блок
+        const s = {name, dn, lang, email: email || null, status: name === "igor" ? "hidden" : bad ? "blocked" : gift ? "open" : "pending", k: rnd(12), gives, ref, mt, created: now()};
         await env.DB.batch([
           env.DB.prepare("INSERT INTO shelves(name,dn,lang,email,status,k,gives,gift,iph,created,ref) VALUES(?,?,?,?,?,?,?,?,?,?,?)").bind(name, dn || null, lang, s.email, s.status, s.k, gives, gift, iph, s.created, ref || null),
           env.DB.prepare("INSERT INTO items(shelf,type,title,thought,lang,pos,created,gives,st) VALUES(?,?,?,?,?,1,?,?,'now')").bind(name, type, title, thought, lang, s.created, ig || null)]);
-        if (name !== "igor") notify(env, ctx, s, {type, title, thought}, u.origin);   // полка «igor» в D1 — скрытая, только «Хочу» Игоря
+        if (name !== "igor" && s.status !== "blocked") notify(env, ctx, s, {type, title, thought}, u.origin);   // полка «igor» в D1 — скрытая, только «Хочу» Игоря
         return json({ok: true, name, k: s.k, status: s.status});
       }
       // прочитать полку: открытую — всем, остальные — хозяину по ключу
