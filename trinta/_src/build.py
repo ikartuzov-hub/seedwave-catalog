@@ -20,7 +20,7 @@ tpl = (ROOT / "_src" / "page.html").read_text(encoding="utf-8")
 R = json.loads((ROOT / "rules.json").read_text(encoding="utf-8"))
 STATIC = ["title", "metaDesc", "brand", "slogan", "kicker", "heroTitle", "heroSub", "cdLabel", "cdDate", "appTitle", "appHint",
           "condTitle", "condSub", "cond1", "cond2", "cond3", "cond4", "cond5", "condMore", "doorsTitle", "doorsSub", "whoBtn",
-          "doorMadeiraT", "doorMadeiraS", "doorLinkedinT", "doorLinkedinS", "doorHubT", "doorHubS", "doorPilotoT", "doorPilotoS",
+          "doorMadeiraT", "doorMadeiraS", "doorAvatarT", "doorAvatarS", "doorHubT", "doorHubS", "doorPilotoT", "doorPilotoS",
           "srcTitle", "src", "srcLink", "honest"]
 
 
@@ -91,7 +91,7 @@ for lang in LANGS:
     out = tpl
     for k, v in {"hreflang": hreflang, "langMenu": menu, "jsonld": jsonld,
                  "robots": '<meta name="robots" content="noindex">\n' if PREVIEW else "",
-                 "lang": lang, "LANG": lang.upper(), "url": url(lang), "locale": LOCALE[lang], "v": V,
+                 "lang": lang, "LANG": lang.upper(), "url": url(lang), "madeiraUrl": ("https://seedwave.pt/madeira/vvedenie/" if lang == "ru" else f"https://seedwave.pt/madeira/vvedenie/{lang}/"), "locale": LOCALE[lang], "v": V,
                  "source": html.escape(R["source"], quote=True)}.items():
         out = out.replace("{{" + k + "}}", v)
     for key in STATIC:

@@ -75,10 +75,9 @@
     "poster": "/trinta/video/poster.jpg"
   },
   "doors": {
-    "madeira": "https://seedwave.pt/madeira/",
-    "linkedin": "https://www.linkedin.com/in/igor-kartuzov/",
     "hub": "https://seedwave.pt/hub/",
     "piloto": "https://seedwave.pt/piloto/"
   },
-  "url": "https://seedwave.pt/trinta/"
+  "url": "https://seedwave.pt/trinta/",
+  "_doors": "avatar и madeira — адреса с языком собираются в build.py (Введение; Аватар /avatar/{lang}/), движок их не переписывает"
 }

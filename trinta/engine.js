@@ -95,7 +95,7 @@
     const hub = $('#hubLink'); if (hub) hub.href = 'https://seedwave.pt/hub/?' + tail + '&utm_medium=footer' + gq;
     $$('.door').forEach(a => {
       const id = a.dataset.door, u = R && R.doors[id]; if (!u) return;
-      a.href = id === 'linkedin' ? u : u + '?' + tail + '&utm_medium=door' + gq;
+      a.href = u + '?' + tail + '&utm_medium=door' + gq;
     });
   }
 
