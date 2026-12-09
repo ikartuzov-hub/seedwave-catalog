@@ -116,6 +116,35 @@
       "moreLink": "https://nam.seedwave.pt/flyer.html"
     },
     {
+      "id": "subsidio",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Voos\"><title>Voos</title><rect width=\"100\" height=\"100\" rx=\"23\" fill=\"#FBE9E2\"/><g fill=\"none\" stroke=\"#B23A0E\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M27 63 L69 24 Q75 19 77 21 Q79 24 74 30 L35 71\"/><path d=\"M52 40 L24 33\"/><path d=\"M60 48 L66 74\"/><path d=\"M33 64 L22 60\"/><path d=\"M36 67 L39 77\"/><path d=\"M20 86 Q30 80 40 86 Q50 92 60 86 Q70 80 80 86\"/></g></svg>",
+      "category": "Bürgerdienste",
+      "name": "Flüge — Mobilitätszuschuss: der Antrag in fünf Schritten",
+      "hook": "Der Staat erstattet Bewohnern von Madeira und den Azoren den größten Teil des Ticketpreises. Das Geld geht in fünf Portalbildschirmen und sieben Zahlen der Rechnung verloren — hier wird jedes Feld gezeigt.",
+      "description": "Kostenloser Ratgeber in fünf Sprachen, um die Erstattung des sozialen Mobilitätszuschusses selbst zu beantragen: was vorzubereiten ist, welche Reisen zählen, die fünf Assistentenbildschirme an einem echten Beispiel, wo jede Zahl auf der Rechnung steht, wie lange man wartet und was bei einer «Correção Solicitada» zu tun ist. Wir stellen den Antrag nicht für Sie — wir zeigen, wie es geht.",
+      "sectors": [
+        "Civic Tech",
+        "Einwohner"
+      ],
+      "stage": "mvp",
+      "investment": "",
+      "lookingFor": "Reisebüros und Servicestellen auf Madeira und den Azoren · Wer Nachbarn und Familie beim Portal hilft",
+      "demoLink": "https://ajuda.seedwave.pt/subsidio/de/",
+      "page": {
+        "how": [
+          "Entstanden aus echten Anträgen zu zweit: ein Mensch und sein KI-Sekretär.",
+          "Jeder Bildschirm und jedes Feld stammt aus dem Portal selbst; die Regel aus dem Gesetz.",
+          "Die 400-€-Obergrenze gibt es nicht mehr — Gesetz Nr. 23/2026.",
+          "Fünf Sprachen: PT · EN · RU · ES · DE."
+        ],
+        "proofs": [
+          "Fall vom Oktober 2026: beantragt am 8., genehmigt am 13., Geld am 14. auf dem Konto — 6 Tage.",
+          "Erstattung von 490,15 € für Funchal–Lissabon hin und zurück; mit der alten Obergrenze wären es 321 €.",
+          "5 Bildschirme, 7 Zahlen der Rechnung, ≈ 6–15 Tage bis zum Geld."
+        ]
+      }
+    },
+    {
       "id": "acidente",
       "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Acidente\"><title>Acidente</title><rect width=\"100\" height=\"100\" rx=\"23\" fill=\"#FBE6DA\"/><g fill=\"none\" stroke=\"#B4410F\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 16 L80 68 L20 68 Z\"/><path d=\"M50 34 L50 50\"/><path d=\"M50 59 L50 59\"/><path d=\"M20 86 Q30 80 40 86 Q50 92 60 86 Q70 80 80 86\"/></g></svg>",
       "category": "Bürgerdienste",

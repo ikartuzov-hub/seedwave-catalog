@@ -116,6 +116,35 @@
       "moreLink": "https://nam.seedwave.pt/flyer.html"
     },
     {
+      "id": "subsidio",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Voos\"><title>Voos</title><rect width=\"100\" height=\"100\" rx=\"23\" fill=\"#FBE9E2\"/><g fill=\"none\" stroke=\"#B23A0E\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M27 63 L69 24 Q75 19 77 21 Q79 24 74 30 L35 71\"/><path d=\"M52 40 L24 33\"/><path d=\"M60 48 L66 74\"/><path d=\"M33 64 L22 60\"/><path d=\"M36 67 L39 77\"/><path d=\"M20 86 Q30 80 40 86 Q50 92 60 86 Q70 80 80 86\"/></g></svg>",
+      "category": "Serviços ao cidadão",
+      "name": "Voos — Subsídio de mobilidade: o pedido em cinco passos",
+      "hook": "O Estado devolve aos residentes da Madeira e dos Açores a maior parte do preço do bilhete. O dinheiro perde-se nos cinco ecrãs do portal e nos sete números da fatura — aqui mostra-se cada campo.",
+      "description": "Guia gratuito em cinco línguas para pedir o reembolso do subsídio social de mobilidade sozinho: o que preparar, que viagens contam, os cinco ecrãs do assistente com um exemplo real, onde está cada número na fatura, quanto tempo esperar e o que fazer com um «Correção Solicitada». Não tratamos do pedido por si — mostramos como fazê-lo.",
+      "sectors": [
+        "Civic Tech",
+        "Residentes"
+      ],
+      "stage": "mvp",
+      "investment": "",
+      "lookingFor": "Agências de viagens e balcões de atendimento na Madeira e nos Açores · Quem ajuda vizinhos e familiares com o portal",
+      "demoLink": "https://ajuda.seedwave.pt/subsidio/",
+      "page": {
+        "how": [
+          "Nasceu de pedidos reais feitos a dois: uma pessoa e o seu secretário de IA.",
+          "Cada ecrã e cada campo vêm do próprio portal; a regra vem da lei.",
+          "O teto de 400 € já não existe — Lei n.º 23/2026.",
+          "Cinco línguas: PT · EN · RU · ES · DE."
+        ],
+        "proofs": [
+          "Caso de outubro de 2026: pedido a 8, aprovado a 13, dinheiro na conta a 14 — 6 dias.",
+          "Reembolso de 490,15 € por uma ida e volta Funchal–Lisboa; com o antigo teto seriam 321 €.",
+          "5 ecrãs, 7 números da fatura, ≈ 6–15 dias até ao dinheiro."
+        ]
+      }
+    },
+    {
       "id": "acidente",
       "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Acidente\"><title>Acidente</title><rect width=\"100\" height=\"100\" rx=\"23\" fill=\"#FBE6DA\"/><g fill=\"none\" stroke=\"#B4410F\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 16 L80 68 L20 68 Z\"/><path d=\"M50 34 L50 50\"/><path d=\"M50 59 L50 59\"/><path d=\"M20 86 Q30 80 40 86 Q50 92 60 86 Q70 80 80 86\"/></g></svg>",
       "category": "Serviços ao cidadão",
