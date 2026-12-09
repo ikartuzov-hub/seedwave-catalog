@@ -37,6 +37,12 @@ jobs:
           python3 -m pip install --quiet playwright
           python3 -m playwright install --with-deps chromium
           python3 biblioteca/_src/build.py
+      # 09.12.2026 · правило замены новости: Общая библиотека (ленты «🗞 Новости на полках»)
+      # берёт новость Игоря из уже собранной полки — пересобираем её ПОСЛЕ build.py,
+      # иначе в Общей остаётся прошлая газета.
+      - name: Общая библиотека — после смены новости
+        if: steps.news.outputs.changed == 'true'
+        run: python3 biblioteca/_src/sources.py --api https://biblioteca-engine.seedwave.workers.dev/api/open
       - name: Коммит, если есть изменения
         run: |
           git add -A biblioteca sitemap.xml
