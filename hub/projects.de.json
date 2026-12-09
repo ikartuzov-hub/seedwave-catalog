@@ -32,6 +32,41 @@
       }
     },
     {
+      "id": "elka",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Unterm Baum\"><title>Unterm Baum</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FBF3E4\"/><g transform=\"translate(1.82 1.10) scale(0.9636)\"><path d=\"M28 68 L50 20 L72 68\" fill=\"none\" stroke=\"#17624A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#17624A\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
+      "category": "SeedWave-Werkzeug",
+      "name": "Unterm Baum — Geschenkespiel für Telegram-Gruppen",
+      "hook": "Jedes Jahr bekommt jemand das dritte Paar Hausschuhe und jemand anderes etwas, das er schon hat. Füg den Bot zum Familien-Chat hinzu: Wünsche bleiben anonym, Geschenke werden heimlich ausgesucht, nichts doppelt.",
+      "description": "Ein Bot für jede Telegram-Gruppe und jeden Anlass: Weihnachten, Silvester, Geburtstage. Alle äußern bis zu drei Wünsche, getippt oder gesprochen, und niemand sieht, von wem sie sind. Der Elf der „Kamin-Kontrolle“ stoppt Unmögliches mit einem Witz. Die anderen tippen auf „Mach ich!“ und legen zusammen; wer beschenkt wird, sieht nur die Zahl der Päckchen. Am Festtag enthüllt die organisierende Person die Geheimnisse. Kostenlos, fünf Sprachen.",
+      "sectors": [
+        "Familie",
+        "Feste",
+        "Telegram"
+      ],
+      "stage": "mvp",
+      "investment": "",
+      "lookingFor": "Familien und Freundeskreise mit gemeinsamem Chat · Wer Firmenfeiern organisiert",
+      "demoLink": "https://seedwave.pt/elka/de/",
+      "page": {
+        "how": [
+          "Entstanden aus einer Familienfrage: wie man Mama nicht das dritte gleiche Paar Hausschuhe schenkt.",
+          "Igor hat das Spiel mit seinen KI-Piloten an einem Tag gebaut und noch am selben Tag im Familien-Chat gestartet.",
+          "Eine Gruppe, ein Spiel: Der Bot erkennt die Gruppe selbst, und wer ihn hinzufügt, organisiert.",
+          "Fünf Sprachen vom ersten Tag an: Die Spielsprache wählt, wer organisiert."
+        ],
+        "proofs": [
+          "Kamin-Kontrolle: Der Elf beantwortet jeden Wunsch mit einem Witz.",
+          "„Niemand sieht seins“: Wer beschenkt wird, kennt nur die Zahl der Päckchen.",
+          "Wünsche lassen sich einsprechen — der Elf bringt sie in Form."
+        ],
+        "video": {
+          "src": "https://seedwave.pt/elka/video/ze_de.mp4",
+          "poster": "https://seedwave.pt/elka/video/poster_de.jpg",
+          "caption": "24 Sekunden, verständlich ohne Worte. Animation mit KI erstellt."
+        }
+      }
+    },
+    {
       "id": "dubai-madeira-cooperative",
       "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2A8FC0\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M34 20 L34 74\"/><path d=\"M34 20 C64 20 64 74 34 74\"/><path d=\"M18 88 Q28 82 38 88 Q48 94 58 88 Q68 82 78 88\"/></svg>",
       "category": "Immobilien",

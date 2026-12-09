@@ -15,6 +15,12 @@ Personal and public bookshelves: books, films, YouTube and learning — and from
 - [What Lex Fridman reads — books with sources](https://seedwave.pt/biblioteca/p/lex-fridman/en/): each book with the source where he named it
 <!-- biblioteca:end -->
 
+## Under the Tree (Под Ёлочку)
+
+A free gift game for any Telegram group: everyone makes up to three anonymous wishes (typed or spoken), others secretly pick them and chip in together, the recipient only sees how many parcels there are; secrets are revealed on the day. Bot: @PodElochkuBot. 5 languages (pt, en, ru, es, de).
+
+- [Under the Tree](https://seedwave.pt/elka/en/): how the game works, the rules the bot keeps, and a one-tap link to add it to your group (also /elka/ for Portuguese, /elka/ru/, /elka/es/, /elka/de/)
+
 ## Diálogo
 
 Taking part in an online seminar held in a language you don't speak yet: recording, translation, takeaways on your own shelf. In development — gauging demand. 5 languages (pt, en, ru, es, de).

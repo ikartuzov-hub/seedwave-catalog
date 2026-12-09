@@ -1,0 +1,25 @@
+{
+  "_": "Слой 3 — контент «Под Ёлочку». Ссылки на бота — @PodElochkuBot (движок elka-engine, Cloudflare).",
+  "url": "https://seedwave.pt/elka/",
+  "bot": "https://t.me/PodElochkuBot",
+  "addGroup": "https://t.me/PodElochkuBot?startgroup=elka",
+  "video": {
+    "poster": "/elka/video/poster_{lang}.jpg",
+    "pt": "/elka/video/ze_pt.mp4",
+    "en": "/elka/video/ze_en.mp4",
+    "ru": "/elka/video/ze_ru.mp4",
+    "es": "/elka/video/ze_es.mp4",
+    "de": "/elka/video/ze_de.mp4"
+  },
+  "demo": [
+    { "w": "w1", "v": "v1", "ok": true, "emoji": "🧣" },
+    { "w": "w2", "v": "v2", "ok": true, "emoji": "📖" },
+    { "w": "w3", "v": "v3", "ok": false, "emoji": "🏎️" },
+    { "w": "w4", "v": "v4", "ok": false, "emoji": "🌙" }
+  ],
+  "doors": {
+    "hub": "https://seedwave.pt/hub/",
+    "madeira": "https://seedwave.pt/madeira/vvedenie/",
+    "linkedin": "https://www.linkedin.com/in/igor-kartuzov/"
+  }
+}

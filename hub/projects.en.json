@@ -32,6 +32,41 @@
       }
     },
     {
+      "id": "elka",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Under the Tree\"><title>Under the Tree</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FBF3E4\"/><g transform=\"translate(1.82 1.10) scale(0.9636)\"><path d=\"M28 68 L50 20 L72 68\" fill=\"none\" stroke=\"#17624A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#17624A\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
+      "category": "SeedWave tool",
+      "name": "Under the Tree — a gift game for Telegram groups",
+      "hook": "Every year someone gets a third pair of slippers, and someone else gets what they already have. Add the bot to your family chat: wishes are anonymous, gifts are picked in secret, no duplicates.",
+      "description": "A bot for any Telegram group and occasion: Christmas, New Year, birthdays. Everyone makes up to three wishes, typed or spoken, and nobody sees who wrote them. The “Chimney Check” elf turns down the impossible with a joke. Others tap “I'll do it!” and chip in together; the recipient only sees how many parcels there are. On the day, the organiser reveals the secrets. Free, five languages.",
+      "sectors": [
+        "Family",
+        "Celebrations",
+        "Telegram"
+      ],
+      "stage": "mvp",
+      "investment": "",
+      "lookingFor": "Families and friend groups with a shared chat · Office party organisers",
+      "demoLink": "https://seedwave.pt/elka/en/",
+      "page": {
+        "how": [
+          "Born of a family question: how not to give Mum a third identical pair of slippers.",
+          "Igor built the game with his AI pilots in a single day and launched it in the family chat that same day.",
+          "One group, one game: the bot recognises the group by itself, and whoever adds it is the organiser.",
+          "Five languages from day one: the organiser picks the game language."
+        ],
+        "proofs": [
+          "Chimney Check: the elf answers every wish with a joke.",
+          "“Nobody sees their own”: the recipient only knows the number of parcels.",
+          "Wishes can be spoken — the elf tidies them up."
+        ],
+        "video": {
+          "src": "https://seedwave.pt/elka/video/ze_en.mp4",
+          "poster": "https://seedwave.pt/elka/video/poster_en.jpg",
+          "caption": "24 seconds, clear without words. Animation created with AI."
+        }
+      }
+    },
+    {
       "id": "dubai-madeira-cooperative",
       "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2A8FC0\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M34 20 L34 74\"/><path d=\"M34 20 C64 20 64 74 34 74\"/><path d=\"M18 88 Q28 82 38 88 Q48 94 58 88 Q68 82 78 88\"/></svg>",
       "category": "Real Estate",

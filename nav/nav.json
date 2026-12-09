@@ -479,6 +479,26 @@
         "es": "Mientras trabajas, tu avatar conoce a la gente adecuada",
         "de": "Während du arbeitest, lernt dein Avatar die richtigen Leute kennen"
       }
+    },
+    "elka": {
+      "url": "https://seedwave.pt/elka/",
+      "match": [
+        "seedwave.pt/elka/"
+      ],
+      "label": {
+        "pt": "Debaixo da Árvore",
+        "en": "Under the Tree",
+        "ru": "Под Ёлочку",
+        "es": "Bajo el Árbol",
+        "de": "Unterm Baum"
+      },
+      "tagline": {
+        "pt": "Jogo de prendas para grupos do Telegram",
+        "en": "A gift game for Telegram groups",
+        "ru": "Игра подарков для группы в Телеграме",
+        "es": "Juego de regalos para grupos de Telegram",
+        "de": "Geschenkespiel für Telegram-Gruppen"
+      }
     }
   },
   "related": {

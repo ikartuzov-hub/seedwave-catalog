@@ -1,0 +1,30 @@
+{
+  "id": "/elka/",
+  "name": "Debaixo da Árvore",
+  "short_name": "Debaixo da Árvore",
+  "description": "Um bot para o grupo da família ou dos amigos no Telegram: desejos anónimos, por escrito ou por voz, prendas sem repetições, a meias e em segredo. Grátis, cinco línguas.",
+  "lang": "pt",
+  "start_url": "/elka/",
+  "scope": "/elka/",
+  "display": "standalone",
+  "background_color": "#0F1420",
+  "theme_color": "#0F1420",
+  "icons": [
+    {
+      "src": "/elka/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/elka/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/elka/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "/elka/de/",
+  "name": "Unterm Baum",
+  "short_name": "Unterm Baum",
+  "description": "Ein Bot für den Familien- oder Freundes-Chat in Telegram: anonyme Wünsche, getippt oder gesprochen, keine doppelten Geschenke, gemeinsam und geheim. Kostenlos, fünf Sprachen.",
+  "lang": "de",
+  "start_url": "/elka/de/",
+  "scope": "/elka/",
+  "display": "standalone",
+  "background_color": "#0F1420",
+  "theme_color": "#0F1420",
+  "icons": [
+    {
+      "src": "/elka/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/elka/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/elka/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -32,6 +32,41 @@
       }
     },
     {
+      "id": "elka",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Debaixo da Árvore\"><title>Debaixo da Árvore</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FBF3E4\"/><g transform=\"translate(1.82 1.10) scale(0.9636)\"><path d=\"M28 68 L50 20 L72 68\" fill=\"none\" stroke=\"#17624A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#17624A\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
+      "category": "Ferramenta SeedWave",
+      "name": "Debaixo da Árvore — jogo de prendas para grupos do Telegram",
+      "hook": "Todos os anos alguém recebe os terceiros chinelos, e outro alguém uma coisa que já tem. Junte o bot ao grupo da família: os desejos são anónimos, as prendas escolhem-se às escondidas, sem repetições.",
+      "description": "Um bot para qualquer grupo do Telegram numa festa: Natal, Ano Novo, aniversário. Cada um pede até três desejos, por escrito ou por voz, e ninguém vê quem os escreveu. O duende do «Controlo da Chaminé» trava o impossível com uma piada. Os outros carregam em «Fico eu!» e combinam a meias; quem recebe só vê o número de embrulhos. No dia da festa, o organizador revela os segredos. Grátis, cinco línguas.",
+      "sectors": [
+        "Família",
+        "Festas",
+        "Telegram"
+      ],
+      "stage": "mvp",
+      "investment": "",
+      "lookingFor": "Famílias e grupos de amigos com chat comum · Quem organiza festas de empresa",
+      "demoLink": "https://seedwave.pt/elka/",
+      "page": {
+        "how": [
+          "Nasceu de uma pergunta de família: como não oferecer à mãe os terceiros chinelos iguais.",
+          "O Igor montou o jogo com os seus pilotos de IA num só dia e lançou-o no mesmo dia no grupo da família.",
+          "Um grupo, um jogo: o bot reconhece o grupo sozinho e o organizador é quem o adiciona.",
+          "Cinco línguas desde o primeiro dia: a língua do jogo escolhe-a o organizador."
+        ],
+        "proofs": [
+          "Controlo da Chaminé: o duende responde a cada desejo com uma piada.",
+          "«Ninguém vê o seu»: quem recebe só sabe o número de embrulhos.",
+          "O desejo pode ser ditado por voz — o duende trata do resto."
+        ],
+        "video": {
+          "src": "https://seedwave.pt/elka/video/ze_pt.mp4",
+          "poster": "https://seedwave.pt/elka/video/poster_pt.jpg",
+          "caption": "24 segundos, percebe-se sem palavras. Animação criada com IA."
+        }
+      }
+    },
+    {
       "id": "dubai-madeira-cooperative",
       "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2A8FC0\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M34 20 L34 74\"/><path d=\"M34 20 C64 20 64 74 34 74\"/><path d=\"M18 88 Q28 82 38 88 Q48 94 58 88 Q68 82 78 88\"/></svg>",
       "category": "Imobiliário",
