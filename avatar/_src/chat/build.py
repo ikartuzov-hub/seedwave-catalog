@@ -268,6 +268,14 @@ HG = {
 }
 assert set(HG["ru"]) == set(HG["pt"]) == set(HG["en"]) == set(HG["es"]) == set(HG["de"]), "ключи кнопок залов разошлись"
 for _l in U: U[_l].update(HG[_l])
+
+# 09.12.2026 — кнопка «Поделиться» в меню залов (решение Игоря «да», 11:13)
+SH = {"ru": dict(sh_t="Поделиться", sh_s="Отправить другу: Telegram, WhatsApp, почта", sh_mail="Почта", sh_txt="Поговори с цифровым Аватаром — он на твоём языке:", sh_ok="Ссылка скопирована"),
+"pt": dict(sh_t="Partilhar", sh_s="Enviar a um amigo: WhatsApp, Telegram, e-mail", sh_mail="E-mail", sh_txt="Fale com um Avatar digital — responde na sua língua:", sh_ok="Ligação copiada"),
+"en": dict(sh_t="Share", sh_s="Send to a friend: WhatsApp, Telegram, email", sh_mail="Email", sh_txt="Talk to a digital Avatar — it speaks your language:", sh_ok="Link copied"),
+"es": dict(sh_t="Compartir", sh_s="Enviar a un amigo: WhatsApp, Telegram, correo", sh_mail="Correo", sh_txt="Habla con un Avatar digital — responde en tu idioma:", sh_ok="Enlace copiado"),
+"de": dict(sh_t="Teilen", sh_s="An Freunde senden: WhatsApp, Telegram, E-Mail", sh_mail="E-Mail", sh_txt="Sprich mit einem digitalen Avatar — er spricht deine Sprache:", sh_ok="Link kopiert")}
+for _l in U: U[_l].update(SH[_l])
 # 08.12.2026 — превью ссылки (решение Игоря): боль рутины и перегруза; картинка и ролик «Всё на тебе… → Ты — о главном»
 OG = {'ru': ('Ты — о главном. Аватар — обо всём остальном', 'Утонул в рутине и сообщениях? Работай над своим делом. Рутину Аватар заберёт: новости, переписку, знакомства, чужие языки. И важное не пропустит: клиента, партнёра, знание по твоей теме.'), 'pt': ('Tu tratas do essencial. O Avatar trata do resto', 'Afogado em rotina e mensagens? Trabalha no que é teu. O Avatar fica com a rotina: notícias, mensagens, contactos, línguas estrangeiras. E não deixa escapar o importante: um cliente, um parceiro, o saber do teu tema.'), 'en': ('You focus on what matters. Avatar handles the rest', 'Drowning in routine and messages? Work on your own thing. Avatar takes the routine: news, messages, networking, foreign languages. And never misses what matters: a client, a partner, knowledge in your field.'), 'es': ('Tú, a lo importante. Avatar, a todo lo demás', '¿Ahogado en rutina y mensajes? Trabaja en lo tuyo. Avatar se queda con la rutina: noticias, mensajes, contactos, idiomas. Y no deja escapar lo importante: un cliente, un socio, saber de tu tema.'), 'de': ('Du kümmerst dich ums Wesentliche. Avatar um den Rest', 'Versinkst du in Routine und Nachrichten? Arbeite an deiner Sache. Avatar übernimmt die Routine: News, Nachrichten, Kontakte, Fremdsprachen. Und verpasst nichts Wichtiges: einen Kunden, einen Partner, Wissen zu deinem Thema.')}
 for _l in U: U[_l].update(og_title=OG[_l][0], og_desc=OG[_l][1])
@@ -291,7 +299,7 @@ for _l in U:
     for _k in HVT['ru']:
         U[_l][_k] = HVT.get(_l, {}).get(_k, '')
 
-JSKEYS = ["hello", "writing", "err", "end_h", "end_t", "end_btn", "guide_note_t", "m_hub", "mp_hub", "m_bib", "mp_bib", "m_own", "mp_own", "m_send", "mp_send", "m_proj", "mp_proj",
+JSKEYS = ["sh_txt", "hello", "writing", "err", "end_h", "end_t", "end_btn", "guide_note_t", "m_hub", "mp_hub", "m_bib", "mp_bib", "m_own", "mp_own", "m_send", "mp_send", "m_proj", "mp_proj",
           "more_ph", "more_go", "more_small", "more_ok", "more_err", "fin",
           "v_on", "v_off", "v_again", "mic_on", "wait_any", "wait_hub", "wait_bib", "wait_own",
           "go_hub", "go_bib", "go_own", "go_lis", "h_lis_q", "lq1", "lq2", "lq3", "lq4", "m_lis", "mp_lis", "lisq1", "lisq2", "lisq3", "wait_lis", "hv_hub", "hv_bib", "hv_own1", "hv_own2", "hv_own3", "hv_own4", "ht_own2", "ht_own3", "ht_own4"]
