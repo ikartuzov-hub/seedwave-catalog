@@ -251,6 +251,23 @@ LIS = {
 }
 assert set(LIS["ru"]) == set(LIS["pt"]) == set(LIS["en"]) == set(LIS["es"]) == set(LIS["de"]), "ключи зала Лиса разошлись"
 for _l in U: U[_l].update(LIS[_l])
+
+# 09.12.2026 — залы на телефоне (решение Игоря «все 3 — да»): четыре кнопки залов под приветствием, кнопка меню с подписью «Залы»
+# и шутка Аватара со стрелкой на неё. hg_*_s — одна строка сути зала (Хаб — что делаю, Лис — как веду дела, Библиотека — чем живу).
+HG = {
+"ru": dict(hg_lis="Лис", hg_hub_s="идеи и проекты", hg_lis_s="ИИ-секретарь", hg_bib_s="книги и фильмы", hg_own_s="собрать такого же",
+ halls_tip="Мои залы — здесь и вон там, слева сверху, за кнопкой настолько скромной, что я сам иногда теряюсь."),
+"pt": dict(hg_lis="Lis", hg_hub_s="ideias e projetos", hg_lis_s="secretário de IA", hg_bib_s="livros e filmes", hg_own_s="montar um igual",
+ halls_tip="As minhas salas estão aqui — e ali em cima, à esquerda, atrás de um botão tão discreto que até eu às vezes me perco."),
+"en": dict(hg_lis="Lis", hg_hub_s="ideas and projects", hg_lis_s="AI secretary", hg_bib_s="books and films", hg_own_s="build one like this",
+ halls_tip="My rooms are right here — and up there on the left, behind a button so modest that even I get lost sometimes."),
+"es": dict(hg_lis="Lis", hg_hub_s="ideas y proyectos", hg_lis_s="secretario de IA", hg_bib_s="libros y películas", hg_own_s="crear uno igual",
+ halls_tip="Mis salas están aquí — y allí arriba, a la izquierda, detrás de un botón tan discreto que hasta yo me pierdo a veces."),
+"de": dict(hg_lis="Lis", hg_hub_s="Ideen und Projekte", hg_lis_s="KI-Sekretär", hg_bib_s="Bücher und Filme", hg_own_s="so einen bauen",
+ halls_tip="Meine Räume sind hier — und dort oben links, hinter einem Knopf, der so bescheiden ist, dass sogar ich mich manchmal verlaufe."),
+}
+assert set(HG["ru"]) == set(HG["pt"]) == set(HG["en"]) == set(HG["es"]) == set(HG["de"]), "ключи кнопок залов разошлись"
+for _l in U: U[_l].update(HG[_l])
 # 08.12.2026 — превью ссылки (решение Игоря): боль рутины и перегруза; картинка и ролик «Всё на тебе… → Ты — о главном»
 OG = {'ru': ('Ты — о главном. Аватар — обо всём остальном', 'Утонул в рутине и сообщениях? Работай над своим делом. Рутину Аватар заберёт: новости, переписку, знакомства, чужие языки. И важное не пропустит: клиента, партнёра, знание по твоей теме.'), 'pt': ('Tu tratas do essencial. O Avatar trata do resto', 'Afogado em rotina e mensagens? Trabalha no que é teu. O Avatar fica com a rotina: notícias, mensagens, contactos, línguas estrangeiras. E não deixa escapar o importante: um cliente, um parceiro, o saber do teu tema.'), 'en': ('You focus on what matters. Avatar handles the rest', 'Drowning in routine and messages? Work on your own thing. Avatar takes the routine: news, messages, networking, foreign languages. And never misses what matters: a client, a partner, knowledge in your field.'), 'es': ('Tú, a lo importante. Avatar, a todo lo demás', '¿Ahogado en rutina y mensajes? Trabaja en lo tuyo. Avatar se queda con la rutina: noticias, mensajes, contactos, idiomas. Y no deja escapar lo importante: un cliente, un socio, saber de tu tema.'), 'de': ('Du kümmerst dich ums Wesentliche. Avatar um den Rest', 'Versinkst du in Routine und Nachrichten? Arbeite an deiner Sache. Avatar übernimmt die Routine: News, Nachrichten, Kontakte, Fremdsprachen. Und verpasst nichts Wichtiges: einen Kunden, einen Partner, Wissen zu deinem Thema.')}
 for _l in U: U[_l].update(og_title=OG[_l][0], og_desc=OG[_l][1])

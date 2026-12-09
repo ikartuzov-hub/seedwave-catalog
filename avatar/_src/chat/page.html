@@ -107,7 +107,9 @@ button,input,textarea{font:inherit}
 <style>
 .main{display:flex;flex-direction:column;height:100dvh;position:relative}
 .mtop{display:none;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
-.mtop>button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;cursor:pointer}
+.mtop>button{height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.mtop>button span{font-size:18px;font-weight:400}
+.mtop{position:relative}.pfing{display:none}
 .mtop b{font-size:16px}
 .scroll{flex:1;overflow-y:auto}
 .col{max-width:720px;margin:0 auto;padding:18px 16px}
@@ -182,7 +184,7 @@ body.hasvid .empty{min-height:0;justify-content:flex-start;gap:8px}
 .card .done{font-weight:700;color:var(--sea);margin-top:8px}
 </style>
 <main class="main">
- <div class="mtop"><button type="button" id="menu" aria-label="{{halls}}">☰</button><b>Avatar</b><div class="stools">{{tools_m}}</div></div>
+ <div class="mtop"><button type="button" id="menu"><span aria-hidden="true">☰</span> {{halls}}</button><span class="pfing" aria-hidden="true">👆</span><b>Avatar</b><div class="stools">{{tools_m}}</div></div>
  <div class="scroll" id="scroll"><div class="col">
   <div class="empty">
    {{icon_big}}
@@ -190,6 +192,15 @@ body.hasvid .empty{min-height:0;justify-content:flex-start;gap:8px}
    <span class="vnote" id="vnote" hidden>{{v_note}}</span>
    <h1>{{h1}}</h1>
    <p class="vline" id="vline"></p>
+   <div class="hgw" id="hgw">
+    <p class="htip">{{halls_tip}}</p>
+    <div class="hg">
+     <button class="hall" type="button" data-room="hub" data-q="{{h_hub_q}}"><b>{{h_hub}}</b><small>{{hg_hub_s}}</small></button>
+     <button class="hall" type="button" data-room="lis" data-q="{{h_lis_q}}"><b>{{hg_lis}}</b><small>{{hg_lis_s}}</small></button>
+     <button class="hall" type="button" data-room="bib" data-q="{{h_bib_q}}"><b>{{h_bib}}</b><small>{{hg_bib_s}}</small></button>
+     <button class="hall" type="button" data-room="own" data-q="{{h_own_q}}"><b>{{h_own}}</b><small>{{hg_own_s}}</small></button>
+    </div>
+   </div>
    <p class="more">{{more_q}} <a href="/avatar/{{lang}}/about/" data-ev="avatar_chat_project">{{more_a}} →</a>{{guide_note}}</p>
   </div>
   <div id="tlog" role="log" aria-live="polite"></div>
@@ -226,6 +237,8 @@ body.closed .box{opacity:.5;pointer-events:none}
 body.started .pills,body.nopills .pills{display:none}
 .hint{text-align:center;font-size:12.5px;color:var(--mute);margin-top:8px}
 .hint a{color:var(--accent);font-weight:700;text-decoration:none;padding:6px 0;display:inline-block}
+.hgw{display:none}
+@keyframes pfing{0%,100%{opacity:1;transform:translateY(8px)}50%{opacity:1;transform:translateY(0)}}
 .empty .more{font-size:15.5px;color:var(--ink)}.empty .more a{color:var(--accent);font-weight:700;text-decoration:none}
 #off{display:none;text-align:center;font-size:14px;color:var(--accent);margin-top:8px}
 @keyframes blink{0%,100%{border-color:var(--line);box-shadow:0 0 0 0 transparent}50%{border-color:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 25%,transparent)}}
@@ -240,9 +253,22 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  .main{transition:transform .28s ease}
  body.nav .main{transform:translateX(min(84vw,310px))}
  .mtop{display:flex}
+ /* 09.12.2026 — залы на телефоне: кнопки под приветствием, шутка и палец на кнопку «Залы» */
+ .hgw{display:block;width:100%;max-width:420px}
+ .htip{font-size:14px!important;line-height:1.4;color:var(--mute);margin:0 0 8px!important}
+ .hg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .hg .hall{margin:0;text-align:center;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:8px 6px;min-height:52px}
+ .hg .hall b{font-size:15px}.hg .hall small{font-size:12.5px}
+ .hg .hall[aria-current=true]{box-shadow:none;border-color:var(--accent)}
+ body.hasvid .pills{display:none}
+ body.fresh:not(.nav) .pfing{display:block;position:absolute;left:34px;top:46px;font-size:26px;line-height:1;z-index:12;pointer-events:none;opacity:0;animation:pfing 1.1s ease-in-out 1.2s 7}
+ body.fresh #menu{animation:blink 2.2s ease-in-out 4}
+ .empty .vwin.big{width:min(236px,62vw,28dvh)}
+ .empty .vline{min-height:6.6em;margin-bottom:2px}
  .shade{display:none;position:fixed;inset:0 0 0 min(84vw,310px);background:rgba(0,0,0,.18);z-index:15}
  body.nav .shade{display:block}
 }
+@media (max-width:860px) and (max-height:760px){.htip{display:none}.empty .vwin.big{width:min(170px,46vw,24dvh)}.empty .vline{min-height:0;font-size:15px}.hg .hall{min-height:46px;padding:6px}}
 </style>
  <div class="dock"><div class="col">
   <form class="box" id="tform" autocomplete="off"><textarea id="tin" rows="1" maxlength="1000" placeholder="{{ph}}" aria-label="{{ph}}"></textarea><span class="spkw" id="spkw" hidden><span class="spkp"><div><input type="range" id="tvol" min="0" max="1" step="0.05" aria-label="{{v_vol}}"></div></span><button type="button" id="tspk" class="spk" aria-label="{{v_off}}" title="{{v_off}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk1" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w1" d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M18 7a7 7 0 0 1 0 10"/><path class="x" d="M16 9.5l5 5m0-5l-5 5"/></svg></button></span><button type="button" id="tmic" class="mic" hidden aria-label="{{mic_lab}}" title="{{mic_lab}}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button type="submit" id="tsend" aria-label="{{send}}">↑</button><div class="rec" id="rec" hidden role="status" aria-live="polite"><span class="rdot"></span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rtime" id="rtime">0:00</span><span class="rtx" id="rtx">{{mic_on}}</span><button type="button" class="rbtn rno" id="rno" aria-label="{{mic_cancel}}" title="{{mic_cancel}}">✕</button><button type="button" class="rbtn rok" id="rok" aria-label="{{send}}" title="{{send}}">↑</button></div></form>
@@ -450,6 +476,8 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  $('tform').addEventListener('submit',function(e){e.preventDefault();var t=tin.value;tin.value='';tin.style.height='auto';ask(t)});
  // Маршрут (07.12.2026): плитка Зала на первом экране ведёт туда же, куда кнопка Зала в панели, — к ролику Зала, если он есть на этом языке.
  $('pills').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=b.dataset.room,k=r==='own'?'own1':r;if(r&&HV[k]){hallVideo(k,r);return}ask(b.textContent,r)});
+ document.querySelectorAll('.hg .hall').forEach(function(b){b.addEventListener('click',function(){track('avatar_chat_hallgrid',{room:b.dataset.room})})});
+ $('menu').addEventListener('click',function(){track('avatar_chat_menu',{})});
  document.querySelectorAll('.hall').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.room==='own'?'own1':b.dataset.room;if(HV[k])hallVideo(k,b.dataset.room);else ask(b.dataset.q,b.dataset.room)})});
  // Видео Залов (07.12.2026, решение Игоря): вошёл в Зал — Аватар говорит с лицом, окно большое; договорил — маленькое.
  // Без «привет» (приветствие только во вступлении). Текст ролика идёт строкой; в зале «Свой Аватар» — серия из четырёх роликов кнопками.
