@@ -211,6 +211,24 @@ function supBlock(k, sec) {
 ${k.qa}`;
 }
 
+// ───────── Щит платного адреса: «человек или робот» (решение Игоря 06.12.2026, поставлено 10.12.2026) ─────────
+// Новый разговор открывается только с жетоном Cloudflare Turnstile со страницы чата. Автор (сеть или ключ) проверку не проходит.
+// Секрет — в привязке TURNSTILE_SECRET; нет секрета — проверка выключена. Сбой самой службы проверки гостя не наказывает.
+const TS_MSG = {
+  ru: "Не получилось проверить, что ты человек, а не робот. Обнови страницу и напиши ещё раз.",
+  pt: "Não foi possível confirmar que é uma pessoa e não um robô. Atualize a página e escreva de novo.",
+  en: "Couldn’t confirm you’re a person, not a robot. Please refresh the page and write again.",
+  es: "No se pudo comprobar que eres una persona y no un robot. Actualiza la página y escribe de nuevo.",
+  de: "Es ließ sich nicht prüfen, dass du ein Mensch und kein Roboter bist. Lade die Seite neu und schreib noch einmal." };
+async function tsVerify(env, token, ip) {
+  if (typeof token !== "string" || token.length < 20 || token.length > 2100) return false;
+  try {
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: ip }) });
+    if (!r.ok) return true;
+    return !!(await r.json()).success;
+  } catch (e) { return true; }
+}
+
 async function chat(req, env, ctx) {
   if (!env.ANTHROPIC_API_KEY) return json({ error: "off", message: "Окно пока выключено." }, 503);
   let b; try { b = JSON.parse(await req.text()); } catch { return json({ error: "bad request" }, 400); }
@@ -239,6 +257,8 @@ async function chat(req, env, ctx) {
   // 08.12.2026: проверка перенесена выше (isAuthor) — до часового лимита.
   // Поддержка (10.12.2026): проект и раздел запоминаются в начале разговора; разговоры поддержки считаются отдельно (csup), чтобы
   // человек, уже говоривший с Аватаром дважды, не остался без подсказки. Часовой и суточный лимиты выше действуют как для всех.
+  if (!prev && !testnet && env.TURNSTILE_SECRET && !(await tsVerify(env, b?.ts, ip)))
+    return json({ sid: null, reply: TS_MSG[lang] || TS_MSG.ru, ts: true });
   const supId = !prev && typeof b?.sup === "string" && /^[a-z0-9-]{2,24}$/.test(b.sup) ? b.sup : "";
   const supNew = supId ? await supIndex(env, supId, lang) : null;
   if (!prev && !testnet && !(await bump(env, supNew ? `csup:${ip}` : `csess:${ip}`, CHAT_SESSIONS, 60 * 60 * 24 * 30)))
