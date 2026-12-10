@@ -1,0 +1,213 @@
+{
+ "_": "Слой 3 — вопросы-ответы поддержки «Под Ёлочку» (раздел 1 панели «Подсказка Аватара»). Только факты со страницы и из правил игры; названия кнопок — как на странице каждого языка. DE — на вычитку.",
+ "ru": [
+  {
+   "q": "Как начать игру в Telegram?",
+   "a": "Нажми «Играть в Telegram» и выбери группу — бот добавится в неё и напишет тебе в личку. Открой «Под Ёлочку»: ты организатор, пульт ⚙️ сверху экрана. Проверь праздник и дату и нажми «Запустить игру в группе»."
+  },
+  {
+   "q": "Как начать игру в WhatsApp?",
+   "a": "Нажми «Играть в WhatsApp», выбери праздник и дату, впиши своё имя и имена участников. Нажми «Создать игру», потом «Начать игру» и «Отправить ссылку в WhatsApp» — в общую группу. Каждый откроет ссылку и нажмёт своё имя."
+  },
+  {
+   "q": "Бот добавился в группу и молчит",
+   "a": "Так и задумано: бот молчит, пока организатор не нажмёт «Запустить игру в группе». После этого в группе появится пост с кнопкой «Я играю»."
+  },
+  {
+   "q": "Ссылка в WhatsApp серая и не нажимается",
+   "a": "Нажми на картинку с ёлочкой под ссылкой или «ОК» на плашке WhatsApp сверху — ссылка откроется."
+  },
+  {
+   "q": "Кто увидит моё желание?",
+   "a": "Желание видят участники, имя автора — никто. Получатель видит только число свёртков: не что дарят и не от кого. Тайны вскрываются только по кнопке организатора."
+  },
+  {
+   "q": "Сколько желаний можно загадать и как?",
+   "a": "До трёх, текстом или голосом. В Telegram — боту в личку, в WhatsApp — на странице игры."
+  },
+  {
+   "q": "Как быть с детьми?",
+   "a": "Организатор отмечает детей значком 👶 — желания за них пишут взрослые."
+  },
+  {
+   "q": "Как подарить вскладчину?",
+   "a": "Нажми «Дарим вместе» у желания и позови других. Хочешь подарить один — жми «Подарю я!»: кто дарит, знаешь только ты."
+  },
+  {
+   "q": "Это платно? Нужен телефон или почта?",
+   "a": "Бесплатно. Достаточно Telegram или WhatsApp — ни телефона, ни почты игра не спрашивает."
+  },
+  {
+   "q": "Подойдёт не только на Рождество?",
+   "a": "Да: Новый год, день рождения, юбилей, корпоратив. Праздник, дату и язык игры выбирает организатор."
+  }
+ ],
+ "pt": [
+  {
+   "q": "Como lançar o jogo no Telegram?",
+   "a": "Toca em «Jogar no Telegram» e escolhe o grupo — o bot entra nele e escreve-te no privado. Abre «Debaixo da Árvore»: és o organizador, o painel ⚙️ está no topo. Confirma a festa e a data e toca em «Lançar o jogo no grupo»."
+  },
+  {
+   "q": "Como lançar o jogo no WhatsApp?",
+   "a": "Toca em «Jogar no WhatsApp», escolhe a festa e a data, escreve o teu nome e os nomes dos participantes. Toca em «Criar jogo», depois em «Começar o jogo» e em «Enviar o link no WhatsApp» — para o grupo. Cada um abre o link e toca no seu nome."
+  },
+  {
+   "q": "O bot entrou no grupo e está calado",
+   "a": "É mesmo assim: o bot fica calado até o organizador tocar em «Lançar o jogo no grupo». Depois aparece no grupo uma publicação com o botão «Eu jogo»."
+  },
+  {
+   "q": "O link no WhatsApp está cinzento e não abre",
+   "a": "Toca na imagem da árvore por baixo do link ou em «OK» na faixa do WhatsApp em cima — o link abre."
+  },
+  {
+   "q": "Quem vê o meu desejo?",
+   "a": "Os participantes veem o desejo; ninguém vê quem o escreveu. Quem recebe só vê o número de embrulhos — nem o quê, nem de quem. Os segredos só se revelam quando o organizador carrega no botão."
+  },
+  {
+   "q": "Quantos desejos posso pedir e como?",
+   "a": "Até três, por escrito ou por voz. No Telegram, em privado com o bot; no WhatsApp, na página do jogo."
+  },
+  {
+   "q": "E as crianças?",
+   "a": "O organizador marca as crianças com 👶 — os adultos escrevem os desejos por elas."
+  },
+  {
+   "q": "Como oferecer a meias?",
+   "a": "Carrega em «Oferecemos juntos» no desejo e convida outros. Queres oferecer sozinho? Carrega em «Ofereço eu!» — só tu sabes quem oferece."
+  },
+  {
+   "q": "É pago? Pede telefone ou e-mail?",
+   "a": "Grátis. Basta o Telegram ou o WhatsApp — o jogo não pede telefone nem e-mail."
+  },
+  {
+   "q": "Serve só para o Natal?",
+   "a": "Não: Ano Novo, aniversário, festa de empresa. O organizador escolhe a festa, a data e a língua do jogo."
+  }
+ ],
+ "en": [
+  {
+   "q": "How do I start the game in Telegram?",
+   "a": "Tap «Play in Telegram» and choose the group — the bot joins it and messages you privately. Open «Under the Tree»: you're the organiser, the ⚙️ panel is at the top. Check the occasion and date, then tap «Launch the game in the group»."
+  },
+  {
+   "q": "How do I start the game in WhatsApp?",
+   "a": "Tap «Play in WhatsApp», choose the occasion and date, enter your name and the players' names. Tap «Create game», then «Start the game» and «Send the link on WhatsApp» — to the group. Everyone opens the link and taps their name."
+  },
+  {
+   "q": "The bot joined the group and says nothing",
+   "a": "That's by design: the bot stays quiet until the organiser taps «Launch the game in the group». Then a post with the «I'm in» button appears in the group."
+  },
+  {
+   "q": "The link in WhatsApp is grey and won't open",
+   "a": "Tap the tree picture under the link, or «OK» on the WhatsApp bar at the top — the link will open."
+  },
+  {
+   "q": "Who sees my wish?",
+   "a": "Players see the wish; nobody sees who wrote it. The recipient only sees how many parcels there are — not what, not from whom. Secrets are revealed only when the organiser taps the button."
+  },
+  {
+   "q": "How many wishes can I make, and how?",
+   "a": "Up to three, typed or by voice. On Telegram in a private chat with the bot; on WhatsApp on the game page."
+  },
+  {
+   "q": "What about children?",
+   "a": "The organiser marks children with 👶 — adults write the wishes for them."
+  },
+  {
+   "q": "How do we chip in together?",
+   "a": "Tap “Give together” on the wish and invite others. Giving on your own? Tap “I'll give it!” — only you know who's giving."
+  },
+  {
+   "q": "Is it paid? Do I need a phone number or email?",
+   "a": "Free. Telegram or WhatsApp is enough — the game asks for no phone number or email."
+  },
+  {
+   "q": "Is it only for Christmas?",
+   "a": "No: New Year, birthdays, anniversaries, office parties. The organiser picks the occasion, the date and the game language."
+  }
+ ],
+ "es": [
+  {
+   "q": "¿Cómo empiezo el juego en Telegram?",
+   "a": "Toca «Jugar en Telegram» y elige el grupo: el bot entra en él y te escribe por privado. Abre «Bajo el Árbol»: eres el organizador, el panel ⚙️ está arriba. Revisa la fiesta y la fecha y toca «Lanzar el juego en el grupo»."
+  },
+  {
+   "q": "¿Cómo empiezo el juego en WhatsApp?",
+   "a": "Toca «Jugar en WhatsApp», elige la fiesta y la fecha, escribe tu nombre y los de los participantes. Toca «Crear juego», luego «Empezar el juego» y «Enviar el enlace por WhatsApp», al grupo. Cada uno abre el enlace y toca su nombre."
+  },
+  {
+   "q": "El bot entró en el grupo y no dice nada",
+   "a": "Es así a propósito: el bot no dice nada hasta que el organizador toque «Lanzar el juego en el grupo». Después aparece en el grupo un mensaje con el botón «Yo juego»."
+  },
+  {
+   "q": "El enlace en WhatsApp está gris y no se abre",
+   "a": "Toca la imagen del árbol bajo el enlace o «OK» en la barra de WhatsApp de arriba: el enlace se abrirá."
+  },
+  {
+   "q": "¿Quién ve mi deseo?",
+   "a": "Los participantes ven el deseo; nadie ve quién lo escribió. Quien recibe solo ve cuántos paquetes hay: ni qué, ni de quién. Los secretos solo se revelan cuando el organizador pulsa el botón."
+  },
+  {
+   "q": "¿Cuántos deseos puedo pedir y cómo?",
+   "a": "Hasta tres, por escrito o por voz. En Telegram, en privado con el bot; en WhatsApp, en la página del juego."
+  },
+  {
+   "q": "¿Y los niños?",
+   "a": "El organizador marca a los niños con 👶: los adultos escriben los deseos por ellos."
+  },
+  {
+   "q": "¿Cómo regalar a medias?",
+   "a": "Pulsa «Regalamos juntos» en el deseo e invita a otros. ¿Prefieres regalar tú solo? Pulsa «¡Lo regalo yo!»: solo tú sabes quién regala."
+  },
+  {
+   "q": "¿Es de pago? ¿Pide teléfono o correo?",
+   "a": "Gratis. Basta con Telegram o WhatsApp: el juego no pide teléfono ni correo."
+  },
+  {
+   "q": "¿Sirve solo para Navidad?",
+   "a": "No: Año Nuevo, cumpleaños, aniversarios, cenas de empresa. El organizador elige la fiesta, la fecha y el idioma del juego."
+  }
+ ],
+ "de": [
+  {
+   "q": "Wie starte ich das Spiel in Telegram?",
+   "a": "Tippe «In Telegram spielen» und wähle die Gruppe — der Bot tritt bei und schreibt dir privat. Öffne «Unterm Baum»: Du leitest das Spiel, das Pult ⚙️ ist oben. Prüfe Anlass und Datum und tippe «Spiel in der Gruppe starten»."
+  },
+  {
+   "q": "Wie starte ich das Spiel in WhatsApp?",
+   "a": "Tippe «In WhatsApp spielen», wähle Anlass und Datum, gib deinen Namen und die Namen der Mitspielenden ein. Tippe «Spiel erstellen», dann «Spiel starten» und «Link per WhatsApp senden» — in die Gruppe. Alle öffnen den Link und tippen ihren Namen."
+  },
+  {
+   "q": "Der Bot ist in der Gruppe und bleibt still",
+   "a": "Das ist so gewollt: Der Bot bleibt still, bis die Spielleitung «Spiel in der Gruppe starten» tippt. Danach erscheint in der Gruppe ein Post mit dem Button «Ich spiele mit»."
+  },
+  {
+   "q": "Der Link in WhatsApp ist grau und öffnet sich nicht",
+   "a": "Tippe auf das Baumbild unter dem Link oder auf «OK» im WhatsApp-Balken oben — dann öffnet sich der Link."
+  },
+  {
+   "q": "Wer sieht meinen Wunsch?",
+   "a": "Die Mitspielenden sehen den Wunsch; niemand sieht, wer ihn geschrieben hat. Wer beschenkt wird, sieht nur die Zahl der Päckchen — nicht was und nicht von wem. Die Geheimnisse werden nur per Knopfdruck der Spielleitung enthüllt."
+  },
+  {
+   "q": "Wie viele Wünsche darf ich äußern und wie?",
+   "a": "Bis zu drei, getippt oder per Sprache. In Telegram privat an den Bot, in WhatsApp auf der Spielseite."
+  },
+  {
+   "q": "Und die Kinder?",
+   "a": "Die Spielleitung markiert Kinder mit 👶 — Erwachsene schreiben die Wünsche für sie."
+  },
+  {
+   "q": "Wie legen wir zusammen?",
+   "a": "Tipp beim Wunsch auf „Gemeinsam schenken“ und lade andere ein. Lieber allein schenken? Tipp auf „Schenke ich!“ — nur du weißt, wer schenkt."
+  },
+  {
+   "q": "Kostet das etwas? Brauche ich Telefonnummer oder E-Mail?",
+   "a": "Kostenlos. Telegram oder WhatsApp genügt — das Spiel fragt weder nach Telefonnummer noch nach E-Mail."
+  },
+  {
+   "q": "Nur für Weihnachten?",
+   "a": "Nein: Silvester, Geburtstage, Jubiläen, Firmenfeiern. Anlass, Datum und Spielsprache wählt die Spielleitung."
+  }
+ ]
+}
