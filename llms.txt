@@ -1,6 +1,6 @@
 # SeedWave
 
-> SeedWave — a studio in Madeira, Portugal: a person and their AI pilots building free guides and tools. Hub: https://seedwave.pt/hub/
+> SeedWave — Igor Kartuzov's studio in Funchal, Madeira: free guides to deadlines, subsidies and public services in Portugal, and AI assistants for small businesses, in 5 languages. Hub: https://seedwave.pt/hub/
 
 <!-- biblioteca:start -->
 ## Biblioteca

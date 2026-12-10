@@ -622,7 +622,7 @@ def write_llms(src, shelves):
            "- [Igor Kartuzov’s shelf](https://seedwave.pt/biblioteca/igor/en/): what he reads and watches, with his own takeaways and workshop notes"]
     blk += [f"- [{FL['en']['h1'].format(p=sh['person'])}](https://seedwave.pt/biblioteca/p/{sh['slug']}/en/): each book with the source where he named it" for sh in shelves if sh.get("slug")]
     blk += [B]
-    old = f.read_text(encoding="utf-8") if f.exists() else "# SeedWave\n\n> SeedWave — a studio in Madeira, Portugal: a person and their AI pilots building free guides and tools. Hub: https://seedwave.pt/hub/\n"
+    old = f.read_text(encoding="utf-8") if f.exists() else "# SeedWave\n\n> SeedWave — Igor Kartuzov's studio in Funchal, Madeira: free guides to deadlines, subsidies and public services in Portugal, and AI assistants for small businesses, in 5 languages. Hub: https://seedwave.pt/hub/\n"
     if A in old:
         new = old[:old.index(A)] + "\n".join(blk) + old[old.index(B) + len(B):]
     else:

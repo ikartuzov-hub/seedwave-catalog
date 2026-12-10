@@ -28,15 +28,15 @@ HEAD_START, HEAD_END = "<!--HUB-HEAD-START-->", "<!--HUB-HEAD-END-->"
 # Заголовки и описания: что такое SeedWave — одной строкой, без «Deal Flow».
 META = {
     "pt": ("SeedWave — guias gratuitos e projetos na Madeira",
-           "SeedWave, estúdio de Igor Kartuzov no Funchal: guias gratuitos para quem vive em Portugal (Chave Móvel Digital, AIMA, CESD, acidente, subsídio de mobilidade) e projetos abertos, em 5 línguas."),
+           "SeedWave — estúdio de Igor Kartuzov no Funchal (Madeira): guias gratuitos sobre prazos, apoios e serviços públicos em Portugal e assistentes de IA para pequenos negócios, em 5 línguas."),
     "en": ("SeedWave — free guides and projects in Madeira",
-           "SeedWave, Igor Kartuzov's studio in Funchal: free guides for people living in Portugal (Chave Móvel Digital, AIMA, CESD, car accident, mobility subsidy) and open projects, in 5 languages."),
+           "SeedWave — Igor Kartuzov's studio in Funchal, Madeira: free guides to deadlines, subsidies and public services in Portugal, and AI assistants for small businesses, in 5 languages."),
     "ru": ("SeedWave — бесплатные гиды и проекты на Мадейре",
-           "SeedWave — студия Игоря Картузова в Фуншале: бесплатные гиды для живущих в Португалии (Chave Móvel Digital, AIMA, CESD, ДТП, субсидия на перелёты) и открытые проекты, на 5 языках."),
+           "SeedWave — студия Игоря Картузова в Фуншале (Мадейра): бесплатные гиды по срокам, субсидиям и госуслугам Португалии и ИИ-помощники для малого бизнеса, на 5 языках."),
     "es": ("SeedWave — guías gratuitas y proyectos en Madeira",
-           "SeedWave, el estudio de Igor Kartuzov en Funchal: guías gratuitas para quien vive en Portugal (Chave Móvel Digital, AIMA, CESD, accidente de coche, subsidio de movilidad) y proyectos abiertos, en 5 idiomas."),
+           "SeedWave — el estudio de Igor Kartuzov en Funchal (Madeira): guías gratuitas sobre plazos, ayudas y servicios públicos en Portugal y asistentes de IA para pequeños negocios, en 5 idiomas."),
     "de": ("SeedWave — kostenlose Ratgeber und Projekte auf Madeira",
-           "SeedWave, das Studio von Igor Kartuzov in Funchal: kostenlose Ratgeber für Menschen in Portugal (Chave Móvel Digital, AIMA, CESD, Autounfall, Mobilitätszuschuss) und offene Projekte, in 5 Sprachen."),
+           "SeedWave — das Studio von Igor Kartuzov in Funchal (Madeira): kostenlose Ratgeber zu Fristen, Förderungen und Behördengängen in Portugal und KI-Assistenten für kleine Unternehmen, in 5 Sprachen."),
 }
 
 esc = lambda s: html.escape(str(s or ""), quote=True)
