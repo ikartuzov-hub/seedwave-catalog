@@ -141,7 +141,7 @@ N = {
  m_send="Не нашёл нужное? Пришлём", mp_send="Скажи, куда отправить, — подберём и пришлём именно это. Одно письмо, без рассылок.",
  m_proj="Мне интересен проект", mp_proj="Пришлём подробности и скажем, как войти — партнёром, инвестором или первым клиентом. Куда?",
  more_ph="почта или @telegram", more_go="Отправить", more_small="Писать без повода никто не будет.",
- more_ok="Принято.", more_err="Не получилось отправить. Попробуй ещё раз чуть позже.",
+ more_ok="Принято.", more_err="Не получилось отправить. Попробуй ещё раз чуть позже.", more_sent="Письмо уже у тебя в почте.", more_tg_t="Ответ ждёт в Telegram — нажми, откроется бот, затем «Старт».", more_tg="Получить в Telegram",
  fin="Я побежал работать, а голос и строку оставляю тебе. Поболтать — приезжай на Мадейру.",
  man_desc="Поговори с цифровым Аватаром и примерь такого себе."),
 "pt": dict(
@@ -159,7 +159,7 @@ N = {
  m_send="Não encontrou? Nós enviamos", mp_send="Diga-nos para onde enviar — procuramos e mandamos exatamente isso. Uma mensagem, sem newsletters.",
  m_proj="Este projeto interessa-me", mp_proj="Enviamos os detalhes e dizemos como entrar — como parceiro, investidor ou primeiro cliente. Para onde?",
  more_ph="e-mail ou @telegram", more_go="Enviar", more_small="Ninguém lhe escreve sem motivo.",
- more_ok="Recebido.", more_err="Não foi possível enviar. Tente outra vez daqui a pouco.",
+ more_ok="Recebido.", more_err="Não foi possível enviar. Tente outra vez daqui a pouco.", more_sent="A mensagem já está no seu e-mail.", more_tg_t="A resposta espera no Telegram — toque, abre-se o bot, depois «Iniciar».", more_tg="Receber no Telegram",
  fin="Eu vou trabalhar; a voz e o texto ficam consigo. Para conversar — venha à Madeira.",
  man_desc="Fale com um Avatar digital e imagine um assim para si."),
 "en": dict(
@@ -177,7 +177,7 @@ N = {
  m_send="Didn’t find it? We’ll send it", mp_send="Tell us where to send it — we’ll find exactly that and send it over. One message, no mailing lists.",
  m_proj="I’m interested in this project", mp_proj="We’ll send the details and how to get involved — as a partner, investor or first client. Where to?",
  more_ph="email or @telegram", more_go="Send", more_small="Nobody will write to you without a reason.",
- more_ok="Got it.", more_err="Couldn’t send. Try again a little later.",
+ more_ok="Got it.", more_err="Couldn’t send. Try again a little later.", more_sent="The message is already in your inbox.", more_tg_t="Your answer is waiting in Telegram — tap, the bot opens, then press “Start”.", more_tg="Get it in Telegram",
  fin="I’m off to work — the voice and the text stay with you. For a chat — come to Madeira.",
  man_desc="Talk to a digital Avatar and picture one for yourself."),
 "es": dict(
@@ -195,7 +195,7 @@ N = {
  m_send="¿No lo encontraste? Te lo enviamos", mp_send="Dinos adónde enviarlo: lo buscamos y te mandamos justo eso. Un mensaje, sin boletines.",
  m_proj="Me interesa este proyecto", mp_proj="Te enviamos los detalles y cómo entrar: como socio, inversor o primer cliente. ¿Adónde?",
  more_ph="correo o @telegram", more_go="Enviar", more_small="Nadie te escribirá sin motivo.",
- more_ok="Recibido.", more_err="No se pudo enviar. Inténtalo de nuevo en un rato.",
+ more_ok="Recibido.", more_err="No se pudo enviar. Inténtalo de nuevo en un rato.", more_sent="El mensaje ya está en tu correo.", more_tg_t="La respuesta te espera en Telegram: pulsa, se abre el bot y luego «Iniciar».", more_tg="Recibir en Telegram",
  fin="Yo me voy a trabajar; la voz y el texto se quedan contigo. Para charlar — ven a Madeira.",
  man_desc="Habla con un Avatar digital e imagina uno para ti."),
 "de": dict(
@@ -213,7 +213,7 @@ N = {
  m_send="Nicht gefunden? Wir schicken es dir", mp_send="Sag uns, wohin — wir suchen genau das heraus und schicken es dir. Eine Nachricht, kein Newsletter.",
  m_proj="Dieses Projekt interessiert mich", mp_proj="Wir schicken dir die Details und wie du einsteigen kannst — als Partner, Investor oder erster Kunde. Wohin?",
  more_ph="E-Mail oder @telegram", more_go="Senden", more_small="Niemand schreibt dir ohne Anlass.",
- more_ok="Angekommen.", more_err="Senden hat nicht geklappt. Versuch es gleich noch einmal.",
+ more_ok="Angekommen.", more_err="Senden hat nicht geklappt. Versuch es gleich noch einmal.", more_sent="Die Nachricht ist schon in deinem Postfach.", more_tg_t="Deine Antwort wartet in Telegram – tippen, der Bot öffnet sich, dann auf „Starten“.", more_tg="In Telegram abholen",
  fin="Ich muss wieder an die Arbeit — Stimme und Text bleiben bei dir. Zum Plaudern — komm nach Madeira.",
  man_desc="Sprich mit einem digitalen Avatar und stell dir deinen eigenen vor."),
 }
@@ -300,7 +300,7 @@ for _l in U:
         U[_l][_k] = HVT.get(_l, {}).get(_k, '')
 
 JSKEYS = ["sh_txt", "hello", "writing", "err", "end_h", "end_t", "end_btn", "guide_note_t", "m_hub", "mp_hub", "m_bib", "mp_bib", "m_own", "mp_own", "m_send", "mp_send", "m_proj", "mp_proj",
-          "more_ph", "more_go", "more_small", "more_ok", "more_err", "fin",
+          "more_ph", "more_go", "more_small", "more_ok", "more_err", "more_sent", "more_tg_t", "more_tg", "fin",
           "v_on", "v_off", "v_again", "mic_on", "wait_any", "wait_hub", "wait_bib", "wait_own",
           "go_hub", "go_bib", "go_own", "go_lis", "h_lis_q", "lq1", "lq2", "lq3", "lq4", "m_lis", "mp_lis", "lisq1", "lisq2", "lisq3", "wait_lis", "hv_hub", "hv_bib", "hv_own1", "hv_own2", "hv_own3", "hv_own4", "ht_own2", "ht_own3", "ht_own4"]
 RAW = {"s_open_tx", "guide_note"}  # в словаре уже размечено

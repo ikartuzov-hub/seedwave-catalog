@@ -194,6 +194,7 @@ body.hasvid .empty{min-height:0;justify-content:flex-start;gap:8px}
 .card .go.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);margin-top:8px}
 .card small{display:block;color:var(--mute);margin-top:8px}
 .card .done{font-weight:700;color:var(--sea);margin-top:8px}
+.card .done .tgo{margin-top:8px;background:#229ED9;color:#fff}
 </style>
 <main class="main">
  <div class="mtop"><button type="button" id="menu"><span aria-hidden="true">☰</span> {{halls}}</button><span class="pfing" aria-hidden="true">👆</span><b>Avatar</b><div class="stools">{{tools_m}}</div></div>
@@ -574,7 +575,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
    var who=inp.value.trim();if(!who){inp.focus();return}
    go.disabled=true;dn.textContent='…';
    fetch(API+'/claim',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:sid,who:who,want:kind,lang:LANG,ans:kind==='lis'?ANS:undefined,tk:TK||undefined})})
-    .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;inp.disabled=true;dn.textContent=L.more_ok;add(L.fin,'a');track('avatar_chat_claim',{want:kind})})
+    .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;inp.disabled=true;dn.textContent=j.sent?L.more_sent:j.tg?L.more_tg_t:L.more_ok;if(j.tg){var a=document.createElement('a');a.className='go tgo';a.href=j.tg;a.target='_blank';a.rel='noopener';a.textContent=L.more_tg;a.addEventListener('click',function(){track('avatar_chat_tgstart',{want:kind})});dn.appendChild(document.createElement('br'));dn.appendChild(a)}add(L.fin,'a');track('avatar_chat_claim',{want:kind,ch:j.sent?'mail':j.tg?'tg':'other'})})
     .catch(function(){dn.textContent=L.more_err;go.disabled=false});
   });
  }
