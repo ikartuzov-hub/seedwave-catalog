@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Под Ёлочку — игра подарков для группы в Телеграме · SeedWave</title>
-<meta name="description" content="Бот для семейного или дружеского чата в Телеграме: желания анонимно, текстом или голосом, подарки без повторов, вскладчину и по секрету. Бесплатно, пять языков.">
+<title>Под Ёлочку — игра подарков для группы в Telegram и WhatsApp · SeedWave</title>
+<meta name="description" content="Игра подарков для семейного или дружеского чата в Telegram и WhatsApp: желания анонимно, текстом или голосом, подарки без повторов, вместе и по секрету. Бесплатно, пять языков.">
 <link rel="canonical" href="https://seedwave.pt/elka/ru/">
 <link rel="alternate" hreflang="pt" href="https://seedwave.pt/elka/">
 <link rel="alternate" hreflang="en" href="https://seedwave.pt/elka/en/">
@@ -19,7 +19,7 @@
 <meta name="apple-mobile-web-app-title" content="Под Ёлочку">
 <meta name="theme-color" content="#0F1420">
 <meta property="og:title" content="Под Ёлочку — Ни одной лишней пары тапочек">
-<meta property="og:description" content="Бот для семейного или дружеского чата в Телеграме: желания анонимно, текстом или голосом, подарки без повторов, вскладчину и по секрету. Бесплатно, пять языков.">
+<meta property="og:description" content="Игра подарков для семейного или дружеского чата в Telegram и WhatsApp: желания анонимно, текстом или голосом, подарки без повторов, вместе и по секрету. Бесплатно, пять языков.">
 <meta property="og:image" content="https://seedwave.pt/elka/og-ru.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,9 +30,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/elka/engine.css?v=202612091821">
+<link rel="stylesheet" href="/elka/engine.css?v=202612101226">
 <script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('elka.theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}catch(e){}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Под Ёлочку", "url": "https://seedwave.pt/elka/ru/", "inLanguage": "ru", "applicationCategory": "GameApplication", "operatingSystem": "Telegram", "description": "Бот для семейного или дружеского чата в Телеграме: желания анонимно, текстом или голосом, подарки без повторов, вскладчину и по секрету. Бесплатно, пять языков.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Igor Kartuzov", "url": "https://www.linkedin.com/in/igor-kartuzov/"}, "publisher": {"@type": "Organization", "name": "SeedWave", "url": "https://seedwave.pt/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Под Ёлочку", "url": "https://seedwave.pt/elka/ru/", "inLanguage": "ru", "applicationCategory": "GameApplication", "operatingSystem": "Telegram, WhatsApp, Web", "description": "Игра подарков для семейного или дружеского чата в Telegram и WhatsApp: желания анонимно, текстом или голосом, подарки без повторов, вместе и по секрету. Бесплатно, пять языков.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Igor Kartuzov", "url": "https://www.linkedin.com/in/igor-kartuzov/"}, "publisher": {"@type": "Organization", "name": "SeedWave", "url": "https://seedwave.pt/"}}</script>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -49,15 +49,16 @@
   <main>
     <section class="hero" data-sec="hero">
       <svg class="garland" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q150 32 300 6 Q450 32 600 6"/><circle class="b" cx="46.2" cy="16.8" r="3.4" fill="#D8382E" style="animation-delay:1.00s"/><circle class="b" cx="92.3" cy="21.1" r="3.4" fill="#2E8BC9" style="animation-delay:0.43s"/><circle class="b" cx="138.5" cy="22.9" r="3.4" fill="#3FA27E" style="animation-delay:1.43s"/><circle class="b" cx="184.6" cy="22.3" r="3.4" fill="#F2C14E" style="animation-delay:0.86s"/><circle class="b" cx="230.8" cy="19.2" r="3.4" fill="#D8382E" style="animation-delay:0.29s"/><circle class="b" cx="276.9" cy="13.7" r="3.4" fill="#2E8BC9" style="animation-delay:1.29s"/><circle class="b" cx="323.1" cy="13.7" r="3.4" fill="#3FA27E" style="animation-delay:0.71s"/><circle class="b" cx="369.2" cy="19.2" r="3.4" fill="#F2C14E" style="animation-delay:0.14s"/><circle class="b" cx="415.4" cy="22.3" r="3.4" fill="#D8382E" style="animation-delay:1.14s"/><circle class="b" cx="461.5" cy="22.9" r="3.4" fill="#2E8BC9" style="animation-delay:0.57s"/><circle class="b" cx="507.7" cy="21.1" r="3.4" fill="#3FA27E" style="animation-delay:0.00s"/><circle class="b" cx="553.8" cy="16.8" r="3.4" fill="#F2C14E" style="animation-delay:1.00s"/><path d="M0 10 Q150 50 300 10 Q450 50 600 10"/><circle class="b" cx="46.2" cy="24.4" r="4" fill="#2E8BC9" style="animation-delay:1.43s"/><circle class="b" cx="92.3" cy="31.0" r="4" fill="#3FA27E" style="animation-delay:0.86s"/><circle class="b" cx="138.5" cy="33.9" r="4" fill="#F2C14E" style="animation-delay:0.29s"/><circle class="b" cx="184.6" cy="32.9" r="4" fill="#D8382E" style="animation-delay:1.29s"/><circle class="b" cx="230.8" cy="28.2" r="4" fill="#2E8BC9" style="animation-delay:0.71s"/><circle class="b" cx="276.9" cy="19.7" r="4" fill="#3FA27E" style="animation-delay:0.14s"/><circle class="b" cx="323.1" cy="19.7" r="4" fill="#F2C14E" style="animation-delay:1.14s"/><circle class="b" cx="369.2" cy="28.2" r="4" fill="#D8382E" style="animation-delay:0.57s"/><circle class="b" cx="415.4" cy="32.9" r="4" fill="#2E8BC9" style="animation-delay:0.00s"/><circle class="b" cx="461.5" cy="33.9" r="4" fill="#3FA27E" style="animation-delay:1.00s"/><circle class="b" cx="507.7" cy="31.0" r="4" fill="#F2C14E" style="animation-delay:0.43s"/><circle class="b" cx="553.8" cy="24.4" r="4" fill="#D8382E" style="animation-delay:1.43s"/></svg>
-      <p class="kicker">Инструменты SeedWave · для Telegram</p>
+      <p class="kicker">Инструменты SeedWave · Telegram и WhatsApp</p>
       <h1>Под Ёлочку</h1>
       <p class="slogan">Ни одной лишней пары тапочек</p>
-      <p class="sub">Бот для семейного или дружеского чата. Каждый загадывает желания: анонимно, текстом или голосом. Остальные тайком разбирают их и сговариваются, кто что дарит. В праздник все тайны раскрываются.</p>
+      <p class="sub">Для семейного или дружеского чата. Каждый загадывает желания: анонимно, текстом или голосом. Остальные тайком выбирают, что подарят, и договариваются дарить вместе. В праздник все тайны раскрываются.</p>
       <div class="ctas">
-        <a class="btn main" id="ctaAdd" data-cta="hero" href="https://t.me/PodElochkuBot?startgroup=elka" target="_blank" rel="noopener">＋ Добавить в свою группу</a>
+        <a class="btn main" id="ctaAdd" data-cta="hero" href="https://t.me/PodElochkuBot?startgroup=elka" target="_blank" rel="noopener">＋ Играть в Telegram</a>
+        <a class="btn wa" data-wa="hero" href="https://elka-engine.seedwave.workers.dev/w?lang=ru" target="_blank" rel="noopener">＋ Играть в WhatsApp</a>
         <a class="btn ghost" id="ctaLook" href="https://t.me/PodElochkuBot" target="_blank" rel="noopener">Сначала посмотреть бота</a>
       </div>
-      <p class="hint">Откроется Телеграм: выбери группу. Бот молчит, пока ты не нажмёшь «Запустить игру».</p>
+      <p class="hint">Откроется Телеграм: выбери группу. Бот молчит, пока ты не нажмёшь «Запустить игру». WhatsApp: создай игру на странице и отправь ссылку в группу — каждый нажмёт своё имя.</p>
     </section>
 
     <section class="video" id="video" data-sec="video">
@@ -88,9 +89,9 @@
     <section class="steps" data-sec="steps">
       <h2>Как это устроено</h2>
       <ol>
-        <li><b>Бот в группе</b><p>Кто добавил бота, тот организатор: выбирает праздник и дату, отмечает детей — за них пишут родители.</p></li>
-        <li><b>Каждый загадывает</b><p>До трёх желаний — боту в личку, текстом или голосом. Имя автора не видит никто.</p></li>
-        <li><b>Разбирают и сговариваются</b><p>Нажал «Беру!» — и только ты знаешь, кто дарит. Хочешь вскладчину — зови в заговор.</p></li>
+        <li><b>Игра в группе</b><p>Кто начал игру, тот организатор: выбирает праздник и дату, отмечает детей — за них пишут родители. В Telegram бот входит в группу, в WhatsApp достаточно ссылки.</p></li>
+        <li><b>Каждый загадывает</b><p>До трёх желаний, текстом или голосом: в Telegram — боту в личку, в WhatsApp — на странице игры. Имя автора не видит никто.</p></li>
+        <li><b>Выбирают и дарят вместе</b><p>Нажал «Подарю я!» — и только ты знаешь, кто дарит. Хочешь вскладчину — жми «Дарим вместе» и зови других.</p></li>
         <li><b>Праздник</b><p>Под ёлочкой разные подарки. Организатор вскрывает тайны, бот раздаёт шуточные номинации.</p></li>
       </ol>
     </section>
@@ -99,8 +100,8 @@
       <h2>Правила, которые бот держит сам</h2>
       <ul>
         <li>Получатель видит только число свёртков — не что и не от кого.</li>
-        <li>В общий чат бот пишет только запуск, утреннюю сводку без имён и финал.</li>
-        <li>Желания и разговоры о подарках — в личке с ботом, не в группе.</li>
+        <li>В общий чат уходят только запуск, сводка без имён и финал.</li>
+        <li>Желания и разговоры о подарках — в личке с ботом или на странице игры, не в группе.</li>
         <li>Тайны вскрываются только по кнопке организатора.</li>
       </ul>
     </section>
@@ -114,10 +115,11 @@
       <img src="/elka/elka-icon-dark-live.svg" alt="" width="84" height="84" loading="lazy">
       <p class="slogan">Ни одной лишней пары тапочек</p>
       <div class="ctas">
-        <a class="btn main" data-cta="final" href="https://t.me/PodElochkuBot?startgroup=elka" target="_blank" rel="noopener">＋ Добавить в свою группу</a>
+        <a class="btn main" data-cta="final" href="https://t.me/PodElochkuBot?startgroup=elka" target="_blank" rel="noopener">＋ Играть в Telegram</a>
+        <a class="btn wa" data-wa="final" href="https://elka-engine.seedwave.workers.dev/w?lang=ru" target="_blank" rel="noopener">＋ Играть в WhatsApp</a>
         <button class="btn ghost" id="shareBtn" type="button">↗ Переслать другу</button>
       </div>
-      <p class="honest">Бесплатно. Нужен только Телеграм: ни телефона, ни почты бот не спрашивает.</p>
+      <p class="honest">Бесплатно. Telegram или WhatsApp — ни телефона, ни почты игра не спрашивает.</p>
     </section>
 
     <section class="doors" data-sec="doors">
@@ -132,7 +134,7 @@
   <footer class="sw">© <span id="year">2026</span> <a id="hubLink" href="https://seedwave.pt/hub/?lang=ru">SeedWave</a> · <a data-mad href="https://seedwave.pt/madeira/vvedenie/?utm_source=elka&amp;utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/" target="_blank" rel="noopener">Igor Kartuzov</a></footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script defer src="/elka/engine.js?v=202612091821"></script>
+<script defer src="/elka/engine.js?v=202612101226"></script>
 <script defer src="https://seedwave.pt/nav/sw.js"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a509477310442638b80e4b22319b89b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

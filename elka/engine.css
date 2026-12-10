@@ -35,6 +35,7 @@ h2{font-size:1.5rem;margin:0 0 .5rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;font:800 1rem Manrope,sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--accent);transition:transform .15s}
 .btn:active{transform:scale(.97)}
 .btn.main{background:var(--accent);color:var(--btn-ink);box-shadow:0 8px 26px var(--glow)}
+.btn.wa{background:#25D366;border-color:#25D366;color:#06301A;box-shadow:0 8px 26px rgba(37,211,102,.25)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .hint{font-size:.9rem;color:var(--muted);max-width:30em;margin:.4rem auto 0}
 

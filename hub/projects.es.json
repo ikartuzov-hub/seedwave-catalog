@@ -35,13 +35,14 @@
       "id": "elka",
       "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Bajo el Árbol\"><title>Bajo el Árbol</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FBF3E4\"/><g transform=\"translate(1.82 1.10) scale(0.9636)\"><path d=\"M28 68 L50 20 L72 68\" fill=\"none\" stroke=\"#17624A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#17624A\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
       "category": "Herramienta SeedWave",
-      "name": "Bajo el Árbol — juego de regalos para grupos de Telegram",
-      "hook": "Cada año alguien recibe las terceras zapatillas, y otro, algo que ya tiene. Añade el bot al chat de la familia: los deseos son anónimos, los regalos se eligen a escondidas, sin repeticiones.",
-      "description": "Un bot para cualquier grupo de Telegram y cualquier fiesta: Navidad, Año Nuevo, cumpleaños. Cada uno pide hasta tres deseos, por escrito o por voz, y nadie ve quién los escribió. El elfo del «Control de Chimenea» frena lo imposible con una broma. Los demás pulsan «¡Me lo pido!» y se juntan a medias; quien recibe solo ve cuántos paquetes hay. El día de la fiesta, el organizador revela los secretos. Gratis, cinco idiomas.",
+      "name": "Bajo el Árbol — juego de regalos para grupos de Telegram y WhatsApp",
+      "hook": "Cada año alguien recibe las terceras zapatillas, y otro, algo que ya tiene. Empieza el juego en el chat de la familia: los deseos son anónimos, los regalos se eligen a escondidas, sin repeticiones.",
+      "description": "Un juego para cualquier grupo de Telegram o WhatsApp, para una fiesta: Navidad, Año Nuevo, un cumpleaños. Cada uno pide hasta tres deseos, por escrito o por voz, y nadie ve quién los escribió. El elfo del «Control de Chimenea» descarta lo imposible con una broma. Los demás pulsan «¡Lo regalo yo!» o «Regalamos juntos», y quien recibe solo ve el número de paquetes. El día de la fiesta, el organizador revela los secretos. Gratis, cinco idiomas.",
       "sectors": [
         "Familia",
         "Fiestas",
-        "Telegram"
+        "Telegram",
+        "WhatsApp"
       ],
       "stage": "mvp",
       "investment": "",

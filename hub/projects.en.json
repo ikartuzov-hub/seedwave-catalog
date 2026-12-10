@@ -35,13 +35,14 @@
       "id": "elka",
       "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Under the Tree\"><title>Under the Tree</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FBF3E4\"/><g transform=\"translate(1.82 1.10) scale(0.9636)\"><path d=\"M28 68 L50 20 L72 68\" fill=\"none\" stroke=\"#17624A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#17624A\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
       "category": "SeedWave tool",
-      "name": "Under the Tree — a gift game for Telegram groups",
-      "hook": "Every year someone gets a third pair of slippers, and someone else gets what they already have. Add the bot to your family chat: wishes are anonymous, gifts are picked in secret, no duplicates.",
-      "description": "A bot for any Telegram group and occasion: Christmas, New Year, birthdays. Everyone makes up to three wishes, typed or spoken, and nobody sees who wrote them. The “Chimney Check” elf turns down the impossible with a joke. Others tap “I'll do it!” and chip in together; the recipient only sees how many parcels there are. On the day, the organiser reveals the secrets. Free, five languages.",
+      "name": "Under the Tree — a gift game for Telegram and WhatsApp groups",
+      "hook": "Every year someone gets a third pair of slippers, and someone else gets what they already have. Start the game in your family chat: wishes are anonymous, gifts are picked in secret, no duplicates.",
+      "description": "A game for any Telegram or WhatsApp group, for any occasion: Christmas, New Year, a birthday. Everyone makes up to three wishes, typed or by voice, and nobody sees who wrote them. The “Chimney Check” elf turns down the unrealistic ones with a joke. The others tap “I'll give it!” or “Give together”, and the recipient only sees a parcel count. On the big day the organiser reveals the secrets. Free, five languages.",
       "sectors": [
         "Family",
         "Celebrations",
-        "Telegram"
+        "Telegram",
+        "WhatsApp"
       ],
       "stage": "mvp",
       "investment": "",

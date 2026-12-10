@@ -41,5 +41,6 @@
     "hub": "https://seedwave.pt/hub/",
     "madeira": "https://seedwave.pt/madeira/vvedenie/",
     "avatar": "https://seedwave.pt/avatar/"
-  }
+  },
+  "web": "https://elka-engine.seedwave.workers.dev/w"
 }

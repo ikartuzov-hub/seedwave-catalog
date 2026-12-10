@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Под Ёлочку (elka) — игра-вишлист для групп Telegram. Страница продукта + листовка.
+"""Под Ёлочку (elka) — игра-вишлист для групп Telegram и WhatsApp (веб-вход по ссылке /w). Страница продукта + листовка.
 Запуск из корня репо: python3 elka/_src/build.py [--preview]
 Слой 1 — этот сборщик + engine.css/engine.js; слой 2 — elka/ui.{lang}.json; слой 3 — elka/rules.json.
 Адреса: /elka/ = PT, /elka/{en,ru,es,de}/; листовка /elka/flyer/ и /elka/flyer/{lang}/ (noindex).
@@ -92,7 +92,7 @@ def og(lang, T):
 <g transform="translate(80 170) scale(2.1)">{inner}</g>
 <text x="330" y="150" font-family="Inter, DejaVu Sans" font-weight="700" font-size="24" letter-spacing="3" fill="#3FA27E">{html.escape(T["kicker"].upper())}</text>
 {ts}{ss}
-<text x="80" y="580" font-family="Inter, DejaVu Sans" font-weight="600" font-size="28" fill="#B9B2A4">seedwave.pt/elka · Telegram · PT · EN · RU · ES · DE</text></svg>'''
+<text x="80" y="580" font-family="Inter, DejaVu Sans" font-weight="600" font-size="28" fill="#B9B2A4">seedwave.pt/elka · Telegram · WhatsApp · PT · EN · RU · ES · DE</text></svg>'''
     png(svg, ROOT / f"og-{lang}.png", 1200, 630)
     if lang == "pt":
         png(svg, ROOT / "og-image.png", 1200, 630)
@@ -110,13 +110,13 @@ for lang in LANGS:
     fmenu = "".join(f'<a href="{fpath(l)}" hreflang="{l}"{" aria-current=\"true\"" if l == lang else ""}>{l.upper()}</a>' for l in LANGS)
     jsonld = json.dumps({
         "@context": "https://schema.org", "@type": "WebApplication", "name": T["brand"], "url": url(lang), "inLanguage": lang,
-        "applicationCategory": "GameApplication", "operatingSystem": "Telegram", "description": T["metaDesc"],
+        "applicationCategory": "GameApplication", "operatingSystem": "Telegram, WhatsApp, Web", "description": T["metaDesc"],
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
         "author": {"@type": "Person", "name": "Igor Kartuzov", "url": "https://www.linkedin.com/in/igor-kartuzov/"},
         "publisher": {"@type": "Organization", "name": "SeedWave", "url": "https://seedwave.pt/"},
     }, ensure_ascii=False)
     common = {"lang": lang, "LANG": lang.upper(), "locale": LOCALE[lang], "v": V, "garland": GAR, "madeiraUrl": mad(lang),
-              "addGroup": html.escape(R["addGroup"], quote=True), "bot": html.escape(R["bot"], quote=True)}
+              "addGroup": html.escape(R["addGroup"], quote=True), "waUrl": html.escape(R["web"] + "?lang=" + lang, quote=True), "bot": html.escape(R["bot"], quote=True)}
     # ---- страница ----
     out = tpl
     for k, v in {**common, "hreflang": hreflang, "langMenu": menu, "jsonld": jsonld, "url": url(lang),

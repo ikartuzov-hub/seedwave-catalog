@@ -58,6 +58,7 @@
 
     $$('[data-cta]').forEach(a => a.addEventListener('click', () => track('elka_add_group', { where: a.dataset.cta })));
     $('#ctaLook').addEventListener('click', () => track('elka_look_bot'));
+    $$('[data-wa]').forEach(a => a.addEventListener('click', () => track('elka_play_wa', { where: a.dataset.wa })));
     $('#shareBtn').onclick = share;
     $$('.door').forEach(a => a.addEventListener('click', () => track('elka_door', { to: a.dataset.door })));
 

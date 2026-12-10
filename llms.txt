@@ -19,7 +19,7 @@ Personal and public bookshelves: books, films, YouTube and learning — and from
 
 A free gift game for any Telegram group: everyone makes up to three anonymous wishes (typed or spoken), others secretly pick them and chip in together, the recipient only sees how many parcels there are; secrets are revealed on the day. Bot: @PodElochkuBot. 5 languages (pt, en, ru, es, de).
 
-- [Under the Tree](https://seedwave.pt/elka/en/): how the game works, the rules the bot keeps, and a one-tap link to add it to your group (also /elka/ for Portuguese, /elka/ru/, /elka/es/, /elka/de/)
+- [Under the Tree](https://seedwave.pt/elka/en/): a gift game for Telegram and WhatsApp groups — how it works, the rules it keeps, one-tap links to add the bot in Telegram or start a game by link in WhatsApp (also /elka/ for Portuguese, /elka/ru/, /elka/es/, /elka/de/)
 
 ## Diálogo
 

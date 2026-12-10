@@ -35,13 +35,14 @@
       "id": "elka",
       "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Unterm Baum\"><title>Unterm Baum</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FBF3E4\"/><g transform=\"translate(1.82 1.10) scale(0.9636)\"><path d=\"M28 68 L50 20 L72 68\" fill=\"none\" stroke=\"#17624A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#17624A\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
       "category": "SeedWave-Werkzeug",
-      "name": "Unterm Baum — Geschenkespiel für Telegram-Gruppen",
-      "hook": "Jedes Jahr bekommt jemand das dritte Paar Hausschuhe und jemand anderes etwas, das er schon hat. Füg den Bot zum Familien-Chat hinzu: Wünsche bleiben anonym, Geschenke werden heimlich ausgesucht, nichts doppelt.",
-      "description": "Ein Bot für jede Telegram-Gruppe und jeden Anlass: Weihnachten, Silvester, Geburtstage. Alle äußern bis zu drei Wünsche, getippt oder gesprochen, und niemand sieht, von wem sie sind. Der Elf der „Kamin-Kontrolle“ stoppt Unmögliches mit einem Witz. Die anderen tippen auf „Mach ich!“ und legen zusammen; wer beschenkt wird, sieht nur die Zahl der Päckchen. Am Festtag enthüllt die organisierende Person die Geheimnisse. Kostenlos, fünf Sprachen.",
+      "name": "Unterm Baum — Geschenkespiel für Telegram- und WhatsApp-Gruppen",
+      "hook": "Jedes Jahr bekommt jemand das dritte Paar Hausschuhe und jemand anderes etwas, das er schon hat. Starte das Spiel im Familien-Chat: Wünsche bleiben anonym, Geschenke werden heimlich ausgesucht, nichts doppelt.",
+      "description": "Ein Spiel für jede Telegram- oder WhatsApp-Gruppe zu jedem Anlass: Weihnachten, Neujahr, Geburtstag. Alle wünschen sich bis zu drei Dinge, getippt oder per Sprache, und niemand sieht, wer sie geschrieben hat. Der Elf der „Kamin-Kontrolle“ sortiert Unmögliches mit einem Witz aus. Die anderen tippen auf „Schenke ich!“ oder „Gemeinsam schenken“, die beschenkte Person sieht nur die Zahl der Päckchen. Am großen Tag lüftet der Organisator die Geheimnisse. Kostenlos, fünf Sprachen.",
       "sectors": [
         "Familie",
         "Feste",
-        "Telegram"
+        "Telegram",
+        "WhatsApp"
       ],
       "stage": "mvp",
       "investment": "",
