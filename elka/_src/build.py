@@ -115,7 +115,7 @@ for lang in LANGS:
         "author": {"@type": "Person", "name": "Igor Kartuzov", "url": "https://www.linkedin.com/in/igor-kartuzov/"},
         "publisher": {"@type": "Organization", "name": "SeedWave", "url": "https://seedwave.pt/"},
     }, ensure_ascii=False)
-    common = {"lang": lang, "LANG": lang.upper(), "locale": LOCALE[lang], "v": V, "garland": GAR, "madeiraUrl": mad(lang),
+    common = {"lang": lang, "LANG": lang.upper(), "locale": LOCALE[lang], "v": V, "garland": GAR, "madeiraUrl": mad(lang), "voosUrl": "https://ajuda.seedwave.pt/subsidio/" + ("" if lang == "pt" else lang + "/"),
               "addGroup": html.escape(R["addGroup"], quote=True), "waUrl": html.escape(R["web"] + "?lang=" + lang, quote=True), "bot": html.escape(R["bot"], quote=True)}
     # ---- страница ----
     out = tpl
