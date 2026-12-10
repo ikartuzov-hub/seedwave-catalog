@@ -401,7 +401,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   c.querySelector('p').textContent=L.end_t+(L.guide_note_t?' '+L.guide_note_t:'');
   c.querySelector('a').addEventListener('click',function(){track('avatar_chat_guide',{from:'end'})});
   // Выходы из карточки окончания (07.12.2026, просьба Игоря): не один «Собрать», а ещё Хаб, Библиотека и страница проекта.
-  [['hub','/hub/?lang='+LANG],['bib','/biblioteca/'+LANG+'/'],['own','/avatar/'+LANG+'/about/']].forEach(function(g){if(!L['go_'+g[0]])return;
+  [['hub','/hub/?lang='+LANG],['bib','/biblioteca/'+(LANG==='pt'?'':LANG+'/')],['own','/avatar/'+LANG+'/about/']].forEach(function(g){if(!L['go_'+g[0]])return;
    var a=document.createElement('a');a.className='go ghost';a.href=g[1];a.target='_blank';a.rel='noopener';a.textContent=L['go_'+g[0]];
    a.addEventListener('click',function(){track('avatar_chat_endgo',{to:g[0]})});c.appendChild(a)});
   if(ROOM==='lis'&&L.m_lis&&!log.querySelector('.card.more-lis')){log.appendChild(c);moreCard('lis')}else log.appendChild(c);
@@ -521,7 +521,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   v.addEventListener('ended',function(){full();w.classList.remove('big');v.load();mode();lab();settle()});
   w.addEventListener('click',function(){if(v.paused){v.muted=UMUTE;v.currentTime=0;v.play()}else if(v.muted)soundOn();else soundOff()});
   // Кнопка-ссылка в сам Зал (07.12.2026, вопрос Игоря): после рассказа гость одним нажатием открывает Хаб, Библиотеку или страницу проекта.
-  var GO={hub:'/hub/?lang='+LANG,bib:'/biblioteca/'+LANG+'/',own:'/avatar/'+LANG+'/about/'}[room];
+  var GO={hub:'/hub/?lang='+LANG,bib:'/biblioteca/'+(LANG==='pt'?'':LANG+'/'),own:'/avatar/'+LANG+'/about/'}[room];
   if(GO&&L['go_'+room]){var ga=document.createElement('a');ga.href=GO;ga.target='_blank';ga.rel='noopener';ga.textContent=L['go_'+room];ga.addEventListener('click',function(){track('avatar_chat_hallgo',{room:room})});nx.appendChild(ga)}
   if(room==='own'&&k==='own1')['own2','own3','own4'].forEach(function(q){if(!HV[q])return;var b=document.createElement('button');b.type='button';b.textContent=L['ht_'+q];b.addEventListener('click',function(){hallVideo(q,'own',b)});nx.appendChild(b)});
   v.src='/avatar/v/'+k+'-'+LANG+'.mp4';v.volume=VOL;v.muted=UMUTE;lab();

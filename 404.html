@@ -8,6 +8,9 @@
 <script>
 // Короткий адрес полки Библиотеки: /biblioteca/имя → /biblioteca/s/?n=имя
 (function(){
+  // 10.12.2026: португальский живёт в корне продукта; лишний /pt/ в адресе (/biblioteca/pt/…) → тот же адрес без /pt/
+  var p=location.pathname.match(/^(\/[^\/]+(?:\/[^\/]+)*?)\/pt(\/.*)?$/);
+  if(p){location.replace(p[1]+(p[2]||"/")+location.search+location.hash);return;}
   var m=location.pathname.match(/^\/biblioteca\/([a-z0-9-]{3,20})\/?$/i);
   if(m){location.replace("/biblioteca/s/?n="+encodeURIComponent(m[1].toLowerCase())+(location.search?"&"+location.search.slice(1):""));}
 })();
