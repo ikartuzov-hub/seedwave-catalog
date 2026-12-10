@@ -237,9 +237,9 @@
       "id": "lis",
       "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#6D5DFC\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M35 18 L35 66 L60 66\"/><path d=\"M14 84 Q26 78 38 84 Q50 90 62 84 Q74 78 86 84\"/></svg>",
       "category": "IA / Tecnologia",
-      "name": "Lis — secretário de IA sobre os teus dados",
-      "hook": "Daqui a um ano toda a gente terá um secretário de IA. O teu pode começar na terça-feira",
-      "description": "O Lis já trata do correio recebido, marca reuniões e responde por voz enquanto conduzes. Não é uma aplicação — é um agente sobre os teus dados, que se liga em três toques. Depois trabalha sozinho, e tu reparas que o dia ficou mais longo. Feito na Madeira — onde há oceano que chegue para olhar em frente.",
+      "name": "Lis — secretário de IA sobre os seus dados",
+      "hook": "Daqui a um ano toda a gente terá um secretário de IA. O seu pode começar na terça-feira",
+      "description": "O Lis já trata do correio recebido, marca reuniões e responde por voz enquanto você conduz. Não é uma aplicação — é um agente sobre os seus dados, que se liga em três toques. Depois trabalha sozinho, e você repara que o dia ficou mais longo. Feito na Madeira — onde há oceano que chegue para olhar em frente.",
       "sectors": [
         "AI",
         "Technology"
@@ -302,8 +302,8 @@
       "moreLink": "https://f.seedwave.pt/",
       "category": "Ferramenta SeedWave",
       "name": "Forge — da ideia a um produto vivo",
-      "hook": "Conta a tua ideia — a IA constrói um produto funcional a partir dela. Não uma apresentação, mas um MVP vivo que abres no telemóvel.",
-      "description": "O construtor da SeedWave: um caminho comprovado da ideia em bruto até um produto vivo. A IA estrutura qualquer ideia gratuitamente; as mais fortes construímos juntos. Já provado com Treino, Birdie, Relic. O método é aberto — traz uma ideia, não procures a quem confiá-la.",
+      "hook": "Conte a sua ideia — a IA constrói um produto funcional a partir dela. Não uma apresentação, mas um MVP vivo que abre no telemóvel.",
+      "description": "O construtor da SeedWave: um caminho comprovado da ideia em bruto até um produto vivo. A IA estrutura qualquer ideia gratuitamente; as mais fortes construímos juntos. Já provado com Treino, Birdie, Relic. O método é aberto — traga uma ideia, não procure a quem confiá-la.",
       "lookingFor": "Ideias de participantes · Parceiros · Feedback",
       "page": {
         "how": [
@@ -543,8 +543,8 @@
       "id": "treino",
       "icon": "🗣️",
       "category": "Educação / Línguas",
-      "name": "Treino — uma língua através da tua própria história",
-      "hook": "Aprendes uma língua com as tuas próprias frases reais: cartões deslizantes, repetição espaçada, áudio. Já são 6 pares de línguas e o checkout está ativo.",
+      "name": "Treino — uma língua através da sua própria história",
+      "hook": "Aprenda uma língua com as suas próprias frases reais: cartões deslizantes, repetição espaçada, áudio. Já são 6 pares de línguas e o checkout está ativo.",
       "description": "Motor de aprendizagem: frases pessoais → cartões deslizantes pelo método de Leitner com áudio (TTS) e modo de escuta. Um só motor — novas línguas adicionam-se como dicionário, já 6 pares ativos. Monetização via Gumroad (Merchant of Record, IVA da UE automático). Promoção: círculo próximo + folhetos com QR.",
       "sectors": [
         "Education",
@@ -581,9 +581,9 @@
       "demoLink": "",
       "moreLink": "https://g.seedwave.pt/",
       "category": "Viagens / Guia",
-      "name": "O Meu Guia — um guia pessoal a partir dos teus pontos",
-      "hook": "Os lugares que marcaste tornam-se um guia bonito que partilhas com um link. Cenários para a ocasião, lugares secretos, pôr do sol ao vivo.",
-      "description": "Um motor de guias pessoais: os teus pontos guardados → um guia visual com cenários (\"meio-dia · carro · pôr do sol\"), marca automática de lugares secretos e hora do pôr do sol ao vivo. Um motor — um novo guia é só um novo conjunto de pontos. Gratuito, o funil leva ao SeedWave.",
+      "name": "O Meu Guia — um guia pessoal a partir dos seus pontos",
+      "hook": "Os lugares que marcou tornam-se um guia bonito que partilha com um link. Cenários para a ocasião, lugares secretos, pôr do sol ao vivo.",
+      "description": "Um motor de guias pessoais: os seus pontos guardados → um guia visual com cenários (\"meio-dia · carro · pôr do sol\"), marca automática de lugares secretos e hora do pôr do sol ao vivo. Um motor — um novo guia é só um novo conjunto de pontos. Gratuito, o funil leva ao SeedWave.",
       "lookingFor": "Autores de guias · Primeiros utilizadores · Feedback",
       "page": {
         "how": [
@@ -867,7 +867,7 @@
       "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"CESD\"><title>CESD</title><rect width=\"100\" height=\"100\" rx=\"23\" fill=\"#EAF0FA\"/><g fill=\"none\" stroke=\"#1D4FA0\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M44 29 A21 21 0 1 0 44 61\"/><path d=\"M76 20 L76 70\"/><path d=\"M76 57 A12 12 0 1 1 52 57 A12 12 0 1 1 76 57\"/><path d=\"M20 86 Q30 80 40 86 Q50 92 60 86 Q70 80 80 86\"/></g></svg>",
       "category": "Serviços ao cidadão",
       "name": "CESD — Cartão Europeu de Seguro de Doença, quando o portal recusa",
-      "hook": "O cartão gratuito que te garante tratamento no SNS de qualquer país da UE como um local. Resultado: os dois cartões emitidos — 39 dias pelo caminho do e-Clic e 14 dias quando já sabes o que fazer. Encontrámos a causa da recusa online: um título de residência antigo na base da SS. Versão Lite — um ecrã, dois cliques.",
+      "hook": "O cartão gratuito que lhe garante tratamento no SNS de qualquer país da UE como um local. Resultado: os dois cartões emitidos — 39 dias pelo caminho do e-Clic e 14 dias quando já sabe o que fazer. Encontrámos a causa da recusa online: um título de residência antigo na base da SS. Versão Lite — um ecrã, dois cliques.",
       "description": "Guia passo a passo em cinco línguas para quem vive em Portugal e recebeu «Atualmente não reúne condições para solicitar o CESD por esta via». Para que serve o cartão e o que não cobre, onde não vale para nacionais de países terceiros, o pedido no e-Clic com texto pronto, modelos do GIT-53 e do MG2 explicados, a assinatura com a Chave Móvel Digital com a posição exata do selo, a cópia do título de residência, a resposta com os documentos — e o nosso caso por datas.",
       "sectors": [
         "Civic Tech",
