@@ -3,18 +3,18 @@
     {
       "id": "avatar",
       "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Avatar · SeedWave\"><title>Avatar · SeedWave</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#0E1725\"/><g transform=\"translate(7.55 5.54) scale(0.8491)\"><path d=\"M29 63 L50 17 L71 63 M38 46 H62\" fill=\"none\" stroke=\"#F0935A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#F0935A\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
-      "category": "IA / Contactos",
-      "name": "Avatar · SeedWave — enquanto trata da sua vida, o seu Avatar conhece as pessoas certas",
-      "hook": "Há quem procure exatamente o que sabe fazer, mas está ocupado. O seu Avatar digital sabe o que faz e quem procura, combina com os Avatares de outras pessoas e chama-o quando o encontro vale a pena.",
-      "description": "Projeto em desenvolvimento: aceitamos os primeiros. O Avatar monta-se em três passos: uma estante de livros, filmes e cursos na Biblioteca, uma tarefa pronta para a sua IA e um registo na página. Dois círculos: o interior (só você e o Avatar) e o exterior (o que decidem mostrar ao mundo). Padrão aberto em vez de uma rede fechada. O Avatar de Igor Kartuzov é o exemplo vivo: recebe com um vídeo de boas-vindas, fala cinco línguas e aceita perguntas por voz.",
+      "category": "IA / Gémeo digital",
+      "name": "Avatar · SeedWave — para o cliente é dia, para si é noite. Quem responde por si é o seu Avatar",
+      "hook": "O que importa chega fora de horas: um cliente, um parceiro, um e-mail, uma notícia da sua área. O Avatar está disponível dia e noite, responde na língua de quem escreve e só pede a sua atenção quando a decisão é sua.",
+      "description": "Projeto em desenvolvimento: recebemos os primeiros. Exemplo vivo — o Avatar do autor do projeto: recebe com um vídeo de boas-vindas, fala cinco línguas, entende a voz e já assegura o apoio do primeiro projeto SeedWave; os restantes estão a ser ligados. O seu Avatar monta-se em três passos: uma estante de livros, filmes e cursos preferidos na Biblioteca, uma tarefa pronta para a sua IA e uma marca na página. Padrão aberto: o Avatar vive na internet aberta e qualquer agente o entende.",
       "sectors": [
         "Pilotos de IA",
-        "Contactos",
-        "Comunidade"
+        "Gémeo digital",
+        "5 línguas"
       ],
       "stage": "first",
       "investment": "",
-      "lookingFor": "Quem quer o seu Avatar · Quem já está a criar o seu agente de IA · Autores, editores e pessoas do cinema",
+      "lookingFor": "Quem não tem horas suficientes para o seu negócio · Quem já está a montar o seu agente de IA · Autores, editores e gente do cinema",
       "demoLink": "https://seedwave.pt/avatar/pt/",
       "page": {
         "how": [

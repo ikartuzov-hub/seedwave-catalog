@@ -8,7 +8,7 @@ import html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]  # avatar/
 T = {
  "ru": ("Ты — о главном. Аватар — обо всём остальном", "Рутину Аватар заберёт. Важное не пропустит."),
- "pt": ("Tu tratas do essencial. O Avatar trata do resto", "O Avatar fica com a rotina. E não deixa escapar o importante."),
+ "pt": ("O essencial é consigo. O resto é com o Avatar", "O Avatar fica com a rotina. E não deixa escapar o importante."),
  "en": ("You focus on what matters. Avatar handles the rest", "Avatar takes the routine. And never misses what matters."),
  "es": ("Tú, a lo importante. Avatar, a todo lo demás", "Avatar se queda con la rutina. Y no deja escapar lo importante."),
  "de": ("Du kümmerst dich ums Wesentliche. Avatar um den Rest", "Avatar übernimmt die Routine. Und verpasst nichts Wichtiges."),
