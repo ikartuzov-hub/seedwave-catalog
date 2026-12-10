@@ -57,5 +57,21 @@
   "flyerScan": "Apunta la cámara y empieza el juego en tu grupo",
   "flyerPrint": "Imprimir",
   "flyerBack": "Ir a la página del juego",
-  "ctaWa": "Jugar en WhatsApp"
+  "ctaWa": "Jugar en WhatsApp",
+  "howTitle": "Cómo empezar el juego",
+  "howTgT": "Cómo empezar el juego en Telegram",
+  "howWaT": "Cómo empezar el juego en WhatsApp",
+  "flyerHow": "Para empezar: «Jugar en Telegram» o «Jugar en WhatsApp» en la página del juego → enlace al grupo → cada uno toca su nombre.",
+  "ht1": "Toca «Jugar en Telegram» y elige el grupo: el bot entra en él.",
+  "hw1": "Toca «Jugar en WhatsApp» y elige la fiesta y la fecha.",
+  "ht2": "El bot te escribe por privado. Abre «Bajo el Árbol»: eres el organizador, el panel ⚙️ está arriba.",
+  "hw2": "Escribe tu nombre y los de los participantes. En los niños toca 👶: los adultos escriben por ellos.",
+  "ht3": "Revisa la fiesta y la fecha, añade a los niños 👶: los adultos escriben por ellos.",
+  "hw3": "Toca «Crear juego». Eres el organizador: el panel ⚙️ está arriba. ¿Quieres llevar el juego desde el móvil? Abre allí el «enlace del organizador».",
+  "ht4": "Toca «Lanzar el juego en el grupo»: allí aparece un mensaje con el botón «Yo juego».",
+  "hw4": "Toca «Empezar el juego» y luego «Enviar el enlace por WhatsApp», al grupo.",
+  "ht5": "Cada uno toca «Yo juego» y pide sus deseos al bot por privado.",
+  "hw5": "Cada uno abre el enlace y toca su nombre. Si el enlace está gris, toca la imagen del árbol (o «OK» en la barra de WhatsApp de arriba).",
+  "ht6": "El día de la fiesta: en el panel, «Revelar todos los secretos»; el bot anuncia la revelación en el grupo.",
+  "hw6": "El día de la fiesta: en el panel, «Revelar todos los secretos» y «Anunciar la revelación en WhatsApp»."
 }

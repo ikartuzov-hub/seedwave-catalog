@@ -101,3 +101,5 @@ footer.sw a{text-decoration:underline;text-underline-offset:3px;padding:6px 2px;
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 @media(prefers-reduced-motion:reduce){.garland .b,.smoke.puff circle,.roof.shake{animation:none}#sky{display:none}}
+
+.howto ol{margin:10px 0 0;padding-left:22px;color:var(--muted);line-height:1.5}.howto li{margin:6px 0}.howto h2{font-size:1.15rem}

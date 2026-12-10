@@ -57,5 +57,21 @@
   "flyerScan": "Kamera drauf — und das Spiel in deiner Gruppe starten",
   "flyerPrint": "Drucken",
   "flyerBack": "Zur Spielseite",
-  "ctaWa": "In WhatsApp spielen"
+  "ctaWa": "In WhatsApp spielen",
+  "howTitle": "So startest du das Spiel",
+  "howTgT": "So startest du das Spiel in Telegram",
+  "howWaT": "So startest du das Spiel in WhatsApp",
+  "flyerHow": "Start: «In Telegram spielen» oder «In WhatsApp spielen» auf der Spielseite → Link in die Gruppe → alle tippen ihren Namen.",
+  "ht1": "Tippe «In Telegram spielen» und wähle die Gruppe — der Bot tritt bei.",
+  "hw1": "Tippe «In WhatsApp spielen» und wähle Anlass und Datum.",
+  "ht2": "Der Bot schreibt dir privat. Öffne «Unterm Baum»: Du leitest das Spiel, das Pult ⚙️ ist oben.",
+  "hw2": "Gib deinen Namen und die Namen der Mitspielenden ein. Bei Kindern tippe 👶 — Erwachsene schreiben für sie.",
+  "ht3": "Prüfe Anlass und Datum, füge Kinder 👶 hinzu — Erwachsene schreiben für sie.",
+  "hw3": "Tippe «Spiel erstellen». Du leitest das Spiel: Das Pult ⚙️ ist oben. Willst du vom Handy aus leiten? Öffne dort den «Link der Spielleitung».",
+  "ht4": "Tippe «Spiel in der Gruppe starten» — dort erscheint ein Post mit dem Button «Ich spiele mit».",
+  "hw4": "Tippe «Spiel starten», dann «Link per WhatsApp senden» — in die Gruppe.",
+  "ht5": "Alle tippen «Ich spiele mit» und schicken ihre Wünsche privat an den Bot.",
+  "hw5": "Alle öffnen den Link und tippen ihren Namen. Ist der Link grau, tippe auf das Baumbild (oder «OK» im WhatsApp-Balken oben).",
+  "ht6": "Am Festtag: im Pult «Alle Geheimnisse enthüllen» — der Bot kündigt die Enthüllung in der Gruppe an.",
+  "hw6": "Am Festtag: im Pult «Alle Geheimnisse enthüllen» und «Bescherung in WhatsApp ankündigen»."
 }

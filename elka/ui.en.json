@@ -57,5 +57,21 @@
   "flyerScan": "Point your camera and start the game in your group",
   "flyerPrint": "Print",
   "flyerBack": "Go to the game page",
-  "ctaWa": "Play in WhatsApp"
+  "ctaWa": "Play in WhatsApp",
+  "howTitle": "How to start the game",
+  "howTgT": "How to start the game in Telegram",
+  "howWaT": "How to start the game in WhatsApp",
+  "flyerHow": "To start: «Play in Telegram» or «Play in WhatsApp» on the game page → link to the group → everyone taps their name.",
+  "ht1": "Tap «Play in Telegram» and choose the group — the bot joins it.",
+  "hw1": "Tap «Play in WhatsApp» and choose the occasion and date.",
+  "ht2": "The bot messages you privately. Open «Under the Tree»: you're the organiser, the ⚙️ panel is at the top.",
+  "hw2": "Enter your name and the players' names. For children tap 👶 — adults write for them.",
+  "ht3": "Check the occasion and date, add children 👶 — adults write for them.",
+  "hw3": "Tap «Create game». You're the organiser: the ⚙️ panel is at the top of the screen. Want to run the game from your phone? Open the «organiser link» there.",
+  "ht4": "Tap «Launch the game in the group» — a post with the «I'm in» button appears there.",
+  "hw4": "Tap «Start the game», then «Send the link on WhatsApp» — to the group.",
+  "ht5": "Everyone taps «I'm in» and sends wishes to the bot privately.",
+  "hw5": "Everyone opens the link and taps their name. If the link is grey, tap the tree picture (or «OK» on the WhatsApp bar at the top).",
+  "ht6": "On the day: in the panel, «Reveal all secrets» — the bot announces the reveal in the group.",
+  "hw6": "On the day: in the panel, «Reveal all secrets» and «Announce the reveal on WhatsApp»."
 }
