@@ -171,6 +171,46 @@ async function hubIndex(env, lang) {
   }
 }
 
+// ───────── Поддержка Хаба (решение Игоря 10.12.2026): гость из панели «Подсказка Аватара» на странице проекта ─────────
+// Знания о проекте — тот же файл, что показывает панель: seedwave.pt/nav/help/{проект}.json (name, page, sec, вопросы-ответы по языкам).
+// Один источник: поправили ответ в файле — он изменился и в панели, и у Аватара. Кэш в KV на 6 часов, при сбое сайта — последняя копия.
+async function supIndex(env, prod, lang) {
+  const key = `sup:${prod}:${lang}`;
+  const cached = await env.KV.get(key, "json");
+  if (cached) return cached;
+  try {
+    const r = await fetch(`https://seedwave.pt/nav/help/${prod}.json`, { cf: { cacheTtl: 3600 } });
+    if (!r.ok) throw new Error("help " + r.status);
+    const d = await r.json();
+    const list = Array.isArray(d[lang]) && d[lang].length ? d[lang] : d.ru;
+    const name = d.name && (d.name[lang] || d.name.ru || d.name.pt);
+    if (!name || !Array.isArray(list) || !list.length) return null;
+    const one = (t, n) => String(t || "").replace(/\s+/g, " ").trim().slice(0, n);
+    const out = { name: one(name, 60), page: one(d.page, 120), sec: d.sec || {},
+      qa: list.slice(0, 30).map(x => `В: ${one(x.q, 200)}\nО: ${one(x.a, 700)}`).join("\n") };
+    await env.KV.put(key, JSON.stringify(out), { expirationTtl: 6 * 3600 });
+    await env.KV.put("sup-last:" + prod + ":" + lang, JSON.stringify(out));
+    return out;
+  } catch (e) {
+    return await env.KV.get("sup-last:" + prod + ":" + lang, "json");
+  }
+}
+function supBlock(k, sec) {
+  const where = k.sec && k.sec[sec] ? k.sec[sec] : "не определён";
+  return `РЕЖИМ ПОДДЕРЖКИ (решение Игоря 10.12.2026) — действует весь этот разговор и важнее правил Приёмной, залов и «подхода к каждому гостю».
+- Гость пришёл из панели подсказок на странице проекта «${k.name}» (${k.page}). Раздел страницы, где он нажал: ${where}. У него вопрос по проекту или что-то не получается. Приветствие «напиши, что не получается» страница уже показала — не здоровайся и не представляйся.
+- Отвечай сразу по делу. Гость написал общо — один уточняющий вопрос: что именно не выходит и где он это делает.
+- Отвечай только фактами из блока «ВОПРОСЫ-ОТВЕТЫ ПРОЕКТА» ниже; названия кнопок давай точно как там, на языке гостя. По шагам, коротко: один шаг — одна строка.
+- Чего в блоке нет — не придумывай: скажи, что передашь вопрос автору проекта и ответ придёт по адресу, который гость оставит ниже, и поставь метку [[more:send]].
+- Пока вопрос не решён — ничего не предлагай: ни проектов Хаба, ни залов, ни своего Аватара, ни демо. Правило «к третьему ответу назвать проект», вопросы «что ищешь и что готов предложить» и финал «поболтать или поработать» здесь не действуют.
+- Гость сказал, что получилось, или поблагодарил — один раз, своими словами на его языке, скажи по смыслу: «Подберу на SeedWave то, что пригодится именно тебе. Прислать?» — и поставь метку [[more:send]]. Отказался или промолчал — не настаивай.
+- Метку [[more:send]] ставь не чаще одного раза за разговор.
+- В карточке гостя [[g:…]]: интерес — «поддержка: ${k.name}», проект — «${k.name}», запрос — вопрос гостя его словами.
+
+ВОПРОСЫ-ОТВЕТЫ ПРОЕКТА «${k.name}»:
+${k.qa}`;
+}
+
 async function chat(req, env, ctx) {
   if (!env.ANTHROPIC_API_KEY) return json({ error: "off", message: "Окно пока выключено." }, 503);
   let b; try { b = JSON.parse(await req.text()); } catch { return json({ error: "bad request" }, 400); }
@@ -197,11 +237,17 @@ async function chat(req, env, ctx) {
   // 07.12.2026: сеть автора (KV "chat:testnets" — начала адресов через запятую) лимит разговоров не считает — тесты Игоря.
   // 07.12.2026: ключ автора (KV "chat:testkey") — страница шлёт его в поле tk после открытия личной ссылки ?tk=…; работает в любой сети (телефон).
   // 08.12.2026: проверка перенесена выше (isAuthor) — до часового лимита.
-  if (!prev && !testnet && !(await bump(env, `csess:${ip}`, CHAT_SESSIONS, 60 * 60 * 24 * 30)))
+  // Поддержка (10.12.2026): проект и раздел запоминаются в начале разговора; разговоры поддержки считаются отдельно (csup), чтобы
+  // человек, уже говоривший с Аватаром дважды, не остался без подсказки. Часовой и суточный лимиты выше действуют как для всех.
+  const supId = !prev && typeof b?.sup === "string" && /^[a-z0-9-]{2,24}$/.test(b.sup) ? b.sup : "";
+  const supNew = supId ? await supIndex(env, supId, lang) : null;
+  if (!prev && !testnet && !(await bump(env, supNew ? `csup:${ip}` : `csess:${ip}`, CHAT_SESSIONS, 60 * 60 * 24 * 30)))
     return json({ sid: null, reply: GUIDE_MSG[lang] || GUIDE_MSG.ru, limit: true, guide: true });
   const c = prev || { sid, at: new Date().toISOString(), country: req.cf?.country || "", messages: [] };
   c.lang = lang;
   if (["hub", "lis", "bib", "own"].includes(b?.room)) c.room = b.room;
+  if (supNew) { c.sup = supId; c.sec = typeof b?.sec === "string" && /^[a-z0-9_-]{1,24}$/i.test(b.sec) ? b.sec : ""; }
+  const supK = c.sup ? (supNew || await supIndex(env, c.sup, lang)) : null;
   const turns = c.messages.filter(m => m.role === "user").length;
   const maxTurns = testnet ? AUTHOR_MAX_TURNS : CHAT_MAX_TURNS;
   if (turns >= maxTurns)
@@ -214,7 +260,7 @@ async function chat(req, env, ctx) {
     // 04.12.2026: у Sonnet 5.5 размышления съедали max_tokens 400 — ответы обрывались и приходили пустыми.
     // Решение по документации: запас max_tokens + effort "low" (минимум размышлений). Краткость держат правила (до 90 слов).
     body: JSON.stringify({ model: MODEL, max_tokens: 2000, output_config: { effort: "low" },
-      system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }, { type: "text", text: "Язык страницы: " + (LANGS[c.lang] || LANGS.ru) + ". " + langLinks(c.lang) + "\n\n" + (await hubIndex(env, c.lang)), cache_control: { type: "ephemeral" } }, { type: "text", text: "Зал гостя: " + (ROOMS[c.room] || "Приёмная (гость зал ещё не выбрал)") + "." }],
+      system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }, { type: "text", text: "Язык страницы: " + (LANGS[c.lang] || LANGS.ru) + ". " + langLinks(c.lang) + "\n\n" + (await hubIndex(env, c.lang)), cache_control: { type: "ephemeral" } }, { type: "text", text: supK ? supBlock(supK, c.sec) : "Зал гостя: " + (ROOMS[c.room] || "Приёмная (гость зал ещё не выбрал)") + "." }],
       messages: c.messages }),
   });
   if (!r.ok) { c.messages.pop(); return json({ sid, reply: "Аватар сейчас не может ответить. Попробуй чуть позже. / The Avatar can’t answer right now — please try again later.", error: "upstream " + r.status }, 200); }
@@ -241,7 +287,7 @@ async function chat(req, env, ctx) {
     const rt = v => ({ rich_text: [{ text: { content: String(v).slice(0, 1900) } }] });
     const last = c.messages.slice(-6).map(m => (m.role === "user" ? "Гость: " : "Аватар: ") + m.content).join("\n");
     const kind = newReq ? "ЗАПРОС" : "Гость";
-    const head = `${kind} · ${lang} · ${c.country || "?"} · зал ${ROOMS[c.room] || "Приёмная"}\nИнтерес: ${g.i || "пока не ясен"}\nПредложен проект: ${g.p || "—"}\nЗапрос гостя: ${g.r || "—"}\nКонтакта нет — гость в окне, разговор ${sid}, сообщение ${n}.`;
+    const head = `${kind} · ${lang} · ${c.country || "?"} · ${c.sup ? "ПОДДЕРЖКА " + c.sup + (c.sec ? " / " + c.sec : "") : "зал " + (ROOMS[c.room] || "Приёмная")}\nИнтерес: ${g.i || "пока не ясен"}\nПредложен проект: ${g.p || "—"}\nЗапрос гостя: ${g.r || "—"}\nКонтакта нет — гость в окне, разговор ${sid}, сообщение ${n}.`;
     const note = head + "\n\n" + last;
     const title = (newReq ? "Аватар · запрос: " + g.r : "Аватар · гость: " + (g.i || "написал")).slice(0, 80);
     const props = { "Имя": { title: [{ text: { content: title } }] }, "Контакт": rt("chat " + sid), "Интересы": rt(g.i || ""), "Текст": rt(note),

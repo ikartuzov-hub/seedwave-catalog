@@ -299,7 +299,16 @@ for _l in U:
     for _k in HVT['ru']:
         U[_l][_k] = HVT.get(_l, {}).get(_k, '')
 
-JSKEYS = ["sh_txt", "hello", "writing", "err", "end_h", "end_t", "end_btn", "guide_note_t", "m_hub", "mp_hub", "m_bib", "mp_bib", "m_own", "mp_own", "m_send", "mp_send", "m_proj", "mp_proj",
+# 10.12.2026 — поддержка Хаба: приветствие гостю, который пришёл из панели «Подсказка Аватара» ({p} — название проекта на языке страницы)
+SUP_HELLO = {'ru': 'Ты со страницы «{p}». Напиши или скажи голосом, что не получается, — отвечу по делу.',
+             'pt': 'Vem da página «{p}». Escreva ou diga por voz o que não está a funcionar — respondo logo ao que interessa.',
+             'en': 'You came from the “{p}” page. Type or say what isn’t working — I’ll get straight to it.',
+             'es': 'Vienes de la página «{p}». Escribe o di por voz qué no te funciona y voy al grano.',
+             'de': 'Du kommst von der Seite „{p}“. Schreib oder sag mir, was nicht klappt — ich antworte direkt zur Sache.'}
+for _l in U:
+    U[_l]['sup_hello'] = SUP_HELLO[_l]
+
+JSKEYS = ["sup_hello", "sh_txt", "hello", "writing", "err", "end_h", "end_t", "end_btn", "guide_note_t", "m_hub", "mp_hub", "m_bib", "mp_bib", "m_own", "mp_own", "m_send", "mp_send", "m_proj", "mp_proj",
           "more_ph", "more_go", "more_small", "more_ok", "more_err", "more_sent", "more_tg_t", "more_tg", "fin",
           "v_on", "v_off", "v_again", "mic_on", "wait_any", "wait_hub", "wait_bib", "wait_own",
           "go_hub", "go_bib", "go_own", "go_lis", "h_lis_q", "lq1", "lq2", "lq3", "lq4", "m_lis", "mp_lis", "lisq1", "lisq2", "lisq3", "wait_lis", "hv_hub", "hv_bib", "hv_own1", "hv_own2", "hv_own3", "hv_own4", "ht_own2", "ht_own3", "ht_own4"]
