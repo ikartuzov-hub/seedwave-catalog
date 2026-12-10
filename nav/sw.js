@@ -4,6 +4,9 @@
    Контент (ссылки, подписи, связи «по теме») — nav.json рядом.
    Правила: вставляется ПЕРЕД первым <footer>; если футера нет — молчит
    (полноэкранные карты, киоски). Отключение: <meta name="sw-eco" content="off">.
+   С 10.12.2026 (решение Игоря) сетка ВЫКЛЮЧЕНА по умолчанию: подвал един, а над ним у каждой
+   страницы свои «Три двери» (Рядом · Спроси Аватара · третья). Вернуть сетку на странице:
+   <meta name="sw-eco" content="on">. PostHog и ссылка «Madeira» → «Введение» работают как прежде.
    Язык: ?lang= → <html lang> → язык браузера. Тема — по data-theme / prefers-color-scheme. */
 (function () {
   'use strict';
@@ -106,7 +109,7 @@
     var foot = document.querySelector('footer');
     if (!foot) return;
     var meta = document.querySelector('meta[name="sw-eco"]');
-    if (meta && /off/i.test(meta.content)) return;
+    if (!meta || !/^\s*on\s*$/i.test(meta.content)) return; // по умолчанию выключено (10.12.2026)
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var nav = document.createElement('nav'); nav.className = 'sw-eco'; nav.setAttribute('aria-label', 'SeedWave');
     nav.innerHTML = render(data);
