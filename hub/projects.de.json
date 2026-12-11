@@ -559,12 +559,22 @@
           "Du nimmst deine echten Sätze — aus dem Leben, der Arbeit, dem Unterricht mit deinem Lehrer.",
           "Die Engine macht daraus Swipe-Karten mit Sprachausgabe (TTS) und Hörmodus.",
           "Spaced Repetition (Leitner-Methode) bringt den Satz genau dann zurück, wenn das Gehirn ihn zu vergessen droht.",
-          "Eine neue Sprache ist ein neues Wörterbuch, keine neue App: eine Engine, ein Sprachumschalter."
+          "Im Pilot: Live-Übersetzer. Du sprichst deine Sprache — dein Gegenüber hört und liest Portugiesisch. In kurzen, einfachen Sätzen.",
+          "Im Pilot: Nach dem Gespräch bleibt die Moment-Karte — was passiert ist und welche Sätze gefallen sind. Daraus entsteht deine Trainingswoche."
         ],
         "proofs": [
           "6 aktive Sprachpaare: RU→PT, EN→PT, PT→RU, ES→PT, RU→DE, DE→PT.",
           "Bezahlung läuft: Gumroad, EU-Mehrwertsteuer automatisch (Merchant of Record).",
           "Offene Methodik veröffentlicht: die Methode, die Wissenschaft, 14 Quellen."
+        ],
+        "vision": [
+          "Live-Übersetzer für Laden, Handwerker, Café: 10 Gespräche kostenlos.",
+          "Offline-Sprachführer nach Situation — und ein persönlicher, aus deinen eigenen Gesprächen. Funktioniert ohne Internet.",
+          "Der SeedWave-Avatar bemerkt im Gespräch einen Termin, ein Datum und eine Uhrzeit — und schlägt vor, ihn in den Kalender einzutragen.",
+          "Der Avatar ist auf jedem Bildschirm und antwortet in deiner Sprache.",
+          "Derselbe Übersetzer in anderen SeedWave-Projekten: mit dem Handwerker, am Unfallort.",
+          "Sprach-Erzählung: Erzähl deinen Tag — und bekomm eine Lektion aus deinem eigenen Leben.",
+          "Eine ehrliche Richtung, keine Versprechen: Funktionen kommen, sobald sie mit echten Lernenden getestet sind."
         ]
       },
       "methodLink": "https://t.seedwave.pt/u/method.html"

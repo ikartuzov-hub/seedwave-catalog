@@ -559,12 +559,22 @@
           "Take your own real phrases — from life, work, lessons with your teacher.",
           "The engine turns them into swipe cards with text-to-speech and a listening mode.",
           "Spaced repetition (Leitner method) brings a phrase back exactly when your brain is about to forget it.",
-          "A new language is a new dictionary, not a new app: one engine, a language switcher."
+          "In pilot: a live translator. You speak your language — the other person hears and reads Portuguese. In short, simple phrases.",
+          "In pilot: after the talk you keep a moment card — what happened and which phrases were said. Your week of practice is built from it."
         ],
         "proofs": [
           "6 live language pairs: RU→PT, EN→PT, PT→RU, ES→PT, RU→DE, DE→PT.",
           "Checkout is live: Gumroad, EU VAT handled automatically (Merchant of Record).",
           "An open methodology is published: the method, the science, 14 sources."
+        ],
+        "vision": [
+          "A live translator for the shop, the repairman, the café: 10 conversations free.",
+          "An offline phrasebook by situation — and a personal one, built from your own conversations. Works without internet.",
+          "The SeedWave Avatar notices a meeting, a date and a time said in the talk — and offers to put it in your calendar.",
+          "The Avatar is on every screen and answers in your language.",
+          "The same translator in other SeedWave projects: with a repairman, at the scene of a road accident.",
+          "Voice narrative: tell your day — get a lesson from your own life.",
+          "An honest direction, not promises: we open features as they're tested with real learners."
         ]
       },
       "methodLink": "https://t.seedwave.pt/u/method.html"

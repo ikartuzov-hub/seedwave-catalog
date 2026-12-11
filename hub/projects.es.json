@@ -559,12 +559,22 @@
           "Tomas tus frases reales — de la vida, del trabajo, de las clases con tu profesor.",
           "El motor las convierte en tarjetas de swipe con voz (TTS) y modo de escucha.",
           "La repetición espaciada (método Leitner) devuelve la frase justo cuando el cerebro está a punto de olvidarla.",
-          "Un idioma nuevo es un diccionario nuevo, no una app nueva: un motor, un selector de idioma."
+          "En piloto: traductor en vivo. Hablas en tu idioma — la otra persona escucha y lee en portugués. En frases cortas y sencillas.",
+          "En piloto: tras la conversación queda la tarjeta del momento — qué pasó y qué frases se dijeron. De ella nace tu semana de práctica."
         ],
         "proofs": [
           "6 pares de idiomas activos: RU→PT, EN→PT, PT→RU, ES→PT, RU→DE, DE→PT.",
           "El cobro funciona: Gumroad, IVA de la UE gestionado automáticamente (Merchant of Record).",
           "Metodología abierta publicada: el método, la ciencia, 14 fuentes."
+        ],
+        "vision": [
+          "Traductor en vivo para la tienda, el técnico, la cafetería: 10 conversaciones gratis.",
+          "Guía de conversación sin conexión por situación — y una personal, hecha de tus propias conversaciones. Funciona sin internet.",
+          "El Avatar SeedWave detecta una cita, una fecha y una hora dichas en la conversación — y propone guardarlas en el calendario.",
+          "El Avatar está en cada pantalla y responde en tu idioma.",
+          "El mismo traductor en otros proyectos SeedWave: con el técnico, en el lugar de un accidente.",
+          "Narrativa por voz: cuentas tu día — recibes una lección de tu propia vida.",
+          "Un rumbo honesto, no promesas: abrimos funciones a medida que se prueban con alumnos reales."
         ]
       },
       "methodLink": "https://t.seedwave.pt/u/method.html"
