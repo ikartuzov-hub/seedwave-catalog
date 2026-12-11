@@ -545,7 +545,7 @@
       "category": "Línguas / Tradutor",
       "name": "Treino — tradutor, guia de conversação e uma língua através da sua própria história",
       "hook": "Aprenda uma língua com as suas próprias frases reais: cartões, repetição espaçada, áudio. Em piloto — tradutor ao vivo e guia de conversação: a conversa na loja ou com o técnico torna-se a sua lição.",
-      "description": "Motor de aprendizagem: frases pessoais → cartões pelo método de Leitner com áudio e modo de escuta, já 6 pares ativos. Em piloto: tradutor em frases simples (A1–A2), guia de conversação offline por situação e o «cartão do momento» — uma semana de treino a partir da sua própria conversa. Ao lado, o Avatar SeedWave: orienta e mostra o passo seguinte. Pagamentos — Gumroad.",
+      "description": "Motor de aprendizagem: frases pessoais → cartões pelo método de Leitner com áudio e modo de escuta, já 6 pares ativos. Em piloto: tradutor em frases simples (A1–A2), guia de conversação offline por situação e o «cartão do momento» — uma semana de treino a partir da sua própria conversa. Ao lado, o Avatar SeedWave: orienta e mostra o passo seguinte.",
       "sectors": [
         "Education",
         "Technology"
@@ -564,7 +564,7 @@
         ],
         "proofs": [
           "6 pares de línguas ativos: RU→PT, EN→PT, PT→RU, ES→PT, RU→DE, DE→PT.",
-          "Pagamentos a funcionar: Gumroad, IVA da UE tratado automaticamente (Merchant of Record).",
+          "Neste momento o Treino é gratuito: está em fase de testes.",
           "Metodologia aberta publicada: o método, a ciência, 14 fontes."
         ],
         "vision": [

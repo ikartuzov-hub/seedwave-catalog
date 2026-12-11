@@ -545,7 +545,7 @@
       "category": "Sprachen / Übersetzer",
       "name": "Treino — Übersetzer, Sprachführer und eine Sprache durch deine eigene Geschichte",
       "hook": "Du lernst eine Sprache mit deinen eigenen echten Sätzen: Swipe-Karten, verteiltes Wiederholen, Audio. Im Pilot — Live-Übersetzer und Sprachführer: Das Gespräch im Laden oder mit dem Handwerker wird zu deiner Lektion.",
-      "description": "Lern-Engine: persönliche Sätze → Karten nach der Leitner-Methode mit Audio und Hörmodus, bereits 6 aktive Paare. Im Pilot: Übersetzer in einfachen Sätzen (A1–A2), Offline-Sprachführer nach Situation und die «Moment-Karte» — eine Trainingswoche aus deinem eigenen Gespräch. Daneben der SeedWave-Avatar: Er gibt Orientierung und zeigt den nächsten Schritt. Kasse — Gumroad.",
+      "description": "Lern-Engine: persönliche Sätze → Karten nach der Leitner-Methode mit Audio und Hörmodus, bereits 6 aktive Paare. Im Pilot: Übersetzer in einfachen Sätzen (A1–A2), Offline-Sprachführer nach Situation und die «Moment-Karte» — eine Trainingswoche aus deinem eigenen Gespräch. Daneben der SeedWave-Avatar: Er gibt Orientierung und zeigt den nächsten Schritt.",
       "sectors": [
         "Education",
         "Technology"
@@ -564,7 +564,7 @@
         ],
         "proofs": [
           "6 aktive Sprachpaare: RU→PT, EN→PT, PT→RU, ES→PT, RU→DE, DE→PT.",
-          "Bezahlung läuft: Gumroad, EU-Mehrwertsteuer automatisch (Merchant of Record).",
+          "Treino ist derzeit kostenlos: Es läuft die Testphase.",
           "Offene Methodik veröffentlicht: die Methode, die Wissenschaft, 14 Quellen."
         ],
         "vision": [

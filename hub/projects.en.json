@@ -545,7 +545,7 @@
       "category": "Languages / Translator",
       "name": "Treino — translator, phrasebook and a language through your own story",
       "hook": "Study a language on your own real phrases: swipe cards, spaced repetition, audio. In pilot — a live translator and phrasebook: a talk at the shop or with a repairman becomes your lesson.",
-      "description": "A learning engine: your personal phrases → Leitner swipe cards with audio and a listening mode, 6 live pairs already. In pilot: a translator that speaks in simple phrases (A1–A2), an offline phrasebook by situation, and the “moment card” — a week of practice built from your own conversation. The SeedWave Avatar is next to you: it guides and shows the next step. Checkout — Gumroad.",
+      "description": "A learning engine: your personal phrases → Leitner swipe cards with audio and a listening mode, 6 live pairs already. In pilot: a translator that speaks in simple phrases (A1–A2), an offline phrasebook by situation, and the “moment card” — a week of practice built from your own conversation. The SeedWave Avatar is next to you: it guides and shows the next step.",
       "sectors": [
         "Education",
         "Technology"
@@ -564,7 +564,7 @@
         ],
         "proofs": [
           "6 live language pairs: RU→PT, EN→PT, PT→RU, ES→PT, RU→DE, DE→PT.",
-          "Checkout is live: Gumroad, EU VAT handled automatically (Merchant of Record).",
+          "Treino is free right now: it is in testing.",
           "An open methodology is published: the method, the science, 14 sources."
         ],
         "vision": [
