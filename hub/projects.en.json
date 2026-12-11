@@ -543,38 +543,36 @@
       "id": "treino",
       "icon": "🗣️",
       "category": "Languages / Translator",
-      "name": "Treino — translator, phrasebook and a language through your own story",
-      "hook": "Study a language on your own real phrases: swipe cards, spaced repetition, audio. In pilot — a live translator and phrasebook: a talk at the shop or with a repairman becomes your lesson.",
-      "description": "A learning engine: your personal phrases → Leitner swipe cards with audio and a listening mode, 6 live pairs already. In pilot: a translator that speaks in simple phrases (A1–A2), an offline phrasebook by situation, and the “moment card” — a week of practice built from your own conversation. The SeedWave Avatar is next to you: it guides and shows the next step.",
+      "name": "Treino — live translator, phrasebook and language from your own story",
+      "hook": "A live translator for a conversation between two people: say “Start translator” and take turns — each in your own language. And the phrases from your conversations become your lessons.",
+      "description": "The phone lies between you: each of you reads your own half of the screen, and the translation is spoken aloud. In the middle is the living Energetic: it listens, thinks and speaks. European Portuguese in simple words (A1–A2). The phrasebook works offline, and your saved phrases become a week of practice with audio.",
       "sectors": [
         "Education",
         "Technology"
       ],
       "stage": "mvp",
       "investment": "",
-      "lookingFor": "Pilot learners · First translator users · Tech partner (BaaS)",
-      "demoLink": "https://t.seedwave.pt/intro.html",
+      "lookingFor": "First users of the live translator · Pilot learners · Tech partner (BaaS)",
+      "demoLink": "https://t.seedwave.pt/demo/live/?lang=en",
       "page": {
         "how": [
-          "Take your own real phrases — from life, work, lessons with your teacher.",
-          "The engine turns them into swipe cards with text-to-speech and a listening mode.",
-          "Spaced repetition (Leitner method) brings a phrase back exactly when your brain is about to forget it.",
-          "In pilot: a live translator. You speak your language — the other person hears and reads Portuguese. In short, simple phrases.",
-          "In pilot: after the talk you keep a moment card — what happened and which phrases were said. Your week of practice is built from it."
+          "Say “Start translator”: the Energetic wakes up and the phone tells the other person, in Portuguese, that you are using a translator.",
+          "Take turns: you speak your language, they speak Portuguese. The translation is spoken aloud and appears on each person’s half of the screen — in different colours.",
+          "Like it? Say where to send your personal link: the Energetic charges up and you get many more conversations (soon).",
+          "Say “Stop” — and the phrases of the conversation stay with you to practise: cards with audio, Leitner-method repetition.",
+          "When the charge runs low, the SeedWave Avatar offers two ways on: your own AI with a ready-made guide — or your own Avatar, grown and mentored by ours (soon)."
         ],
         "proofs": [
-          "6 live language pairs: RU→PT, EN→PT, PT→RU, ES→PT, RU→DE, DE→PT.",
-          "Treino is free right now: it is in testing.",
-          "An open methodology is published: the method, the science, 14 sources."
+          "Live Russian ↔ European Portuguese translation works: tested on 100 everyday phrases — shop, repairs, doctor, neighbours, car accident.",
+          "Free, no sign-up. The text stays on your phone; no sound is stored.",
+          "Learning engine: 6 language pairs, Leitner method, open methodology — 14 sources."
         ],
         "vision": [
-          "A live translator for the shop, the repairman, the café: 10 conversations free.",
-          "An offline phrasebook by situation — and a personal one, built from your own conversations. Works without internet.",
-          "The SeedWave Avatar notices a meeting, a date and a time said in the talk — and offers to put it in your calendar.",
-          "The Avatar is on every screen and answers in your language.",
-          "The same translator in other SeedWave projects: with a repairman, at the scene of a road accident.",
-          "Voice narrative: tell your day — get a lesson from your own life.",
-          "An honest direction, not promises: we open features as they're tested with real learners."
+          "Your personal link charges the Energetic — orbits and dots show how many conversations are left, no numbers.",
+          "A personal offline phrasebook built from your own conversations.",
+          "The Avatar notices a meeting, date and time in the conversation and offers to add it to your calendar.",
+          "The same translator in other SeedWave projects: with a tradesperson, at a car accident, at the car wash.",
+          "An honest direction, not promises: features ship as they are tested with real people."
         ]
       },
       "methodLink": "https://t.seedwave.pt/u/method.html"

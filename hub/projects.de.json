@@ -543,38 +543,36 @@
       "id": "treino",
       "icon": "🗣️",
       "category": "Sprachen / Übersetzer",
-      "name": "Treino — Übersetzer, Sprachführer und eine Sprache durch deine eigene Geschichte",
-      "hook": "Du lernst eine Sprache mit deinen eigenen echten Sätzen: Swipe-Karten, verteiltes Wiederholen, Audio. Im Pilot — Live-Übersetzer und Sprachführer: Das Gespräch im Laden oder mit dem Handwerker wird zu deiner Lektion.",
-      "description": "Lern-Engine: persönliche Sätze → Karten nach der Leitner-Methode mit Audio und Hörmodus, bereits 6 aktive Paare. Im Pilot: Übersetzer in einfachen Sätzen (A1–A2), Offline-Sprachführer nach Situation und die «Moment-Karte» — eine Trainingswoche aus deinem eigenen Gespräch. Daneben der SeedWave-Avatar: Er gibt Orientierung und zeigt den nächsten Schritt.",
+      "name": "Treino — Live-Übersetzer, Sprachführer und Sprache aus deiner eigenen Geschichte",
+      "hook": "Ein Live-Übersetzer für ein Gespräch zu zweit: Sag „Übersetzer starten“, und ihr sprecht abwechselnd, jeder in seiner Sprache. Die Sätze aus deinen Gesprächen werden zu deinen Lektionen.",
+      "description": "Das Handy liegt zwischen euch: Jeder liest seine Hälfte des Bildschirms, die Übersetzung wird laut gesprochen. In der Mitte der lebendige Energetiker: Er hört zu, denkt nach und spricht. Europäisches Portugiesisch in einfachen Worten (A1–A2). Der Sprachführer funktioniert auch offline, und aus gespeicherten Sätzen entsteht eine Übungswoche mit Audio.",
       "sectors": [
         "Education",
         "Technology"
       ],
       "stage": "mvp",
       "investment": "",
-      "lookingFor": "Pilot-Lernende · Erste Nutzer des Übersetzers · Tech-Partner (BaaS)",
-      "demoLink": "https://t.seedwave.pt/intro.html",
+      "lookingFor": "Erste Nutzer des Live-Übersetzers · Pilot-Lernende · Technischer Partner (BaaS)",
+      "demoLink": "https://t.seedwave.pt/demo/live/?lang=de",
       "page": {
         "how": [
-          "Du nimmst deine echten Sätze — aus dem Leben, der Arbeit, dem Unterricht mit deinem Lehrer.",
-          "Die Engine macht daraus Swipe-Karten mit Sprachausgabe (TTS) und Hörmodus.",
-          "Spaced Repetition (Leitner-Methode) bringt den Satz genau dann zurück, wenn das Gehirn ihn zu vergessen droht.",
-          "Im Pilot: Live-Übersetzer. Du sprichst deine Sprache — dein Gegenüber hört und liest Portugiesisch. In kurzen, einfachen Sätzen.",
-          "Im Pilot: Nach dem Gespräch bleibt die Moment-Karte — was passiert ist und welche Sätze gefallen sind. Daraus entsteht deine Trainingswoche."
+          "Sag „Übersetzer starten“: Der Energetiker erwacht, und das Handy sagt deinem Gegenüber auf Portugiesisch, dass ihr mit einem Übersetzer sprecht.",
+          "Sprecht abwechselnd: du in deiner Sprache, dein Gegenüber auf Portugiesisch. Die Übersetzung wird laut gesprochen und erscheint auf der Bildschirmhälfte jedes Einzelnen — in verschiedenen Farben.",
+          "Gefällt es dir? Sag, wohin wir deinen persönlichen Link schicken sollen: Der Energetiker lädt sich auf, und du bekommst viel mehr Gespräche (bald).",
+          "„Stopp“ — und die Sätze des Gesprächs bleiben dir zum Üben: Karten mit Audio, Wiederholung nach der Leitner-Methode.",
+          "Wenn die Ladung zu Ende geht, schlägt der SeedWave-Avatar zwei Wege vor: deine eigene KI mit fertiger Anleitung — oder deinen eigenen Avatar, den unser Avatar wachsen lässt und als Mentor begleitet (bald)."
         ],
         "proofs": [
-          "6 aktive Sprachpaare: RU→PT, EN→PT, PT→RU, ES→PT, RU→DE, DE→PT.",
-          "Treino ist derzeit kostenlos: Es läuft die Testphase.",
-          "Offene Methodik veröffentlicht: die Methode, die Wissenschaft, 14 Quellen."
+          "Die Live-Übersetzung Russisch ↔ europäisches Portugiesisch funktioniert: getestet mit 100 Alltagssätzen — Laden, Handwerker, Arzt, Nachbarn, Unfall.",
+          "Kostenlos und ohne Anmeldung. Der Text bleibt auf deinem Handy, Ton wird nicht gespeichert.",
+          "Lern-Engine: 6 Sprachpaare, Leitner-Methode, offene Methodik — 14 Quellen."
         ],
         "vision": [
-          "Live-Übersetzer für Laden, Handwerker, Café: 10 Gespräche kostenlos.",
-          "Offline-Sprachführer nach Situation — und ein persönlicher, aus deinen eigenen Gesprächen. Funktioniert ohne Internet.",
-          "Der SeedWave-Avatar bemerkt im Gespräch einen Termin, ein Datum und eine Uhrzeit — und schlägt vor, ihn in den Kalender einzutragen.",
-          "Der Avatar ist auf jedem Bildschirm und antwortet in deiner Sprache.",
-          "Derselbe Übersetzer in anderen SeedWave-Projekten: mit dem Handwerker, am Unfallort.",
-          "Sprach-Erzählung: Erzähl deinen Tag — und bekomm eine Lektion aus deinem eigenen Leben.",
-          "Eine ehrliche Richtung, keine Versprechen: Funktionen kommen, sobald sie mit echten Lernenden getestet sind."
+          "Der persönliche Link lädt den Energetiker auf — Umlaufbahnen und Punkte zeigen die verbleibenden Gespräche, ohne Zahlen.",
+          "Ein persönlicher Offline-Sprachführer aus deinen eigenen Gesprächen.",
+          "Der Avatar erkennt im Gespräch einen Termin mit Datum und Uhrzeit und schlägt vor, ihn in den Kalender einzutragen.",
+          "Derselbe Übersetzer in anderen SeedWave-Projekten: mit dem Handwerker, am Unfallort, in der Waschanlage.",
+          "Eine ehrliche Richtung, keine Versprechen: Funktionen kommen, sobald sie mit echten Menschen getestet sind."
         ]
       },
       "methodLink": "https://t.seedwave.pt/u/method.html"

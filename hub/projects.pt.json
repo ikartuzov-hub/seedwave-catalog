@@ -543,38 +543,36 @@
       "id": "treino",
       "icon": "🗣️",
       "category": "Línguas / Tradutor",
-      "name": "Treino — tradutor, guia de conversação e uma língua através da sua própria história",
-      "hook": "Aprenda uma língua com as suas próprias frases reais: cartões, repetição espaçada, áudio. Em piloto — tradutor ao vivo e guia de conversação: a conversa na loja ou com o técnico torna-se a sua lição.",
-      "description": "Motor de aprendizagem: frases pessoais → cartões pelo método de Leitner com áudio e modo de escuta, já 6 pares ativos. Em piloto: tradutor em frases simples (A1–A2), guia de conversação offline por situação e o «cartão do momento» — uma semana de treino a partir da sua própria conversa. Ao lado, o Avatar SeedWave: orienta e mostra o passo seguinte.",
+      "name": "Treino — tradutor ao vivo, guia de conversação e língua a partir da sua história",
+      "hook": "Um tradutor ao vivo para uma conversa a dois: diga «Ligar tradutor» e falem à vez — cada um na sua língua. E as frases das suas conversas tornam-se as suas aulas.",
+      "description": "O telemóvel fica entre os dois: cada um lê a sua metade do ecrã e a tradução ouve-se em voz alta. Ao centro, o Energético vivo: ouve, pensa e fala. Português europeu, em palavras simples (A1–A2). O guia de conversação funciona sem internet e, com as frases guardadas, monta-se uma semana de treino com áudio.",
       "sectors": [
         "Education",
         "Technology"
       ],
       "stage": "mvp",
       "investment": "",
-      "lookingFor": "Alunos-piloto · Primeiros utilizadores do tradutor · Parceiro técnico (BaaS)",
-      "demoLink": "https://t.seedwave.pt/intro.html",
+      "lookingFor": "Primeiros utilizadores do tradutor ao vivo · Alunos do piloto · Parceiro técnico (BaaS)",
+      "demoLink": "https://t.seedwave.pt/demo/live/?lang=pt",
       "page": {
         "how": [
-          "Usas as tuas frases reais — da vida, do trabalho, das aulas com o teu professor.",
-          "O motor transforma-as em cartões de swipe com voz (TTS) e modo de audição.",
-          "A repetição espaçada (método de Leitner) devolve a frase exatamente quando o cérebro está prestes a esquecê-la.",
-          "Em piloto: tradutor ao vivo. Falas na tua língua — a outra pessoa ouve e lê em português. Em frases curtas e simples.",
-          "Em piloto: depois da conversa fica o cartão do momento — o que aconteceu e as frases que se disseram. Dele nasce a tua semana de treino."
+          "Diga «Ligar tradutor»: o Energético acorda e o telemóvel avisa a outra pessoa, em português, de que a conversa é com tradutor.",
+          "Falem à vez: cada um na sua língua. A tradução ouve-se em voz alta e aparece na metade do ecrã de cada um — em cores diferentes.",
+          "Gostou? Diga para onde enviar a sua ligação pessoal: o Energético carrega e há muito mais conversas (em breve).",
+          "«Parar» — e as frases da conversa ficam para treinar: cartões com áudio, repetição pelo método de Leitner.",
+          "Quando a carga estiver a acabar, o Avatar SeedWave propõe dois caminhos: a sua própria IA com instruções prontas — ou o seu próprio Avatar, que o nosso Avatar faz crescer e acompanha como mentor (em breve)."
         ],
         "proofs": [
-          "6 pares de línguas ativos: RU→PT, EN→PT, PT→RU, ES→PT, RU→DE, DE→PT.",
-          "Neste momento o Treino é gratuito: está em fase de testes.",
-          "Metodologia aberta publicada: o método, a ciência, 14 fontes."
+          "A tradução ao vivo russo ↔ português europeu funciona: testada com 100 frases do dia a dia — loja, técnico, médico, vizinhos, acidente.",
+          "Grátis e sem registo. O texto fica no seu telemóvel; o som não é guardado.",
+          "Motor de estudo: 6 pares de línguas, método de Leitner, metodologia aberta — 14 fontes."
         ],
         "vision": [
-          "Tradutor ao vivo para a loja, o técnico, o café: 10 conversas gratuitas.",
-          "Guia de conversação offline por situação — e um pessoal, feito das tuas próprias conversas. Funciona sem internet.",
-          "O Avatar SeedWave repara num encontro, numa data e numa hora ditos na conversa — e propõe guardar no calendário.",
-          "O Avatar está em cada ecrã e responde na tua língua.",
-          "O mesmo tradutor noutros projetos SeedWave: com o técnico, no local de um acidente.",
-          "Narrativa por voz: contas o teu dia — recebes uma lição da tua própria vida.",
-          "Um rumo honesto, não promessas: abrimos as funções à medida que são testadas com alunos reais."
+          "A ligação pessoal carrega o Energético — órbitas e pontos mostram as conversas que restam, sem números.",
+          "Guia de conversação pessoal, feito das suas próprias conversas — funciona sem internet.",
+          "O Avatar repara num encontro, data e hora durante a conversa e propõe pô-lo no calendário.",
+          "O mesmo tradutor noutros projetos SeedWave: com o técnico, no local de um acidente, na lavagem.",
+          "É um rumo honesto, não promessas: as funções saem à medida que são testadas com pessoas reais."
         ]
       },
       "methodLink": "https://t.seedwave.pt/u/method.html"
