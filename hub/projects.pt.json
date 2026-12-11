@@ -542,17 +542,17 @@
     {
       "id": "treino",
       "icon": "🗣️",
-      "category": "Educação / Línguas",
-      "name": "Treino — uma língua através da sua própria história",
-      "hook": "Aprenda uma língua com as suas próprias frases reais: cartões deslizantes, repetição espaçada, áudio. Já são 6 pares de línguas e o checkout está ativo.",
-      "description": "Motor de aprendizagem: frases pessoais → cartões deslizantes pelo método de Leitner com áudio (TTS) e modo de escuta. Um só motor — novas línguas adicionam-se como dicionário, já 6 pares ativos. Monetização via Gumroad (Merchant of Record, IVA da UE automático). Promoção: círculo próximo + folhetos com QR.",
+      "category": "Línguas / Tradutor",
+      "name": "Treino — tradutor, guia de conversação e uma língua através da sua própria história",
+      "hook": "Aprenda uma língua com as suas próprias frases reais: cartões, repetição espaçada, áudio. Em piloto — tradutor ao vivo e guia de conversação: a conversa na loja ou com o técnico torna-se a sua lição.",
+      "description": "Motor de aprendizagem: frases pessoais → cartões pelo método de Leitner com áudio e modo de escuta, já 6 pares ativos. Em piloto: tradutor em frases simples (A1–A2), guia de conversação offline por situação e o «cartão do momento» — uma semana de treino a partir da sua própria conversa. Ao lado, o Avatar SeedWave: orienta e mostra o passo seguinte. Pagamentos — Gumroad.",
       "sectors": [
         "Education",
         "Technology"
       ],
       "stage": "mvp",
       "investment": "",
-      "lookingFor": "Alunos-piloto · Parceiro técnico (BaaS)",
+      "lookingFor": "Alunos-piloto · Primeiros utilizadores do tradutor · Parceiro técnico (BaaS)",
       "demoLink": "https://t.seedwave.pt/intro.html",
       "page": {
         "how": [

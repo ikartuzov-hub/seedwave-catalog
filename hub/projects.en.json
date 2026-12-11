@@ -542,17 +542,17 @@
     {
       "id": "treino",
       "icon": "🗣️",
-      "category": "Education / Languages",
-      "name": "Treino — learn a language through your own story",
-      "hook": "Study a language on your own real phrases: swipe cards, spaced repetition, audio. 6 language pairs already, checkout is live.",
-      "description": "A learning engine: your personal phrases → swipe cards (Leitner) with text-to-speech and a listening mode. One engine — new languages are added as dictionaries, already 6 live pairs. Monetised via Gumroad (Merchant of Record, EU VAT handled). Go-to-market: warm circle + QR flyers.",
+      "category": "Languages / Translator",
+      "name": "Treino — translator, phrasebook and a language through your own story",
+      "hook": "Study a language on your own real phrases: swipe cards, spaced repetition, audio. In pilot — a live translator and phrasebook: a talk at the shop or with a repairman becomes your lesson.",
+      "description": "A learning engine: your personal phrases → Leitner swipe cards with audio and a listening mode, 6 live pairs already. In pilot: a translator that speaks in simple phrases (A1–A2), an offline phrasebook by situation, and the “moment card” — a week of practice built from your own conversation. The SeedWave Avatar is next to you: it guides and shows the next step. Checkout — Gumroad.",
       "sectors": [
         "Education",
         "Technology"
       ],
       "stage": "mvp",
       "investment": "",
-      "lookingFor": "Pilot learners · Tech partner (BaaS)",
+      "lookingFor": "Pilot learners · First translator users · Tech partner (BaaS)",
       "demoLink": "https://t.seedwave.pt/intro.html",
       "page": {
         "how": [
