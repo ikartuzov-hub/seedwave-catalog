@@ -340,11 +340,14 @@ async function guestReply(env, c, want, lang, extra) {
   const sys = SYSTEM + "\n\nСЕЙЧАС ТЫ ПИШЕШЬ ОТДЕЛЬНОЕ СООБЩЕНИЕ гостю, который оставил адрес в окне разговора. Это не ответ в окне: никаких меток [[...]], без финала про «поболтать или поработать». " +
     "Начни с короткого приветствия и одной фразы, что пишет Аватар Игоря из SeedWave по оставленному адресу. Дальше — ровно то, что обещано (ниже), по разговору, лично этому гостю. " +
     "Если по разговору видно, чем гость занят, — одной строкой «смотри» и один подходящий проект из КАТАЛОГА ХАБА со ссылкой (если он ещё не назван в обещанном). До 140 слов. Подпись последней строкой: «Аватар Игоря · SeedWave · avatar@seedwave.pt». Язык письма: " + (LANGS[lang] || LANGS.ru) + ".";
+  // 11.12.2026: гость из поддержки уже пользуется своим проектом — в письме его не предлагаем, подбираем соседний.
+  const supK = c?.sup ? await supIndex(env, c.sup, lang) : null;
+  const sysAll = supK ? sys + ` ВАЖНО: гость пришёл из поддержки проекта «${supK.name}» и уже им пользуется. Этот проект в письме не предлагай и не описывай. «Смотри» — один ДРУГОЙ проект из КАТАЛОГА ХАБА, близкий к ситуации гостя (семья, праздник, поездка, быт на Мадейре, своё дело), со ссылкой. Нет подходящего — без «смотри», просто спроси одним предложением, что гость ищет.` : sys;
   const user = "ОБЕЩАНО: " + (PROMISE[want] || PROMISE.send) + (extra ? "\n" + extra : "") + "\n\nРАЗГОВОР:\n" + (msgs || "(разговора нет)");
   const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST",
     headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
     body: JSON.stringify({ model: MODEL, max_tokens: 2000, output_config: { effort: "low" },
-      system: [{ type: "text", text: sys }, { type: "text", text: langLinks(lang) + "\n\n" + (await hubIndex(env, lang)) }],
+      system: [{ type: "text", text: sysAll }, { type: "text", text: langLinks(lang) + "\n\n" + (await hubIndex(env, lang)) }],
       messages: [{ role: "user", content: user }] }) });
   if (!r.ok) return null;
   const out = await r.json();

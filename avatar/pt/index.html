@@ -604,7 +604,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
    var who=inp.value.trim();if(!who){inp.focus();return}
    go.disabled=true;dn.textContent='…';
    fetch(API+'/claim',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:sid,who:who,want:kind,lang:LANG,ans:kind==='lis'?ANS:undefined,tk:TK||undefined})})
-    .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;inp.disabled=true;dn.textContent=j.sent?L.more_sent:j.tg?L.more_tg_t:L.more_ok;if(j.tg){var a=document.createElement('a');a.className='go tgo';a.href=j.tg;a.target='_blank';a.rel='noopener';a.textContent=L.more_tg;a.addEventListener('click',function(){track('avatar_chat_tgstart',{want:kind})});dn.appendChild(document.createElement('br'));dn.appendChild(a)}add(L.fin,'a');track('avatar_chat_claim',{want:kind,ch:j.sent?'mail':j.tg?'tg':'other'})})
+    .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;inp.disabled=true;dn.textContent=j.sent?L.more_sent:j.tg?L.more_tg_t:L.more_ok;if(j.tg){var a=document.createElement('a');a.className='go tgo';a.href=j.tg;a.target='_blank';a.rel='noopener';a.textContent=L.more_tg;a.addEventListener('click',function(){track('avatar_chat_tgstart',{want:kind})});dn.appendChild(document.createElement('br'));dn.appendChild(a)}if(!SUP)add(L.fin,'a');track('avatar_chat_claim',{want:kind,ch:j.sent?'mail':j.tg?'tg':'other'})})
     .catch(function(){dn.textContent=L.more_err;go.disabled=false});
   });
  }
