@@ -101,7 +101,9 @@ def replace_between(text, start, end, new):
 
 def build(template, code, codes, projects, ui, sub):
     t = template
-    canonical = lang_url(code) if sub else BASE_URL
+    # корень /hub/ отдаёт тот же текст, что /hub/{defaultLang}/ — canonical на языковую версию,
+    # иначе Google считает /hub/ копией (Search Console 07.12: «выбран другой канонический»).
+    canonical = lang_url(code)
     hb = head_block(code, codes, canonical)
     # head: убрать исходные title/description/canonical и вставить свой блок
     r = replace_between(t, HEAD_START, HEAD_END, hb)
