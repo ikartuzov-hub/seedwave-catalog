@@ -555,6 +555,11 @@
       "lookingFor": "Erste Nutzer des Live-Übersetzers · Pilot-Lernende · Technischer Partner (BaaS)",
       "demoLink": "https://t.seedwave.pt/demo/live/?lang=de",
       "page": {
+        "video": {
+          "src": "https://t.seedwave.pt/video/ze_de.mp4",
+          "poster": "https://t.seedwave.pt/video/ze_de.jpg",
+          "caption": "30 Sekunden, verständlich ohne Worte. Animation mit KI erstellt."
+        },
         "how": [
           "Sag „Übersetzer starten“: Der Energetiker erwacht, und das Handy sagt deinem Gegenüber auf Portugiesisch, dass ihr mit einem Übersetzer sprecht.",
           "Sprecht abwechselnd: du in deiner Sprache, dein Gegenüber auf Portugiesisch. Die Übersetzung wird laut gesprochen und erscheint auf der Bildschirmhälfte jedes Einzelnen — in verschiedenen Farben.",

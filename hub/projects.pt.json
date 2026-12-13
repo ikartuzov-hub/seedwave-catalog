@@ -555,8 +555,13 @@
       "lookingFor": "Primeiros utilizadores do tradutor ao vivo · Alunos do piloto · Parceiro técnico (BaaS)",
       "demoLink": "https://t.seedwave.pt/demo/live/?lang=pt",
       "page": {
+        "video": {
+          "src": "https://t.seedwave.pt/video/ze_pt.mp4",
+          "poster": "https://t.seedwave.pt/video/ze_pt.jpg",
+          "caption": "30 segundos, percebe-se sem palavras. Animação criada com IA."
+        },
         "how": [
-          "Diga «Ligar tradutor»: o Energético acorda e o telemóvel avisa a outra pessoa, em português, de que a conversa é com tradutor.",
+          "Diga «Ligar tradutor»: o Energético acorda e o telemóvel avisa a outra pessoa, na língua dela (inglês, russo, espanhol ou alemão), de que a conversa é com tradutor.",
           "Falem à vez: cada um na sua língua. A tradução ouve-se em voz alta e aparece na metade do ecrã de cada um — em cores diferentes.",
           "Gostou? Diga para onde enviar a sua ligação pessoal: o Energético carrega e há muito mais conversas (em breve).",
           "«Parar» — e as frases da conversa ficam para treinar: cartões com áudio, repetição pelo método de Leitner.",

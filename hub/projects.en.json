@@ -555,6 +555,11 @@
       "lookingFor": "First users of the live translator · Pilot learners · Tech partner (BaaS)",
       "demoLink": "https://t.seedwave.pt/demo/live/?lang=en",
       "page": {
+        "video": {
+          "src": "https://t.seedwave.pt/video/ze_en.mp4",
+          "poster": "https://t.seedwave.pt/video/ze_en.jpg",
+          "caption": "30 seconds, clear without words. Animation created with AI."
+        },
         "how": [
           "Say “Start translator”: the Energetic wakes up and the phone tells the other person, in Portuguese, that you are using a translator.",
           "Take turns: you speak your language, they speak Portuguese. The translation is spoken aloud and appears on each person’s half of the screen — in different colours.",

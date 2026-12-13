@@ -555,6 +555,11 @@
       "lookingFor": "Primeros usuarios del traductor en vivo · Alumnos del piloto · Socio técnico (BaaS)",
       "demoLink": "https://t.seedwave.pt/demo/live/?lang=es",
       "page": {
+        "video": {
+          "src": "https://t.seedwave.pt/video/ze_es.mp4",
+          "poster": "https://t.seedwave.pt/video/ze_es.jpg",
+          "caption": "30 segundos, se entiende sin palabras. Animación creada con IA."
+        },
         "how": [
           "Di «Activa el traductor»: el Energético despierta y el móvil avisa a la otra persona, en portugués, de que habláis con traductor.",
           "Hablad por turnos: tú en tu idioma, la otra persona en portugués. La traducción suena en voz alta y aparece en la mitad de pantalla de cada uno, en colores distintos.",
