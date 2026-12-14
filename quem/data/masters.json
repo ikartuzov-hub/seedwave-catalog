@@ -1,5 +1,5 @@
 {
-  "_readme": "Слой 3 (контент). Мастер появляется с кнопкой WhatsApp только при consent=true и заполненном phone (формат 351XXXXXXXXX). Без согласия — карточка показывается без контакта. status: free | busy (+ busyUntil YYYY-MM-DD). recs — список поручителей [{who, since, review{lang}}]; публикуется только после работы у поручителя. ownerWhatsApp — номер куратора (351XXXXXXXXX) для кнопок мастера; если null — WhatsApp предложит выбрать чат.",
+  "_readme": "Слой 3 (контент). Мастер появляется с кнопкой WhatsApp только при consent=true и заполненном phone (формат 351XXXXXXXXX). Без согласия — карточка показывается без контакта. status: free | busy (+ busyUntil YYYY-MM-DD). recs — список рекомендаций [{who, since, review{lang}}]; публикуется только после работы у поручителя. ownerWhatsApp — номер куратора (351XXXXXXXXX) для кнопок мастера; если null — WhatsApp предложит выбрать чат.",
   "masters": [
     {
       "id": "joao",
