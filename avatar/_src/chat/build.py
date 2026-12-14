@@ -249,6 +249,12 @@ LIS = {
  lisq1="Welche E-Mail nutzt du?|Gmail|Outlook|Andere", lisq2="Wo läuft der Großteil deiner Kommunikation?|Telegram|WhatsApp|E-Mail", lisq3="Was frisst die meiste Zeit?|E-Mail|Messenger|Termine und Fristen|Alles zusammen",
  go_lis="Lis bei der Arbeit sehen →", wait_lis="Einen Moment…|Ich schaue, was ich dir abnehmen kann…|Ich skizziere dein Morgenbriefing…|Gleich fertig…"),
 }
+# 14.12.2026 — «Зачем, если есть ChatGPT?» (SeedWave MCP, Сессия 3): lq0 — первая кнопка зала; lx1/lx2 — кнопки после ответа; wait_demo — пока Аватар зовёт сервер.
+LIS["ru"].update(lq0="Зачем, если есть ChatGPT?", lx1="Покажи пример", lx2="Что нужно для установки?", wait_demo="Ищу живые сроки…|Спрашиваю местный слой SeedWave…|Почти готово…")
+LIS["pt"].update(lq0="Para quê, se já existe o ChatGPT?", lx1="Mostre um exemplo", lx2="O que é preciso para instalar?", wait_demo="À procura de prazos reais…|A consultar a camada local SeedWave…|Quase pronto…")
+LIS["en"].update(lq0="Why not just ChatGPT?", lx1="Show me an example", lx2="What does setup take?", wait_demo="Looking up real deadlines…|Asking the SeedWave local layer…|Almost there…")
+LIS["es"].update(lq0="¿Para qué, si ya existe ChatGPT?", lx1="Muéstrame un ejemplo", lx2="¿Qué hace falta para instalarlo?", wait_demo="Buscando plazos reales…|Consultando la capa local de SeedWave…|Casi listo…")
+LIS["de"].update(lq0="Wozu, wenn es ChatGPT gibt?", lx1="Zeig mir ein Beispiel", lx2="Was braucht die Einrichtung?", wait_demo="Ich suche echte Fristen…|Ich frage die lokale SeedWave-Ebene…|Gleich fertig…")
 assert set(LIS["ru"]) == set(LIS["pt"]) == set(LIS["en"]) == set(LIS["es"]) == set(LIS["de"]), "ключи зала Лиса разошлись"
 for _l in U: U[_l].update(LIS[_l])
 
@@ -311,7 +317,7 @@ for _l in U:
 JSKEYS = ["sup_hello", "sh_txt", "hello", "writing", "err", "end_h", "end_t", "end_btn", "guide_note_t", "m_hub", "mp_hub", "m_bib", "mp_bib", "m_own", "mp_own", "m_send", "mp_send", "m_proj", "mp_proj",
           "more_ph", "more_go", "more_small", "more_ok", "more_err", "more_sent", "more_tg_t", "more_tg", "fin",
           "v_on", "v_off", "v_again", "mic_on", "wait_any", "wait_hub", "wait_bib", "wait_own",
-          "go_hub", "go_bib", "go_own", "go_lis", "h_lis_q", "lq1", "lq2", "lq3", "lq4", "m_lis", "mp_lis", "lisq1", "lisq2", "lisq3", "wait_lis", "hv_hub", "hv_bib", "hv_own1", "hv_own2", "hv_own3", "hv_own4", "ht_own2", "ht_own3", "ht_own4"]
+          "go_hub", "go_bib", "go_own", "go_lis", "h_lis_q", "lq0", "lq1", "lq2", "lq3", "lq4", "lx1", "lx2", "wait_demo", "m_lis", "mp_lis", "lisq1", "lisq2", "lisq3", "wait_lis", "hv_hub", "hv_bib", "hv_own1", "hv_own2", "hv_own3", "hv_own4", "ht_own2", "ht_own3", "ht_own4"]
 RAW = {"s_open_tx", "guide_note"}  # в словаре уже размечено
 
 tpl = (ROOT / "_src" / "chat" / "page.html").read_text(encoding="utf-8")
