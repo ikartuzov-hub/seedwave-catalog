@@ -315,7 +315,7 @@ def news_block(l):
     return (f'<h2 id="news">{e(N["h"])}</h2><p class="sub">{e(N["sub"])}</p>' + "".join(items)) if items else ""
 
 
-def doc(l, path, ttl, desc, body, preview, search="", tab="", ld="", js=""):
+def doc(l, path, ttl, desc, body, preview, search="", tab="", ld="", js="", robots=""):
     alt = "\n".join(f'<link rel="alternate" hreflang="{x}" href="{url(path, x)}">' for x in LANGS)
     langs = "".join(f'<a href="{link(path, x)}" hreflang="{x}"{" aria-current=true" if x == l else ""}>{x.upper()}</a>' for x in LANGS)
     utm = f"?lang={l}&amp;utm_source=biblioteca&amp;utm_medium=footer"
@@ -327,7 +327,7 @@ def doc(l, path, ttl, desc, body, preview, search="", tab="", ld="", js=""):
 {"<script>" + LANGREDIR + "</script>" if l == "pt" else ""}
 <title>{e(ttl)}</title>
 <meta name="description" content="{e(desc)}">
-{'<meta name="robots" content="noindex">' if preview else ''}
+{'<meta name="robots" content="noindex">' if preview else (f'<meta name="robots" content="{robots}">' if robots else '')}
 <link rel="canonical" href="{url(path, l)}">
 {alt}
 <link rel="alternate" hreflang="x-default" href="{url(path, 'pt')}">
@@ -406,7 +406,8 @@ def source_page(s, l, preview):
     desc = f'{t} — {a}. ' + (f'{T["on"]}: {names}.' if names else T["catSub"])
     search = (f'<form action="{link("", l)}" role="search"><input class="q" name="q" type="search" '
               f'placeholder="🔍 {e(T["ph"])}" aria-label="{e(T["ph"])}"></form>')
-    return doc(l, s["id"] + "/", f"{t} · {a} — Biblioteca", desc, body, preview, search)
+    # 14.12.2026 (PU-794, «да» Игоря): карточка на одной полке — «тонкая» (~60 слов) → noindex, follow и вне sitemap
+    return doc(l, s["id"] + "/", f"{t} · {a} — Biblioteca", desc, body, preview, search, robots="noindex, follow" if thin(s) else "")
 
 
 COLS = ["#7d2f28", "#2f5d62", "#5b4a7a", "#8a6d3b", "#3d5a40", "#6b3f55"]
@@ -595,6 +596,11 @@ def home_ld(shelves, l):
             for i, sh in enumerate(x for x in shelves if x.get("slug"))]}]}, ensure_ascii=False).replace("</", "<\\/")
 
 
+def thin(s):
+    """Тонкая карточка — вещь стоит на одной полке (PU-794, 14.12.2026): в индекс не просим, ссылки по ней идут."""
+    return len(s["on"]) <= 1
+
+
 def write_sitemap(src, shelves):
     """Адреса Библиотеки в общем sitemap.xml — с языковыми альтернативами (xhtml:link), остальные сайты не трогаем."""
     sm = BIB.parent / "sitemap.xml"
@@ -603,7 +609,7 @@ def write_sitemap(src, shelves):
                        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">') for x in lines]
     full = lambda p, l: "https://seedwave.pt" + p(l)
     groups = [lambda l: link("", l), igor] + [(lambda pp: (lambda l: link(pp, l)))("p/" + sh["slug"] + "/") for sh in shelves if sh.get("slug")] \
-        + [(lambda pp: (lambda l: link(pp, l)))(s["id"] + "/") for s in src.values()]
+        + [(lambda pp: (lambda l: link(pp, l)))(s["id"] + "/") for s in src.values() if not thin(s)]
     add = []
     for g in groups:
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{full(g, x)}"/>' for x in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{full(g, "pt")}"/>'
