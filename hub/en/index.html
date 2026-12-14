@@ -353,7 +353,7 @@
         <a class="btn" href="${esc(joinLink())}" target="_blank" rel="noopener">${esc(ui.hubCtaBtn)} →</a>
       </section>
 
-      <footer>© ${new Date().getFullYear()} <a class="author-link" href="${esc(withLang(manifest.hubUrl))}">${esc(ui.brand)}</a> · <a class="author-link" href="${esc(("https://seedwave.pt/madeira/vvedenie/" + (lang === "ru" ? "" : lang + "/") + "?utm_source=hub&utm_medium=footer&theme=" + theme))}">Madeira</a> · <a class="author-link" href="${esc(manifest.authorUrl)}" target="_blank" rel="noopener">Igor Kartuzov</a></footer>`;
+      <footer>© ${new Date().getFullYear()} <a class="author-link" href="${esc(withLang(manifest.hubUrl))}">${esc(ui.brand)}</a> · <a class="author-link" href="${esc(("https://seedwave.pt/madeira/vvedenie/" + (lang === "ru" ? "" : lang + "/") + "?utm_source=hub&utm_medium=footer&theme=" + theme))}">Madeira</a> · <a class="author-link" href="${esc(manifest.authorUrl)}" target="_blank" rel="noopener">Igor Kartuzov</a>${ui.entity ? `<p class="entity-card" style="margin:10px auto 0;max-width:640px;font-size:13px;line-height:1.45;opacity:.85">${esc(ui.entity)}</p>` : ""}</footer>`;
   }
 
   // ---- language overlay ----
