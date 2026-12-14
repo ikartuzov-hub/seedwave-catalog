@@ -340,6 +340,11 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  if(SUP)sess=0;
  if(sess>=1)B.classList.add('nopills');
  var sid=null,busy=false,started=false,counted=false,endShown=false,ROOM=null;
+ // 14.12.2026 (просьба Игоря): откуда пришёл гость — метка ссылки (utm), ссылка в зал или сайт-источник; уходит Аватару с первым сообщением.
+ var SRC=(function(){try{var s=sessionStorage.getItem('avatar.src');if(s)return s;var q=new URLSearchParams(location.search),u=q.get('utm_source'),m=q.get('utm_medium'),r='';
+  if(u)r='utm:'+u+(m?'/'+m:'');else if(q.get('room'))r='room:'+q.get('room');
+  if(document.referrer){try{var R=new URL(document.referrer),h=R.hostname.replace(/^www\./,'');if(!/(^|\.)seedwave\.pt$/.test(h))r=(r?r+' · ':'')+'ref:'+h;else if(!/^\/avatar\//.test(R.pathname))r=(r?r+' · ':'')+'seedwave:'+h+R.pathname.slice(0,40)}catch(e){}}
+  if(!r)r='direct';sessionStorage.setItem('avatar.src',r);return r}catch(e){return ''}})();
  function setRoom(r){ROOM=r;document.querySelectorAll('.hall').forEach(function(b){b.dataset.room===r?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});track('avatar_chat_room',{room:r})}
  try{sid=sessionStorage.getItem('avatar.sid')}catch(e){}
  var log=$('tlog'),sc=$('scroll'),tin=$('tin');
@@ -476,7 +481,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   var wf=(L[demo?'wait_demo':'wait_'+(room||ROOM||'any')]||L.wait_any||'').split('|').filter(Boolean),wk=0,wt=null;
   if(wf.length){fill(w,wf[0]);wt=setInterval(function(){wk=(wk+1)%wf.length;if(w.classList.contains('w'))fill(w,wf[wk]);else clearInterval(wt)},1400)}
   tsToken(function(TSV){var first=!sid;
-  fetch(API+'/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:sid,text:text,lang:LANG,room:ROOM,tk:TK||undefined,sup:SUP||undefined,sec:SEC||undefined,ts:TSV||undefined,demo:demo?1:undefined})})
+  fetch(API+'/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:sid,text:text,lang:LANG,room:ROOM,tk:TK||undefined,sup:SUP||undefined,sec:SEC||undefined,ts:TSV||undefined,demo:demo?1:undefined,src:first&&SRC?SRC:undefined})})
    .then(function(r){return r.json()}).then(function(j){
     w.className='tm a';if(first)tsFresh();
     if(j.ts){counted=false;if(!TK&&!SUP){sess=Math.max(0,sess-1);try{localStorage.setItem('avatar.sess',String(sess))}catch(e){}}fill(w,j.reply||L.err);lock(false);return}

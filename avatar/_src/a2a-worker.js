@@ -152,6 +152,15 @@ async function mcpDemo(lang) {
     return `ЖИВОЙ ПРИМЕР — ответ SeedWave MCP, инструмент prazos_proximos, сегодня ${d.from}, окно до ${d.to} (${d.count} сроков):\n` + lines.join("\n") + (d.note ? "\nПримечание сервера: " + d.note : "");
   } catch (e) { return "ЖИВОЙ ПРИМЕР — сервер SeedWave MCP сейчас не ответил (" + String(e?.message || e).slice(0, 60) + ")."; }
 }
+// 14.12.2026 (просьба Игоря): «откуда пришёл гость» — метка ссылки или сайт-источник; страница шлёт с первым сообщением.
+const cleanSrc = v => typeof v === "string" ? v.replace(/[^\w .:/@·-]/g, "").slice(0, 120) : "";
+const SRC_NAMES = { lisbot: "LisDemBot", share: "поделились", hub: "Хаб", avatar: "сайт SeedWave", linkedin: "LinkedIn", lis: "лендинг Лиса" };
+function srcLabel(s) {
+  if (!s) return "не передано (разговор начат до 14.12)";
+  if (s === "direct") return "прямой заход (ссылку набрали или открыли из мессенджера)";
+  return s.replace(/utm:([\w-]+)(?:\/([\w-]+))?/, (a, x, m) => "метка " + (SRC_NAMES[x] || x) + (m ? " (" + m + ")" : ""))
+    .replace(/room:([\w-]+)/, "ссылка прямо в зал $1").replace(/ref:/, "сайт ").replace(/seedwave:/, "со страницы SeedWave ");
+}
 const ROOMS = { hub: "Хаб", lis: "Личный секретарь · Лис", bib: "Библиотека", own: "Свой Аватар", send: "Прислать", proj: "Хаб · интерес к проекту" };
 const LANGS = {ru:"русский",pt:"португальский (Португалия, PT-PT)",en:"английский",es:"испанский",de:"немецкий"};
 
@@ -280,7 +289,7 @@ async function chat(req, env, ctx) {
   const supNew = supId ? await supIndex(env, supId, lang) : null;
   if (!prev && !testnet && !(await bump(env, supNew ? `csup:${ip}` : `csess:${ip}`, CHAT_SESSIONS, 60 * 60 * 24 * 30)))
     return json({ sid: null, reply: GUIDE_MSG[lang] || GUIDE_MSG.ru, limit: true, guide: true });
-  const c = prev || { sid, at: new Date().toISOString(), country: req.cf?.country || "", messages: [] };
+  const c = prev || { sid, at: new Date().toISOString(), country: req.cf?.country || "", src: cleanSrc(b?.src), messages: [] };
   c.lang = lang;
   if (["hub", "lis", "bib", "own"].includes(b?.room)) c.room = b.room;
   if (supNew) { c.sup = supId; c.sec = typeof b?.sec === "string" && /^[a-z0-9_-]{1,24}$/i.test(b.sec) ? b.sec : ""; }
@@ -326,12 +335,12 @@ async function chat(req, env, ctx) {
     const rt = v => ({ rich_text: [{ text: { content: String(v).slice(0, 1900) } }] });
     const last = c.messages.slice(-6).map(m => (m.role === "user" ? "Гость: " : "Аватар: ") + m.content).join("\n");
     const kind = newReq ? "ЗАПРОС" : "Гость";
-    const head = `${kind} · ${lang} · ${c.country || "?"} · ${c.sup ? "ПОДДЕРЖКА " + c.sup + (c.sec ? " / " + c.sec : "") : "зал " + (ROOMS[c.room] || "Приёмная")}\nИнтерес: ${g.i || "пока не ясен"}\nПредложен проект: ${g.p || "—"}\nЗапрос гостя: ${g.r || "—"}\nКонтакта нет — гость в окне, разговор ${sid}, сообщение ${n}.`;
+    const head = `Откуда: ${srcLabel(c.src)} · страна ${c.country || "?"} · пришёл ${(c.at || "").slice(0, 16).replace("T", " ")} UTC\n${kind} · ${lang} · ${c.country || "?"} · ${c.sup ? "ПОДДЕРЖКА " + c.sup + (c.sec ? " / " + c.sec : "") : "зал " + (ROOMS[c.room] || "Приёмная")}\nИнтерес: ${g.i || "пока не ясен"}\nПредложен проект: ${g.p || "—"}\nЗапрос гостя: ${g.r || "—"}\nКонтакта нет — гость в окне, разговор ${sid}, сообщение ${n}.`;
     const note = head + "\n\n" + last;
     const title = (newReq ? "Аватар · запрос: " + g.r : "Аватар · гость: " + (g.i || "написал")).slice(0, 80);
     const props = { "Имя": { title: [{ text: { content: title } }] }, "Контакт": rt("chat " + sid), "Интересы": rt(g.i || ""), "Текст": rt(note),
       "Что искал": rt(g.r || g.i || ""), "Что предложено": rt(g.p || ""),
-      "Откуда": rt("seedwave.pt/avatar · окно"), "Тема": { select: { name: newReq ? "Вопрос" : "Предлагаю" } }, "Язык": { select: { name: lang } }, "Статус": { select: { name: "Новый" } }, "Дата": { date: { start: day } } };
+      "Откуда": rt(srcLabel(c.src) + " · " + (c.country || "?") + " · seedwave.pt/avatar · окно"), "Тема": { select: { name: newReq ? "Вопрос" : "Предлагаю" } }, "Язык": { select: { name: lang } }, "Статус": { select: { name: "Новый" } }, "Дата": { date: { start: day } } };
     const body = new URLSearchParams({ topic: newReq ? "Аватар · запрос гостя" : "Аватар · гость", name: title, contact: "chat " + sid, interests: g.i || "", lang, src: "seedwave.pt/avatar · окно", text: note, props: JSON.stringify(props) });
     ctx.waitUntil(fetch(env.HOOK, { method: "POST", body }).catch(() => {}));
   }
@@ -432,13 +441,14 @@ async function claim(req, env, ctx) {
     tg = `https://t.me/${BOT}?start=g_${tok}`;
   }
   const g = c?.g || {};
-  note = `${sent ? "✅ ОТВЕТ УШЁЛ ПИСЬМОМ" : tg ? "⏳ ОТВЕТ ЖДЁТ В БОТЕ (гостю дана кнопка Telegram)" : auto ? "✋ ОТВЕТ ГОТОВ, НО НЕ ОТПРАВЛЕН — канал: " + ch + " (отправь сам или скажи Claude)" : "✋ АВТООТВЕТА НЕТ — нужен автор"}\n` +
+  const from = `Откуда: ${srcLabel(c?.src)} · страна ${c?.country || "?"} · пришёл ${(c?.at || "").slice(0, 16).replace("T", " ")} UTC`;
+  note = from + "\n" + `${sent ? "✅ ОТВЕТ УШЁЛ ПИСЬМОМ" : tg ? "⏳ ОТВЕТ ЖДЁТ В БОТЕ (гостю дана кнопка Telegram)" : auto ? "✋ ОТВЕТ ГОТОВ, НО НЕ ОТПРАВЛЕН — канал: " + ch + " (отправь сам или скажи Claude)" : "✋ АВТООТВЕТА НЕТ — нужен автор"}\n` +
     `Интерес: ${g.i || "—"} · Предложен проект: ${g.p || "—"} · Запрос: ${g.r || "—"}\n\n` + note + (auto ? "\n\nТЕКСТ АВТООТВЕТА:\n" + auto : "");
   if (c) { c.claim = { who, meet, want, ch, sent, tg: !!tg, at: new Date().toISOString() }; await env.KV.put("chat:" + sid, JSON.stringify(c), { expirationTtl: CHAT_TTL }); }
   if (env.HOOK) {
     const rt = v => ({ rich_text: [{ text: { content: String(v).slice(0, 1900) } }] });
     const props = { "Имя": { title: [{ text: { content: ((want ? "Аватар · " + ROOMS[want] + ": " : "Аватар · полка: ") + who).slice(0, 80) } }] }, "Контакт": rt(who), "Интересы": rt(want ? WANT[want] : meet ? "хочет познакомиться" : "полка"), "Текст": rt(note),
-      "Откуда": rt(want ? "seedwave.pt/avatar · большее · " + want : "seedwave.pt/avatar · забрать полку"), "Тема": { select: { name: "Предлагаю" } }, "Язык": { select: { name: lang } }, "Статус": { select: { name: sent ? "Ответил" : tg ? "Жду гостя" : "Новый" } }, "Дата": { date: { start: day } },
+      "Откуда": rt(srcLabel(c?.src) + " · " + (c?.country || "?") + " · " + (want ? "большее · " + want : "забрать полку")), "Тема": { select: { name: "Предлагаю" } }, "Язык": { select: { name: lang } }, "Статус": { select: { name: sent ? "Ответил" : tg ? "Жду гостя" : "Новый" } }, "Дата": { date: { start: day } },
       "Что искал": rt(g.r || g.i || ""), "Что предложено": rt(g.p || ""), "Обещано": rt(want ? WANT[want] : "") };   // согласие на дальнейшие письма — отдельно (решение 10.12)
     const body = new URLSearchParams({ topic: want === "lis" ? "Аватар · Лис · клиент" : "Аватар · полка", name: (want === "lis" ? "Аватар · Лис · клиент: " : "Аватар · полка: ") + who, contact: who, interests: meet ? "хочет познакомиться" : "полка", lang, src: "seedwave.pt/avatar · забрать полку", text: note, props: JSON.stringify(props) });
     ctx.waitUntil(fetch(env.HOOK, { method: "POST", body }).catch(() => {}));
