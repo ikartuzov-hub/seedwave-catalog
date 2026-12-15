@@ -85,10 +85,14 @@ def og(lang, T):
     ts = "".join(f'<text x="330" y="{250 + i * 86}" font-family="Inter Display, Inter, DejaVu Sans" font-weight="800" font-size="84" fill="#F5EDDF">{html.escape(l)}</text>' for i, l in enumerate(title))
     y2 = 250 + len(title) * 86 + 10
     ss = "".join(f'<text x="330" y="{y2 + i * 50}" font-family="Inter Display, Inter, DejaVu Sans" font-weight="700" font-size="42" fill="#F2C14E">{html.escape(l)}</text>' for i, l in enumerate(sl))
-    dark = (ROOT / "elka-icon-dark.svg").read_text(encoding="utf-8")
+    dark = (ROOT / "elka-icon-dark-live.svg").read_text(encoding="utf-8")  # живой кадр: звезда и огоньки (решение Игоря 15.12.2026)
     inner = re.sub(r"^.*?<svg[^>]*>|</svg>\s*$", "", dark, flags=re.S)
+    pts = [(random.uniform(0, 1200), random.uniform(40, 630), random.uniform(1.6, 4.2), random.uniform(.45, .9)) for _ in range(110)]
+    free = lambda x, y: not (310 < x < 1160 and 105 < y < 410) and not (60 < x < 960 and 535 < y < 600)  # снег не ложится на текст
+    snow = "".join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="#FFFFFF" opacity="{o:.2f}"/>' for x, y, r, o in pts if free(x, y))
+    glow = '<defs><radialGradient id="ogl"><stop offset="0" stop-color="#F2C14E" stop-opacity=".38"/><stop offset=".55" stop-color="#F2C14E" stop-opacity=".08"/><stop offset="1" stop-color="#F2C14E" stop-opacity="0"/></radialGradient></defs><circle cx="185" cy="275" r="210" fill="url(#ogl)"/>'
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="{BG}"/>{stars}
-<g transform="scale(2 1.4)">{g}</g>
+{glow}{snow}<g transform="scale(2 1.4)">{g}</g>
 <g transform="translate(80 170) scale(2.1)">{inner}</g>
 <text x="330" y="150" font-family="Inter, DejaVu Sans" font-weight="700" font-size="24" letter-spacing="3" fill="#3FA27E">{html.escape(T["kicker"].upper())}</text>
 {ts}{ss}
