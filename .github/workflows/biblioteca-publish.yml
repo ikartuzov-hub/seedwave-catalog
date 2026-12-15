@@ -43,6 +43,10 @@ jobs:
       - name: Общая библиотека — после смены новости
         if: steps.news.outputs.changed == 'true'
         run: python3 biblioteca/_src/sources.py --api https://biblioteca-engine.seedwave.workers.dev/api/open
+      # 15.12.2026 · карточка сущности (PU-809): генераторы пишут подвал заново без строки
+      # class="entity-card" — ставим её после всех сборок, на языке страницы. Идемпотентно.
+      - name: Карточка сущности в подвалах
+        run: python3 _src/entity_footer.py
       - name: Коммит, если есть изменения
         run: |
           git add -A biblioteca sitemap.xml
