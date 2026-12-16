@@ -356,6 +356,17 @@
  ],
  "learning": [
   {
+   "id": "neurotech-enhancement",
+   "kind": "workshop",
+   "series": "🧠 NEUROENHANCE · Universität Freiburg",
+   "speaker": "Danesh Ashouri · Thomas Stieglitz",
+   "date": "16.12.2026",
+   "title_en": "Neurotechnology and Human Enhancement — what already works, where it is heading, and why your brain must stay your own",
+   "title_ru": "Neurotechnology and Human Enhancement — что уже работает, куда идёт и почему мозг должен оставаться своим",
+   "what_igor_applied_en": "My goal is a non-invasive brain-computer-brain interface — the most direct and fastest contact with AI. The webinar gave me three footholds. First: brain data stays with its owner from the very start — not a limitation but the basis of trust. Second: keep track of new sensors, including quantum ones — they may give a clean signal without surgery. Third: inner speech as a channel to AI — I am taking this idea into the Book as well. And today I already take the simplest step in that direction: I work with Claude by voice. And I keep following the topic: I have signed up for the next webinar in the series — on human enhancement at work — and I read the primary sources, not the advertising. Next up: join the open neuroethics community Research Hub Neuroethics, read the German Federal Data Protection Commissioner’s report on neurotechnologies, keep a radar of new sensors and work through the 14 January webinar.",
+   "source": "https://responsible-ai.org/project/neuroenhance/"
+  },
+  {
    "id": "seo-geo",
    "kind": "workshop",
    "series": "ZOOM IN · Academia de PME (IAPMEI)",
