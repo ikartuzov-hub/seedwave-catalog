@@ -7,6 +7,7 @@
   'use strict';
   const SRC = (document.currentScript && document.currentScript.src) || location.href;
   const BASE = new URL('..', SRC).href; /* …/quem/ */
+  const VQ = '?v=' + (new URL(SRC).searchParams.get('v') || Date.now()); /* мимо кэша CDN после выкладки */
   const MODE = document.body.dataset.mode;
   const LANG = document.documentElement.lang || 'pt';
   const LOC = { pt: 'pt-PT', en: 'en-GB', ru: 'ru-RU', es: 'es-ES', de: 'de-DE' }[LANG] || 'pt-PT';
@@ -65,10 +66,10 @@
   }
 
   Promise.all([
-    fetch(BASE + 'ui.' + LANG + '.json').then(r => r.json()),
-    fetch(BASE + 'ui.pt.json').then(r => r.json()),
-    fetch(BASE + 'data/masters.json').then(r => r.json()),
-    MODE === 'app-mestre' ? fetch(BASE + 'data/demo-agenda.json').then(r => r.json()) : null
+    fetch(BASE + 'ui.' + LANG + '.json' + VQ).then(r => r.json()),
+    fetch(BASE + 'ui.pt.json' + VQ).then(r => r.json()),
+    fetch(BASE + 'data/masters.json' + VQ).then(r => r.json()),
+    MODE === 'app-mestre' ? fetch(BASE + 'data/demo-agenda.json' + VQ).then(r => r.json()) : null
   ]).then(([T, P, M, D]) => {
     if (MODE === 'app-mestre') mestre(T, P, M.masters || [], D);
     else cliente(T, P, M.masters || []);
