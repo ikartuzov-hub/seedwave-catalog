@@ -98,5 +98,36 @@
  "reqSend": "Enviar pedido",
  "reqOk": "¡Pedido enviado! El profesional lo recibe por WhatsApp en portugués, con botones para responder. Te avisamos en cuanto confirme.",
  "reqErr": "No se envió — revisa la conexión e inténtalo de nuevo.",
- "reqOr": "o escríbele directamente:"
+ "reqOr": "o escríbele directamente:",
+ "app": {
+  "cliente": {
+   "title": "Mi Tenho quem!",
+   "short": "Tenho quem!",
+   "kicker": "Tenho quem! · Cliente",
+   "welcome": "¡Bienvenido! Solo una vez:",
+   "welcomeSub": "Tu dirección y teléfono — el profesional ve enseguida dónde es y cuánto tarda en llegar.",
+   "addrT": "Tu dirección",
+   "addrHint": "Calle, número, piso — como en Google Maps.",
+   "addrPh": "Calle, número, piso, ciudad",
+   "telPh": "Tu teléfono / WhatsApp",
+   "namePh": "Tu nombre (opcional)",
+   "mapHint": "¿Es aquí? El profesional ve este punto.",
+   "save": "Guardar",
+   "change": "Cambiar",
+   "newT": "Nuevo pedido",
+   "dayT": "¿Qué día?",
+   "timeT": "¿A qué hora?",
+   "pickJobFirst": "Elige primero el trabajo.",
+   "send": "Enviar pedido",
+   "sendNote": "El profesional lo recibe por WhatsApp en portugués, con botones para responder.",
+   "sent": "¡Enviado! Te avisamos en cuanto confirme.",
+   "err": "No se envió — revisa la conexión.",
+   "mineT": "Mis pedidos",
+   "mineEmpty": "Aún no hay pedidos.",
+   "stWait": "esperando respuesta",
+   "today": "Hoy",
+   "tomorrow": "Mañana",
+   "install": "En la pantalla: iPhone — Compartir → Añadir a pantalla de inicio; Android — ⋮ → Añadir a pantalla de inicio."
+  }
+ }
 }

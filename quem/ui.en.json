@@ -98,5 +98,36 @@
  "reqSend": "Send request",
  "reqOk": "Request sent! The handyman gets it on WhatsApp in Portuguese, with buttons to reply. We'll message you as soon as he confirms.",
  "reqErr": "Not sent — check your connection and try again.",
- "reqOr": "or write to him directly:"
+ "reqOr": "or write to him directly:",
+ "app": {
+  "cliente": {
+   "title": "My Tenho quem!",
+   "short": "Tenho quem!",
+   "kicker": "Tenho quem! · Client",
+   "welcome": "Welcome! Just once:",
+   "welcomeSub": "Your address and phone — the handyman sees right away where it is and how long the drive takes.",
+   "addrT": "Your address",
+   "addrHint": "Street, number, floor — as on Google Maps.",
+   "addrPh": "Street, number, floor, town",
+   "telPh": "Your phone / WhatsApp",
+   "namePh": "Your name (optional)",
+   "mapHint": "Is this the place? The handyman sees this pin.",
+   "save": "Save",
+   "change": "Change",
+   "newT": "New request",
+   "dayT": "Which day?",
+   "timeT": "What time?",
+   "pickJobFirst": "Pick the job first.",
+   "send": "Send request",
+   "sendNote": "The handyman gets it on WhatsApp in Portuguese, with buttons to reply.",
+   "sent": "Sent! We'll let you know as soon as he confirms.",
+   "err": "Not sent — check your connection.",
+   "mineT": "My requests",
+   "mineEmpty": "No requests yet.",
+   "stWait": "waiting for reply",
+   "today": "Today",
+   "tomorrow": "Tomorrow",
+   "install": "Add to Home Screen: iPhone — Share → Add to Home Screen; Android — ⋮ → Add to Home screen."
+  }
+ }
 }

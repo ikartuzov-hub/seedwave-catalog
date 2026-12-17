@@ -1,0 +1,52 @@
+{
+ "_": "Слой 3 — вопросы-ответы поддержки «Tenho quem!» (раздел 1 панели «Подсказка Аватара»): сайт, Приложение заказчика и Приложение мастера. Только факты со страниц; DE — на вычитку. Этот же файл читает сервер Аватара (режим поддержки).",
+ "name": { "ru": "Tenho quem!", "pt": "Tenho quem!", "en": "Tenho quem!", "es": "Tenho quem!", "de": "Tenho quem!" },
+ "page": "https://seedwave.pt/quem/",
+ "sec": {
+  "hero": "первый экран",
+  "setup": "адрес и телефон заказчика (один раз)",
+  "me": "адрес заказчика",
+  "novo": "новая заявка: работа, день, время, мастер",
+  "mine": "мои заявки",
+  "novos": "Приложение мастера: новые заявки (Aceito / Outro dia / Não posso)",
+  "agenda": "Приложение мастера: агенда",
+  "mes": "Приложение мастера: этот месяц",
+  "mais": "разговорник и карточка"
+ },
+ "ru": [
+  { "q": "Сколько это стоит?", "a": "Для вас и для мастера — бесплатно. Комиссий нет: работу вы оплачиваете мастеру напрямую, по его цене на карточке." },
+  { "q": "Мастер не говорит по-русски — как мы договоримся?", "a": "Заявка уходит ему в WhatsApp уже на португальском. На встрече откройте «Разговорник»: нажмите фразу — телефон произнесёт её по-португальски и покажет крупно." },
+  { "q": "Зачем мой адрес?", "a": "Мастер сразу видит точку на карте и сколько ехать — не надо объяснять дорогу. Адрес хранится на вашем телефоне, его можно изменить кнопкой «Изменить»." },
+  { "q": "Мастер занят в мой день — что будет?", "a": "Он предложит другой день и время кнопками, а вам придёт сообщение на вашем языке: «Подходит», «Другое время» или «Отменить»." },
+  { "q": "Как поставить приложение на экран?", "a": "iPhone: в Safari «Поделиться» → «На экран „Домой“». Android: в Chrome ⋮ → «Добавить на главный экран». Магазин приложений не нужен." }
+ ],
+ "pt": [
+  { "q": "Quanto custa?", "a": "É grátis para o cliente e para o profissional. Sem comissões: o trabalho paga-se diretamente ao profissional, ao preço da ficha." },
+  { "q": "Como recebo os pedidos?", "a": "No teu WhatsApp, em português, com três botões: Aceito, Outro dia, Não posso. Também aparecem em «A minha agenda»." },
+  { "q": "Não posso no dia que o cliente pediu.", "a": "Carrega em «Outro dia», escolhe o dia e a hora. O cliente recebe a proposta na língua dele e responde com um botão." },
+  { "q": "Como vejo onde é e quanto tempo demoro?", "a": "Em cada pedido: «Mapa» mostra o ponto; «Quanto tempo de carro» abre o Google Maps com o percurso desde onde estás." },
+  { "q": "Como ponho a agenda no calendário do telefone?", "a": "Num pedido confirmado, carrega em «Calendário» — fica no calendário do telefone com a morada e um aviso uma hora antes." },
+  { "q": "Como saio da lista?", "a": "Diz ao Igor ou carrega em «Quero sair» na tua ficha — tiramos no mesmo dia." }
+ ],
+ "en": [
+  { "q": "How much does it cost?", "a": "Free for you and for the handyman. No commission: you pay the handyman directly, at the price on his card." },
+  { "q": "The handyman doesn't speak English — how do we agree?", "a": "Your request reaches him on WhatsApp already in Portuguese. At the visit, open the phrasebook: tap a phrase and the phone says it in Portuguese and shows it large." },
+  { "q": "Why my address?", "a": "The handyman sees the pin on the map and how long the drive is — no need to explain the way. It stays on your phone; change it with «Change»." },
+  { "q": "He's busy on my day — what happens?", "a": "He proposes another day and time with buttons, and you get a message in your language: «Fits», «Another time» or «Cancel»." },
+  { "q": "How do I add the app to my screen?", "a": "iPhone: Safari → Share → Add to Home Screen. Android: Chrome → ⋮ → Add to Home screen. No app store needed." }
+ ],
+ "es": [
+  { "q": "¿Cuánto cuesta?", "a": "Gratis para ti y para el profesional. Sin comisiones: el trabajo se paga directamente al profesional, al precio de su ficha." },
+  { "q": "El profesional no habla español — ¿cómo nos entendemos?", "a": "Tu pedido le llega por WhatsApp ya en portugués. En la visita abre el «Traductor de bolsillo»: toca una frase y el teléfono la dice en portugués y la muestra en grande." },
+  { "q": "¿Para qué mi dirección?", "a": "El profesional ve el punto en el mapa y cuánto tarda en llegar. Se guarda en tu teléfono; cámbiala con «Cambiar»." },
+  { "q": "Está ocupado el día que pedí — ¿qué pasa?", "a": "Propone otro día y hora con botones, y te llega un mensaje en tu idioma: «Me va bien», «Otra hora» o «Cancelar»." },
+  { "q": "¿Cómo pongo la app en la pantalla?", "a": "iPhone: Safari → Compartir → Añadir a pantalla de inicio. Android: Chrome → ⋮ → Añadir a pantalla de inicio. Sin tienda de apps." }
+ ],
+ "de": [
+  { "q": "Was kostet das?", "a": "Für Sie und den Handwerker kostenlos. Keine Provision: Sie bezahlen den Handwerker direkt, zum Preis auf seiner Karte." },
+  { "q": "Der Handwerker spricht kein Deutsch — wie verständigen wir uns?", "a": "Ihre Anfrage erreicht ihn per WhatsApp schon auf Portugiesisch. Beim Termin öffnen Sie den Sprachführer: Satz antippen — das Telefon spricht ihn auf Portugiesisch und zeigt ihn groß." },
+  { "q": "Wozu meine Adresse?", "a": "Der Handwerker sieht den Punkt auf der Karte und wie lange er fährt. Sie bleibt auf Ihrem Telefon; ändern mit «Ändern»." },
+  { "q": "Er hat an meinem Tag keine Zeit — was passiert?", "a": "Er schlägt per Button einen anderen Tag und eine Uhrzeit vor, und Sie bekommen eine Nachricht in Ihrer Sprache: «Passt», «Andere Zeit» oder «Absagen»." },
+  { "q": "Wie lege ich die App auf den Bildschirm?", "a": "iPhone: Safari → Teilen → Zum Home-Bildschirm. Android: Chrome → ⋮ → Zum Startbildschirm hinzufügen. Kein App-Store nötig." }
+ ]
+}

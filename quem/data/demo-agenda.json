@@ -1,0 +1,10 @@
+{
+ "_": "Демо-агенда Приложения мастера (показ 18.12.2026). day — смещение от «сегодня», h/min — время. Клиенты вымышленные, кроме первого показа у Игоря. После «Sim» — живые заявки из Notion «Заявки».",
+ "month": { "jobs": 6, "recs": 2 },
+ "items": [
+  { "id": "d1", "status": "novo", "day": 1, "h": 9, "jobs": ["lights", "shelves"], "client": "Igor K.", "lang": "ru", "addr": "Estrada Monumental 440, Funchal" },
+  { "id": "d2", "status": "confirmado", "day": 0, "h": 14, "jobs": ["ikea"], "client": "Mark T.", "lang": "en", "addr": "Rua da Carreira 100, Funchal" },
+  { "id": "d3", "status": "confirmado", "day": 2, "h": 11, "jobs": ["appliances"], "client": "Anna S.", "lang": "de", "addr": "Caminho do Monte 50, Funchal" },
+  { "id": "d4", "status": "espera", "day": 4, "h": 9, "jobs": ["doors", "repairs"], "client": "Lucía M.", "lang": "es", "addr": "Rua de São Martinho 20, Funchal" }
+ ]
+}

@@ -18,7 +18,7 @@ esc = lambda s: html.escape(s, quote=True)
 KEYS = ["title", "liteTitle", "metaDesc", "kicker", "heroTitle", "heroSub", "liteHero", "liteSub", "jobLabel", "phrasesTitle",
         "phrasesSub", "phrasesBtn", "voiceNote", "howTitle", "honest", "gdpr", "close", "langLabel", "themeLabel",
         "toFull", "toLite", "offlineHint"]
-shell = ["./engine.js", "./engine.css", "./quem-icon.svg", "./data/masters.json", "./data/phrases.json",
+shell = ["./engine.js", "./engine.css", "./app/app.js", "./app/app.css", "./data/demo-agenda.json", "./quem-icon.svg", "./data/masters.json", "./data/phrases.json",
          "./data/phrases-mestre.json", "./mestre/", "./mestre/ficha/"]
 
 def write(dest, out):
@@ -80,8 +80,34 @@ def mestre(T):
         write(ROOT / canon[len(BASE):] / "index.html", out)
     manifest("quem-mestre", "pt", "/quem/mestre/ficha/", M["title"])
 
+def app(lang, T, who):
+    """Приложения (страница с иконкой): мастер — /quem/app/mestre/ (PT-PT), заказчик — /quem/app/cliente/{lang}/. Всегда noindex."""
+    A = T["app"][who]
+    sub = f"app/{who}/" + (ld(lang) if who == "cliente" else "")
+    rel = "../" * sub.count("/")
+    man = f"quem-app-{who}" + (f"-{lang}" if who == "cliente" else "")
+    menu = "".join(f'<a href="{rel}app/cliente/{ld(l)}" hreflang="{l}"{" aria-current=\"true\"" if l == lang else ""}>{l.upper()}</a>' for l in LANGS)
+    tool = (f'<button class="rb" id="langBtn" type="button" aria-label="{esc(T["langLabel"])}">{lang.upper()}</button>'
+            f'<nav class="menu" id="langMenu">{menu}</nav>') if who == "cliente" else ""
+    raw = {"lang": lang, "rel": rel, "canon": BASE + sub, "v": V, "man": man, "mode": "app-" + who, "langTool": tool,
+           "aTitle": esc(A["title"]), "aShort": esc(A["short"]), "metaDesc": esc(T["metaDesc"]), "themeLabel": esc(T["themeLabel"])}
+    out = tpl("app.html")
+    for k, v in raw.items():
+        out = out.replace("{{" + k + "}}", v)
+    write(ROOT / sub / "index.html", out)
+    m = {"id": f"/quem/{sub}", "name": A["title"], "short_name": A["short"], "description": T["metaDesc"], "lang": lang,
+         "start_url": f"/quem/{sub}", "scope": "/quem/", "display": "standalone", "background_color": "#06141b", "theme_color": "#06141b",
+         "icons": [{"src": "/quem/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                   {"src": "/quem/icon-512.png", "sizes": "512x512", "type": "image/png"},
+                   {"src": "/quem/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+    (ROOT / "m" / f"{man}.webmanifest").write_text(json.dumps(m, ensure_ascii=False, indent=2), encoding="utf-8")
+    shell.append(f"./{sub}")
+
 for lang in LANGS:
     T = json.loads((ROOT / f"ui.{lang}.json").read_text(encoding="utf-8"))
+    app(lang, T, "cliente")
+    if lang == "pt":
+        app(lang, T, "mestre")
     page(lang, T, False); page(lang, T, True)
     if lang == "pt":
         mestre(T)

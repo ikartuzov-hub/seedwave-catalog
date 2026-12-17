@@ -98,5 +98,36 @@
  "reqSend": "Anfrage senden",
  "reqOk": "Anfrage gesendet! Der Handwerker bekommt sie per WhatsApp auf Portugiesisch, mit Antwort-Buttons. Wir melden uns, sobald er bestätigt.",
  "reqErr": "Nicht gesendet — bitte Verbindung prüfen und erneut versuchen.",
- "reqOr": "oder schreiben Sie ihm direkt:"
+ "reqOr": "oder schreiben Sie ihm direkt:",
+ "app": {
+  "cliente": {
+   "title": "Mein Tenho quem!",
+   "short": "Tenho quem!",
+   "kicker": "Tenho quem! · Kunde",
+   "welcome": "Willkommen! Nur einmal:",
+   "welcomeSub": "Ihre Adresse und Telefonnummer — der Handwerker sieht sofort, wo es ist und wie lange er fährt.",
+   "addrT": "Ihre Adresse",
+   "addrHint": "Straße, Hausnummer, Stock — wie bei Google Maps.",
+   "addrPh": "Straße, Nr., Stock, Ort",
+   "telPh": "Ihre Telefonnummer / WhatsApp",
+   "namePh": "Ihr Name (optional)",
+   "mapHint": "Ist es hier? Der Handwerker sieht diesen Punkt.",
+   "save": "Speichern",
+   "change": "Ändern",
+   "newT": "Neue Anfrage",
+   "dayT": "Welcher Tag?",
+   "timeT": "Um wie viel Uhr?",
+   "pickJobFirst": "Bitte zuerst die Arbeit wählen.",
+   "send": "Anfrage senden",
+   "sendNote": "Der Handwerker bekommt sie per WhatsApp auf Portugiesisch, mit Antwort-Buttons.",
+   "sent": "Gesendet! Wir melden uns, sobald er bestätigt.",
+   "err": "Nicht gesendet — bitte Verbindung prüfen.",
+   "mineT": "Meine Anfragen",
+   "mineEmpty": "Noch keine Anfragen.",
+   "stWait": "wartet auf Antwort",
+   "today": "Heute",
+   "tomorrow": "Morgen",
+   "install": "Auf den Startbildschirm: iPhone — Teilen → Zum Home-Bildschirm; Android — ⋮ → Zum Startbildschirm hinzufügen."
+  }
+ }
 }
