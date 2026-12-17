@@ -134,5 +134,13 @@
   "outMsg": "Tenho quem! — {name}: quero sair da lista.",
   "back": "Voltar",
   "demo": "Ver como me escrevem"
- }
+ },
+ "reqTitle": "Pedir pelo Tenho quem!",
+ "reqPhone": "O seu telefone / WhatsApp",
+ "reqWhere": "Onde? (zona ou morada)",
+ "reqName": "O seu nome (opcional)",
+ "reqSend": "Enviar pedido",
+ "reqOk": "Pedido enviado! O profissional recebe-o no WhatsApp, com botões para responder. Avisamos assim que ele confirmar.",
+ "reqErr": "Não foi enviado — verifique a internet e tente outra vez.",
+ "reqOr": "ou escreva-lhe diretamente:"
 }

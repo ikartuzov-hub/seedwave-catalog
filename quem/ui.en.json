@@ -90,5 +90,13 @@
  "recTitle": "Who recommends",
  "say": "Say",
  "and": " and ",
- "liteTitle": "Tenho quem! Lite — trusted local pros in Madeira, with translation"
+ "liteTitle": "Tenho quem! Lite — trusted local pros in Madeira, with translation",
+ "reqTitle": "Request through Tenho quem!",
+ "reqPhone": "Your phone / WhatsApp",
+ "reqWhere": "Where? (area or address)",
+ "reqName": "Your name (optional)",
+ "reqSend": "Send request",
+ "reqOk": "Request sent! The handyman gets it on WhatsApp in Portuguese, with buttons to reply. We'll message you as soon as he confirms.",
+ "reqErr": "Not sent — check your connection and try again.",
+ "reqOr": "or write to him directly:"
 }

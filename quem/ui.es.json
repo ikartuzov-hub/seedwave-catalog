@@ -90,5 +90,13 @@
  "recTitle": "Quién recomienda",
  "say": "Decir",
  "and": " y ",
- "liteTitle": "Tenho quem! Lite — profesionales de confianza en Madeira, con traducción"
+ "liteTitle": "Tenho quem! Lite — profesionales de confianza en Madeira, con traducción",
+ "reqTitle": "Pedir a través de Tenho quem!",
+ "reqPhone": "Tu teléfono / WhatsApp",
+ "reqWhere": "¿Dónde? (zona o dirección)",
+ "reqName": "Tu nombre (opcional)",
+ "reqSend": "Enviar pedido",
+ "reqOk": "¡Pedido enviado! El profesional lo recibe por WhatsApp en portugués, con botones para responder. Te avisamos en cuanto confirme.",
+ "reqErr": "No se envió — revisa la conexión e inténtalo de nuevo.",
+ "reqOr": "o escríbele directamente:"
 }

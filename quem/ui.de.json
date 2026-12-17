@@ -90,5 +90,13 @@
  "recTitle": "Wer empfiehlt",
  "say": "Sagen",
  "and": " und ",
- "liteTitle": "Tenho quem! Lite — vertrauenswürdige Handwerker auf Madeira, mit Übersetzung"
+ "liteTitle": "Tenho quem! Lite — vertrauenswürdige Handwerker auf Madeira, mit Übersetzung",
+ "reqTitle": "Anfrage über Tenho quem!",
+ "reqPhone": "Ihre Telefonnummer / WhatsApp",
+ "reqWhere": "Wo? (Gegend oder Adresse)",
+ "reqName": "Ihr Name (optional)",
+ "reqSend": "Anfrage senden",
+ "reqOk": "Anfrage gesendet! Der Handwerker bekommt sie per WhatsApp auf Portugiesisch, mit Antwort-Buttons. Wir melden uns, sobald er bestätigt.",
+ "reqErr": "Nicht gesendet — bitte Verbindung prüfen und erneut versuchen.",
+ "reqOr": "oder schreiben Sie ihm direkt:"
 }

@@ -11,6 +11,7 @@
   const LANG = LANGS.includes(document.documentElement.lang) ? document.documentElement.lang : 'pt';
   const CONTACT = 'i.kartuzov@gmail.com';
   const WHEN = ['asap', 'week', 'next', 'nopress'];
+  const HOOK = 'https://hook.eu1.make.com/6m743i4j3hifspxsq8657wtg96qxfcrd'; /* Make «nTq · Заявка → мастеру»: Notion «Заявки» + шаблон pedido_novo мастеру */
   const VOICE = { pt: 'pt-PT', ru: 'ru-RU', en: 'en-GB', es: 'es-ES', de: 'de-DE' };
   const PLAY = '<span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span>';
   const $ = (s, r = document) => r.querySelector(s);
@@ -104,6 +105,29 @@
     });
     $('#app').querySelectorAll('[data-when]').forEach(b => b.onclick = () => { S.when = b.dataset.when; render(); });
     $('#app').querySelectorAll('[data-wa]').forEach(a => a.addEventListener('click', () => track('quem_whatsapp', { master: a.dataset.wa, jobs: S.jobs.join(',') })));
+    $('#app').querySelectorAll('form[data-req]').forEach(f => f.onsubmit = e => { e.preventDefault(); send(f); });
+  }
+
+  /* ---------- заявка через номер Tenho quem!: вебхук Make → строка в Notion → мастеру шаблон с кнопками Aceito / Outro dia / Não posso ---------- */
+  function send(f) {
+    const m = M.find(x => x.id === f.dataset.req); if (!m) return;
+    const v = n => ((f.elements[n] && f.elements[n].value) || '').trim();
+    if (v('hp')) return; /* ловушка для ботов */
+    const jobs = S.jobs.filter(j => m.jobs.includes(j)).map(j => P.jobsMsg[j]);
+    const body = new URLSearchParams({
+      trabalho: jobs.join(', '), quando: S.when ? P.whenMsg[S.when] : 'a combinar', onde: v('onde') || 'Funchal',
+      mestre: m.name, mestre_id: m.id, tel_mestre: (m.consent && m.phone) || '',
+      cliente: v('cliente'), tel_cliente: v('tel').replace(/[^\d+]/g, ''), lang: LANG
+    });
+    const btn = f.querySelector('button'); btn.disabled = true;
+    const out = ok => {
+      btn.disabled = ok;
+      const r = f.querySelector('.req-msg'); r.hidden = false; r.textContent = ok ? T.reqOk : T.reqErr; r.classList.toggle('bad', !ok);
+      if (ok) f.querySelectorAll('input').forEach(i => { i.disabled = true; });
+    };
+    fetch(HOOK, { method: 'POST', mode: 'no-cors', body })
+      .then(() => { out(true); track('quem_pedido', { master: m.id, jobs: S.jobs.join(','), demo: DEMO }); })
+      .catch(() => out(false));
   }
 
   function message(m, D) {
@@ -134,6 +158,16 @@
     const tags = m.jobs.map(j => `<span class="tag">${esc(T.jobs[j])}</span>`).join('');
     const ptMsg = message(m, P);
     const trMsg = LANG === 'pt' ? '' : `<div class="tr">${esc(T.msgMeaning)}: ${esc(message(m, T))}</div>`;
+    const req = live ? `<form class="req" data-req="${esc(m.id)}" autocomplete="on">
+        <p class="small-label">${esc(T.reqTitle)}</p>
+        <input name="tel" type="tel" inputmode="tel" required minlength="6" placeholder="${esc(T.reqPhone)}" autocomplete="tel">
+        <input name="onde" placeholder="${esc(T.reqWhere)}" autocomplete="street-address">
+        <input name="cliente" placeholder="${esc(T.reqName)}" autocomplete="name">
+        <input name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">${esc(T.reqSend)}</button>
+        <p class="req-msg" role="status" hidden></p>
+        <p class="hint">${esc(T.reqOr)}</p>
+      </form>` : '';
     const btn = live
       ? `<a class="btn wa" data-wa="${esc(m.id)}" href="https://wa.me/${esc(m.phone || '')}?text=${encodeURIComponent(ptMsg)}" target="_blank" rel="noopener">${esc(T.write)}</a>`
       : `<a class="btn wa" aria-disabled="true">${esc(T.write)}</a><p class="pending">${esc(T.pending)}</p>`;
@@ -147,7 +181,7 @@
       <div class="tags">${tags}${m.tools ? `<span class="tag">${esc(T.tools)}</span>` : ''}</div>
       <p class="rec-t">${esc(T.recTitle)}</p>${recs(m, T, LANG)}
       <div class="msg"><span class="small-label">${esc(T.msgLabel)}</span><div class="pt">${esc(ptMsg)}</div>${trMsg}</div>
-      ${btn}
+      ${req}${btn}
       <a class="report" href="mailto:${CONTACT}?subject=${encodeURIComponent('Tenho quem! — ' + m.name)}">${esc(T.report)}</a>
     </article>`;
   }
