@@ -121,13 +121,6 @@
    "de": "Kann ich bar oder mit MB WAY bezahlen?"
   },
   {
-   "pt": "Pode passar fatura com o meu NIF?",
-   "en": "Can you issue an invoice with my tax number (NIF)?",
-   "ru": "Можете выписать фатуру с моим NIF?",
-   "es": "¿Puede hacer factura con mi NIF?",
-   "de": "Können Sie eine Rechnung mit meiner Steuernummer (NIF) ausstellen?"
-  },
-  {
    "pt": "Está ótimo, muito obrigado!",
    "en": "It's great, thank you very much!",
    "ru": "Отлично, большое спасибо!",
@@ -141,5 +134,17 @@
    "es": "¿Puedo volver a contactarle para otros trabajos?",
    "de": "Darf ich Sie für weitere Arbeiten wieder kontaktieren?"
   }
- ]
+ ],
+ "_later": {
+  "_": "Снято 17.12.2026 по решению Игоря: на тестах без оформления документов (фатура с NIF). Вернуть — перенести обратно в phrases.",
+  "phrases": [
+   {
+    "pt": "Pode passar fatura com o meu NIF?",
+    "en": "Can you issue an invoice with my tax number (NIF)?",
+    "ru": "Можете выписать фатуру с моим NIF?",
+    "es": "¿Puede hacer factura con mi NIF?",
+    "de": "Können Sie eine Rechnung mit meiner Steuernummer (NIF) ausstellen?"
+   }
+  ]
+ }
 }
