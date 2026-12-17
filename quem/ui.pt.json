@@ -171,7 +171,8 @@
    "stWait": "à espera de resposta",
    "today": "Hoje",
    "tomorrow": "Amanhã",
-   "install": "Ponha no ecrã: no iPhone — Partilhar → Adicionar ao ecrã principal; no Android — ⋮ → Adicionar ao ecrã principal."
+   "install": "Ponha no ecrã: no iPhone — Partilhar → Adicionar ao ecrã principal; no Android — ⋮ → Adicionar ao ecrã principal.",
+   "later": "Mais tarde…"
   },
   "mestre": {
    "title": "Tenho quem! · A minha agenda",
@@ -215,7 +216,8 @@
    "phrases": "Frases para falar com o cliente",
    "ficha": "A minha ficha",
    "demo": "Exemplo com dados de demonstração — os teus pedidos reais aparecem aqui depois do «Sim».",
-   "install": "Põe no ecrã: no iPhone — Partilhar → Adicionar ao ecrã principal; no Android — ⋮ → Adicionar ao ecrã principal."
+   "install": "Põe no ecrã: no iPhone — Partilhar → Adicionar ao ecrã principal; no Android — ⋮ → Adicionar ao ecrã principal.",
+   "later": "Mais tarde…"
   }
  }
 }

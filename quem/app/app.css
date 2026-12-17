@@ -39,3 +39,4 @@ main#app{padding-bottom:84px}
 .demo-note{text-align:center;font-size:13px;color:var(--ink-soft);margin:8px 0}
 .install{font-size:14px;color:var(--ink-soft);margin:10px 72px 0 0}
 .card .btn+.btn{margin-top:8px}
+.chip.later{border-style:dashed;color:var(--accent)}

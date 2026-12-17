@@ -12,7 +12,7 @@
   const LANG = document.documentElement.lang || 'pt';
   const LOC = { pt: 'pt-PT', en: 'en-GB', ru: 'ru-RU', es: 'es-ES', de: 'de-DE' }[LANG] || 'pt-PT';
   const HOOK = 'https://hook.eu1.make.com/6m743i4j3hifspxsq8657wtg96qxfcrd';
-  const HOURS = [9, 11, 14, 16];
+  const HOURS = [9, 10, 11, 12], LATER = [13, 14, 15, 16, 17, 18, 19]; /* утро кнопками + «Позже» — после обеда, тоже кнопками */
   const $ = (s, r = document) => r.querySelector(s);
   const qs = new URLSearchParams(location.search);
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -45,6 +45,9 @@
     return wd + ' ' + d.getDate() + '/' + (d.getMonth() + 1);
   };
   const fmtTime = d => new Intl.DateTimeFormat(LOC, { hour: '2-digit', minute: '2-digit' }).format(d);
+  const hourChips = (sel, open, A, fmt) => HOURS.map(h => `<button class="chip small" type="button" data-h="${h}" aria-pressed="${sel === h}">${fmt(h)}</button>`).join('')
+    + (open || LATER.includes(sel) ? LATER.map(h => `<button class="chip small" type="button" data-h="${h}" aria-pressed="${sel === h}">${fmt(h)}</button>`).join('')
+      : `<button class="chip small later" type="button" data-later="1">${esc(A.later)}</button>`);
   const days7 = A => Array.from({ length: 7 }, (_, i) => { const d = addDays(day0(), i + 1); return { i: i + 1, label: fmtDay(d, A), d }; });
 
   /* ---------- карта и календарь ---------- */
@@ -100,7 +103,7 @@
       if (x.status === 'novo' && !x.pick) acts = `<div class="acts"><button class="btn" data-act="ok" type="button">${esc(A.aceito)}</button>
           <button class="btn ghost" data-act="other" type="button">${esc(A.outro)}</button><button class="btn ghost" data-act="no" type="button">${esc(A.nao)}</button></div>`;
       if (x.pick) acts = `<p class="label">${esc(A.pickDay)}</p><div class="grid g4">${days7(A).map(d => `<button class="chip small" type="button" data-day="${d.i}" aria-pressed="${x.pd === d.i}">${esc(d.label)}</button>`).join('')}</div>
-          <p class="label" style="margin-top:12px">${esc(A.pickTime)}</p><div class="grid g4">${HOURS.map(h => `<button class="chip small" type="button" data-h="${h}" aria-pressed="${x.ph === h}">${h}h00</button>`).join('')}</div>
+          <p class="label" style="margin-top:12px">${esc(A.pickTime)}</p><div class="grid g4">${hourChips(x.ph, x.later, A, h => h + 'h00')}</div>
           <button class="btn" data-act="propose" type="button" ${x.pd && x.ph ? '' : 'disabled'}>${esc(A.propose)}</button>`;
       return `<article class="it" data-id="${x.id}">${top}${map}${tools}${acts}</article>`;
     }
@@ -136,6 +139,7 @@
         }));
         el.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { x.pd = +b.dataset.day; render(); });
         el.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { x.ph = +b.dataset.h; render(); });
+        el.querySelectorAll('[data-later]').forEach(b => b.onclick = () => { x.later = true; render(); });
       });
     }
     render();
@@ -145,7 +149,7 @@
   /* ================= Приложение заказчика (5 языков) ================= */
   function cliente(T, P, M) {
     const A = T.app.cliente;
-    const S = { jobs: [], day: null, h: null, m: null };
+    const S = { jobs: [], day: null, h: null, m: null, later: false };
     let me = store.get('me') || null; /* {addr, tel, name} — один раз */
     let mine = store.get('mine') || [];
 
@@ -181,7 +185,7 @@
         <section class="card" data-sec="novo"><p class="label">${esc(A.newT)}</p>
           <p class="label">${esc(T.jobLabel)}</p><div class="grid">${jobsT}</div>
           <p class="label" style="margin-top:16px">${esc(A.dayT)}</p><div class="grid g4">${days7(A).map(d => `<button class="chip small" type="button" data-day="${d.i}" aria-pressed="${S.day === d.i}">${esc(d.label)}</button>`).join('')}</div>
-          <p class="label" style="margin-top:16px">${esc(A.timeT)}</p><div class="grid g4">${HOURS.map(h => `<button class="chip small" type="button" data-h="${h}" aria-pressed="${S.h === h}">${h}:00</button>`).join('')}</div>
+          <p class="label" style="margin-top:16px">${esc(A.timeT)}</p><div class="grid g4">${hourChips(S.h, S.later, A, h => h + ':00')}</div>
           <p class="label" style="margin-top:16px">${esc(T.mastersTitle)}</p>${masters}
           <button class="btn" id="send" type="button" ${ready ? '' : 'disabled'}>${esc(A.send)}</button>
           <p class="hint">${esc(A.sendNote)}</p>
@@ -193,6 +197,7 @@
       $('#app').querySelectorAll('[data-job]').forEach(b => b.onclick = () => { const id = b.dataset.job; S.jobs = S.jobs.includes(id) ? S.jobs.filter(j => j !== id) : S.jobs.concat(id); render(); });
       $('#app').querySelectorAll('[data-day]').forEach(b => b.onclick = () => { S.day = +b.dataset.day; render(); });
       $('#app').querySelectorAll('[data-h]').forEach(b => b.onclick = () => { S.h = +b.dataset.h; render(); });
+      $('#app').querySelectorAll('[data-later]').forEach(b => b.onclick = () => { S.later = true; render(); });
       $('#app').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.m = b.dataset.m; render(); });
       $('#send').onclick = send;
     }
@@ -206,7 +211,7 @@
       const b = $('#send'); b.disabled = true;
       fetch(HOOK, { method: 'POST', mode: 'no-cors', body }).then(() => {
         mine.push({ at: when.getTime(), jobs: S.jobs.map(j => T.jobs[j]).join(', '), master: m.name }); store.set('mine', mine);
-        track('quem_pedido', { master: m.id, via: 'app' }); S.jobs = []; S.day = S.h = null; toast(A.sent); render();
+        track('quem_pedido', { master: m.id, via: 'app' }); S.jobs = []; S.day = S.h = null; S.later = false; toast(A.sent); render();
       }).catch(() => { b.disabled = false; toast(A.err); });
     }
     render();
