@@ -87,7 +87,7 @@
  "s_ask_avatar": "Noch eine Frage? Tipp auf «Den Avatar fragen»: Er antwortet sofort und gibt Schwieriges an Igor weiter.",
  "calcHonest": "Keine Beratung und kein Versprechen. Beträge sind «bis zu»: Es entscheiden IEM, Segurança Social und Finanças. Die Berechnung läuft auf deinem Telefon; deine Antworten werden nicht gesendet. Deine Karte geht nur an Igor, wenn du auf «Meine Karte an Igor schicken» tippst.",
  "shareBtn": "An jemanden schicken, der gründet",
- "shareText": "Du machst dich auf Madeira selbstständig? Prüf zuerst, welche Förderung dir zusteht — 6 Fragen per Button, kostenlos:",
+ "shareText": "⚠️ Du machst dich auf Madeira selbstständig? Warte 5 Minuten. Es gibt bis zu 30 000 € nicht rückzahlbare Förderung für den eigenen Arbeitsplatz — aber sie geht verloren, wenn du die Tätigkeit vor dem Antrag anmeldest. Prüf deinen Fall mit 6 Tipps 👉",
  "shareCopied": "Link kopiert ✓",
  "avT": "Den Avatar fragen",
  "avS": "Beantwortet allgemeine Fragen sofort und gibt Schwieriges an Igor weiter — die Antwort kommt zu dir.",
@@ -114,5 +114,7 @@
  "helpBtn": "Meine Karte an Igor schicken",
  "helpNote": "Gesendet werden nur deine Karte und dein Kontakt.",
  "helpOk": "Erledigt. Igor schreibt dir persönlich.",
- "helpErr": "Senden hat nicht geklappt. Prüf Nummer oder E-Mail und versuch es noch einmal."
+ "helpErr": "Senden hat nicht geklappt. Prüf Nummer oder E-Mail und versuch es noch einmal.",
+ "ogNum": "bis zu 30 000 €",
+ "ogHook": "nicht rückzahlbar — wenn du vor der Anmeldung beantragst"
 }

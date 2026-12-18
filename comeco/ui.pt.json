@@ -87,7 +87,7 @@
  "s_ask_avatar": "Ficou uma dúvida — carrega em «Perguntar ao Avatar»: responde logo, e o mais complicado passa ao Igor.",
  "calcHonest": "Isto não é consultoria nem promessa. Os valores são «até»: decidem o IEM, a Segurança Social e as Finanças. O cálculo corre no teu telemóvel, as respostas não são enviadas. O teu mapa só segue para o Igor se carregares em «Enviar o meu mapa ao Igor».",
  "shareBtn": "Enviar a quem vai abrir negócio",
- "shareText": "Vais abrir o teu negócio na Madeira? Vê primeiro que apoio te cabe — 6 perguntas com botões, grátis:",
+ "shareText": "⚠️ Vais abrir atividade em janeiro? Espera 5 minutos. Na Madeira há apoio a fundo perdido de até 30 mil € para quem cria o próprio emprego — mas perde-se se abrires atividade antes de pedir. Vê o teu caso em 6 toques 👉",
  "shareCopied": "Link copiado ✓",
  "avT": "Perguntar ao Avatar",
  "avS": "Responde já às dúvidas gerais, e o mais complicado passa ao Igor — a resposta chega-te.",
@@ -114,5 +114,7 @@
  "helpBtn": "Enviar o meu mapa ao Igor",
  "helpNote": "Só seguem o teu mapa e o contacto.",
  "helpOk": "Feito. O Igor fala contigo pessoalmente.",
- "helpErr": "Não foi possível enviar. Confirma o número ou o e-mail e tenta de novo."
+ "helpErr": "Não foi possível enviar. Confirma o número ou o e-mail e tenta de novo.",
+ "ogNum": "até 30 000 €",
+ "ogHook": "a fundo perdido — se pedires antes de abrir atividade"
 }

@@ -46,16 +46,16 @@ def wrap(text, n):
 
 
 def og(lang, T):
-    lines = wrap(T["slogan"], 22)[:3]
-    ts = "".join(f'<text x="80" y="{318 + i * 72}" font-family="Inter Display, Inter, DejaVu Sans" font-weight="800" font-size="60" fill="#F3EAF0">{html.escape(l)}</text>' for i, l in enumerate(lines))
-    steps = "".join(f'<circle cx="{900 + i * 0}" cy="{170 + i * 90}" r="26" fill="{ACC if i < 3 else "#2A3A52"}"/><text x="900" y="{180 + i * 90}" text-anchor="middle" font-family="Inter, DejaVu Sans" font-weight="800" font-size="26" fill="#2A0717">{i + 1}</text>' for i in range(4))
+    hook = wrap(T["ogHook"], 34)[:2]
+    hs = "".join(f'<text x="80" y="{470 + i * 46}" font-family="Inter, DejaVu Sans" font-weight="700" font-size="36" fill="#F3EAF0">{html.escape(l)}</text>' for i, l in enumerate(hook))
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="{BG}"/>
-<g transform="translate(80 70) scale(1.1)">{INNER.replace('fill="#0E1725"', 'fill="#152133"')}</g>
-<text x="214" y="146" font-family="Inter Display, Inter, DejaVu Sans" font-weight="800" font-size="56" fill="#F3EAF0">Começo</text>
-<text x="80" y="240" font-family="Inter, DejaVu Sans" font-weight="700" font-size="24" letter-spacing="2" fill="{ACC}">MADEIRA · CRIEE · eJovem · SS · IRS</text>
-{ts}
-<path d="M900 170 V440" stroke="#2A3A52" stroke-width="8"/><path d="M900 170 V350" stroke="{ACC}" stroke-width="8"/>{steps}
-<text x="80" y="580" font-family="Inter, DejaVu Sans" font-weight="600" font-size="26" fill="#B3A4AE">seedwave.pt/comeco</text></svg>'''
+<circle cx="1060" cy="120" r="300" fill="{ACC}" opacity=".08"/>
+<g transform="translate(80 60) scale(1.0)">{INNER.replace('fill="#0E1725"', 'fill="#152133"')}</g>
+<text x="200" y="128" font-family="Inter Display, Inter, DejaVu Sans" font-weight="800" font-size="50" fill="#F3EAF0">Começo</text>
+<text x="80" y="232" font-family="Inter, DejaVu Sans" font-weight="800" font-size="30" letter-spacing="1" fill="#FFC46B">⚠ MADEIRA · 2027</text>
+<text x="74" y="388" font-family="Inter Display, Inter, DejaVu Sans" font-weight="900" font-size="148" fill="{ACC}">{html.escape(T["ogNum"])}</text>
+{hs}
+<text x="80" y="590" font-family="Inter, DejaVu Sans" font-weight="600" font-size="28" fill="#B3A4AE">seedwave.pt/comeco</text></svg>'''
     png(svg, ROOT / f"og-{lang}.png", 1200, 630)
     if lang == "pt":
         png(svg, ROOT / "og-image.png", 1200, 630)

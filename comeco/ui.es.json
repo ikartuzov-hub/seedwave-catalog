@@ -87,7 +87,7 @@
  "s_ask_avatar": "¿Te queda una duda? Pulsa «Preguntar al Avatar»: responde enseguida y pasa lo difícil a Igor.",
  "calcHonest": "Esto no es asesoría ni promesa. Las cuantías son «hasta»: deciden el IEM, la Segurança Social y Finanças. El cálculo se hace en tu teléfono; tus respuestas no se envían. Tu mapa solo llega a Igor si pulsas «Enviar mi mapa a Igor».",
  "shareBtn": "Enviar a quien va a abrir negocio",
- "shareText": "¿Vas a abrir tu negocio en Madeira? Mira primero qué apoyo te toca — 6 preguntas con botones, gratis:",
+ "shareText": "⚠️ ¿Vas a darte de alta como autónomo en Madeira? Espera 5 minutos. Hay hasta 30 000 € a fondo perdido para quien crea su propio empleo — pero se pierde si das de alta la actividad antes de pedirlo. Mira tu caso en 6 toques 👉",
  "shareCopied": "Enlace copiado ✓",
  "avT": "Preguntar al Avatar",
  "avS": "Responde enseguida a las dudas generales y pasa lo difícil a Igor — la respuesta te llega.",
@@ -114,5 +114,7 @@
  "helpBtn": "Enviar mi mapa a Igor",
  "helpNote": "Solo se envían tu mapa y tu contacto.",
  "helpOk": "Hecho. Igor te escribirá personalmente.",
- "helpErr": "No se pudo enviar. Revisa el número o el correo e inténtalo de nuevo."
+ "helpErr": "No se pudo enviar. Revisa el número o el correo e inténtalo de nuevo.",
+ "ogNum": "hasta 30 000 €",
+ "ogHook": "a fondo perdido — si lo pides antes de darte de alta"
 }
