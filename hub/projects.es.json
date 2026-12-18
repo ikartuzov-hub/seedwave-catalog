@@ -68,6 +68,23 @@
       }
     },
     {
+      "id": "comeco",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Começo\"><title>Começo</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FBEAF1\"/>  <g transform=\"translate(10.76 2.20) scale(0.8133)\"><path d=\"M67 30 A21 21 0 1 0 67 56\" fill=\"none\" stroke=\"#B8326B\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><path d=\"M52 64 L50 69 Q57 69 55 73.5 Q53 77 46 75.5\" fill=\"none\" stroke=\"#B8326B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>  <path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#B8326B\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
+      "category": "Ayudas",
+      "name": "Começo — tu propio negocio, en el orden correcto",
+      "hook": "¿Vas a trabajar por tu cuenta en Madeira? Seis preguntas con botones muestran qué apoyos te tocan (CRIEE, eJovem), cuánto es el «hasta» y en qué orden actuar — antes de Hacienda.",
+      "description": "Guía por los programas del IEM (CRIEE, eJovem), la exención de 12 meses de la Segurança Social, la rebaja del IRS al iniciar actividad, IRS Jovem y Madeira 2030. Señala la trampa principal: dar de alta la actividad antes de solicitar. Las respuestas se quedan en el teléfono; el Avatar responde dudas y pasa lo difícil a Igor. Cinco idiomas.",
+      "sectors": [
+        "Apoyo público",
+        "Empleo",
+        "Civic Tech"
+      ],
+      "stage": "mvp",
+      "investment": "",
+      "lookingFor": "Quien va a darse de alta · Profesionales y técnicos · Gestorías",
+      "demoLink": "https://seedwave.pt/comeco/es/"
+    },
+    {
       "id": "dubai-madeira-cooperative",
       "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2A8FC0\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M34 20 L34 74\"/><path d=\"M34 20 C64 20 64 74 34 74\"/><path d=\"M18 88 Q28 82 38 88 Q48 94 58 88 Q68 82 78 88\"/></svg>",
       "category": "Inmobiliario",

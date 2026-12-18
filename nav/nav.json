@@ -499,6 +499,26 @@
         "es": "Juego de regalos para grupos de Telegram",
         "de": "Geschenkespiel für Telegram-Gruppen"
       }
+    },
+    "comeco": {
+      "url": "https://seedwave.pt/comeco/",
+      "match": [
+        "seedwave.pt/comeco/"
+      ],
+      "label": {
+        "pt": "Começo",
+        "en": "Começo",
+        "ru": "Começo",
+        "es": "Começo",
+        "de": "Começo"
+      },
+      "tagline": {
+        "pt": "O teu negócio: primeiro o apoio",
+        "en": "Your business: support first",
+        "ru": "Своё дело: сначала деньги",
+        "es": "Tu negocio: primero el apoyo",
+        "de": "Eigenes Geschäft: erst Förderung"
+      }
     }
   },
   "related": {
@@ -540,12 +560,14 @@
     "painel.seedwave.pt/": [
       "trinta",
       "nam",
-      "contratar"
+      "contratar",
+      "comeco"
     ],
     "apoios.seedwave.pt/": [
       "trinta",
       "nam",
-      "contratar"
+      "contratar",
+      "comeco"
     ],
     "nam.seedwave.pt/": [
       "trinta",
@@ -584,7 +606,8 @@
     ],
     "seedwave.pt/trinta/": [
       "nam",
-      "contratar"
+      "contratar",
+      "comeco"
     ],
     "ajuda.seedwave.pt/acidente/": [
       "clic",
@@ -610,6 +633,11 @@
       "acidente",
       "clic",
       "cesd"
+    ],
+    "seedwave.pt/comeco/": [
+      "trinta",
+      "painel",
+      "prazos"
     ]
   }
 }

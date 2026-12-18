@@ -68,6 +68,23 @@
       }
     },
     {
+      "id": "comeco",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Começo\"><title>Começo</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FBEAF1\"/>  <g transform=\"translate(10.76 2.20) scale(0.8133)\"><path d=\"M67 30 A21 21 0 1 0 67 56\" fill=\"none\" stroke=\"#B8326B\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><path d=\"M52 64 L50 69 Q57 69 55 73.5 Q53 77 46 75.5\" fill=\"none\" stroke=\"#B8326B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>  <path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#B8326B\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
+      "category": "Apoios",
+      "name": "Começo — o teu próprio negócio, pela ordem certa",
+      "hook": "Vais trabalhar por conta própria na Madeira? Seis perguntas com botões mostram que apoios te cabem (CRIEE, eJovem), quanto é o «até» e por que ordem agir — antes das Finanças.",
+      "description": "Guia pelos programas do IEM (CRIEE, eJovem), isenção de 12 meses da Segurança Social, redução de IRS no início de atividade, IRS Jovem e Madeira 2030. Mostra a armadilha principal: abrir atividade antes da candidatura. Respostas ficam no telemóvel; o Avatar responde a dúvidas e passa o mais complicado ao Igor. Cinco línguas.",
+      "sectors": [
+        "Apoios públicos",
+        "Emprego",
+        "Civic Tech"
+      ],
+      "stage": "mvp",
+      "investment": "",
+      "lookingFor": "Quem vai abrir atividade · Profissionais e técnicos · Contabilistas",
+      "demoLink": "https://seedwave.pt/comeco/"
+    },
+    {
       "id": "dubai-madeira-cooperative",
       "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2A8FC0\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M34 20 L34 74\"/><path d=\"M34 20 C64 20 64 74 34 74\"/><path d=\"M18 88 Q28 82 38 88 Q48 94 58 88 Q68 82 78 88\"/></svg>",
       "category": "Imobiliário",
