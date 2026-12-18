@@ -164,11 +164,31 @@
     $('#quiz').innerHTML = `<div class="res step-in"><h3>${esc(T.resTitle)}</h3><p class="sub">${esc(T.resSub)}</p>
       ${cards.map(card).join('')}
       <ol class="steps"><h4>${esc(T.stepsT)}</h4>${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+      <div class="ask" id="ask"><b>${esc(T.helpT)}</b><p>${esc(T.helpS)}</p>
+        <div class="askrow"><input id="askWho" type="text" inputmode="email" autocomplete="off" placeholder="${esc(T.helpPh)}" aria-label="${esc(T.helpPh)}"><button class="btn" id="askGo" type="button">${esc(T.helpBtn)}</button></div>
+        <small>${esc(T.helpNote)}</small><div class="askdone" id="askDone" role="status"></div></div>
       <p class="calc-honest">${esc(T.calcHonest)}</p>
       <div class="row"><button class="btn" id="share" type="button">${esc(T.shareBtn)}</button><button class="btn ghost" id="again" type="button">${esc(T.restart)}</button></div></div>`;
     $('#share').onclick = share;
+    $('#askGo').onclick = () => sendMap(cards, steps, path);
     $('#again').onclick = () => { Object.keys(A).forEach(k => delete A[k]); hist = []; store.set('answers', ''); track('comeco_restart'); ask(); };
     if (!restored) { track('comeco_result', { path }); $('#app').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+  }
+
+  /* ---------- «Не хочешь разбираться сам?» — карта и контакт уходят Игорю только по нажатию (решение Игоря 18.12.2026) ---------- */
+  function sendMap(cards, steps, path) {
+    const inp = $('#askWho'), go = $('#askGo'), dn = $('#askDone');
+    const who = inp.value.trim();
+    const ok = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(who) || /^\+?\d{9,15}$/.test(who.replace(/[\s().-]/g, ''));
+    if (!ok) { dn.textContent = T.helpErr; inp.focus(); return; }
+    const ans = flow().map(q => T['q_' + q] + ' — ' + label(q, A[q])).join('\n');
+    const map = cards.map(x => '• ' + x.t + ' — ' + T['st_' + x.st] + (x.amt ? ' (' + T.upTo + ' ' + eur(x.amt) + ')' : '')).join('\n');
+    const card = 'Começo · ' + LANG.toUpperCase() + ' · путь ' + path + '\n' + ans + '\n\n' + map;
+    go.disabled = true; dn.textContent = '…';
+    fetch('https://a2a.seedwave.pt/claim', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ who, want: 'igor', lang: LANG, card, from: 'comeco' }) })
+      .then(r => r.json()).then(j => { if (!j.ok) throw 0; inp.disabled = true; go.hidden = true; dn.textContent = T.helpOk; track('comeco_ask_igor', { path }); })
+      .catch(() => { dn.textContent = T.helpErr; go.disabled = false; });
   }
 
   function share() {

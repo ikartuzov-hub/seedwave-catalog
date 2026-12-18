@@ -85,7 +85,7 @@
  "s_come_back": "Income grew or something changed — answer the questions again.",
  "s_ask_iem": "Ask the IEM whether support is possible with the activity already open.",
  "s_ask_avatar": "Still have a question — tap «Ask the Avatar»: it answers right away and passes the hard ones to Igor.",
- "calcHonest": "This isn't advice or a promise. Amounts are «up to»: the IEM, Segurança Social and Finanças decide. The calculation runs on your phone; your answers aren't sent anywhere.",
+ "calcHonest": "This isn't advice or a promise. Amounts are «up to»: the IEM, Segurança Social and Finanças decide. The calculation runs on your phone; your answers aren't sent anywhere. Your map goes to Igor only if you tap «Send my map to Igor».",
  "shareBtn": "Send to someone starting a business",
  "shareText": "Starting your own business in Madeira? First check what support you can get — 6 button questions, free:",
  "shareCopied": "Link copied ✓",
@@ -107,5 +107,12 @@
  "srcLink": "CRIEE source: iem.madeira.gov.pt",
  "honest": "Começo is an independent guide, not the IEM site and not advice. The programme texts and the authority's answer decide.",
  "next": "Next →",
- "prog_both": "CRIEE ou eJovem"
+ "prog_both": "CRIEE ou eJovem",
+ "helpT": "Rather not sort this out yourself?",
+ "helpS": "Leave your WhatsApp or email — Igor looks at your map and writes to you personally. No commitment.",
+ "helpPh": "WhatsApp (+351…) or email",
+ "helpBtn": "Send my map to Igor",
+ "helpNote": "Only your map and contact are sent.",
+ "helpOk": "Done. Igor will write to you personally.",
+ "helpErr": "Couldn't send. Check the number or email and try again."
 }

@@ -85,7 +85,7 @@
  "s_come_back": "O rendimento como independente cresceu ou algo mudou — volta a responder.",
  "s_ask_iem": "Pergunta no IEM se há apoio possível com a atividade já aberta.",
  "s_ask_avatar": "Ficou uma dúvida — carrega em «Perguntar ao Avatar»: responde logo, e o mais complicado passa ao Igor.",
- "calcHonest": "Isto não é consultoria nem promessa. Os valores são «até»: decidem o IEM, a Segurança Social e as Finanças. O cálculo corre no teu telemóvel, as respostas não são enviadas.",
+ "calcHonest": "Isto não é consultoria nem promessa. Os valores são «até»: decidem o IEM, a Segurança Social e as Finanças. O cálculo corre no teu telemóvel, as respostas não são enviadas. O teu mapa só segue para o Igor se carregares em «Enviar o meu mapa ao Igor».",
  "shareBtn": "Enviar a quem vai abrir negócio",
  "shareText": "Vais abrir o teu negócio na Madeira? Vê primeiro que apoio te cabe — 6 perguntas com botões, grátis:",
  "shareCopied": "Link copiado ✓",
@@ -107,5 +107,12 @@
  "srcLink": "Fonte do CRIEE: iem.madeira.gov.pt",
  "honest": "O Começo é um guia independente, não é o site do IEM nem consultoria. Decide o texto dos programas e a resposta da entidade.",
  "next": "Seguinte →",
- "prog_both": "CRIEE ou eJovem"
+ "prog_both": "CRIEE ou eJovem",
+ "helpT": "Não te apetece tratar disto sozinho?",
+ "helpS": "Deixa o teu WhatsApp ou e-mail — o Igor vê o teu mapa e fala contigo pessoalmente. Sem compromisso.",
+ "helpPh": "WhatsApp (+351…) ou e-mail",
+ "helpBtn": "Enviar o meu mapa ao Igor",
+ "helpNote": "Só seguem o teu mapa e o contacto.",
+ "helpOk": "Feito. O Igor fala contigo pessoalmente.",
+ "helpErr": "Não foi possível enviar. Confirma o número ou o e-mail e tenta de novo."
 }

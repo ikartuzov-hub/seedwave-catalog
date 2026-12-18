@@ -1,41 +1,128 @@
 {
  "_": "Слой 3 — вопросы-ответы поддержки «Começo» (раздел 1 панели «Подсказка Аватара»). Только факты со страницы (сверено 18.12.2026). Этот же файл читает сервер Аватара (режим поддержки); сложное Аватар передаёт Игорю.",
- "name": { "ru": "Começo", "pt": "Começo", "en": "Começo", "es": "Começo", "de": "Começo" },
+ "name": {
+  "ru": "Começo",
+  "pt": "Começo",
+  "en": "Começo",
+  "es": "Começo",
+  "de": "Começo"
+ },
  "page": "https://seedwave.pt/comeco/",
- "sec": { "hero": "первый экран и ловушка", "quiz": "вопросы и карта программ", "avatar": "вопрос Аватару", "doors": "другие проекты SeedWave", "src": "источники" },
+ "sec": {
+  "hero": "первый экран и ловушка",
+  "quiz": "вопросы и карта программ",
+  "avatar": "вопрос Аватару",
+  "doors": "другие проекты SeedWave",
+  "src": "источники"
+ },
  "ru": [
-  { "q": "Почему нельзя сразу открыть деятельность?", "a": "Поддержку IEM (CRIEE, eJovem) просят до начала деятельности и до покупок. Открыл раньше — шанс получить её почти пропадает." },
-  { "q": "Суммы точные?", "a": "Нет, это «до»: считаем от минимальной зарплаты Мадейры (980 € в 2026) по правилам программы. Окончательно решает IEM." },
-  { "q": "Мои ответы куда-то уходят?", "a": "Нет. Расчёт идёт в телефоне, в аналитику уходят только названия шагов, без ответов и сумм." },
-  { "q": "Подходит ли машина как покупка?", "a": "Программа допускает план инвестиций. Войдёт ли машина — уточни в IEM до покупки." },
-  { "q": "Как связаться с Игорем?", "a": "Напиши вопрос Аватару: он ответит сразу, а сложное передаст Игорю — ответ придёт тебе." }
+  {
+   "q": "Почему нельзя сразу открыть деятельность?",
+   "a": "Поддержку IEM (CRIEE, eJovem) просят до начала деятельности и до покупок. Открыл раньше — шанс получить её почти пропадает."
+  },
+  {
+   "q": "Суммы точные?",
+   "a": "Нет, это «до»: считаем от минимальной зарплаты Мадейры (980 € в 2026) по правилам программы. Окончательно решает IEM."
+  },
+  {
+   "q": "Мои ответы куда-то уходят?",
+   "a": "Нет. Расчёт идёт в телефоне, в аналитику уходят только названия шагов, без ответов и сумм. Твоя карта уходит Игорю, только если ты сам нажмёшь «Отправить карту Игорю»."
+  },
+  {
+   "q": "Подходит ли машина как покупка?",
+   "a": "Программа допускает план инвестиций. Войдёт ли машина — уточни в IEM до покупки."
+  },
+  {
+   "q": "Как связаться с Игорем?",
+   "a": "Напиши вопрос Аватару: он ответит сразу, а сложное передаст Игорю — ответ придёт тебе."
+  }
  ],
  "pt": [
-  { "q": "Porque não posso abrir atividade já?", "a": "O apoio do IEM (CRIEE, eJovem) pede-se antes de abrir atividade e antes de comprar. Se abrires antes, a hipótese quase desaparece." },
-  { "q": "Os valores são exatos?", "a": "Não, são «até»: calculados a partir do salário mínimo da Madeira (980 € em 2026) segundo as regras do programa. Decide o IEM." },
-  { "q": "As minhas respostas são enviadas?", "a": "Não. O cálculo corre no telemóvel; na estatística só entram os nomes dos passos, sem respostas nem valores." },
-  { "q": "A carrinha conta como investimento?", "a": "O programa admite plano de investimento. Se a carrinha entra — confirma no IEM antes de comprar." },
-  { "q": "Como falo com o Igor?", "a": "Escreve ao Avatar: responde logo, e o mais complicado passa ao Igor — a resposta chega-te." }
+  {
+   "q": "Porque não posso abrir atividade já?",
+   "a": "O apoio do IEM (CRIEE, eJovem) pede-se antes de abrir atividade e antes de comprar. Se abrires antes, a hipótese quase desaparece."
+  },
+  {
+   "q": "Os valores são exatos?",
+   "a": "Não, são «até»: calculados a partir do salário mínimo da Madeira (980 € em 2026) segundo as regras do programa. Decide o IEM."
+  },
+  {
+   "q": "As minhas respostas são enviadas?",
+   "a": "Não. O cálculo corre no telemóvel; na estatística só entram os nomes dos passos, sem respostas nem valores. O teu mapa só segue para o Igor se carregares em «Enviar o meu mapa ao Igor»."
+  },
+  {
+   "q": "A carrinha conta como investimento?",
+   "a": "O programa admite plano de investimento. Se a carrinha entra — confirma no IEM antes de comprar."
+  },
+  {
+   "q": "Como falo com o Igor?",
+   "a": "Escreve ao Avatar: responde logo, e o mais complicado passa ao Igor — a resposta chega-te."
+  }
  ],
  "en": [
-  { "q": "Why can't I register my activity right away?", "a": "IEM support (CRIEE, eJovem) is requested before you open your activity and before you buy. Open first and the chance almost disappears." },
-  { "q": "Are the amounts exact?", "a": "No, they are «up to»: based on Madeira's minimum wage (980 € in 2026) and the programme rules. The IEM decides." },
-  { "q": "Are my answers sent anywhere?", "a": "No. The calculation runs on your phone; analytics only get step names, no answers or amounts." },
-  { "q": "Does a van count as investment?", "a": "The programme allows an investment plan. Whether a van counts — check with the IEM before buying." },
-  { "q": "How do I reach Igor?", "a": "Write to the Avatar: it answers right away and passes the hard ones to Igor — the reply comes back to you." }
+  {
+   "q": "Why can't I register my activity right away?",
+   "a": "IEM support (CRIEE, eJovem) is requested before you open your activity and before you buy. Open first and the chance almost disappears."
+  },
+  {
+   "q": "Are the amounts exact?",
+   "a": "No, they are «up to»: based on Madeira's minimum wage (980 € in 2026) and the programme rules. The IEM decides."
+  },
+  {
+   "q": "Are my answers sent anywhere?",
+   "a": "No. The calculation runs on your phone; analytics only get step names, no answers or amounts. Your map goes to Igor only if you tap «Send my map to Igor»."
+  },
+  {
+   "q": "Does a van count as investment?",
+   "a": "The programme allows an investment plan. Whether a van counts — check with the IEM before buying."
+  },
+  {
+   "q": "How do I reach Igor?",
+   "a": "Write to the Avatar: it answers right away and passes the hard ones to Igor — the reply comes back to you."
+  }
  ],
  "es": [
-  { "q": "¿Por qué no puedo dar de alta la actividad ya?", "a": "El apoyo del IEM (CRIEE, eJovem) se pide antes de dar de alta la actividad y antes de comprar. Si abres antes, la posibilidad casi desaparece." },
-  { "q": "¿Las cuantías son exactas?", "a": "No, son «hasta»: calculadas con el salario mínimo de Madeira (980 € en 2026) y las reglas del programa. Decide el IEM." },
-  { "q": "¿Se envían mis respuestas?", "a": "No. El cálculo se hace en el teléfono; la estadística solo recibe nombres de pasos, sin respuestas ni cuantías." },
-  { "q": "¿La furgoneta cuenta como inversión?", "a": "El programa admite plan de inversión. Si la furgoneta entra — confírmalo en el IEM antes de comprar." },
-  { "q": "¿Cómo hablo con Igor?", "a": "Escribe al Avatar: responde enseguida y pasa lo difícil a Igor — la respuesta te llega." }
+  {
+   "q": "¿Por qué no puedo dar de alta la actividad ya?",
+   "a": "El apoyo del IEM (CRIEE, eJovem) se pide antes de dar de alta la actividad y antes de comprar. Si abres antes, la posibilidad casi desaparece."
+  },
+  {
+   "q": "¿Las cuantías son exactas?",
+   "a": "No, son «hasta»: calculadas con el salario mínimo de Madeira (980 € en 2026) y las reglas del programa. Decide el IEM."
+  },
+  {
+   "q": "¿Se envían mis respuestas?",
+   "a": "No. El cálculo se hace en el teléfono; la estadística solo recibe nombres de pasos, sin respuestas ni cuantías. Tu mapa solo llega a Igor si pulsas «Enviar mi mapa a Igor»."
+  },
+  {
+   "q": "¿La furgoneta cuenta como inversión?",
+   "a": "El programa admite plan de inversión. Si la furgoneta entra — confírmalo en el IEM antes de comprar."
+  },
+  {
+   "q": "¿Cómo hablo con Igor?",
+   "a": "Escribe al Avatar: responde enseguida y pasa lo difícil a Igor — la respuesta te llega."
+  }
  ],
  "de": [
-  { "q": "Warum nicht sofort die Tätigkeit anmelden?", "a": "Die IEM-Förderung (CRIEE, eJovem) beantragt man vor der Anmeldung und vor Käufen. Wer zuerst anmeldet, verliert die Chance fast ganz." },
-  { "q": "Sind die Beträge genau?", "a": "Nein, «bis zu»: berechnet aus dem Mindestlohn auf Madeira (980 € in 2026) und den Programmregeln. Es entscheidet das IEM." },
-  { "q": "Werden meine Antworten gesendet?", "a": "Nein. Die Berechnung läuft auf dem Telefon; die Statistik bekommt nur Schrittnamen, keine Antworten oder Beträge." },
-  { "q": "Zählt ein Transporter als Investition?", "a": "Das Programm erlaubt einen Investitionsplan. Ob ein Transporter zählt — vor dem Kauf beim IEM klären." },
-  { "q": "Wie erreiche ich Igor?", "a": "Schreib dem Avatar: Er antwortet sofort und gibt Schwieriges an Igor weiter — die Antwort kommt zu dir." }
+  {
+   "q": "Warum nicht sofort die Tätigkeit anmelden?",
+   "a": "Die IEM-Förderung (CRIEE, eJovem) beantragt man vor der Anmeldung und vor Käufen. Wer zuerst anmeldet, verliert die Chance fast ganz."
+  },
+  {
+   "q": "Sind die Beträge genau?",
+   "a": "Nein, «bis zu»: berechnet aus dem Mindestlohn auf Madeira (980 € in 2026) und den Programmregeln. Es entscheidet das IEM."
+  },
+  {
+   "q": "Werden meine Antworten gesendet?",
+   "a": "Nein. Die Berechnung läuft auf dem Telefon; die Statistik bekommt nur Schrittnamen, keine Antworten oder Beträge. Deine Karte geht nur an Igor, wenn du auf «Meine Karte an Igor schicken» tippst."
+  },
+  {
+   "q": "Zählt ein Transporter als Investition?",
+   "a": "Das Programm erlaubt einen Investitionsplan. Ob ein Transporter zählt — vor dem Kauf beim IEM klären."
+  },
+  {
+   "q": "Wie erreiche ich Igor?",
+   "a": "Schreib dem Avatar: Er antwortet sofort und gibt Schwieriges an Igor weiter — die Antwort kommt zu dir."
+  }
  ]
 }

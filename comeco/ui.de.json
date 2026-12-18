@@ -85,7 +85,7 @@
  "s_come_back": "Einkommen gewachsen oder etwas geändert — die Fragen noch einmal beantworten.",
  "s_ask_iem": "Beim IEM fragen, ob Förderung mit bereits angemeldeter Tätigkeit möglich ist.",
  "s_ask_avatar": "Noch eine Frage? Tipp auf «Den Avatar fragen»: Er antwortet sofort und gibt Schwieriges an Igor weiter.",
- "calcHonest": "Keine Beratung und kein Versprechen. Beträge sind «bis zu»: Es entscheiden IEM, Segurança Social und Finanças. Die Berechnung läuft auf deinem Telefon; deine Antworten werden nicht gesendet.",
+ "calcHonest": "Keine Beratung und kein Versprechen. Beträge sind «bis zu»: Es entscheiden IEM, Segurança Social und Finanças. Die Berechnung läuft auf deinem Telefon; deine Antworten werden nicht gesendet. Deine Karte geht nur an Igor, wenn du auf «Meine Karte an Igor schicken» tippst.",
  "shareBtn": "An jemanden schicken, der gründet",
  "shareText": "Du machst dich auf Madeira selbstständig? Prüf zuerst, welche Förderung dir zusteht — 6 Fragen per Button, kostenlos:",
  "shareCopied": "Link kopiert ✓",
@@ -107,5 +107,12 @@
  "srcLink": "Quelle CRIEE: iem.madeira.gov.pt",
  "honest": "Começo ist ein unabhängiger Ratgeber, nicht die IEM-Seite und keine Beratung. Es zählen die Programmtexte und die Antwort der Behörde.",
  "next": "Weiter →",
- "prog_both": "CRIEE ou eJovem"
+ "prog_both": "CRIEE ou eJovem",
+ "helpT": "Keine Lust, das selbst zu klären?",
+ "helpS": "Hinterlass WhatsApp oder E-Mail — Igor schaut sich deine Karte an und schreibt dir persönlich. Unverbindlich.",
+ "helpPh": "WhatsApp (+351…) oder E-Mail",
+ "helpBtn": "Meine Karte an Igor schicken",
+ "helpNote": "Gesendet werden nur deine Karte und dein Kontakt.",
+ "helpOk": "Erledigt. Igor schreibt dir persönlich.",
+ "helpErr": "Senden hat nicht geklappt. Prüf Nummer oder E-Mail und versuch es noch einmal."
 }

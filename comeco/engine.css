@@ -67,6 +67,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .steps h4{margin:0 0 8px;font-size:17px}
 .steps li{counter-increment:s;position:relative;padding:10px 0 10px 42px;border-top:1px solid var(--line);font-size:15.5px}
 .steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;display:grid;place-items:center;font-size:14px}
+.ask{margin:18px 0 0;padding:16px;border-radius:16px;border:1.5px dashed var(--accent);background:var(--chip-on)}
+.ask b{display:block;font-size:17px}
+.ask p{margin:4px 0 10px;font-size:15px}
+.askrow{display:flex;gap:8px;flex-wrap:wrap}
+.askrow input{flex:1 1 200px;min-height:50px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+.askrow .btn{flex:0 1 auto}
+.ask small{display:block;margin-top:8px;font-size:13px;color:var(--ink-soft)}
+.askdone{margin-top:6px;font-weight:700;color:var(--accent)}
 .calc-honest{font-size:13px;color:var(--ink-soft);margin:14px 2px 0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
 .btn{border:0;border-radius:14px;padding:14px 20px;font-weight:800;font-size:16px;background:var(--accent);color:var(--accent-ink);min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;flex:1 1 auto}
@@ -107,3 +115,4 @@ footer.sw{text-align:center;padding:28px 0 64px;font-size:15px;color:var(--ink-s
 footer.sw a{display:inline-block;padding:8px 4px;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 .entity-card{margin:10px auto 0;max-width:640px;font-size:13px;line-height:1.45;opacity:.85}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn[hidden]{display:none}

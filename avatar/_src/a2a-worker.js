@@ -416,6 +416,7 @@ async function claim(req, env, ctx) {
   if (!(await isAuthor(env, ip, b?.tk)) && !(await bump(env, `clm:${ip}:${hour}`, 5, 3700))) return json({ ok: false, error: "limit" }, 429);
   const c = sid ? await env.KV.get("chat:" + sid, "json") : null;
   const msgs = c?.messages || [];
+  const card = String(b?.card || "").replace(/[\u0000-\u0009\u000b-\u001f<>]/g, " ").slice(0, 1500), fromP = /^[a-z0-9-]{2,24}$/.test(b?.from || "") ? b.from : "";   // 18.12.2026: карта гостя со страницы проекта (Começo)
   const shelf = [...msgs].reverse().find(m => m.role === "assistant" && /—/.test(m.content) && /(Полка|полк|shelf|estante|estantería|Regal)/i.test(m.content));
   let note = want ? `Большее · ${WANT[want]} · ${who} · язык ${lang}`
     : `Забрать полку · ${who} · ${meet ? "ХОЧЕТ ПОЗНАКОМИТЬСЯ" : "только полка"} · язык ${lang}\n\nПОЛКА:\n${shelf ? shelf.content : "полка в разговоре не найдена"}`;
@@ -425,6 +426,7 @@ async function claim(req, env, ctx) {
     if (ans) note += "\n\nКАРТОЧКА КЛИЕНТА ЛИСА:\n" + ans;
   }
   if (meet) note += "\n\nРАЗГОВОР (последнее):\n" + msgs.slice(-10).map(m => (m.role === "user" ? "Гость: " : "Аватар: ") + m.content).join("\n");
+  if (card) note += "\n\nКАРТА ГОСТЯ" + (fromP ? " · страница " + fromP : "") + ":\n" + card;
   // 10.12.2026: автоответ по шаблону — сразу, без «да» автора. Канал определяем по адресу.
   const phone = w => { const d = String(w).replace(/[^\d+]/g, ""); return /^\+?\d{9,15}$/.test(d) ? d.replace(/^\+/, "").replace(/^(9\d{8})$/, "351$1") : null; };   // 18.12.2026: WhatsApp-номер
   const ch = isMail(who) ? "mail" : phone(who) ? "wa" : tgNick(who) ? "tg" : "other";
