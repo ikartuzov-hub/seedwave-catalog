@@ -48,7 +48,7 @@
   const hourChips = (sel, open, A, fmt) => HOURS.map(h => `<button class="chip small" type="button" data-h="${h}" aria-pressed="${sel === h}">${fmt(h)}</button>`).join('')
     + (open || LATER.includes(sel) ? LATER.map(h => `<button class="chip small" type="button" data-h="${h}" aria-pressed="${sel === h}">${fmt(h)}</button>`).join('')
       : `<button class="chip small later" type="button" data-later="1">${esc(A.later)}</button>`);
-  const days7 = A => Array.from({ length: 7 }, (_, i) => { const d = addDays(day0(), i + 1); return { i: i + 1, label: fmtDay(d, A), d }; });
+  const days7 = (A, from = 1) => Array.from({ length: 7 }, (_, i) => { const d = addDays(day0(), i + from); return { i: i + from, label: fmtDay(d, A), d }; });   // заказчик видит и «сегодня» (from=0, решение 18.12.2026)
 
   /* ---------- карта и календарь ---------- */
   const mapEmbed = addr => `<iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map" src="https://www.google.com/maps?q=${encodeURIComponent(addr)}&output=embed"></iframe>`;
@@ -175,7 +175,7 @@
       const fits = M.filter(m => S.jobs.length && S.jobs.some(j => m.jobs.includes(j)));
       if (S.m && !fits.find(m => m.id === S.m)) S.m = null;
       if (!S.m && fits.length === 1) S.m = fits[0].id;
-      const ready = S.jobs.length && S.day && S.h && S.m;
+      const ready = S.jobs.length && S.day != null && S.h && S.m;
       const jobsT = Object.keys(T.jobs).map(id => `<button class="chip" type="button" data-job="${id}" aria-pressed="${S.jobs.includes(id)}">${esc(T.jobs[id])}</button>`).join('');
       const masters = fits.length ? fits.map(m => `<button class="mcard" type="button" data-m="${m.id}" aria-pressed="${S.m === m.id}"><span class="ava">${esc(m.name[0])}</span><span><b>${esc(m.name)}</b>${m.consent && m.phone ? '' : `<span class="demo">${esc(T.demo)}</span>`}<small>${m.prices.half} € ${esc(T.half)} · ${m.prices.day} € ${esc(fill(T.day, { h: m.prices.dayHours }))}</small><small>${esc(fill(T.recBy, { who: (m.recs[0] || {}).who || '' }))}</small></span></button>`).join('')
         : (S.jobs.length ? `<p class="muted">${esc(T.none)}</p>` : `<p class="muted">${esc(A.pickJobFirst)}</p>`);
@@ -184,7 +184,7 @@
         <section class="card me" data-sec="me"><div class="it-head"><b>📍 ${esc(me.addr)}</b><button class="mini" id="meEdit" type="button">${esc(A.change)}</button></div><p class="muted">${esc(me.tel)}${me.name ? ' · ' + esc(me.name) : ''}</p></section>
         <section class="card" data-sec="novo"><p class="label">${esc(A.newT)}</p>
           <p class="label">${esc(T.jobLabel)}</p><div class="grid">${jobsT}</div>
-          <p class="label" style="margin-top:16px">${esc(A.dayT)}</p><div class="grid g4">${days7(A).map(d => `<button class="chip small" type="button" data-day="${d.i}" aria-pressed="${S.day === d.i}">${esc(d.label)}</button>`).join('')}</div>
+          <p class="label" style="margin-top:16px">${esc(A.dayT)}</p><div class="grid g4">${days7(A, 0).map(d => `<button class="chip small" type="button" data-day="${d.i}" aria-pressed="${S.day === d.i}">${esc(d.label)}</button>`).join('')}</div>
           <p class="label" style="margin-top:16px">${esc(A.timeT)}</p><div class="grid g4">${hourChips(S.h, S.later, A, h => h + ':00')}</div>
           <p class="label" style="margin-top:16px">${esc(T.mastersTitle)}</p>${masters}
           <button class="btn" id="send" type="button" ${ready ? '' : 'disabled'}>${esc(A.send)}</button>
