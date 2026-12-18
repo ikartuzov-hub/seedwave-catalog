@@ -140,6 +140,7 @@ N = {
  m_own="Хочу большего: соберём вместе", mp_own="Аватар снаружи и ИИ-секретарь внутри, под ключ. Оставь адрес — пришлём три вопроса, с них начнём.",
  m_send="Не нашёл нужное? Пришлём", mp_send="Скажи, куда отправить, — подберём и пришлём именно это. Одно письмо, без рассылок.",
  m_proj="Мне интересен проект", mp_proj="Пришлём подробности и скажем, как войти — партнёром, инвестором или первым клиентом. Куда?",
+ m_igor="Вопрос лично Игорю", mp_igor="Оставь номер WhatsApp или почту — Игорь прочитает разговор и ответит сам.", more_ph_igor="WhatsApp (+351…) или почта", more_ok_igor="Принято. Игорь ответит сам — в WhatsApp или письмом.",
  more_ph="почта или @telegram", more_go="Отправить", more_small="Писать без повода никто не будет.",
  more_ok="Принято.", more_err="Не получилось отправить. Попробуй ещё раз чуть позже.", more_sent="Письмо уже у тебя в почте.", more_tg_t="Ответ ждёт в Telegram — нажми, откроется бот, затем «Старт».", more_tg="Получить в Telegram",
  fin="Я побежал работать, а голос и строку оставляю тебе. Поболтать — приезжай на Мадейру.",
@@ -158,6 +159,7 @@ N = {
  m_own="Quero mais: montamos juntos", mp_own="Avatar por fora e secretário de IA por dentro, chave na mão. Deixe um contacto — enviamos três perguntas para começarmos.",
  m_send="Não encontrou? Nós enviamos", mp_send="Diga-nos para onde enviar — procuramos e mandamos exatamente isso. Uma mensagem, sem newsletters.",
  m_proj="Este projeto interessa-me", mp_proj="Enviamos os detalhes e dizemos como entrar — como parceiro, investidor ou primeiro cliente. Para onde?",
+ m_igor="Pergunta para o Igor", mp_igor="Deixe o número de WhatsApp ou o e-mail — o Igor lê a conversa e responde pessoalmente.", more_ph_igor="WhatsApp (+351…) ou e-mail", more_ok_igor="Recebido. O Igor responde pessoalmente — no WhatsApp ou por e-mail.",
  more_ph="e-mail ou @telegram", more_go="Enviar", more_small="Ninguém lhe escreve sem motivo.",
  more_ok="Recebido.", more_err="Não foi possível enviar. Tente outra vez daqui a pouco.", more_sent="A mensagem já está no seu e-mail.", more_tg_t="A resposta espera no Telegram — toque, abre-se o bot, depois «Iniciar».", more_tg="Receber no Telegram",
  fin="Eu vou trabalhar; a voz e o texto ficam consigo. Para conversar — venha à Madeira.",
@@ -176,6 +178,7 @@ N = {
  m_own="I want more: let’s build it together", mp_own="An Avatar outside and an AI secretary inside, turnkey. Leave an address — we’ll send three questions to start with.",
  m_send="Didn’t find it? We’ll send it", mp_send="Tell us where to send it — we’ll find exactly that and send it over. One message, no mailing lists.",
  m_proj="I’m interested in this project", mp_proj="We’ll send the details and how to get involved — as a partner, investor or first client. Where to?",
+ m_igor="A question for Igor", mp_igor="Leave your WhatsApp number or email — Igor reads the conversation and replies himself.", more_ph_igor="WhatsApp (+351…) or email", more_ok_igor="Got it. Igor will reply himself — on WhatsApp or by email.",
  more_ph="email or @telegram", more_go="Send", more_small="Nobody will write to you without a reason.",
  more_ok="Got it.", more_err="Couldn’t send. Try again a little later.", more_sent="The message is already in your inbox.", more_tg_t="Your answer is waiting in Telegram — tap, the bot opens, then press “Start”.", more_tg="Get it in Telegram",
  fin="I’m off to work — the voice and the text stay with you. For a chat — come to Madeira.",
@@ -194,6 +197,7 @@ N = {
  m_own="Quiero más: lo creamos juntos", mp_own="Avatar por fuera y secretario de IA por dentro, llave en mano. Deja un contacto y te enviamos tres preguntas para empezar.",
  m_send="¿No lo encontraste? Te lo enviamos", mp_send="Dinos adónde enviarlo: lo buscamos y te mandamos justo eso. Un mensaje, sin boletines.",
  m_proj="Me interesa este proyecto", mp_proj="Te enviamos los detalles y cómo entrar: como socio, inversor o primer cliente. ¿Adónde?",
+ m_igor="Una pregunta para Igor", mp_igor="Deja tu número de WhatsApp o tu correo — Igor lee la conversación y te responde él mismo.", more_ph_igor="WhatsApp (+351…) o correo", more_ok_igor="Recibido. Igor te responde él mismo — por WhatsApp o por correo.",
  more_ph="correo o @telegram", more_go="Enviar", more_small="Nadie te escribirá sin motivo.",
  more_ok="Recibido.", more_err="No se pudo enviar. Inténtalo de nuevo en un rato.", more_sent="El mensaje ya está en tu correo.", more_tg_t="La respuesta te espera en Telegram: pulsa, se abre el bot y luego «Iniciar».", more_tg="Recibir en Telegram",
  fin="Yo me voy a trabajar; la voz y el texto se quedan contigo. Para charlar — ven a Madeira.",
@@ -212,6 +216,7 @@ N = {
  m_own="Ich will mehr: Wir bauen ihn gemeinsam", mp_own="Avatar nach außen, KI-Sekretär nach innen, schlüsselfertig. Hinterlass eine Adresse — wir schicken drei Fragen zum Einstieg.",
  m_send="Nicht gefunden? Wir schicken es dir", mp_send="Sag uns, wohin — wir suchen genau das heraus und schicken es dir. Eine Nachricht, kein Newsletter.",
  m_proj="Dieses Projekt interessiert mich", mp_proj="Wir schicken dir die Details und wie du einsteigen kannst — als Partner, Investor oder erster Kunde. Wohin?",
+ m_igor="Eine Frage an Igor", mp_igor="Hinterlass deine WhatsApp-Nummer oder E-Mail — Igor liest das Gespräch und antwortet selbst.", more_ph_igor="WhatsApp (+351…) oder E-Mail", more_ok_igor="Angekommen. Igor antwortet selbst — per WhatsApp oder E-Mail.",
  more_ph="E-Mail oder @telegram", more_go="Senden", more_small="Niemand schreibt dir ohne Anlass.",
  more_ok="Angekommen.", more_err="Senden hat nicht geklappt. Versuch es gleich noch einmal.", more_sent="Die Nachricht ist schon in deinem Postfach.", more_tg_t="Deine Antwort wartet in Telegram – tippen, der Bot öffnet sich, dann auf „Starten“.", more_tg="In Telegram abholen",
  fin="Ich muss wieder an die Arbeit — Stimme und Text bleiben bei dir. Zum Plaudern — komm nach Madeira.",
@@ -314,7 +319,7 @@ SUP_HELLO = {'ru': 'Ты со страницы «{p}». Напиши или ск
 for _l in U:
     U[_l]['sup_hello'] = SUP_HELLO[_l]
 
-JSKEYS = ["sup_hello", "sh_txt", "hello", "writing", "err", "end_h", "end_t", "end_btn", "guide_note_t", "m_hub", "mp_hub", "m_bib", "mp_bib", "m_own", "mp_own", "m_send", "mp_send", "m_proj", "mp_proj",
+JSKEYS = ["sup_hello", "sh_txt", "hello", "writing", "err", "end_h", "end_t", "end_btn", "guide_note_t", "m_hub", "mp_hub", "m_bib", "mp_bib", "m_own", "mp_own", "m_send", "mp_send", "m_proj", "mp_proj", "m_igor", "mp_igor", "more_ph_igor", "more_ok_igor",
           "more_ph", "more_go", "more_small", "more_ok", "more_err", "more_sent", "more_tg_t", "more_tg", "fin",
           "v_on", "v_off", "v_again", "mic_on", "wait_any", "wait_hub", "wait_bib", "wait_own",
           "go_hub", "go_bib", "go_own", "go_lis", "h_lis_q", "lq0", "lq1", "lq2", "lq3", "lq4", "lx1", "lx2", "wait_demo", "m_lis", "mp_lis", "lisq1", "lisq2", "lisq3", "wait_lis", "hv_hub", "hv_bib", "hv_own1", "hv_own2", "hv_own3", "hv_own4", "ht_own2", "ht_own3", "ht_own4"]

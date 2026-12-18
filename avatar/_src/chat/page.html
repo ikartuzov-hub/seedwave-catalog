@@ -608,13 +608,13 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
    parts.slice(1).forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o;b.setAttribute('aria-pressed','false');
     b.addEventListener('click',function(){bx.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');ANS[parts[0]]=o});bx.appendChild(b)});
    c.insertBefore(row,inp)});
-  inp.placeholder=L.more_ph;inp.setAttribute('aria-label',L.more_ph);go.textContent=L.more_go;c.querySelector('small').textContent=L.more_small;
+  var ph=kind==='igor'&&L.more_ph_igor?L.more_ph_igor:L.more_ph;inp.placeholder=ph;inp.setAttribute('aria-label',ph);if(kind==='igor')inp.setAttribute('autocomplete','off');go.textContent=L.more_go;c.querySelector('small').textContent=L.more_small;
   log.appendChild(c);sc.scrollTop=sc.scrollHeight;track('avatar_chat_more_shown',{kind:kind});
   go.addEventListener('click',function(){
    var who=inp.value.trim();if(!who){inp.focus();return}
    go.disabled=true;dn.textContent='…';
    fetch(API+'/claim',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:sid,who:who,want:kind,lang:LANG,ans:kind==='lis'?ANS:undefined,tk:TK||undefined})})
-    .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;inp.disabled=true;dn.textContent=j.sent?L.more_sent:j.tg?L.more_tg_t:L.more_ok;if(j.tg){var a=document.createElement('a');a.className='go tgo';a.href=j.tg;a.target='_blank';a.rel='noopener';a.textContent=L.more_tg;a.addEventListener('click',function(){track('avatar_chat_tgstart',{want:kind})});dn.appendChild(document.createElement('br'));dn.appendChild(a)}if(!SUP)add(L.fin,'a');track('avatar_chat_claim',{want:kind,ch:j.sent?'mail':j.tg?'tg':'other'})})
+    .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;inp.disabled=true;dn.textContent=j.sent?L.more_sent:j.tg?L.more_tg_t:(kind==='igor'&&L.more_ok_igor?L.more_ok_igor:L.more_ok);if(j.tg){var a=document.createElement('a');a.className='go tgo';a.href=j.tg;a.target='_blank';a.rel='noopener';a.textContent=L.more_tg;a.addEventListener('click',function(){track('avatar_chat_tgstart',{want:kind})});dn.appendChild(document.createElement('br'));dn.appendChild(a)}if(!SUP)add(L.fin,'a');track('avatar_chat_claim',{want:kind,ch:j.sent?'mail':j.tg?'tg':'other'})})
     .catch(function(){dn.textContent=L.more_err;go.disabled=false});
   });
  }
