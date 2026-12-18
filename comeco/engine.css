@@ -111,8 +111,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .toast.on{opacity:1}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-footer.sw{text-align:center;padding:28px 0 64px;font-size:15px;color:var(--ink-soft)}
-footer.sw a{display:inline-block;padding:8px 4px;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+footer.sw{text-align:center;padding:28px 0 64px;font-size:13px;white-space:nowrap;color:var(--ink-soft)}
+footer.sw>a:first-of-type{margin-left:0}
+footer.sw .entity-card{white-space:normal}
+footer.sw a{display:inline-block;padding:8px 2px;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 .entity-card{margin:10px auto 0;max-width:640px;font-size:13px;line-height:1.45;opacity:.85}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .btn[hidden]{display:none}
