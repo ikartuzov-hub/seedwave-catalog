@@ -150,5 +150,16 @@
   "dark": "#F2C14E",
   "now": "elka/elka-icon.svg",
   "letter": "<path d=\"M28 68 L50 20 L72 68\" fill=\"none\" stroke=\"C\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+ },
+ {
+  "id": "comeco",
+  "name": "Começo · o teu próprio emprego",
+  "unit": 100,
+  "light": "#B8326B",
+  "light_bg": "#FBEAF1",
+  "dark": "#F472A6",
+  "now": "comeco/comeco-icon.svg",
+  "letter": "<path d=\"M67 30 A21 21 0 1 0 67 56\" fill=\"none\" stroke=\"C\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><path d=\"M52 64 L50 69 Q57 69 55 73.5 Q53 77 46 75.5\" fill=\"none\" stroke=\"C\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  "bottom": 66
  }
 ]

@@ -1,0 +1,30 @@
+{
+  "id": "/comeco/",
+  "name": "Começo",
+  "short_name": "Começo",
+  "description": "Seis perguntas com botões — e vês que programas da Madeira se aplicam a ti (CRIEE, eJovem), quanto é o «até» e por que ordem agir para não perder o apoio. Grátis, sem registo.",
+  "lang": "pt",
+  "start_url": "/comeco/",
+  "scope": "/comeco/",
+  "display": "standalone",
+  "background_color": "#FBEAF1",
+  "theme_color": "#FBEAF1",
+  "icons": [
+    {
+      "src": "/comeco/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/comeco/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/comeco/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "/comeco/es/",
+  "name": "Começo",
+  "short_name": "Começo",
+  "description": "Seis preguntas con botones — y ves qué programas de Madeira encajan contigo (CRIEE, eJovem), cuánto es el «hasta» y en qué orden actuar para no perder el apoyo. Gratis, sin registro.",
+  "lang": "es",
+  "start_url": "/comeco/es/",
+  "scope": "/comeco/",
+  "display": "standalone",
+  "background_color": "#FBEAF1",
+  "theme_color": "#FBEAF1",
+  "icons": [
+    {
+      "src": "/comeco/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/comeco/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/comeco/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

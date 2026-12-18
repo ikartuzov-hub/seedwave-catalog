@@ -1,0 +1,30 @@
+{
+  "id": "/comeco/ru/",
+  "name": "Começo",
+  "short_name": "Começo",
+  "description": "Шесть вопросов кнопками — и видно, какие программы Мадейры тебе подходят (CRIEE, eJovem), сколько это «до» и в каком порядке действовать, чтобы не потерять поддержку. Бесплатно, без регистрации.",
+  "lang": "ru",
+  "start_url": "/comeco/ru/",
+  "scope": "/comeco/",
+  "display": "standalone",
+  "background_color": "#FBEAF1",
+  "theme_color": "#FBEAF1",
+  "icons": [
+    {
+      "src": "/comeco/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/comeco/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/comeco/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "/comeco/en/",
+  "name": "Começo",
+  "short_name": "Começo",
+  "description": "Six button questions — and you see which Madeira programmes fit you (CRIEE, eJovem), how much the «up to» is and in what order to act so you don't lose the support. Free, no sign-up.",
+  "lang": "en",
+  "start_url": "/comeco/en/",
+  "scope": "/comeco/",
+  "display": "standalone",
+  "background_color": "#FBEAF1",
+  "theme_color": "#FBEAF1",
+  "icons": [
+    {
+      "src": "/comeco/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/comeco/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/comeco/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

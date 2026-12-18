@@ -1,0 +1,23 @@
+{
+  "_": "Слой 3 — правила Começo (Мадейра, этап 1). Правится без движка. Проверено 18.12.2026 по первоисточникам: страницы IEM CRIEE и eJovem, DLR 1/2026/M (RMMG-RAM), Guia Prático TI Segurança Social, CIRS art. 31.º n.º 10, folheto IRS Jovem 2025, Aviso M2030-2026-40.",
+  "updated": "2026-12-18",
+  "url": "https://seedwave.pt/comeco/",
+  "rmmg": 980,
+  "criee": { "base": 12, "age45": 16, "age55": 18, "invest": 15, "maxJobs": 4, "minMonths": 6 },
+  "ejovem": { "base": 14, "age45": 16, "invest": 15, "maxAge": 35, "minMonths": 2, "phase1": "closed" },
+  "base2030": { "min": 25000, "rate": 0.5, "deadline": "2027-02-19" },
+  "src": {
+    "criee": "https://www.iem.madeira.gov.pt/programas/criee/",
+    "ejovem": "https://www.iem.madeira.gov.pt/programas/ejovem/",
+    "rmmg": "https://joram.madeira.gov.pt/joram/Iserie/Ano%20de%202026/ISerie-019-2026-02-03.pdf",
+    "ss": "https://www.seg-social.pt/documents/10152/113014/Guia_TI/104b2093-132c-486e-beb3-e40dac670b0b",
+    "irs31": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs31.aspx",
+    "irsjovem": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Folhetos_informativos/Documents/Folheto_IRS_jovem_2025.pdf",
+    "base2030": "https://ide.madeira.gov.pt/files/Aviso%20M2030-2026-40_Base_Territorial.pdf"
+  },
+  "doors": {
+    "hub": "https://seedwave.pt/hub/",
+    "quem": "https://seedwave.pt/quem/",
+    "painel": "https://painel.seedwave.pt/"
+  }
+}
