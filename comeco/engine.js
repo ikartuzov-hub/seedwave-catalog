@@ -140,7 +140,9 @@
     ss.p = emp ? T.ss_emp : self ? T.ss_self : A.past === 'recent' ? T.ss_recent : T.ss_new;
     cards.push(ss);
     // IRS
-    cards.push({ t: T.irs_t, st: 'info', p: emp ? T.irs_emp : T.irs_new, src: R.src.irs31 });
+    // ст. 31 n.º 10–11 CIRS: скидка — только год открытия и следующий, без зарплаты (кат. A/H); нет, если закрыл меньше 5 лет назад
+    const irsP = emp ? T.irs_emp : A.past === 'recent' ? T.irs_no5 : A.past === 'old' ? T.irs_old : T.irs_new;
+    cards.push({ t: T.irs_t, st: A.past === 'recent' && !emp ? 'no' : 'info', p: irsP, src: R.src.irs31 });
     if (young) cards.push({ t: T.irsj_t, st: 'maybe', p: T.irsj, src: R.src.irsjovem });
     if (A.buy === 'yes') cards.push({ t: T.base_t, st: 'wait', p: T.base, src: R.src.base2030 });
     // порядок шагов
