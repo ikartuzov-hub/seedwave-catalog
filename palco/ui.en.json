@@ -73,5 +73,7 @@
  "g4": "A ready show under licence: playing in several cities at once.",
  "videoTitle": "Film: I called you",
  "videoNote": "This is a film: Igor Kartuzov's AI avatar, words written in advance. The live avatar is expected in 2027.",
- "videoPlay": "Watch the film, 1:21"
+ "videoPlay": "Watch the film, 1:21",
+ "videoToDemo": "Now try it yourself ↓",
+ "demoToVideo": "↑ How it will look live: film 1:26"
 }

@@ -106,3 +106,5 @@ footer.sw .yr{display:block;margin-top:2px}
 .film .yt .play::after{content:"";position:absolute;left:31px;top:23px;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent #0E1725}
 .film .yt .yt-label{position:absolute;left:14px;bottom:12px;background:rgba(14,23,37,.8);color:#fff;font-size:.95rem;padding:6px 12px;border-radius:999px}
 .film iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;display:block}
+
+.bridge{display:inline-block;margin-top:14px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:3px;padding:8px 0;min-height:44px}

@@ -306,6 +306,7 @@
       if(p.investment) rows.push(`<div class="row"><span class="k">${esc(ui.labelInvestment)}</span><span class="v">${esc(p.investment)}</span></div>`);
       if(p.lookingFor) rows.push(`<div class="row"><span class="k">${esc(ui.labelLooking)}</span><span class="v">${linkAuthor(p.lookingFor)}</span></div>`);
       const demo = p.demoLink ? `<a class="btn" href="${esc(withLang(p.demoLink))}" target="_blank" rel="noopener">${esc(ui.btnDemo)}</a>` : "";
+      const vbtn = p.videoLink ? `<a class="btn ghost" href="${esc(withLang(p.videoLink))}" target="_blank" rel="noopener" data-video="${esc(p.id)}">${esc(p.videoLabel || "▶")}</a>` : "";
       return `
       <article class="card" style="animation-delay:${0.32 + i*0.08}s">
         <div class="c-top">
@@ -320,6 +321,7 @@
         ${rows.length?`<div class="meta">${rows.join("")}</div>`:""}
         <div class="actions">
           ${demo}
+          ${vbtn}
           <a class="btn ${p.demoLink ? "ghost" : ""}" href="${p.moreLink ? esc(withLang(p.moreLink)) : `project.html?id=${encodeURIComponent(p.id)}&lang=${encodeURIComponent(lang)}&theme=${encodeURIComponent(theme)}`}"${p.moreLink ? ` target="_blank" rel="noopener"` : ""}>${esc(ui.btnMore || "Подробнее")} →</a>
           <span class="interest-wrap">
             <a class="btn ghost" href="${esc(interestLink(p.id))}" target="_blank" rel="noopener">${esc(ui.btnInterested)} →</a>

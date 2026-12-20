@@ -346,6 +346,7 @@
     const metaHtml = rows.length ? `<section><div class="meta-card">${rows.join("")}</div></section>` : "";
 
     const demoBtn = p.demoLink ? `<a class="btn" href="${esc(withLang(p.demoLink))}" target="_blank" rel="noopener">${esc(t("btnDemo"))}</a>` : "";
+    const videoBtn = p.videoLink ? `<a class="btn ghost" href="${esc(withLang(p.videoLink))}" target="_blank" rel="noopener">${esc(p.videoLabel || "▶")}</a>` : "";
     const methodBtn = p.methodLink ? `<a class="btn ghost" href="${esc(withLang(p.methodLink))}" target="_blank" rel="noopener">${esc(t("btnMethod"))}</a>` : "";
 
     $("#app").innerHTML = `
@@ -374,6 +375,7 @@
       <section class="cta">
         <div class="actions">
           ${demoBtn}
+          ${videoBtn}
           ${methodBtn}
           <span class="interest-wrap">
             <a class="btn ${p.demoLink ? "ghost" : ""}" href="${esc(interestLink)}" target="_blank" rel="noopener">${esc(t("btnInterested"))} →</a>

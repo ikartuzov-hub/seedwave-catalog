@@ -53,8 +53,14 @@
       const f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = b.getAttribute('aria-label');
-      b.replaceWith(f); track('palco_video_play', { video: b.dataset.yt });
+      b.replaceWith(f); track('palco_video_play', { video: b.dataset.yt, from: qs.get('utm_source') || '' });
     }));
+    document.querySelectorAll('[data-bridge]').forEach(a => a.addEventListener('click', () => track('palco_bridge', { to: a.dataset.bridge })));
+    // ?play=1 — пришли с кнопки «▶ Ролик» (Хаб): сразу к ролику и запуск
+    if (qs.get('play') === '1') {
+      const sec = document.getElementById('film'), b = sec && sec.querySelector('.yt[data-yt]');
+      if (sec) setTimeout(() => { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); if (b) b.click(); }, 300);
+    }
   }
 
   function init() {
