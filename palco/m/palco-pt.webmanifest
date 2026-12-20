@@ -1,0 +1,30 @@
+{
+  "id": "/palco/",
+  "name": "Palco — Teatro de avatares vivos",
+  "short_name": "Palco",
+  "description": "Palco — teatro de avatares vivos: um espetáculo online em que o avatar vivo de uma pessoa está em palco e o público influencia o final. Projeto em desenvolvimento, lista de espera aberta.",
+  "lang": "pt",
+  "start_url": "/palco/",
+  "scope": "/palco/",
+  "display": "standalone",
+  "background_color": "#140C14",
+  "theme_color": "#140C14",
+  "icons": [
+    {
+      "src": "/palco/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/palco/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/palco/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

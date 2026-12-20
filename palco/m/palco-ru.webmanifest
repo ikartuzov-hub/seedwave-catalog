@@ -1,0 +1,30 @@
+{
+  "id": "/palco/ru/",
+  "name": "Palco — Театр живых аватаров",
+  "short_name": "Palco",
+  "description": "Palco — театр живых аватаров: онлайн-спектакль, где на сцене играет живой аватар человека, а зрители влияют на финал. Проект в разработке, открыт лист ожидания.",
+  "lang": "ru",
+  "start_url": "/palco/ru/",
+  "scope": "/palco/",
+  "display": "standalone",
+  "background_color": "#140C14",
+  "theme_color": "#140C14",
+  "icons": [
+    {
+      "src": "/palco/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/palco/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/palco/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

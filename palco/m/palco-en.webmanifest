@@ -1,0 +1,30 @@
+{
+  "id": "/palco/en/",
+  "name": "Palco — Theatre of living avatars",
+  "short_name": "Palco",
+  "description": "Palco is a theatre of living avatars: an online show where a person's living avatar is on stage and the audience shapes the ending. In development, waiting list open.",
+  "lang": "en",
+  "start_url": "/palco/en/",
+  "scope": "/palco/",
+  "display": "standalone",
+  "background_color": "#140C14",
+  "theme_color": "#140C14",
+  "icons": [
+    {
+      "src": "/palco/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/palco/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/palco/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -519,6 +519,26 @@
         "es": "Tu negocio: primero el apoyo",
         "de": "Eigenes Geschäft: erst Förderung"
       }
+    },
+    "palco": {
+      "url": "https://seedwave.pt/palco/",
+      "match": [
+        "seedwave.pt/palco/"
+      ],
+      "label": {
+        "pt": "Palco",
+        "en": "Palco",
+        "ru": "Palco",
+        "es": "Palco",
+        "de": "Palco"
+      },
+      "tagline": {
+        "pt": "Teatro de avatares vivos: o espetáculo onde estás lá dentro",
+        "en": "Theatre of living avatars: the show you step inside",
+        "ru": "Театр живых аватаров: спектакль, где ты внутри",
+        "es": "Teatro de avatares vivos: el espectáculo en el que estás dentro",
+        "de": "Theater der lebendigen Avatare: das Stück, in dem du mittendrin bist"
+      }
     }
   },
   "related": {

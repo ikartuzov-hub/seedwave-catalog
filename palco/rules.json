@@ -1,0 +1,29 @@
+{
+ "_": "Слой 3 — контент Palco. Лист ожидания — через @SeedWaveBot (решение Игоря 20.12.2026). Ссылки — из Реестра ссылок.",
+ "url": "https://seedwave.pt/palco/",
+ "bot": "https://t.me/SeedWaveBot",
+ "startViewer": "interest_palco_{lang}",
+ "startArtist": "interest_palco-artista_{lang}",
+ "demo": [
+  {
+   "c": "c1",
+   "a": "a1",
+   "tone": "gold"
+  },
+  {
+   "c": "c2",
+   "a": "a2",
+   "tone": "rose"
+  },
+  {
+   "c": "c3",
+   "a": "a3",
+   "tone": "teal"
+  }
+ ],
+ "doors": {
+  "avatar": "https://seedwave.pt/avatar/",
+  "capsula": "https://seedwave.pt/capsula/",
+  "biblioteca": "https://seedwave.pt/biblioteca/"
+ }
+}

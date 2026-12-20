@@ -32,6 +32,38 @@
       }
     },
     {
+      "id": "palco",
+      "icon": "<svg role=\"img\" aria-label=\"Palco\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><clipPath id=\"t\"><rect width=\"100\" height=\"100\" rx=\"22\"/></clipPath><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FBF3E4\"/><g clip-path=\"url(#t)\"><polygon points=\"50,0 22,74 78,74\" fill=\"#F6DFA8\"/><circle cx=\"50\" cy=\"33\" r=\"10.5\" fill=\"#7A1F3D\"/><path d=\"M31 69 Q50 39 69 69 Z\" fill=\"#7A1F3D\"/><path d=\"M72 13 L74.2 19.8 L81 22 L74.2 24.2 L72 31 L69.8 24.2 L63 22 L69.8 19.8 Z\" fill=\"#E8A93B\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
+      "category": "IA / Avatares vivos",
+      "name": "Palco — Teatro de avatares vivos: o espetáculo onde estás dentro da ação",
+      "hook": "O teatro são artistas ao vivo. O cinema é um filme pronto. O Palco é um terceiro formato: em palco está o avatar vivo de uma pessoa, que conduz a ação sozinho, e o público influencia a forma como tudo acaba.",
+      "description": "Projeto em desenvolvimento: lista de espera aberta. O primeiro espetáculo é sobre neurotecnologia e quem atua é o Avatar do autor do projeto; estreia online em 2027, quando o avatar aprender a conduzir a ação sozinho. Os primeiros cem espectadores assistem gratuitamente. O avatar pertence ao artista e só entra em palco com o consentimento dele; a encenação é nossa. Depois: artistas com os seus avatares e salas ao vivo.",
+      "sectors": [
+        "Avatares vivos",
+        "Teatro imersivo",
+        "Online"
+      ],
+      "stage": "demand",
+      "investment": "",
+      "lookingFor": "Espectadores da primeira sessão · Artistas e autores que têm ou vão ter o seu avatar · Salas e organizadores de sessões",
+      "demoLink": "https://seedwave.pt/palco/",
+      "moreLink": "https://seedwave.pt/palco/flyer/",
+      "page": {
+        "how": [
+          "A ideia nasceu numa conversa com um organizador de concertos: as digressões são caras e todo o caminho vai parar ao preço do bilhete.",
+          "O encenador define a moldura — o mundo, os papéis, os pontos-chave e os finais possíveis. Dentro dela, o avatar responde à sala sozinho.",
+          "Na sala estão dez a vinte espectadores: o enredo nasce da reação de todo o grupo, por isso cada sessão é diferente.",
+          "Em cada sessão é dito com clareza: quem atua é um avatar. O artista pode parar ou corrigir a sua imagem."
+        ],
+        "proofs": [
+          "O que ainda falta: o avatar de hoje é um modelo, responde mas não conduz a ação sozinho. Esperamos a proatividade viva em 2027.",
+          "O que já existe: o Avatar do autor do projeto fala cinco línguas e entende a voz.",
+          "Na página dá para experimentar: o foco procura o avatar em palco e três botões dão três começos diferentes.",
+          "Os primeiros cem espectadores assistem gratuitamente — precisamos de uma opinião honesta, não de bilheteira."
+        ]
+      }
+    },
+    {
       "id": "elka",
       "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Debaixo da Árvore\"><title>Debaixo da Árvore</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FBF3E4\"/><g transform=\"translate(1.82 1.10) scale(0.9636)\"><path d=\"M28 68 L50 20 L72 68\" fill=\"none\" stroke=\"#17624A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#17624A\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
       "category": "Ferramenta SeedWave",
