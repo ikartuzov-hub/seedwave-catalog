@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STEEL · Pré-encomenda · Forum Madeira</title>
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-title" content="STEEL">
+<meta name="description" content="Pré-encomenda no STEEL, Forum Madeira (Jardins, Piso 3): shawarma e hambúrgueres pagos antes, levantados sem fila à hora que escolher.">
+<link rel="canonical" href="https://seedwave.pt/steel/">
+<link rel="icon" href="/steel/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/steel/apple-touch-icon.png">
+<link rel="manifest" href="/steel/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STEEL · SeedWave">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="STEEL — encomende antes, levante sem fila">
+<meta property="og:description" content="Shawarma e hambúrgueres no Forum Madeira, Piso 3. Pague no telemóvel, levante à hora que escolher.">
+<meta property="og:image" content="https://seedwave.pt/steel/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://seedwave.pt/steel/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://seedwave.pt/steel/og-image.png">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4f1;--surface:#ffffff;--ink:#111111;--muted:#5c5c5c;--line:#e3ddd5;--accent:#c2185b;--accent-soft:#fbe4ee;--gold:#f5c400;--ok:#1b7a3e;--shadow:0 6px 24px rgba(0,0,0,.08)}
+:root[data-theme="dark"]{--bg:#0f0f10;--surface:#1b1b1d;--ink:#f3f1ee;--muted:#b4b0aa;--line:#2e2d2b;--accent:#ff5c9a;--accent-soft:#3a1626;--ok:#6fd39a;--shadow:0 8px 30px rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:40;background:#111;color:#fff}
+.top-in{max-width:560px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.logo{font-weight:800;font-size:22px;letter-spacing:.16em}
+.spacer{flex:1}
+.rbtn{width:40px;height:40px;border-radius:50%;border:1px solid #555;background:transparent;color:#fff;font-weight:800;font-size:12px;cursor:pointer}
+.langwrap{position:relative}
+.langmenu{position:absolute;right:0;top:46px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;display:none;min-width:120px}
+.langmenu.open{display:block}
+.langmenu button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;background:none;color:var(--ink);font-size:15px;border-radius:9px;cursor:pointer}
+.tabs{display:flex;gap:6px;max-width:560px;margin:0 auto;padding:0 16px 10px}
+.tab{flex:1;height:40px;border-radius:20px;border:1px solid #444;background:transparent;color:#ddd;font-weight:700;cursor:pointer}
+.tab.on{background:#fff;color:#111;border-color:#fff}
+.hero{background:#111;color:#fff;padding:18px 0 22px;border-radius:0 0 26px 26px;margin-bottom:18px}
+.kicker{display:inline-block;border:1px solid #666;border-radius:999px;padding:4px 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-size:clamp(28px,8vw,36px);line-height:1.1;margin:0 0 8px}
+.hero h1 span{color:var(--gold);display:block}
+.hero p{margin:0;color:#d8d8d8}
+.where{margin-top:10px;font-size:14px;color:#bdbdbd}
+.clock{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px}
+.ring{width:54px;height:54px;flex:0 0 54px}
+.ring circle.p{transition:stroke-dashoffset .8s ease}
+.clock .lbl{font-size:13px;color:var(--muted)}
+.clock .eta{font-weight:800;font-size:24px}
+section{margin-bottom:24px}
+h2{font-size:19px;margin:0 0 10px}
+.hint{font-size:13px;color:var(--muted);margin:-6px 0 10px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;height:40px;padding:0 15px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.cat.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.item{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:16px;padding:12px 14px;margin-bottom:10px;border:1px solid var(--line)}
+.item .info{flex:1;min-width:0}
+.nm{font-weight:800;line-height:1.25}
+.sub{font-size:13px;color:var(--muted)}
+.pr{font-weight:800;margin-top:2px}
+.qty{display:flex;align-items:center;gap:8px}
+.qbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--accent);background:var(--surface);color:var(--accent);font-size:22px;font-weight:800;cursor:pointer}
+.qbtn.minus{border-color:var(--line);color:var(--ink)}
+.qn{font-weight:800;min-width:16px;text-align:center}
+.days{display:flex;gap:8px;margin-bottom:10px}
+.day{flex:1;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+.day.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slot{height:50px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;font-size:16px;cursor:pointer}
+.slot.on{border:2px solid var(--accent);background:var(--accent-soft)}
+.slot:disabled{opacity:.45;cursor:default}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(120%);transition:transform .28s}
+.bar.show{transform:none}
+.bar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .sum{flex:1;min-width:0}
+.bar .a{font-weight:800;font-size:18px}
+.bar .b{font-size:13px;color:var(--muted)}
+.cta{border:0;border-radius:28px;min-height:52px;padding:0 22px;background:var(--ink);color:var(--bg);font-weight:800;font-size:16px;cursor:pointer;white-space:nowrap}
+.cta:disabled{opacity:.4}
+.cta.wide{width:100%;display:block;margin-top:10px}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet-bg.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:20px 16px 28px;max-height:92vh;overflow:auto}
+.sheet h3{margin:0 0 4px;font-size:20px}
+.lead{color:var(--muted);font-size:14px;margin:0 0 14px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.line.total{border:0;font-weight:800;font-size:18px}
+.pays{display:grid;gap:8px;margin:12px 0}
+.pay{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:700;color:var(--ink);text-align:left}
+.pay.on{border:2px solid var(--accent);background:var(--accent-soft)}
+.code-card{text-align:center;background:#111;color:#fff;border-radius:22px;padding:24px 18px}
+.code{font-weight:800;font-size:56px;letter-spacing:.06em;line-height:1.1;margin:8px 0}
+.steps{margin:16px 0 0;padding:0;list-style:none;text-align:left}
+.steps li{display:flex;gap:10px;align-items:center;margin:8px 0}
+.dot{width:24px;height:24px;border-radius:12px;background:var(--gold);color:#111;font-weight:800;display:grid;place-items:center;font-size:13px}
+.dot.off{background:transparent;border:2px solid #777}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.rng{margin:12px 0}
+.rng label{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:6px}
+.rng label b{color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.result{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.big{font-weight:800;font-size:26px;color:var(--accent)}
+.small{font-size:13px;color:var(--muted);margin-top:8px}
+.flow{display:grid;gap:8px}
+.flow div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.flow b{display:block}
+.truck{display:grid;gap:10px}
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+.tcard .h{display:flex;justify-content:space-between;font-weight:800;font-size:20px}
+.paid{color:var(--ok);font-size:14px}
+.stat{display:flex;gap:10px;margin-bottom:12px}
+.stat div{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:22px}
+footer.sw{padding:30px 16px 64px;text-align:center;font-size:15px;color:var(--muted)}
+footer.sw a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;display:inline-block;padding:8px 4px}
+.pad{height:96px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){.ring circle.p,.bar{transition:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="top-in">
+    <div class="logo">STEEL</div>
+    <div class="spacer"></div>
+    <div class="langwrap">
+      <button class="rbtn" id="langBtn" aria-label="Language">PT</button>
+      <div class="langmenu" id="langMenu">
+        <button data-l="pt">Português</button><button data-l="en">English</button><button data-l="ru">Русский</button><button data-l="es">Español</button><button data-l="de">Deutsch</button>
+      </div>
+    </div>
+    <button class="rbtn" id="themeBtn" aria-label="Theme">☾</button>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-v="guest" data-i="tGuest">Cliente</button>
+    <button class="tab" data-v="truck" data-i="tTruck">Ecrã do truck</button>
+  </div>
+</div>
+
+<div id="guestView">
+<div class="hero"><div class="wrap">
+  <span class="kicker" data-i="demo">Demonstração</span>
+  <h1><span data-i="h1a">Encomende antes,</span><span data-i="h1b">levante sem fila</span></h1>
+  <p data-i="sub">Pague no telemóvel. O truck prepara para a hora que escolher.</p>
+  <div class="where" data-i="where">Forum Madeira · Jardins, Piso 3 · todos os dias 12:00–18:00</div>
+</div></div>
+
+<div class="wrap">
+  <div class="clock">
+    <svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="23" fill="none" stroke="var(--line)" stroke-width="6"/><circle class="p" id="ringP" cx="27" cy="27" r="23" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5" transform="rotate(-90 27 27)"/></svg>
+    <div><div class="lbl" id="clockLbl">—</div><div class="eta" id="clockEta">—</div></div>
+  </div>
+
+  <section>
+    <h2 data-i="menuH">Menu</h2>
+    <p class="hint" data-i="menuHint">preços do quadro do truck · 20.12.2026</p>
+    <div class="cats" id="cats"></div>
+    <div id="list"></div>
+  </section>
+
+  <section id="slotsSec" class="hidden">
+    <h2 data-i="whenH">A que horas levanta?</h2>
+    <div class="days" id="days"></div>
+    <div class="slots" id="slots"></div>
+    <p class="small" data-i="slotNote">Janelas de 5 minutos — as cheias fecham sozinhas.</p>
+  </section>
+
+  <section>
+    <h2 data-i="calcH">O que isto vale</h2>
+    <div class="calc">
+      <div class="rng"><label><span data-i="c1">Clientes no truck por dia</span><b id="v1">120</b></label><input type="range" id="r1" min="40" max="400" step="10" value="120"></div>
+      <div class="rng"><label><span data-i="c2">Encomendam antes pelo telemóvel</span><b id="v2">10%</b></label><input type="range" id="r2" min="1" max="40" step="1" value="10"></div>
+      <div class="rng"><label><span data-i="c3">Ticket médio</span><b id="v3">12 €</b></label><input type="range" id="r3" min="6" max="30" step="1" value="12"></div>
+      <div class="result"><span data-i="cRes">Por mês, pago antecipadamente</span><span class="big" id="calcOut">—</span></div>
+      <p class="small" data-i="cDisc">Os números são seus, não nossos: mova as barras. Não é uma promessa — é aritmética.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i="flowH">Como liga ao Revolut</h2>
+    <div class="flow">
+      <div><b data-i="f1h">1 · A encomenda nasce no Revolut</b><span data-i="f1">A app cria a encomenda na conta Revolut Business do STEEL e abre a página de pagamento segura.</span></div>
+      <div><b data-i="f2h">2 · Revolut confirma «pago»</b><span data-i="f2">Revolut Pay, cartão, Apple Pay, Google Pay. O aviso chega à app num instante.</span></div>
+      <div><b data-i="f3h">3 · Aparece no ecrã do truck</b><span data-i="f3">Só encomendas pagas, por janela horária. «Pronto» avisa o cliente.</span></div>
+      <div><b data-i="f4h">4 · Contabilidade sem papel</b><span data-i="f4">Online e terminal na mesma conta; exportação para o contabilista; faturas por programa certificado pela AT.</span></div>
+    </div>
+    <p class="small" data-i="flowNote">Demonstração: nada é cobrado. A ligação real é feita no arranque, com a conta do STEEL.</p>
+  </section>
+  <div class="pad"></div>
+</div>
+</div>
+
+<div id="truckView" class="hidden"><div class="wrap" style="padding-top:18px">
+  <div class="stat"><div><span class="small" data-i="sPaid">Pago hoje</span><b id="sSum">0 €</b></div><div><span class="small" data-i="sCnt">Encomendas</span><b id="sCnt">0</b></div></div>
+  <div class="truck" id="truckList"></div>
+  <p class="small" data-i="truckNote">Faça uma encomenda no separador «Cliente» — ela aparece aqui como apareceria no tablet ao lado da janela.</p>
+  <div class="pad"></div>
+</div></div>
+
+<footer class="sw">© <span id="yr">2026</span> <a id="hubLink" href="https://seedwave.pt/hub/?lang=pt">SeedWave</a> · <a data-mad href="https://seedwave.pt/madeira/?lang=pt&amp;utm_source=steel&amp;utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/" target="_blank" rel="noopener">Igor Kartuzov</a></footer>
+
+<div class="bar" id="bar"><div class="bar-in"><div class="sum"><div class="a" id="barSum">0 €</div><div class="b" id="barCnt">—</div></div><button class="cta" id="barBtn" data-i="pay">Pagar</button></div></div>
+<div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<script>
+const T={
+pt:{tGuest:"Cliente",tTruck:"Ecrã do truck",demo:"Demonstração",h1a:"Encomende antes,",h1b:"levante sem fila",sub:"Pague no telemóvel. O truck prepara para a hora que escolher.",where:"Forum Madeira · Jardins, Piso 3 · todos os dias 12:00–18:00",nextLbl:"Próxima janela livre",closedLbl:"Fechado agora · amanhã a partir de",menuH:"Menu",menuHint:"preços do quadro do truck · 20.12.2026",whenH:"A que horas levanta?",today:"Hoje",tomorrow:"Amanhã",slotNote:"Janelas de 5 minutos — as cheias fecham sozinhas.",pay:"Pagar",chooseTime:"Escolher hora",item1:"artigo",items:"artigos",calcH:"O que isto vale",c1:"Clientes no truck por dia",c2:"Encomendam antes pelo telemóvel",c3:"Ticket médio",cRes:"Por mês, pago antecipadamente",cDisc:"Os números são seus, não nossos: mova as barras. Não é uma promessa — é aritmética.",flowH:"Como liga ao Revolut",f1h:"1 · A encomenda nasce no Revolut",f1:"A app cria a encomenda na conta Revolut Business do STEEL e abre a página de pagamento segura.",f2h:"2 · Revolut confirma «pago»",f2:"Revolut Pay, cartão, Apple Pay, Google Pay. O aviso chega à app num instante.",f3h:"3 · Aparece no ecrã do truck",f3:"Só encomendas pagas, por janela horária. «Pronto» avisa o cliente.",f4h:"4 · Contabilidade sem papel",f4:"Online e terminal na mesma conta; exportação para o contabilista; faturas por programa certificado pela AT.",flowNote:"Demonstração: nada é cobrado. A ligação real é feita no arranque, com a conta do STEEL.",cart:"A sua encomenda",pickup:"Levantar no truck às",total:"Total",payH:"Pagamento",payLead:"Página segura Revolut · demonstração, nada é cobrado",nif:"Fatura com o meu NIF",confirm:"Pagar",doneH:"Pago",doneLead:"Mostre ou diga este código na janela",st1:"Encomenda recebida pelo truck",st2:"A preparar para",st3:"Pronto — chega uma notificação",share:"Enviar a um amigo",copied:"Link copiado ✓",again:"Nova encomenda",back:"Voltar",sPaid:"Pago hoje",sCnt:"Encomendas",truckNote:"Faça uma encomenda no separador «Cliente» — ela aparece aqui como apareceria no tablet ao lado da janela.",paid:"pago",ready:"Pronto → avisar",given:"Entregue",empty:"Ainda sem encomendas.",shareTxt:"Shawarma encomendada no telemóvel, levantada sem fila. STEEL, Forum Madeira:"},
+en:{tGuest:"Guest",tTruck:"Truck screen",demo:"Demo",h1a:"Order ahead,",h1b:"skip the queue",sub:"Pay on your phone. The truck cooks for the time you choose.",where:"Forum Madeira · Gardens, Floor 3 · daily 12:00–18:00",nextLbl:"Next free slot",closedLbl:"Closed now · tomorrow from",menuH:"Menu",menuHint:"prices from the truck board · 20.12.2026",whenH:"What time will you pick up?",today:"Today",tomorrow:"Tomorrow",slotNote:"5-minute slots — full ones close by themselves.",pay:"Pay",chooseTime:"Choose time",item1:"item",items:"items",calcH:"What this is worth",c1:"Guests at the truck per day",c2:"Order ahead by phone",c3:"Average ticket",cRes:"Per month, paid in advance",cDisc:"These are your numbers, not ours: move the sliders. Not a promise — arithmetic.",flowH:"How it connects to Revolut",f1h:"1 · The order is born in Revolut",f1:"The app creates the order in STEEL's Revolut Business account and opens the secure payment page.",f2h:"2 · Revolut confirms «paid»",f2:"Revolut Pay, card, Apple Pay, Google Pay. The signal reaches the app instantly.",f3h:"3 · It appears on the truck screen",f3:"Only paid orders, by time slot. «Ready» notifies the guest.",f4h:"4 · Paperless bookkeeping",f4:"Online and terminal in one account; export for the accountant; invoices via AT-certified software.",flowNote:"Demo: nothing is charged. The real connection is set up at launch with STEEL's account.",cart:"Your order",pickup:"Pick up at the truck at",total:"Total",payH:"Payment",payLead:"Secure Revolut page · demo, nothing is charged",nif:"Invoice with my NIF",confirm:"Pay",doneH:"Paid",doneLead:"Show or say this code at the window",st1:"Order received by the truck",st2:"Cooking for",st3:"Ready — you'll get a notification",share:"Send to a friend",copied:"Link copied ✓",again:"New order",back:"Back",sPaid:"Paid today",sCnt:"Orders",truckNote:"Place an order in the «Guest» tab — it appears here as it would on the tablet by the window.",paid:"paid",ready:"Ready → notify",given:"Handed over",empty:"No orders yet.",shareTxt:"Shawarma ordered by phone, picked up with no queue. STEEL, Forum Madeira:"},
+ru:{tGuest:"Гость",tTruck:"Экран трака",demo:"Демо",h1a:"Закажите заранее —",h1b:"заберёте без очереди",sub:"Оплата в телефоне. Трак готовит ровно к выбранному времени.",where:"Forum Madeira · сады, 3-й этаж · каждый день 12:00–18:00",nextLbl:"Ближайшее свободное окно",closedLbl:"Сейчас закрыто · завтра с",menuH:"Меню",menuHint:"цены с доски трака · 20.12.2026",whenH:"Когда заберёте?",today:"Сегодня",tomorrow:"Завтра",slotNote:"Окна по 5 минут — заполненные закрываются сами.",pay:"Оплатить",chooseTime:"Выбрать время",item1:"позиция",items:"позиции",item5:"позиций",calcH:"Сколько это стоит",c1:"Гостей у трака в день",c2:"Закажут заранее с телефона",c3:"Средний чек",cRes:"В месяц, оплачено заранее",cDisc:"Цифры — ваши, не наши: подвигайте ползунки. Это не обещание, а арифметика.",flowH:"Как это связано с Revolut",f1h:"1 · Заказ рождается в Revolut",f1:"Приложение создаёт заказ в счёте Revolut Business STEEL и открывает защищённую страницу оплаты.",f2h:"2 · Revolut подтверждает «оплачено»",f2:"Revolut Pay, карта, Apple Pay, Google Pay. Сигнал приходит в приложение мгновенно.",f3h:"3 · Заказ — на экране трака",f3:"Только оплаченные, по окнам времени. «Готово» уведомляет гостя.",f4h:"4 · Учёт без бумажек",f4:"Онлайн и терминал — в одном счёте; выгрузка бухгалтеру; фатуры — через программу, сертифицированную AT.",flowNote:"Демо: деньги не списываются. Настоящая связка — на старте, со счётом STEEL.",cart:"Ваш заказ",pickup:"Забрать у трака в",total:"Итого",payH:"Оплата",payLead:"Защищённая страница Revolut · демо, деньги не списываются",nif:"Фатура на мой NIF",confirm:"Оплатить",doneH:"Оплачено",doneLead:"Покажите или назовите код у окна",st1:"Заказ принят траком",st2:"Готовим к",st3:"Готово — придёт уведомление",share:"Отправить другу",copied:"Ссылка скопирована ✓",again:"Новый заказ",back:"Назад",sPaid:"Оплачено сегодня",sCnt:"Заказов",truckNote:"Сделайте заказ во вкладке «Гость» — он появится здесь, как на планшете у окна выдачи.",paid:"оплачено",ready:"Готово → уведомить",given:"Выдано",empty:"Заказов пока нет.",shareTxt:"Шаверма заказана с телефона, забрана без очереди. STEEL, Forum Madeira:"},
+es:{tGuest:"Cliente",tTruck:"Pantalla del truck",demo:"Demostración",h1a:"Pida antes,",h1b:"recoja sin cola",sub:"Pague en el móvil. El truck cocina para la hora que elija.",where:"Forum Madeira · Jardines, planta 3 · todos los días 12:00–18:00",nextLbl:"Próxima franja libre",closedLbl:"Cerrado ahora · mañana desde",menuH:"Carta",menuHint:"precios de la pizarra del truck · 20.12.2026",whenH:"¿A qué hora recoge?",today:"Hoy",tomorrow:"Mañana",slotNote:"Franjas de 5 minutos — las llenas se cierran solas.",pay:"Pagar",chooseTime:"Elegir hora",item1:"artículo",items:"artículos",calcH:"Lo que esto vale",c1:"Clientes en el truck al día",c2:"Piden antes desde el móvil",c3:"Ticket medio",cRes:"Al mes, pagado por adelantado",cDisc:"Las cifras son suyas, no nuestras: mueva las barras. No es una promesa — es aritmética.",flowH:"Cómo se conecta con Revolut",f1h:"1 · El pedido nace en Revolut",f1:"La app crea el pedido en la cuenta Revolut Business de STEEL y abre la página de pago segura.",f2h:"2 · Revolut confirma «pagado»",f2:"Revolut Pay, tarjeta, Apple Pay, Google Pay. La señal llega a la app al instante.",f3h:"3 · Aparece en la pantalla del truck",f3:"Solo pedidos pagados, por franja. «Listo» avisa al cliente.",f4h:"4 · Contabilidad sin papel",f4:"Online y terminal en la misma cuenta; exportación para el contable; facturas con programa certificado por la AT.",flowNote:"Demostración: no se cobra nada. La conexión real se hace al arrancar, con la cuenta de STEEL.",cart:"Su pedido",pickup:"Recoger en el truck a las",total:"Total",payH:"Pago",payLead:"Página segura de Revolut · demostración, no se cobra nada",nif:"Factura con mi NIF",confirm:"Pagar",doneH:"Pagado",doneLead:"Muestre o diga este código en la ventanilla",st1:"Pedido recibido por el truck",st2:"Preparando para las",st3:"Listo — le llegará un aviso",share:"Enviar a un amigo",copied:"Enlace copiado ✓",again:"Nuevo pedido",back:"Volver",sPaid:"Pagado hoy",sCnt:"Pedidos",truckNote:"Haga un pedido en la pestaña «Cliente» — aparece aquí como en la tableta junto a la ventanilla.",paid:"pagado",ready:"Listo → avisar",given:"Entregado",empty:"Aún no hay pedidos.",shareTxt:"Shawarma pedida desde el móvil, recogida sin cola. STEEL, Forum Madeira:"},
+de:{tGuest:"Gast",tTruck:"Truck-Bildschirm",demo:"Demo",h1a:"Vorbestellen,",h1b:"ohne Schlange abholen",sub:"Am Handy bezahlen. Der Truck kocht zur gewählten Zeit.",where:"Forum Madeira · Gärten, Ebene 3 · täglich 12:00–18:00",nextLbl:"Nächstes freies Zeitfenster",closedLbl:"Jetzt geschlossen · morgen ab",menuH:"Karte",menuHint:"Preise von der Tafel am Truck · 20.12.2026",whenH:"Wann holen Sie ab?",today:"Heute",tomorrow:"Morgen",slotNote:"5-Minuten-Fenster — volle schließen sich von selbst.",pay:"Bezahlen",chooseTime:"Zeit wählen",item1:"Artikel",items:"Artikel",calcH:"Was das wert ist",c1:"Gäste am Truck pro Tag",c2:"Bestellen vorab per Handy",c3:"Durchschnittsbon",cRes:"Pro Monat, im Voraus bezahlt",cDisc:"Das sind Ihre Zahlen, nicht unsere: Regler bewegen. Kein Versprechen — Rechnung.",flowH:"So hängt es an Revolut",f1h:"1 · Die Bestellung entsteht in Revolut",f1:"Die App legt die Bestellung im Revolut-Business-Konto von STEEL an und öffnet die sichere Zahlungsseite.",f2h:"2 · Revolut meldet «bezahlt»",f2:"Revolut Pay, Karte, Apple Pay, Google Pay. Das Signal erreicht die App sofort.",f3h:"3 · Sie erscheint am Truck-Bildschirm",f3:"Nur bezahlte Bestellungen, nach Zeitfenster. «Fertig» benachrichtigt den Gast.",f4h:"4 · Buchhaltung ohne Papier",f4:"Online und Terminal im selben Konto; Export für die Buchhaltung; Rechnungen über AT-zertifizierte Software.",flowNote:"Demo: es wird nichts abgebucht. Die echte Verbindung entsteht beim Start mit dem Konto von STEEL.",cart:"Ihre Bestellung",pickup:"Abholung am Truck um",total:"Gesamt",payH:"Zahlung",payLead:"Sichere Revolut-Seite · Demo, nichts wird abgebucht",nif:"Rechnung mit meiner NIF",confirm:"Bezahlen",doneH:"Bezahlt",doneLead:"Code am Fenster zeigen oder sagen",st1:"Bestellung vom Truck angenommen",st2:"Wird zubereitet für",st3:"Fertig — Sie bekommen eine Nachricht",share:"An einen Freund senden",copied:"Link kopiert ✓",again:"Neue Bestellung",back:"Zurück",sPaid:"Heute bezahlt",sCnt:"Bestellungen",truckNote:"Bestellen Sie im Tab «Gast» — die Bestellung erscheint hier wie auf dem Tablet am Fenster.",paid:"bezahlt",ready:"Fertig → benachrichtigen",given:"Übergeben",empty:"Noch keine Bestellungen.",shareTxt:"Shawarma per Handy bestellt, ohne Schlange abgeholt. STEEL, Forum Madeira:"}
+};
+const CATS=[{id:"sh",pt:"Shawarma",en:"Shawarma",ru:"Шаверма",es:"Shawarma",de:"Shawarma"},{id:"bg",pt:"Hambúrgueres",en:"Burgers",ru:"Бургеры",es:"Hamburguesas",de:"Burger"},{id:"hd",pt:"Cachorros",en:"Hot dogs",ru:"Хот-доги",es:"Perritos",de:"Hotdogs"}];
+const M=[
+{c:"sh",n:"Beef Shawarma",d:{pt:"Shawarma de vaca",en:"Beef shawarma",ru:"Шаверма с говядиной",es:"Shawarma de ternera",de:"Rindfleisch-Shawarma"},p:12},
+{c:"sh",n:"Chicken Shawarma",d:{pt:"Shawarma de frango",en:"Chicken shawarma",ru:"Шаверма с курицей",es:"Shawarma de pollo",de:"Hähnchen-Shawarma"},p:10},
+{c:"sh",n:"Falafel",d:{pt:"Vegetariano",en:"Vegetarian",ru:"Вегетарианский",es:"Vegetariano",de:"Vegetarisch"},p:9},
+{c:"bg",n:"Smash Double Cheeseburger",d:{pt:"Duplo com queijo, estilo smash",en:"Double smash with cheese",ru:"Двойной смэш с сыром",es:"Doble smash con queso",de:"Doppelter Smash mit Käse"},p:12},
+{c:"hd",n:"Signature Hot Dog",d:{pt:"O da casa",en:"House signature",ru:"Фирменный",es:"El de la casa",de:"Hausspezialität"},p:6}
+];
+const OPEN=12,CLOSE=18,STEP=5;
+let L="pt",cat="sh",cart={},day=0,slot=null,payM="rev",nif=false,orders=[],seq=27;
+const $=s=>document.querySelector(s),t=k=>T[L][k]??T.en[k];
+const CUR=v=>(Number.isInteger(v)?v:v.toFixed(2).replace('.',','))+' €';
+const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function nowMin(){const d=new Date();return d.getHours()*60+d.getMinutes();}
+function slotList(){const out=[];let start=OPEN*60;if(day===0){const n=nowMin()+10;start=Math.max(start,Math.ceil(n/STEP)*STEP);}for(let m=start;m<=CLOSE*60-STEP&&out.length<9;m+=STEP)out.push(m);return out;}
+function full(m){return (m/STEP)%7===3;}
+function plural(n){if(L==='ru'){const a=n%10,b=n%100;if(a===1&&b!==11)return t('item1');if(a>=2&&a<=4&&!(b>=12&&b<=14))return t('items');return t('item5');}return n===1?t('item1'):t('items');}
+function applyLang(){document.querySelectorAll('[data-i]').forEach(el=>{const v=T[L][el.dataset.i];if(v!==undefined)el.textContent=v;});$('#langBtn').textContent=L.toUpperCase();document.documentElement.lang=L;$('#hubLink').href='https://seedwave.pt/hub/?lang='+L;document.querySelectorAll('a[data-mad]').forEach(a=>a.href=a.href.replace(/lang=[a-z]{2}/,'lang='+L));try{localStorage.setItem('steel_lang',L);}catch(e){}renderAll();}
+function renderAll(){renderCats();renderList();renderDays();renderSlots();updBar();tick();calc();renderTruck();}
+function renderCats(){$('#cats').innerHTML=CATS.map(c=>`<button class="cat${c.id===cat?' on':''}" data-c="${c.id}">${c[L]}</button>`).join('');}
+function renderList(){$('#list').innerHTML=M.map((m,i)=>{if(m.c!==cat)return'';const n=cart[i]||0;return `<div class="item"><div class="info"><div class="nm">${m.n}</div><div class="sub">${m.d[L]}</div><div class="pr">${CUR(m.p)}</div></div><div class="qty">${n?`<button class="qbtn minus" data-m="-${i}" aria-label="−">−</button><span class="qn">${n}</span>`:''}<button class="qbtn" data-m="+${i}" aria-label="+ ${m.n}">+</button></div></div>`;}).join('');}
+function renderDays(){const open=nowMin()<CLOSE*60-15;if(!open&&day===0)day=1;$('#days').innerHTML=[0,1].map(d=>`<button class="day${d===day?' on':''}" data-d="${d}" ${d===0&&!open?'disabled':''}>${d?t('tomorrow'):t('today')}</button>`).join('');}
+function renderSlots(){const s=slotList();if(slot!==null&&!s.includes(slot))slot=null;$('#slots').innerHTML=s.map(m=>`<button class="slot${m===slot?' on':''}" data-s="${m}" ${full(m)?'disabled':''}>${fmt(m)}</button>`).join('');}
+function totals(){let sum=0,cnt=0;for(const k in cart){sum+=M[k].p*cart[k];cnt+=cart[k];}return{sum,cnt};}
+function updBar(){const{sum,cnt}=totals();$('#barSum').textContent=CUR(sum);$('#barCnt').textContent=cnt+' '+plural(cnt)+(slot!==null?' · '+fmt(slot):'');$('#bar').classList.toggle('show',cnt>0&&view==='guest');$('#slotsSec').classList.toggle('hidden',cnt===0);$('#barBtn').textContent=slot===null?t('chooseTime'):t('pay');}
+function tick(){const n=nowMin(),open=n>=OPEN*60&&n<CLOSE*60-10;const nx=slotList().find(m=>!full(m));let lbl,eta,frac;if(open&&nx!==undefined&&day===0){lbl=t('nextLbl');eta=fmt(nx);frac=1-Math.min(1,(nx-n)/30);}else{lbl=t('closedLbl');eta=fmt(OPEN*60);frac=0;}$('#clockLbl').textContent=lbl;$('#clockEta').textContent=eta;$('#ringP').style.strokeDashoffset=String(144.5*(1-frac));}
+let view='guest';
+document.addEventListener('click',e=>{
+const v=e.target.closest('[data-v]');if(v){view=v.dataset.v;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b===v));$('#guestView').classList.toggle('hidden',view!=='guest');$('#truckView').classList.toggle('hidden',view!=='truck');updBar();renderTruck();window.scrollTo(0,0);return;}
+const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;renderCats();renderList();return;}
+const m=e.target.closest('[data-m]');if(m){const s=m.dataset.m[0],i=+m.dataset.m.slice(1);cart[i]=Math.max(0,(cart[i]||0)+(s==='+'?1:-1));if(!cart[i])delete cart[i];renderList();updBar();return;}
+const d=e.target.closest('[data-d]');if(d&&!d.disabled){day=+d.dataset.d;slot=null;renderDays();renderSlots();updBar();tick();return;}
+const s=e.target.closest('[data-s]');if(s&&!s.disabled){slot=+s.dataset.s;renderSlots();updBar();return;}
+const p=e.target.closest('[data-p]');if(p){payM=p.dataset.p;sheetPay();return;}
+const r=e.target.closest('[data-r]');if(r){const o=orders.find(x=>x.code===r.dataset.r);if(o){o.st=o.st==='new'?'ready':'given';renderTruck();}return;}
+const l=e.target.closest('[data-l]');if(l){L=l.dataset.l;$('#langMenu').classList.remove('open');applyLang();return;}
+if(e.target.closest('#langBtn')){$('#langMenu').classList.toggle('open');return;}
+$('#langMenu').classList.remove('open');});
+$('#barBtn').onclick=()=>{if(slot===null){$('#slotsSec').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return;}sheetPay();};
+$('#themeBtn').onclick=()=>{const n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);$('#themeBtn').textContent=n==='dark'?'☀':'☾';try{localStorage.setItem('steel_theme',n);}catch(e){}};
+function openSheet(h){$('#sheet').innerHTML=h;$('#sheetBg').classList.add('open');}
+function closeSheet(){$('#sheetBg').classList.remove('open');}
+$('#sheetBg').onclick=e=>{if(e.target.id==='sheetBg')closeSheet();};
+function sheetPay(){const{sum}=totals();const lines=Object.keys(cart).map(k=>`<div class="line"><span>${cart[k]} × ${M[k].n}</span><span>${CUR(M[k].p*cart[k])}</span></div>`).join('');const P=[['rev','Revolut Pay'],['wallet','Apple Pay · Google Pay'],['card','Visa · Mastercard']];
+openSheet(`<h3>${t('cart')}</h3><p class="lead">${t('pickup')} <b>${fmt(slot)}</b>${day?' · '+t('tomorrow'):''}</p>${lines}<div class="line total"><span>${t('total')}</span><span>${CUR(sum)}</span></div><h3 style="margin-top:18px">${t('payH')}</h3><p class="lead">${t('payLead')}</p><div class="pays">${P.map(([id,lb])=>`<button class="pay${payM===id?' on':''}" data-p="${id}">${lb}</button>`).join('')}</div><button class="pay${nif?' on':''}" onclick="nif=!nif;sheetPay()">${nif?'✓ ':''}${t('nif')}</button><button class="cta wide" onclick="sheetDone()">${t('confirm')} · ${CUR(sum)}</button><button class="cta wide ghost" onclick="closeSheet()">${t('back')}</button>`);}
+function sheetDone(){const{sum}=totals();const code='S-'+(seq++);orders.unshift({code,slot,day,sum,items:Object.keys(cart).map(k=>cart[k]+' × '+M[k].n).join(' · '),nif,st:'new'});
+openSheet(`<div class="code-card"><div>${t('doneH')} · ${CUR(sum)} · Revolut</div><div class="code">${code}</div><div style="color:#cfcfcf">${t('doneLead')}</div><ul class="steps"><li><span class="dot">✓</span>${t('st1')}</li><li><span class="dot">✓</span>${t('st2')} ${fmt(slot)}</li><li><span class="dot off"></span>${t('st3')}</li></ul></div><button class="cta wide" onclick="doShare(this)">${t('share')}</button><button class="cta wide ghost" onclick="resetAll()">${t('again')}</button><button class="cta wide ghost" onclick="closeSheet();document.querySelector('[data-v=truck]').click()">${t('tTruck')} →</button>`);}
+function resetAll(){cart={};slot=null;closeSheet();renderAll();}
+function doShare(btn){const url='https://seedwave.pt/steel/?lang='+L;if(navigator.share){navigator.share({title:'STEEL',text:t('shareTxt'),url}).catch(()=>{});return;}try{navigator.clipboard.writeText(t('shareTxt')+' '+url);}catch(e){}const o=btn.textContent;btn.textContent=t('copied');setTimeout(()=>btn.textContent=o,1800);}
+function renderTruck(){const paid=orders.reduce((a,o)=>a+o.sum,0);$('#sSum').textContent=CUR(paid);$('#sCnt').textContent=orders.length;$('#truckList').innerHTML=orders.length?orders.slice().sort((a,b)=>a.day-b.day||a.slot-b.slot).map(o=>`<div class="tcard"><div class="h"><span>${o.code} · ${fmt(o.slot)}${o.day?' · '+t('tomorrow'):''}</span><span class="paid">${t('paid')}</span></div><div>${o.items}</div>${o.nif?'<div class="small">NIF</div>':''}${o.st==='given'?`<div class="small">${t('given')}</div>`:`<button class="cta wide" data-r="${o.code}">${o.st==='new'?t('ready'):t('given')}</button>`}</div>`).join(''):`<div class="tcard">${t('empty')}</div>`;}
+function calc(){const a=+$('#r1').value,b=+$('#r2').value,c=+$('#r3').value;$('#v1').textContent=a;$('#v2').textContent=b+'%';$('#v3').textContent=c+' €';$('#calcOut').textContent=Math.round(a*b/100*c*30).toLocaleString('pt-PT').replace(/[,.]/g,' ')+' €';}
+['r1','r2','r3'].forEach(id=>$('#'+id).addEventListener('input',calc));
+(function init(){try{const th=localStorage.getItem('steel_theme');if(th){document.documentElement.setAttribute('data-theme',th);$('#themeBtn').textContent=th==='dark'?'☀':'☾';}}catch(e){}
+const q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];let s=null;try{s=localStorage.getItem('steel_lang');}catch(e){}const b=(navigator.language||'pt').slice(0,2);L=[q,s,b].find(x=>x&&T[x])||'pt';
+$('#yr').textContent=new Date().getFullYear();applyLang();setInterval(tick,20000);})();
+</script>
+<script defer src="https://seedwave.pt/nav/sw.js"></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a509477310442638b80e4b22319b89b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
