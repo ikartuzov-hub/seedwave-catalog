@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Palco · запасной знак (P в луче) · стандарт значков SeedWave v2 + дополнение 20.12.2026: оригинальный знак + единая волна -->
+  <clipPath id="t"><rect width="100" height="100" rx="22"/></clipPath>
+  <rect width="100" height="100" rx="22" fill="#0E1725"/>
+  <g clip-path="url(#t)"><polygon points="50,0 22,74 78,74" fill="#3B3424"/><path d="M42 20.5 L42 66.5 M42 20.5 C68 20.5 68 45 42 45" fill="none" stroke="#F07A9B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#F07A9B" stroke-width="7" stroke-linecap="round"/>
+</svg>
