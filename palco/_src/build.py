@@ -98,7 +98,7 @@ for lang in LANGS:
     common = {"lang": lang, "LANG": lang.upper(), "locale": LOCALE[lang], "v": V, "madeiraUrl": mad(lang),
               "viewerUrl": html.escape(bot + R["startViewer"].format(lang=lang), quote=True),
               "artistUrl": html.escape(bot + R["startArtist"].format(lang=lang), quote=True),
-              "capsulaUrl": sub(R["doors"]["capsula"], lang), "bibUrl": sub(R["doors"]["biblioteca"], lang), "flyerPath": fpath(lang)}
+              "capsulaUrl": sub(R["doors"]["capsula"], lang), "bibUrl": sub(R["doors"]["biblioteca"], lang), "flyerPath": fpath(lang), "videoId": R["video"][lang]}
     # ---- страница ----
     out = tpl
     for k, v in {**common, "hreflang": hreflang, "langMenu": menu, "jsonld": jsonld, "url": url(lang),

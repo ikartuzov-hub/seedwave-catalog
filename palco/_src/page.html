@@ -62,6 +62,15 @@
       <p class="hint">{{ctaHint}}</p>
     </section>
 
+    <section class="card film" id="film" data-sec="film">
+      <h2>{{videoTitle}}</h2>
+      <button class="yt" type="button" data-yt="{{videoId}}" aria-label="{{videoPlay}}">
+        <img src="https://i.ytimg.com/vi/{{videoId}}/hqdefault.jpg" alt="{{videoTitle}}" width="480" height="360" loading="lazy">
+        <span class="play" aria-hidden="true"></span><span class="yt-label">{{videoPlay}}</span>
+      </button>
+      <p class="note">{{videoNote}}</p>
+    </section>
+
     <section class="card demo" id="demo" data-sec="demo">
       <h2>{{demoTitle}}</h2>
       <p class="sub">{{demoSub}}</p>

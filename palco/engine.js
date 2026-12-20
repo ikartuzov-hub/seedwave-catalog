@@ -48,6 +48,15 @@
     .then(([ui, rules]) => { T = ui; R = rules; init(); })
     .catch(() => { /* страница уже запечена в HTML — без словаря просто без живых частей */ });
 
+  function film() {
+    document.querySelectorAll('.yt[data-yt]').forEach(b => b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = b.getAttribute('aria-label');
+      b.replaceWith(f); track('palco_video_play', { video: b.dataset.yt });
+    }));
+  }
+
   function init() {
     $('#themeBtn').onclick = () => { theme = theme === 'light' ? 'dark' : 'light'; store.set('theme', theme); applyTheme(); syncLinks(); track('palco_theme', { theme }); };
     const lb = $('#langBtn'), menu = $('#langMenu');
@@ -62,7 +71,7 @@
     $$('.door').forEach(a => a.addEventListener('click', () => track('palco_door', { to: a.dataset.door })));
     const fl = $('#flyerLink'); if (fl) fl.addEventListener('click', () => track('palco_flyer_link'));
 
-    scene(); demo(); watch();
+    scene(); demo(); watch(); film();
   }
 
   function syncLinks() {

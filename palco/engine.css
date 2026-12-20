@@ -99,3 +99,10 @@ footer.sw .yr{display:block;margin-top:2px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 @media(prefers-reduced-motion:reduce){.scene.lit .spark{animation:none}.scene .fig,.scene .beam,.scene .spark{transition:none}}
+
+.film .yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:16px;overflow:hidden;background:#000;cursor:pointer}
+.film .yt img{width:100%;height:100%;object-fit:cover;display:block;opacity:.88}
+.film .yt .play{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:var(--accent);box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.film .yt .play::after{content:"";position:absolute;left:31px;top:23px;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent #0E1725}
+.film .yt .yt-label{position:absolute;left:14px;bottom:12px;background:rgba(14,23,37,.8);color:#fff;font-size:.95rem;padding:6px 12px;border-radius:999px}
+.film iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;display:block}
