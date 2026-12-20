@@ -2,7 +2,7 @@
 Для каждого сайта из sites.txt берёт коммиты в main за окно (по умолчанию 75 мин),
 собирает изменённые страницы и отправляет их одним POST в Bing (IndexNow).
 Код ответа пишется в лог: 200/202 — принято; иначе шаг падает."""
-import json, os, sys, urllib.request, urllib.error, datetime as dt
+import json, os, sys, time, urllib.request, urllib.error, datetime as dt
 
 KEY = "3cd195d15377e831181771302e0f13e6"
 OWNER = "ikartuzov-hub"
@@ -34,15 +34,27 @@ def to_url(host, f):
 def ping(host, urls):
     body = json.dumps({"host": host, "key": KEY, "keyLocation": f"https://{host}/{KEY}.txt",
                        "urlList": sorted(urls)[:10000]}).encode()
-    req = urllib.request.Request("https://www.bing.com/indexnow", data=body, method="POST",
-                                 headers={"Content-Type": "application/json; charset=utf-8"})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return r.status
-    except urllib.error.HTTPError as e:
-        return e.code
+    code = None
+    # Bing иногда отвечает 5xx/429 разово (17.12: 503) — повторяем до 4 раз с паузой,
+    # иначе адреса теряются: повторный запуск через час уже не видит их в окне.
+    for attempt in range(4):
+        req = urllib.request.Request("https://www.bing.com/indexnow", data=body, method="POST",
+                                     headers={"Content-Type": "application/json; charset=utf-8"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.status
+        except urllib.error.HTTPError as e:
+            code = e.code
+        except Exception as e:
+            code = f"сеть: {e}"
+        if isinstance(code, int) and code < 500 and code != 429:
+            return code
+        if attempt < 3:
+            print(f"   … {host}: ответ {code}, повтор через {30 * (attempt + 1)} с")
+            time.sleep(30 * (attempt + 1))
+    return code
 
-since = (dt.datetime.utcnow() - dt.timedelta(minutes=WINDOW)).strftime("%Y-%m-%dT%H:%M:%SZ")
+since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=WINDOW)).strftime("%Y-%m-%dT%H:%M:%SZ")
 here = os.path.dirname(__file__)
 sites = [l.split() for l in open(os.path.join(here, "sites.txt"), encoding="utf-8") if l.strip() and not l.startswith("#")]
 bad = []
