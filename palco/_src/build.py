@@ -95,9 +95,16 @@ for lang in LANGS:
         "publisher": {"@type": "Organization", "name": "SeedWave", "url": "https://seedwave.pt/"},
     }, ensure_ascii=False)
     bot = R["bot"] + "?start="
+
+    def join_url(l, who):
+        # RU — Telegram-бот (лист ожидания и запись в Notion); PT/EN/ES/DE — WhatsApp с готовым текстом (решение 20.12.2026)
+        if l == "ru" or l not in R.get("waText", {}):
+            return bot + R["startViewer" if who == "viewer" else "startArtist"].format(lang=l)
+        from urllib.parse import quote
+        return "https://wa.me/" + R["whatsapp"] + "?text=" + quote(R["waText"][l][who])
     common = {"lang": lang, "LANG": lang.upper(), "locale": LOCALE[lang], "v": V, "madeiraUrl": mad(lang),
-              "viewerUrl": html.escape(bot + R["startViewer"].format(lang=lang), quote=True),
-              "artistUrl": html.escape(bot + R["startArtist"].format(lang=lang), quote=True),
+              "viewerUrl": html.escape(join_url(lang, "viewer"), quote=True),
+              "artistUrl": html.escape(join_url(lang, "artist"), quote=True),
               "capsulaUrl": sub(R["doors"]["capsula"], lang), "bibUrl": sub(R["doors"]["biblioteca"], lang), "flyerPath": fpath(lang), "videoId": R["video"][lang]}
     # ---- страница ----
     out = tpl
@@ -147,5 +154,8 @@ for lang, out in built.items():
     assert bool(CYR.search(text)) == (lang == "ru"), f"{lang}: язык текста не совпал с адресом"
     assert not re.search(r'<img(?![^>]*alt=")', out), f"{lang}: картинка без alt"
     assert ("noindex" in out) == PREVIEW
-    assert "t.me/SeedWaveBot?start=interest_palco_" + lang in out, f"{lang}: нет деп-линка листа ожидания"
+    if lang == "ru":
+        assert "t.me/SeedWaveBot?start=interest_palco_ru" in out, "ru: нет деп-линка листа ожидания"
+    else:
+        assert out.count("https://wa.me/" + R["whatsapp"] + "?text=") >= 4, f"{lang}: нет кнопок WhatsApp"
 print("ok", ", ".join(built), "| preview" if PREVIEW else "| боевой")

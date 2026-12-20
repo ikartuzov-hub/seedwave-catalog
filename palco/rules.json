@@ -33,5 +33,25 @@
   "es": "myqfsznJUJA",
   "de": "myqfsznJUJA"
  },
- "_video": "Ролик «Я вам позвонил» (20.12.2026), YouTube @ikartuzov, доступ по ссылке. ES/DE — английская версия."
+ "_video": "Ролик «Я вам позвонил» (20.12.2026), YouTube @ikartuzov, доступ по ссылке. ES/DE — английская версия.",
+ "whatsapp": "351912916273",
+ "_whatsapp": "Решение Игоря 20.12.2026: для PT/EN/ES/DE кнопки ведут в WhatsApp с готовым текстом (на Мадейре у португальцев и англичан в ходу WhatsApp); RU — Telegram-бот. Номер временно личный, заменить на Amigo, когда придёт SIM.",
+ "waText": {
+  "pt": {
+   "viewer": "Olá Igor! Quero entrar na lista de espera do Palco 🌊",
+   "artist": "Olá Igor! Tenho um avatar (ou quero ter) e gostava de saber mais sobre o Palco."
+  },
+  "en": {
+   "viewer": "Hi Igor! I'd like to join the Palco waiting list 🌊",
+   "artist": "Hi Igor! I have an avatar (or would like one) and want to know more about Palco."
+  },
+  "es": {
+   "viewer": "¡Hola Igor! Quiero entrar en la lista de espera de Palco 🌊",
+   "artist": "¡Hola Igor! Tengo un avatar (o quiero tenerlo) y me gustaría saber más sobre Palco."
+  },
+  "de": {
+   "viewer": "Hallo Igor! Ich möchte auf die Warteliste von Palco 🌊",
+   "artist": "Hallo Igor! Ich habe einen Avatar (oder hätte gern einen) und möchte mehr über Palco erfahren."
+  }
+ }
 }
