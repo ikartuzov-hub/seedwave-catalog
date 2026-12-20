@@ -17,7 +17,7 @@ Personal and public bookshelves: books, films, YouTube and learning — and from
 
 ## Palco
 
-A theatre of living avatars, in development: an online show where a person's proactive avatar is on stage, runs the action itself, and a group of ten to twenty viewers shapes the ending. The avatar belongs to the performer and appears only with their consent; SeedWave stages the show. Today's avatar is a model; living proactivity, and with it the first show (about neurotech), is expected in 2027. Waiting list open; the first hundred viewers watch for free. 5 languages (pt, en, ru, es, de).
+A theatre of living avatars, in development: an online show where a person's proactive avatar is on stage, runs the action itself, and the room — one person, a group or an organisation — shapes the ending. The avatar belongs to the performer and appears only with their consent; SeedWave stages the show. Today's avatar is a model; living proactivity, and with it the first show (about neurotech), is expected in 2027. Waiting list open; the first hundred viewers watch for free. 5 languages (pt, en, ru, es, de).
 
 - [Palco](https://seedwave.pt/palco/en/): what the format is, how a show is built, what exists already and what does not, and one-tap buttons to join the waiting list as a viewer or as a performer (also /palco/ for Portuguese, /palco/ru/, /palco/es/, /palco/de/)
 
