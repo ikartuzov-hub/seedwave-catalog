@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STEEL · Ecrã do truck</title>
+<meta name="theme-color" content="#141414">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/steel/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/steel/apple-touch-icon.png">
+<link rel="manifest" href="/steel/truck/manifest.webmanifest">
+<meta property="og:title" content="STEEL — ecrã do truck (demonstração)">
+<meta property="og:image" content="https://seedwave.pt/steel/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141414;--surface:#1e1e1e;--ink:#ffffff;--muted:#a8a8a8;--line:#333;--accent:#ff4f93;--ok:#1b7a3e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+.wrap{padding:18px 20px 30px;max-width:1400px;margin:0 auto}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:26px;letter-spacing:.14em}
+.clock{font-size:20px;font-weight:700;color:var(--muted)}
+.sp{flex:1}
+.stat{background:#222;border-radius:14px;padding:8px 16px;text-align:right}
+.stat small{display:block;font-size:12px;color:var(--muted)}
+.stat b{font-size:22px}
+.acc{height:56px;padding:0 20px;border-radius:28px;border:0;background:var(--ok);color:#fff;font-weight:800;font-size:16px}
+.acc.off{background:#8a1c1c}
+.rbtn{width:44px;height:44px;border-radius:22px;border:1px solid #555;background:transparent;color:#fff;font-weight:800;font-size:13px;position:relative}
+.langmenu{position:absolute;right:0;top:50px;background:#fff;color:#111;border-radius:14px;padding:6px;display:none;z-index:5;min-width:130px;text-align:left}
+.langmenu.open{display:block}
+.langmenu button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;background:none;color:#111;font-size:15px;border-radius:9px}
+.banner{margin-top:16px;background:#c2185b;border-radius:16px;padding:12px 18px;font-weight:800;font-size:18px;display:none;align-items:center;gap:12px}
+.banner.show{display:flex}
+.banner span.tag{background:#fff;color:#c2185b;border-radius:10px;padding:2px 10px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+@media (max-width:900px){.cols{grid-template-columns:1fr}}
+.col{background:var(--surface);border-radius:20px;padding:16px;min-height:420px;display:flex;flex-direction:column;gap:12px}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ch b{font-size:21px}
+.ch span{color:var(--muted);font-weight:700;font-size:14px}
+.ch.hot b,.ch.hot span{color:#f5c400}
+.card{background:#fff;color:#111;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card.new{outline:4px solid #c2185b}
+.ch2{display:flex;justify-content:space-between;align-items:center}
+.code{font-weight:800;font-size:28px}
+.paid{color:#1b7a3e;font-weight:800}
+.it{display:flex;gap:10px;align-items:center;font-weight:700;font-size:17px}
+.it img{width:52px;height:52px;border-radius:10px;object-fit:cover}
+.btn{height:56px;border-radius:14px;border:0;background:#111;color:#fff;font-weight:800;font-size:17px}
+.wait{background:#2a2a2a;border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.wait .btn{height:48px;padding:0 18px;background:transparent;border:1px solid #666;font-size:15px}
+.empty{color:var(--muted);font-size:15px}
+.note{margin-top:18px;color:var(--muted);font-size:14px;line-height:1.5}
+.note a{color:#fff}
+footer.sw{padding:22px 16px 12px;text-align:center;font-size:15px;color:var(--muted)}
+footer.sw a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;display:inline-block;padding:8px 4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">STEEL</div><div class="clock" id="clock">—</div>
+    <div class="sp"></div>
+    <div class="stat"><small data-i="paidToday">Pago hoje</small><b id="sum">0 €</b></div>
+    <button class="acc" id="accBtn">—</button>
+    <div style="position:relative"><button class="rbtn" id="langBtn" aria-label="Language">PT</button><div class="langmenu" id="langMenu"><button data-l="pt">Português</button><button data-l="en">English</button><button data-l="ru">Русский</button><button data-l="es">Español</button><button data-l="de">Deutsch</button></div></div>
+  </div>
+  <div class="banner" id="banner"><span class="tag" data-i="newTag">NOVA</span><span id="bannerTxt"></span></div>
+  <div class="cols">
+    <div class="col"><div class="ch hot"><b data-i="c1">Preparar agora</b><span data-i="c1s">próximos 20 min</span></div><div id="col1"></div></div>
+    <div class="col"><div class="ch"><b data-i="c2">A seguir</b><span data-i="c2s">por hora de levantamento</span></div><div id="col2"></div></div>
+    <div class="col"><div class="ch"><b data-i="c3">À espera na janela</b><span data-i="c3s">entregar pelo código</span></div><div id="col3"></div></div>
+  </div>
+  <p class="note" data-ih="note">Demonstração. Aqui aparecem só encomendas pagas pelo Revolut. Faça uma encomenda em <a href="/steel/">seedwave.pt/steel</a> neste mesmo navegador — ela aparece aqui em segundos.</p>
+</div>
+<footer class="sw">© <span id="yr">2026</span> <a id="hubLink" href="https://seedwave.pt/hub/?lang=pt">SeedWave</a> · <a data-mad href="https://seedwave.pt/madeira/?lang=pt&amp;utm_source=steel-truck&amp;utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/" target="_blank" rel="noopener">Igor Kartuzov</a></footer>
+<script>
+const T={
+pt:{paidToday:"Pago hoje",accOn:"● Aceitar encomendas: SIM",accOff:"● Pausa nas encomendas",newTag:"NOVA",c1:"Preparar agora",c1s:"próximos 20 min",c2:"A seguir",c2s:"por hora de levantamento",c3:"À espera na janela",c3s:"entregar pelo código",paid:"✓ pago",ready:"Pronto → avisar",given:"Entregue",empty:"Vazio",tomorrow:"amanhã",note:'Demonstração. Aqui aparecem só encomendas pagas pelo Revolut. Faça uma encomenda em <a href="/steel/">seedwave.pt/steel</a> neste mesmo navegador — ela aparece aqui em segundos.'},
+en:{paidToday:"Paid today",accOn:"● Taking orders: ON",accOff:"● Orders paused",newTag:"NEW",c1:"Cook now",c1s:"next 20 min",c2:"Up next",c2s:"by pickup time",c3:"Waiting at the window",c3s:"hand over by code",paid:"✓ paid",ready:"Ready → notify",given:"Handed over",empty:"Empty",tomorrow:"tomorrow",note:'Demo. Only orders paid via Revolut show up here. Place an order at <a href="/steel/">seedwave.pt/steel</a> in this same browser — it appears here within seconds.'},
+ru:{paidToday:"Предоплачено сегодня",accOn:"● Приём заказов: ВКЛ",accOff:"● Приём на паузе",newTag:"НОВЫЙ",c1:"Готовить сейчас",c1s:"ближайшие 20 мин",c2:"Следующие",c2s:"по времени выдачи",c3:"Ждут у окна",c3s:"выдать по коду",paid:"✓ оплачено",ready:"Готово → уведомить",given:"Выдано",empty:"Пусто",tomorrow:"завтра",note:'Демо. Здесь появляются только заказы, оплаченные через Revolut. Сделайте заказ на <a href="/steel/?lang=ru">seedwave.pt/steel</a> в этом же браузере — он появится здесь через пару секунд.'},
+es:{paidToday:"Pagado hoy",accOn:"● Aceptando pedidos: SÍ",accOff:"● Pedidos en pausa",newTag:"NUEVO",c1:"Preparar ahora",c1s:"próximos 20 min",c2:"Siguientes",c2s:"por hora de recogida",c3:"Esperando en la ventanilla",c3s:"entregar por código",paid:"✓ pagado",ready:"Listo → avisar",given:"Entregado",empty:"Vacío",tomorrow:"mañana",note:'Demostración. Aquí solo aparecen pedidos pagados con Revolut. Haga un pedido en <a href="/steel/">seedwave.pt/steel</a> en este mismo navegador — aparece aquí en segundos.'},
+de:{paidToday:"Heute bezahlt",accOn:"● Bestellungen: AN",accOff:"● Bestellungen pausiert",newTag:"NEU",c1:"Jetzt zubereiten",c1s:"nächste 20 Min",c2:"Als Nächstes",c2s:"nach Abholzeit",c3:"Wartet am Fenster",c3s:"per Code übergeben",paid:"✓ bezahlt",ready:"Fertig → benachrichtigen",given:"Übergeben",empty:"Leer",tomorrow:"morgen",note:'Demo. Hier erscheinen nur über Revolut bezahlte Bestellungen. Bestellen Sie auf <a href="/steel/">seedwave.pt/steel</a> im selben Browser — sie erscheint hier in Sekunden.'}
+};
+const M={beef:{img:"shawarma.jpg",n:{pt:"Shawarma de vaca",en:"Beef shawarma",ru:"Шаверма с говядиной",es:"Shawarma de ternera",de:"Rind-Shawarma"}},chick:{img:"shawarma.jpg",n:{pt:"Shawarma de frango",en:"Chicken shawarma",ru:"Шаверма с курицей",es:"Shawarma de pollo",de:"Hähnchen-Shawarma"}},smash:{img:"burger.jpg",n:{pt:"Smash Double",en:"Smash Double",ru:"Smash Double",es:"Smash Double",de:"Smash Double"}},hds:{img:"hotdog.jpg",n:{pt:"Cachorro Signature",en:"Signature hot dog",ru:"Хот-дог Signature",es:"Perrito Signature",de:"Hotdog Signature"}},fal:{img:"shawarma.jpg",n:{pt:"Falafel",en:"Falafel",ru:"Фалафель",es:"Falafel",de:"Falafel"}},hdc:{img:"hotdog_classic.jpg",n:{pt:"Cachorro Classic",en:"Classic hot dog",ru:"Хот-дог Classic",es:"Perrito Classic",de:"Hotdog Classic"}}};
+let L="pt",seen=null;
+const $=s=>document.querySelector(s),t=k=>(T[L]||T.en)[k];
+const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const now=()=>{const d=new Date();return d.getHours()*60+d.getMinutes();};
+function load(){try{return JSON.parse(localStorage.getItem('steel_orders')||'[]');}catch(e){return[];}}
+function save(o){try{localStorage.setItem('steel_orders',JSON.stringify(o));}catch(e){}}
+function seed(){let o=load();if(!o.length&&!localStorage.getItem('steel_seeded')){const n=now(),b=Math.max(12*60,Math.ceil(n/5)*5),d=n>=18*60?1:0,base=d?12*60:b;o=[{code:'S-25',slot:base,day:d,sum:22,items:[{id:'beef',q:1},{id:'chick',q:1}],at:Date.now()-600000,st:'ready'},{code:'S-26',slot:base+5,day:d,sum:30,items:[{id:'smash',q:2},{id:'hds',q:1}],at:Date.now()-300000,st:'new'}];save(o);try{localStorage.setItem('steel_seeded','1');}catch(e){}}}
+function card(o,hot){const items=o.items.map(i=>`<div class="it"><img src="/steel/img/${M[i.id].img}" alt="">${i.q} × ${M[i.id].n[L]}</div>`).join('');const isNew=Date.now()-o.at<60000&&o.st==='new';return `<div class="card${isNew?' new':''}"><div class="ch2"><span class="code">${o.code} · ${fmt(o.slot)}${o.day?' · '+t('tomorrow'):''}</span><span class="paid">${t('paid')} ${o.sum} €</span></div>${items}${hot?`<button class="btn" data-r="${o.code}">${t('ready')}</button>`:''}</div>`;}
+function render(){
+ const os=load(),n=now();
+ const act=os.filter(o=>o.st==='new').sort((a,b)=>a.day-b.day||a.slot-b.slot);
+ const hot=act.filter(o=>!o.day&&o.slot-n<=20),next=act.filter(o=>!hot.includes(o)),rdy=os.filter(o=>o.st==='ready');
+ $('#col1').innerHTML=hot.map(o=>card(o,true)).join('')||`<div class="empty">${t('empty')}</div>`;
+ $('#col2').innerHTML=next.map(o=>card(o,true)).join('')||`<div class="empty">${t('empty')}</div>`;
+ $('#col3').innerHTML=rdy.map(o=>`<div class="wait"><span class="code">${o.code}</span><button class="btn" data-g="${o.code}">${t('given')}</button></div>`).join('')||`<div class="empty">${t('empty')}</div>`;
+ $('#sum').textContent=os.reduce((s,o)=>s+o.sum,0)+' €';
+ const last=os.slice().sort((a,b)=>b.at-a.at)[0];
+ if(last&&Date.now()-last.at<60000&&last.st==='new'){$('#banner').classList.add('show');$('#bannerTxt').textContent=`${last.code} · ${fmt(last.slot)} · `+last.items.map(i=>i.q+' × '+M[i.id].n[L]).join(' · ')+` · ${last.sum} €`;}else $('#banner').classList.remove('show');
+ if(seen!==null&&os.length>seen)beep();seen=os.length;
+ const acc=localStorage.getItem('steel_accept')!=='0';$('#accBtn').textContent=acc?t('accOn'):t('accOff');$('#accBtn').classList.toggle('off',!acc);
+ $('#clock').textContent=fmt(n);
+}
+function beep(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.25);}catch(e){}}
+function applyLang(){document.querySelectorAll('[data-i]').forEach(e=>{const v=t(e.dataset.i);if(v)e.textContent=v;});document.querySelectorAll('[data-ih]').forEach(e=>e.innerHTML=t(e.dataset.ih));$('#langBtn').textContent=L.toUpperCase();document.documentElement.lang=L;$('#hubLink').href='https://seedwave.pt/hub/?lang='+L;document.querySelectorAll('a[data-mad]').forEach(a=>a.href=a.href.replace(/lang=[a-z]{2}/,'lang='+L));try{localStorage.setItem('steel_lang',L);}catch(e){}render();}
+document.addEventListener('click',e=>{
+ const r=e.target.closest('[data-r]');if(r){const os=load();const o=os.find(x=>x.code===r.dataset.r);if(o)o.st='ready';save(os);render();return;}
+ const g=e.target.closest('[data-g]');if(g){save(load().filter(x=>x.code!==g.dataset.g));render();return;}
+ if(e.target.closest('#accBtn')){const a=localStorage.getItem('steel_accept')!=='0';localStorage.setItem('steel_accept',a?'0':'1');render();return;}
+ const l=e.target.closest('[data-l]');if(l){e.stopPropagation();L=l.dataset.l;$('#langMenu').classList.remove('open');applyLang();return;}
+ if(e.target.closest('#langBtn')){$('#langMenu').classList.toggle('open');return;}
+ $('#langMenu').classList.remove('open');
+});
+window.addEventListener('storage',e=>{if(e.key==='steel_orders')render();});
+(function(){const q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];let s=null;try{s=localStorage.getItem('steel_lang');}catch(e){}L=[q,s,(navigator.language||'pt').slice(0,2)].find(x=>x&&T[x])||'pt';seed();$('#yr').textContent=new Date().getFullYear();applyLang();setInterval(render,5000);})();
+</script>
+<script defer src="https://seedwave.pt/nav/sw.js"></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a509477310442638b80e4b22319b89b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
