@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>STEEL · предзаказ без очереди · демо</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Демо: закажите заранее, шеф подтвердит, оплатите и заберите без очереди. Forum Madeira, Piso 3.">
+<link rel="canonical" href="https://seedwave.pt/steel/light/">
+<link rel="icon" href="/steel/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/steel/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="STEEL · SeedWave">
+<meta property="og:title" content="STEEL: закажи заранее, забери без очереди">
+<meta property="og:description" content="Демо предзаказа. Два экрана: клиент и фудтрак. Деньги не списываются.">
+<meta property="og:image" content="https://seedwave.pt/steel/og-image.png"><meta property="og:url" content="https://seedwave.pt/steel/light/">
+<meta name="claude:search" content="Кликабельный прототип предзаказа для фудтрака STEEL: клиент отправляет заказ, шеф подтверждает и выставляет счёт, клиент платит, шеф видит оплату. Готовый заказ ждёт 15 минут. Два вида: клиент и фудтрак. Демо, деньги не списываются. Food truck order-ahead prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#0f0f10);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#111,#f3f1ee);--mute:light-dark(#5c5c5c,#b4b0aa);--line:light-dark(#e3ddd5,#34322f);--acc:light-dark(#c2185b,#ff5c9a);--on:light-dark(#fff,#111);--soft:light-dark(#fbe4ee,#3a1626);--ok:light-dark(#1b7a3e,#6fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Manrope,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;font-weight:800;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.w{max-width:520px;margin:0 auto}
+small{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.tabs{display:flex;gap:4px;padding:8px 14px;position:sticky;top:0;z-index:10;background:var(--bg)}
+.tabs button{flex:1;border-radius:12px;color:var(--mute);font-size:15px}
+.tabs [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.tabs i{font-style:normal;background:var(--acc);color:var(--on);border-radius:10px;padding:1px 8px;margin-left:6px;font-size:13px}
+.hero{height:132px;background:linear-gradient(#0003,#000c),url(img/truck.jpg) 40% 48%/cover;color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero b{font-size:26px;letter-spacing:.14em;line-height:1.1}
+.hero span{font-size:14px;font-weight:700}
+</style>
+<div class="w tabs"><button id="tC" aria-pressed="true">Клиент</button><button id="tT" aria-pressed="false">Фудтрак<i id="cnt" hidden></i></button></div>
+<main class="w" id="client">
+<div class="hero"><b>STEEL</b><span id="open"></span></div>
+<style>
+#list{padding:12px 14px 170px;display:grid;gap:8px}
+.r{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;overflow:hidden}
+.r.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.r img{width:76px;height:76px;border-radius:11px;object-fit:cover;flex:none}
+.r div{flex:1;font-weight:800;line-height:1.25}.r div span{display:block;margin-top:2px}
+.q{width:44px;height:44px;border-radius:22px;background:var(--soft);color:var(--acc);font-size:21px;flex:none}
+.q.n{background:var(--acc);color:var(--on);font-size:18px}
+.more{border:1px dashed var(--mute);border-radius:16px;min-height:52px;width:100%}
+.again{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 16px;text-align:left;width:100%}
+.again small{color:inherit;opacity:.8;display:block;font-weight:500}
+.dock{position:fixed;inset:auto 0 0}
+.dock .w{background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -6px 28px #0003;padding:6px 14px 16px}
+.when{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.when u{color:var(--acc);text-underline-offset:4px}
+.go{width:100%;min-height:58px;border-radius:29px;background:var(--ink);color:var(--bg);font-size:18px}
+.go:disabled{background:var(--line);color:var(--mute);cursor:default}
+</style>
+<div id="list"></div>
+<div class="dock" id="dock"><div class="w"><button class="when" id="when"></button><button class="go" id="send"></button></div></div>
+</main>
+<style>
+#truck{padding:12px 14px 40px}
+.tg{width:100%;border-radius:16px;min-height:56px;background:var(--ok);color:var(--on)}.tg.off{background:var(--mute);color:var(--bg)}
+.o{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.o header{display:flex;justify-content:space-between;font-weight:800;font-size:20px}
+.o p{margin:8px 0;font-weight:700;font-size:18px}
+.empty{color:var(--mute);text-align:center;padding:48px 20px}
+</style>
+<main class="w" id="truck" hidden><button class="tg" id="tg"></button><div id="orders"></div></main>
+<style>
+.bg{position:fixed;inset:0;background:#0009;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sh{background:var(--bg);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:22px 16px 26px;max-height:calc(100vh - 70px);overflow:auto}
+.sh h2{margin:0;font-size:24px;line-height:1.15}.sh p{margin:6px 0 16px}
+.sl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.sl button{background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:50px}.sl .on{background:var(--soft);border:2px solid var(--acc)}
+.yes{display:flex;gap:12px;align-items:center}.yes i{width:44px;height:44px;border-radius:22px;background:var(--ok);color:var(--on);display:grid;place-items:center;font:800 22px Manrope;flex:none}
+.alt{width:100%;border:1px solid var(--line);border-radius:18px;margin-top:8px;min-height:52px;background:var(--card)}
+.txt{width:100%;color:var(--mute);margin-top:4px}
+.code{background:#111;color:#fff;border-radius:22px;padding:18px;text-align:center;margin-bottom:12px}
+.code b{display:block;font-size:60px;line-height:1.1}.code.rd{background:#1b7a3e}
+.bar{display:flex;gap:6px;margin:14px 0 6px}.bar i{flex:1;height:6px;border-radius:3px;background:#fff4}.bar .d{background:#fff}
+</style>
+<div class="bg" id="bg" hidden><div class="sh" id="sh" role="dialog" aria-modal="true"></div></div>
+<style>
+.when span{text-align:left}.when small{display:block;color:var(--acc);font-weight:700;text-align:left}.sl button small{display:block;font-size:12px;font-weight:700;line-height:1}.sl button:disabled{opacity:.55;cursor:default}.ld{display:block;margin:-6px 0 12px;font-weight:700}
+.ft{text-align:center;padding-top:8px;line-height:2}.ft a{color:inherit}
+.hd{font-size:20px;margin-top:8px}.dk{display:flex;align-items:center;justify-content:center;gap:12px}.dk span{display:flex}.dk img{width:36px;height:36px;border-radius:18px;object-fit:cover;margin-left:-8px;border:2px solid var(--bg)}.age{color:var(--acc)}
+.st{display:block;margin:0 0 12px}.money{color:var(--ok);font-size:18px}.o.new{border:2px solid var(--acc)}.o .alt:disabled{color:var(--mute);cursor:default;font-size:14px}
+.ck{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:14px}.ck i{width:32px;height:32px;border:2px solid var(--acc);border-radius:9px;display:grid;place-items:center;font-style:normal;color:var(--acc);flex:none}
+.bill{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:12px 0;font-weight:700}.bill b{font-size:30px}.sh .nb{font-size:14px;color:var(--mute);margin:14px 0 4px}
+</style>
+<script>{
+const M=[["beef","Шаверма с говядиной",12,"s_beef"],["chick","Шаверма с курицей",10,"s_chick"],["smash","Smash Double",12,"s_smash"],["fal","Фалафель",9,"s_falafel"],["hds","Хот-дог Signature",6,"s_sign"],["hdc","Хот-дог Classic",5,"s_classic"]];
+const D=[["wat","Вода без газа",1.5,"d_water"],["spk","Вода газированная",1.5,"d_spark"],["col","Coca-Cola",2.5,"d_cola"],["pep","Pepsi",2.5,"d_pepsi"],["cor","Пиво Corona",3.5,"d_corona",1],["hei","Пиво Heineken",3.5,"d_hein",1],["zer","Heineken 0.0, без алкоголя",3,"d_zero"]],ALL=[...M,...D];
+const eur=v=>(Number.isInteger(v)?v:v.toFixed(2).replace(".",","))+" €",beer=c=>D.some(d=>d[4]&&c[d[0]]);
+const HITS=3,OPEN=720,CLOSE=1080,FIRST=735,LAST=1065,LEAD=15,HOLD=15;
+let S={cart:{},slot:null,want:null,all:false,dr:false,orders:[],mine:null,seq:27,on:true,tab:"C",view:null,ok:false,pend:null};
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let last=get("steel_light_last"),agreed=!!get("steel_light_rules");
+const $=i=>document.getElementById(i),f=m=>String(m/60|0).padStart(2,0)+":"+String(m%60).padStart(2,0);
+const now=()=>{const d=new Date(),n=d.getHours()*60+d.getMinutes();return S.demo&&(n<OPEN||n>=CLOSE)?OPEN:n};
+const near=()=>Math.max(FIRST,Math.ceil((now()+LEAD)/5)*5),today=()=>near()<=LAST,day=()=>today()?"сегодня":"завтра";
+const slots=()=>{const s=today()?near():FIRST,a=[s];for(let m=FIRST;m<=LAST;m+=15)if(m>s)a.push(m);return a};
+const CAP=4,WIN=15,win=m=>(m-FIRST)/WIN|0,dishes=c=>M.reduce((s,m)=>s+(c[m[0]]||0),0);
+const date=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toDateString()};
+const sum=c=>ALL.reduce((s,m)=>s+(c[m[0]]||0)*m[2],0),names=c=>ALL.filter(m=>c[m[0]]).map(m=>(c[m[0]]>1?c[m[0]]+" × ":"")+m[1]).join(", ");
+const busy=w=>S.orders.filter(o=>o.st!=="no"&&o.date===date(today()?0:1)).reduce((s,o)=>s+(o.use?.[w]||0),0);
+// до 4 блюд готовят в одном окне; больше 4 начинают в предыдущих окнах
+const fit=(m,c)=>{let k=dishes(c),w=win(m);const lo=win(slots()[0]),use={};if(!k)return use;if(k<=CAP)return CAP-busy(w)>=k?{[w]:k}:null;for(;w>=lo&&k>0;w--){const t=Math.min(CAP-busy(w),k);if(t>0){use[w]=t;k-=t}}return k?null:use};
+const pick=c=>{const a=slots(),w=a.includes(S.want)?S.want:a[0];return a.find(m=>m>=w&&fit(m,c))??a.find(m=>fit(m,c))??null};
+const my=()=>S.orders.find(o=>o.code===S.mine),live=o=>o&&!["done","lost","no"].includes(o.st);
+const late=o=>o.date===date(0)?now()>=o.till:new Date(o.date)<new Date(date(0)),dw=o=>o.date===date(0)?"":o.date===date(1)?"завтра ":"";
+const held=o=>o.st==="new"&&!S.demo&&(now()<OPEN||o.date!==date(0));
+const LBL={new:"Ждём ответа шефа",bill:"Шеф подтвердил, оплатите",paid:"Оплачен, готовят",ready:"Готов, забирайте"};
+function draw(){
+ const n=now(),s=slots(),want=s.includes(S.want)?S.want:s[0];S.slot=pick(S.cart);const full=S.slot===null;
+ $("open").textContent=(n<OPEN?"Выдача сегодня с 12:15":n<CLOSE?"Открыто до 18:00":"Выдача завтра с 12:15")+" · Forum, Piso 3";
+ $("client").hidden=S.tab!=="C";$("truck").hidden=S.tab!=="T";
+ $("tC").setAttribute("aria-pressed",S.tab==="C");$("tT").setAttribute("aria-pressed",S.tab==="T");
+ const act=S.orders.filter(live),todo=act.filter(o=>o.st==="new"&&!held(o)||o.st==="paid").length;$("cnt").hidden=!todo;$("cnt").textContent=todo;
+ const row=m=>{const n=S.cart[m[0]]||0;return `<div class="r${n?" on":""}"><img src="img/${m[3]}.jpg" alt=""><div>${m[1]}<span>${eur(m[2])}${m[4]?" · 18+":""}</span></div>${n?`<button class="q" data-a="-${m[0]}" aria-label="Убрать ${m[1]}">−</button>`:""}<button class="q${n?" n":""}" data-a="+${m[0]}" aria-label="Добавить ${m[1]}">${n||"+"}</button></div>`};
+ $("list").innerHTML=(live(my())?`<button class="again" data-act="ticket"><span>Заказ ${S.mine}<small>${LBL[my().st]}</small></span><span>Открыть</span></button>`:last&&sum(last)?`<button class="again" data-act="repeat"><span>Как в прошлый раз<small>${names(last)}</small></span><span>${eur(sum(last))}</span></button>`:"")
+ +M.slice(0,HITS).map(row).join("")+(S.all?M.slice(HITS).map(row).join(""):`<button class="more" data-act="all">Всё меню: ещё ${M.length-HITS}</button>`)+(S.dr?`<b class="hd">Напитки</b>`+D.map(row).join("")+`<small style="text-align:center">Напитки и их цены примерные. Пиво только с 18 лет, по документу</small>`:`<button class="more dk" data-act="drinks"><span><img src="img/d_water.jpg" alt=""><img src="img/d_cola.jpg" alt=""><img src="img/d_corona.jpg" alt=""></span>Напитки: ${D.length}</button>`)+`<small style="text-align:center">Работаем каждый день 12:00–18:00, кроме праздников<br>Выдача заказов с 12:15 до 17:45<br>Демо · деньги не списываются. Фото для примера: Pexels, Foodiesfeed</small><small class="ft"><a href="https://seedwave.pt/hub/?lang=ru">SeedWave</a> · <a href="https://seedwave.pt/madeira/vvedenie/?utm_source=steel&utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/">Igor Kartuzov</a><br>© 2026</small>`;
+ $("when").innerHTML=`<span>${full?"Свободного времени нет":`Заберу ${day()} в ${f(S.slot)}`}${!full&&S.slot!==want?`<small>${dishes(S.cart)>CAP?`Столько блюд к ${f(want)} не успеть`:`На ${f(want)} уже занято`}</small>`:""}</span><u>Изменить</u>`;
+ const t=sum(S.cart),wait=live(my());$("send").disabled=!t||!S.on||wait||full;$("send").textContent=!S.on?"Фудтрак сейчас не принимает":full?"Столько блюд не успеем":wait?"Сначала завершите заказ "+S.mine:t?`Отправить заказ · ${eur(t)}`:"Выберите блюдо или напиток";
+ $("tg").textContent=S.on?"Заказы принимаем":"Пауза: заказы не принимаем";$("tg").className="tg"+(S.on?"":" off");
+ const B=(a,c,t,k="go",x="")=>`<button class="${k}" data-act="${a}" data-c="${c}" ${x}>${t}</button>`;
+ $("orders").innerHTML=act.map(o=>{const e=eur(sum(o.cart)),c=o.code;if(held(o))return "";return `<div class="o ${o.st}"><header><span>${c}</span><span>${dw(o)}к ${f(o.slot)}</span></header><p>${names(o.cart)}</p>${beer(o.cart)?`<b class="st age">Есть пиво: при выдаче проверьте возраст, 18+</b>`:""}`+
+  ({new:`<b class="st">Новый заказ, ${e}. Успеете к ${f(o.slot)}?</b><small class="ld">Занято на это время: ${busy(win(o.slot))} из ${CAP} блюд</small>${B("yes",c,"Да, успеем. Выставить счёт")}${B("no",c,"Не успеем","alt")}`,
+   bill:`<b class="st">Счёт на ${e} отправлен. Ждём оплату, пока не готовьте</b>${B("no",c,"Снять заказ","txt")}`,
+   paid:`<b class="st money">✓ Деньги поступили: ${e}. Готовьте</b>${B("ready",c,"Готово, позвать клиента")}`,
+   ready:`<b class="st">Готов. Ждёт клиента до ${f(o.till||0)}</b>${B("done",c,"Выдано")}${B("lost",c,late(o)?"Не забрал, утилизировать":"Утилизировать можно после "+f(o.till||0),"alt",late(o)?"":"disabled")}`})[o.st]+`</div>`}).join("")+(act.some(held)?`<div class="o"><p>Заказов ждут открытия: ${act.filter(held).length}</p><b class="st">Шеф получит их в 12:00, когда откроется. Первая выдача в 12:15.</b><button class="alt" data-act="demo">Для показа: включить 12:00</button></div>`:"")||`<p class="empty">Новых заказов нет. Отправьте заказ на экране клиента, и он появится здесь.</p>`;
+ sheet();
+}
+function sheet(){
+ const v=S.view,o=my();$("bg").hidden=!v||S.tab!=="C";if(!v)return;let h="";
+ const see=`<button class="alt" data-act="truck">Перейти на экран фудтрака</button>`,back=`<button class="txt" data-act="close">Вернуться в меню</button>`;
+ if(v==="when")h=`<h2>Когда заберёте ${day()}?</h2><div class="sl">${slots().map(m=>{const ok=fit(m,S.cart);return `<button data-s="${m}" class="${m===S.slot?"on":""}" ${ok?"":"disabled"}>${f(m)}${ok?"":"<small>занято</small>"}</button>`}).join("")}</div><p class="nb">На каждые 15 минут шеф берёт до ${CAP} блюд. Напитки не считаются.</p>`;
+ if(v==="rules")h=`<h2>Один раз перед первым заказом</h2><p>Готовый заказ ждёт вас 15 минут. Если не прийти, еду утилизируют, а деньги не возвращаются: заказ считается выданным.</p><button class="ck" data-act="tick" role="checkbox" aria-checked="${S.ok}"><i>${S.ok?"✓":""}</i><span>Я согласен с этими условиями</span></button><button class="go" data-act="agree" ${S.ok?"":"disabled"}>Отправить заказ</button>`;
+ if(v==="ticket"&&o){const e=eur(sum(o.cart)),w=dw(o)+"к "+f(o.slot),ag=beer(o.cart)?`<p class="age"><b>Возьмите документ:</b> пиво выдают с 18 лет.</p>`:"";
+  const code=(t,g,n)=>`<div class="code${g}">${t}<b>${o.code}</b>Назовите код у окна<div class="bar">${[1,2,3,4].map(i=>`<i class="${i<=n?"d":""}"></i>`).join("")}</div></div><p>${names(o.cart)}</p>${ag}`;
+  h={new:`<h2>${held(o)?"Заказ принят в очередь":"Заказ отправлен шефу"}</h2><p>${names(o.cart)}, ${w}<br>${held(o)?`Шеф получит заказ ${dw(o)}в 12:00, когда откроется, и сразу ответит.`:"Ждём, что он успеет к вашему времени."} Платить пока не нужно.</p>${see}<button class="txt" data-act="cancel">Отменить заказ</button>`,
+   bill:`<div class="yes"><i>✓</i><h2>Шеф подтвердил: успеем ${w}</h2></div><p>${names(o.cart)}</p>${ag}<div class="bill"><span>Счёт ${o.code}</span><b>${e}</b></div><button class="go" data-act="pay">Apple Pay</button><button class="alt" data-act="pay">Revolut Pay</button><button class="alt" data-act="pay">Картой</button><p class="nb">Готовый заказ ждёт 15 минут, потом его утилизируют без возврата денег. Демо, деньги не списываются.</p><button class="txt" data-act="cancel">Отказаться</button>`,
+   paid:code("Оплачено, готовим "+w,"",3)+see+back,ready:code("Готово. Заберите до "+f(o.till||0)," rd",4)+see+back,
+   done:`<h2>Заказ выдан. Приятного аппетита!</h2>${back}`,lost:`<h2>Заказ не забрали вовремя</h2><p>Он ждал до ${f(o.till||0)}, затем его утилизировали. По условиям заказа деньги не возвращаются.</p>${back}`,
+   no:`<h2>Шеф не сможет ${w}</h2><p>Деньги не списаны. Выберите другое время, блюда уже в корзине.</p><button class="go" data-act="other">Выбрать другое время</button>`}[o.st]}
+ $("sh").innerHTML=h;
+}
+function send(c){if(!agreed){S.pend={...c};S.ok=false;S.view="rules";return draw()}
+ const slot=pick(c);if(slot===null)return;const code="S-"+S.seq++;S.orders.push({code,cart:{...c},slot,use:fit(slot,c),date:date(today()?0:1),st:"new"});S.mine=code;S.cart={};S.view="ticket";draw()}
+const by=c=>S.orders.find(o=>o.code===c);
+const set=st=>c=>{by(c).st=st;if(c===S.mine)S.view="ticket"};
+const A={all(){S.all=true},drinks(){S.dr=true},demo(){S.demo=true},repeat(){if(S.on)send(last)},ticket(){S.view="ticket"},close(){S.view=null},truck(){S.tab="T"},tick(){S.ok=!S.ok},
+ agree(){agreed=true;put("steel_light_rules",Date.now());send(S.pend)},
+ cancel(){S.cart={...my().cart};S.orders=S.orders.filter(o=>o!==my());S.mine=null;S.view=null},
+ other(){S.cart={...my().cart};S.mine=null;S.view="when"},
+ pay(){const o=my();o.st="paid";last=o.cart;put("steel_light_last",last)},
+ yes:set("bill"),no:set("no"),done:set("done"),lost:set("lost"),
+ ready(c){const o=by(c);o.till=(o.date===date(0)?Math.max(o.slot,now()):o.slot)+HOLD;set("ready")(c)}};
+document.addEventListener("click",e=>{const b=e.target.closest("button");
+ if(e.target.id==="bg"){S.view=null;return draw()}
+ if(!b||b.disabled)return;const d=b.dataset;
+ if(d.a){const k=d.a.slice(1),n=(S.cart[k]||0)+(d.a[0]==="+"?1:-1);if(n>0)S.cart[k]=n;else delete S.cart[k]}
+ else if(d.s){S.want=+d.s;S.view=null}else if(d.act)A[d.act](d.c);
+ else if(b.id==="when")S.view="when";else if(b.id==="send")return send(S.cart);
+ else if(b.id==="tC")S.tab="C";else if(b.id==="tT")S.tab="T";else if(b.id==="tg")S.on=!S.on;
+ draw()});
+setInterval(()=>{if(S.view!=="rules")draw()},30000);
+const h=window.claude?.hot;h?.snapshot?.(()=>({v:2,...S}));
+const boot=d=>{if(d&&d.v===2)S={...S,...d};draw()};
+h?.ready?h.ready(boot):boot(h?.data);
+}</script></body></html>
