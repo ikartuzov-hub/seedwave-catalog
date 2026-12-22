@@ -11,7 +11,7 @@
 <meta property="og:title" content="SeedWave — бесплатные гиды и проекты на Мадейре" />
 <meta property="og:description" content="SeedWave — студия Игоря Картузова в Фуншале (Мадейра): бесплатные гиды по срокам, субсидиям и госуслугам Португалии и ИИ-помощники для малого бизнеса, на 5 языках." />
 <meta property="og:url" content="https://seedwave.pt/hub/ru/" />
-<link rel="alternate" hreflang="ru" href="https://seedwave.pt/hub/ru/"><link rel="alternate" hreflang="en" href="https://seedwave.pt/hub/en/"><link rel="alternate" hreflang="pt" href="https://seedwave.pt/hub/pt/"><link rel="alternate" hreflang="es" href="https://seedwave.pt/hub/es/"><link rel="alternate" hreflang="de" href="https://seedwave.pt/hub/de/"><link rel="alternate" hreflang="x-default" href="https://seedwave.pt/hub/">
+<link rel="alternate" hreflang="ru" href="https://seedwave.pt/hub/ru/"><link rel="alternate" hreflang="en" href="https://seedwave.pt/hub/en/"><link rel="alternate" hreflang="pt" href="https://seedwave.pt/hub/pt/"><link rel="alternate" hreflang="es" href="https://seedwave.pt/hub/es/"><link rel="alternate" hreflang="de" href="https://seedwave.pt/hub/de/"><link rel="alternate" hreflang="x-default" href="https://seedwave.pt/hub/pt/">
 <!--HUB-HEAD-END-->
 <style>.hub-static{padding:24px 0 48px}.hub-static h1{font-family:var(--display);font-size:1.8rem;margin:8px 0}.hub-static ul{list-style:none;display:grid;gap:14px;margin-top:20px}.hub-static li{padding:14px 16px;border:1px solid var(--line);border-radius:14px}.hub-static h2{font-size:1.05rem}.hub-static a{color:var(--teal-bright)}.hub-static p{color:var(--ink-soft)}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -308,6 +308,7 @@
       if(p.investment) rows.push(`<div class="row"><span class="k">${esc(ui.labelInvestment)}</span><span class="v">${esc(p.investment)}</span></div>`);
       if(p.lookingFor) rows.push(`<div class="row"><span class="k">${esc(ui.labelLooking)}</span><span class="v">${linkAuthor(p.lookingFor)}</span></div>`);
       const demo = p.demoLink ? `<a class="btn" href="${esc(withLang(p.demoLink))}" target="_blank" rel="noopener">${esc(ui.btnDemo)}</a>` : "";
+      const vbtn = p.videoLink ? `<a class="btn ghost" href="${esc(withLang(p.videoLink))}" target="_blank" rel="noopener" data-video="${esc(p.id)}">${esc(p.videoLabel || "▶")}</a>` : "";
       return `
       <article class="card" style="animation-delay:${0.32 + i*0.08}s">
         <div class="c-top">
@@ -322,6 +323,7 @@
         ${rows.length?`<div class="meta">${rows.join("")}</div>`:""}
         <div class="actions">
           ${demo}
+          ${vbtn}
           <a class="btn ${p.demoLink ? "ghost" : ""}" href="${p.moreLink ? esc(withLang(p.moreLink)) : `project.html?id=${encodeURIComponent(p.id)}&lang=${encodeURIComponent(lang)}&theme=${encodeURIComponent(theme)}`}"${p.moreLink ? ` target="_blank" rel="noopener"` : ""}>${esc(ui.btnMore || "Подробнее")} →</a>
           <span class="interest-wrap">
             <a class="btn ghost" href="${esc(interestLink(p.id))}" target="_blank" rel="noopener">${esc(ui.btnInterested)} →</a>

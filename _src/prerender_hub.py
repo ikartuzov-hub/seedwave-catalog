@@ -75,10 +75,10 @@ def static_block(code, ui, projects, codes):
     )
 
 
-def head_block(code, codes, canonical):
+def head_block(code, codes, canonical, default):
     title, desc = META[code]
     alts = "".join(f'<link rel="alternate" hreflang="{c}" href="{lang_url(c)}">' for c in codes)
-    alts += f'<link rel="alternate" hreflang="x-default" href="{BASE_URL}">'
+    alts += f'<link rel="alternate" hreflang="x-default" href="{lang_url(default)}">'
     return (
         f"{HEAD_START}\n<title>{esc(title)}</title>\n"
         f'<meta name="description" content="{esc(desc)}" />\n'
@@ -99,12 +99,12 @@ def replace_between(text, start, end, new):
     return pat.sub(lambda m: new, text, count=1) if pat.search(text) else None
 
 
-def build(template, code, codes, projects, ui, sub):
+def build(template, code, codes, projects, ui, sub, default):
     t = template
     # корень /hub/ отдаёт тот же текст, что /hub/{defaultLang}/ — canonical на языковую версию,
     # иначе Google считает /hub/ копией (Search Console 07.12: «выбран другой канонический»).
     canonical = lang_url(code)
-    hb = head_block(code, codes, canonical)
+    hb = head_block(code, codes, canonical, default)
     # head: убрать исходные title/description/canonical и вставить свой блок
     r = replace_between(t, HEAD_START, HEAD_END, hb)
     if r is None:
@@ -118,13 +118,12 @@ def build(template, code, codes, projects, ui, sub):
     sb = static_block(code, ui, projects, codes)
     r = replace_between(t, START, END, sb)
     if r is None:
-        t = t.replace('<div class="loading" id="loading">Загрузка…</div>',
-                      '<div class="loading" id="loading">Загрузка…</div>\n' + sb, 1)
+        t = t.replace('<div class="loading" id="loading">…</div>',
+                      '<div class="loading" id="loading">…</div>\n' + sb, 1)
     else:
         t = r
     if sub:
-        t = t.replace('id="loading">Загрузка…</div>', 'id="loading">…</div>', 1)
-        t = t.replace('<span id="langCode">RU</span>', f'<span id="langCode">{code.upper()}</span>', 1)
+        t = re.sub(r'<span id="langCode">[A-Z]{2}</span>', f'<span id="langCode">{code.upper()}</span>', t, count=1)
         t = t.replace("<head>", f'<head>\n<base href="/hub/">\n<script>window.HUB_LANG="{code}"</script>', 1)
     return t
 
@@ -139,11 +138,11 @@ def main():
         data[c] = (json.loads((HUB / f"projects.{c}.json").read_text())["projects"],
                    json.loads((HUB / f"ui.{c}.json").read_text()))
     d = manifest["defaultLang"]
-    (HUB / "index.html").write_text(build(template, d, codes, *data[d], sub=False))
+    (HUB / "index.html").write_text(build(template, d, codes, *data[d], sub=False, default=d))
     for c in codes:
         out = HUB / c / "index.html"
         out.parent.mkdir(exist_ok=True)
-        out.write_text(build(template, c, codes, *data[c], sub=True))
+        out.write_text(build(template, c, codes, *data[c], sub=True, default=d))
     sm = ROOT / "sitemap.xml"
     s = sm.read_text()
     add = "".join(f"  <url><loc>{lang_url(c)}</loc></url>\n" for c in codes if f"<loc>{lang_url(c)}</loc>" not in s)

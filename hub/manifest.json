@@ -1,6 +1,6 @@
 {
   "hub": "SeedWave — guias gratuitos e projetos na Madeira",
-  "defaultLang": "ru",
+  "defaultLang": "pt",
   "content": "projects.{lang}.json",
   "botUrl": "https://t.me/SeedWaveBot",
   "hubUrl": "https://seedwave.pt/hub/",
