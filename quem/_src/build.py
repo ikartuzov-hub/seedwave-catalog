@@ -90,6 +90,8 @@ def app(lang, T, who):
     tool = (f'<button class="rb" id="langBtn" type="button" aria-label="{esc(T["langLabel"])}">{lang.upper()}</button>'
             f'<nav class="menu" id="langMenu">{menu}</nav>') if who == "cliente" else ""
     raw = {"lang": lang, "rel": rel, "canon": BASE + sub, "v": V, "man": man, "mode": "app-" + who, "langTool": tool,
+           # в nav/help/quem.json набор pt — для мастера; португальскому заказчику — свой файл (23.12.2026)
+           "help": "quem-cliente" if who == "cliente" and lang == "pt" else "quem",
            "aTitle": esc(A["title"]), "aShort": esc(A["short"]), "metaDesc": esc(T["metaDesc"]), "themeLabel": esc(T["themeLabel"])}
     out = tpl("app.html")
     for k, v in raw.items():

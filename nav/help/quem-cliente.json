@@ -1,12 +1,12 @@
 {
- "_": "Слой 3 — ответы ЗАКАЗЧИКУ «Tenho quem!» на португальском. В quem.json набор pt написан для мастера (его приложение), поэтому португальский заказчик вынесен сюда. Читает сервер Аватара (/inbox, PU-912). Факты — те же, что в quem.json → en.",
- "name": { "pt": "Tenho quem! · cliente", "ru": "Tenho quem! · заказчик" },
+ "_": "Слой 3 — ответы ЗАКАЗЧИКУ «Tenho quem!» на португальском. В quem.json набор pt написан для мастера (его приложение), поэтому португальский заказчик вынесен сюда. Показывает панель на quem/app/cliente/ (PT), читает сервер Аватара. Факты — те же, что в quem.json → en.",
+ "name": { "pt": "Tenho quem!", "ru": "Tenho quem!" },
  "page": "https://seedwave.pt/quem/",
- "sec": {},
+ "sec": { "setup": "адрес и телефон заказчика (один раз)", "me": "адрес заказчика", "novo": "новая заявка: работа, день, время, мастер", "mine": "мои заявки", "mais": "фразы и карточка" },
  "pt": [
-  { "q": "Quanto custa a quem pede?", "a": "É grátis para si e para o profissional. Sem comissões: paga o trabalho diretamente ao profissional, ao preço indicado na ficha." },
+  { "q": "Quanto custa?", "a": "É grátis para si e para o profissional. Sem comissões: paga o trabalho diretamente ao profissional, ao preço indicado na ficha." },
   { "q": "O profissional não fala a minha língua. Como nos entendemos?", "a": "O pedido chega-lhe por WhatsApp já em português. Na visita, abra «Frases para a visita»: toque numa frase e o telefone diz-a em português e mostra-a em letras grandes." },
-  { "q": "Para que serve a minha morada?", "a": "O profissional vê logo o ponto no mapa e quanto tempo demora a chegar. A morada fica guardada no seu telefone e pode alterá-la quando quiser." },
+  { "q": "Para que serve a minha morada?", "a": "O profissional vê logo o ponto no mapa e quanto tempo demora a chegar. A morada fica guardada no seu telefone e pode alterá-la quando quiser, no botão «Alterar»." },
   { "q": "E se o profissional estiver ocupado no dia que pedi?", "a": "Propõe outro dia e outra hora com botões, e recebe uma mensagem na sua língua para aceitar, pedir outra hora ou cancelar." },
   { "q": "Como ponho a aplicação no ecrã do telefone?", "a": "iPhone: Safari → Partilhar → Adicionar ao ecrã principal. Android: Chrome → ⋮ → Adicionar ao ecrã principal. Não precisa de loja de aplicações." }
  ]
