@@ -1,0 +1,51 @@
+{
+ "_": "Слой 3 — вопросы-ответы Palco. Только факты со страницы (palco/ui.*.json). Цены, гонорары, отбор артистов и даты здесь не пишем: это решает Игорь. Читает сервер Аватара (/inbox, PU-912). DE — на вычитку.",
+ "name": { "ru": "Palco", "pt": "Palco", "en": "Palco", "es": "Palco", "de": "Palco" },
+ "page": "https://seedwave.pt/palco/",
+ "sec": {},
+ "ru": [
+  { "q": "Что такое Palco?", "a": "Театр живых аватаров. На сцене играет аватар реального человека, а зрители своими ответами влияют на финал. Проект в разработке, открыт лист ожидания." },
+  { "q": "Когда первый показ?", "a": "Проактивного аватара ждём в 2027 году. Тогда выйдет первый спектакль, про нейротех. День назовём, когда аватар будет готов." },
+  { "q": "Сколько стоит посмотреть?", "a": "Первые сто зрителей смотрят бесплатно. Дальше задумано так: билет чуть дороже кино. Точной цены пока нет." },
+  { "q": "Как попасть в лист ожидания?", "a": "На странице Palco нажмите «Хочу на первый показ»: откроется Telegram-бот SeedWave, лист ожидания там. Если вы уже написали нам об этом сюда, ваша просьба дошла." },
+  { "q": "Где будут показы?", "a": "Сначала онлайн, потом на площадках. Приезжать на Мадейру для первого показа не нужно." },
+  { "q": "Что с аватаром можно делать без согласия человека?", "a": "Ничего. Аватар выходит на сцену только с согласия человека, на каждом показе прямо сказано, что играет аватар, а человек вправе остановить показ или поправить свой образ." },
+  { "q": "Что уже работает?", "a": "Аватар автора проекта: встречает видео-приветствием, говорит на пяти языках и понимает голос. Сам вести действие он пока не умеет. На странице есть ролик и демо, это заранее написанная симуляция." }
+ ],
+ "pt": [
+  { "q": "O que é o Palco?", "a": "Um teatro de avatares vivos. Em palco está o avatar de uma pessoa real e o público, com as suas respostas, influencia o final. O projeto está em desenvolvimento e a lista de espera está aberta." },
+  { "q": "Quando é a primeira sessão?", "a": "Esperamos o avatar proativo em 2027. É então que estreia o primeiro espetáculo, sobre neurotecnologia. Dizemos o dia quando o avatar estiver pronto." },
+  { "q": "Quanto custa assistir?", "a": "Os primeiros cem espectadores assistem gratuitamente. Depois, a ideia é um bilhete pouco acima do cinema. Ainda não há um preço definido." },
+  { "q": "Como entro na lista de espera?", "a": "Na página do Palco, toque em «Quero ir à primeira sessão» e envie a mensagem já escrita. Se já nos escreveu aqui sobre isso, o seu pedido chegou." },
+  { "q": "Onde vão ser as sessões?", "a": "Primeiro online, depois em salas. Para a primeira sessão não é preciso vir à Madeira." },
+  { "q": "O avatar pode atuar sem o consentimento da pessoa?", "a": "Não. O avatar só entra em palco com o consentimento da pessoa, em cada sessão é dito com clareza que quem atua é um avatar, e a pessoa pode parar a sessão ou corrigir a sua imagem." },
+  { "q": "O que já funciona?", "a": "O avatar do autor do projeto: recebe com um vídeo de boas-vindas, fala cinco línguas e entende a voz. Ainda não conduz a ação sozinho. Na página há um vídeo e uma demonstração, que é uma simulação escrita antes." }
+ ],
+ "en": [
+  { "q": "What is Palco?", "a": "A theatre of living avatars. A real person's avatar performs on stage, and the audience's answers shape the ending. The project is in development and the waiting list is open." },
+  { "q": "When is the first show?", "a": "We expect the proactive avatar in 2027. The first show, about neurotech, opens then. We'll name the day when the avatar is ready." },
+  { "q": "How much does it cost to watch?", "a": "The first hundred viewers watch for free. After that, the idea is a ticket slightly above the price of a cinema ticket. There is no fixed price yet." },
+  { "q": "How do I join the waiting list?", "a": "On the Palco page, tap «I want to see the first show» and send the ready-made message. If you have already written to us here about it, your request has arrived." },
+  { "q": "Where will the shows take place?", "a": "Online first, then in venues. You don't need to come to Madeira for the first show." },
+  { "q": "Can an avatar perform without the person's consent?", "a": "No. An avatar goes on stage only with the person's consent, every show says clearly that an avatar is performing, and the person can stop the show or correct their image." },
+  { "q": "What works already?", "a": "The project author's avatar: it greets you with a video, speaks five languages and understands speech. It can't yet lead the action by itself. The page has a video and a demo, which is a pre-written simulation." }
+ ],
+ "es": [
+  { "q": "¿Qué es Palco?", "a": "Un teatro de avatares vivos. En el escenario actúa el avatar de una persona real y el público, con sus respuestas, influye en el final. El proyecto está en desarrollo y la lista de espera está abierta." },
+  { "q": "¿Cuándo es la primera función?", "a": "Esperamos el avatar proactivo en 2027. Entonces se estrenará la primera obra, sobre neurotecnología. Diremos el día cuando el avatar esté listo." },
+  { "q": "¿Cuánto cuesta verlo?", "a": "Los primeros cien espectadores entran gratis. Después, la idea es una entrada algo más cara que la del cine. Todavía no hay un precio definido." },
+  { "q": "¿Cómo entro en la lista de espera?", "a": "En la página de Palco, toque «Quiero ir a la primera función» y envíe el mensaje ya preparado. Si ya nos ha escrito aquí sobre esto, su petición ha llegado." },
+  { "q": "¿Dónde serán las funciones?", "a": "Primero en línea y después en salas. Para la primera función no hace falta venir a Madeira." },
+  { "q": "¿Puede actuar un avatar sin el consentimiento de la persona?", "a": "No. El avatar solo sale a escena con el consentimiento de la persona, en cada función se dice claramente que actúa un avatar, y la persona puede parar la función o corregir su imagen." },
+  { "q": "¿Qué funciona ya?", "a": "El avatar del autor del proyecto: recibe con un vídeo de bienvenida, habla cinco idiomas y entiende la voz. Todavía no dirige la acción por sí solo. En la página hay un vídeo y una demostración, que es una simulación escrita de antemano." }
+ ],
+ "de": [
+  { "q": "Was ist Palco?", "a": "Ein Theater lebendiger Avatare. Auf der Bühne spielt der Avatar eines echten Menschen, und das Publikum beeinflusst mit seinen Antworten das Ende. Das Projekt ist in Entwicklung, die Warteliste ist offen." },
+  { "q": "Wann ist die erste Vorstellung?", "a": "Wir erwarten den proaktiven Avatar 2027. Dann läuft das erste Stück, es handelt von Neurotechnologie. Den Tag nennen wir, sobald der Avatar bereit ist." },
+  { "q": "Was kostet der Besuch?", "a": "Die ersten hundert Zuschauer sehen kostenlos zu. Danach ist eine Karte geplant, die etwas mehr kostet als im Kino. Einen festen Preis gibt es noch nicht." },
+  { "q": "Wie komme ich auf die Warteliste?", "a": "Tippen Sie auf der Palco-Seite auf «Ich will zur ersten Vorstellung» und senden Sie die fertige Nachricht ab. Wenn Sie uns hier schon deswegen geschrieben haben, ist Ihre Anfrage angekommen." },
+  { "q": "Wo finden die Vorstellungen statt?", "a": "Zuerst online, später auf Bühnen vor Ort. Für die erste Vorstellung müssen Sie nicht nach Madeira kommen." },
+  { "q": "Darf ein Avatar ohne Zustimmung des Menschen auftreten?", "a": "Nein. Ein Avatar tritt nur mit Zustimmung des Menschen auf, bei jeder Vorstellung wird klar gesagt, dass ein Avatar spielt, und der Mensch kann die Vorstellung stoppen oder sein Bild korrigieren." },
+  { "q": "Was funktioniert schon?", "a": "Der Avatar des Projektautors: Er begrüßt mit einem Video, spricht fünf Sprachen und versteht gesprochene Sprache. Die Handlung führt er noch nicht selbst. Auf der Seite gibt es ein Video und eine Demo, die eine vorab geschriebene Simulation ist." }
+ ]
+}

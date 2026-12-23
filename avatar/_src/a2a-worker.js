@@ -563,7 +563,7 @@ async function ttsAdmin(url, env) {
 //   route "auto" — ответить гостю текстом reply; "igor" — гостю уходит reply (если не пусто), Игорю — вопрос, перевод и черновик; "skip" — ничего.
 // Сам сервер никому не пишет. Выключатели в KV: "inbox:key" (нет ключа — вход закрыт), "inbox:mode" = "auto" (иначе всё идёт Игорю).
 const INBOX_CONTACT_DAY = 20, INBOX_DAY = 200, INBOX_AUTO_HOUR = 6, INBOX_HISTORY = 12, INBOX_TTL = 60 * 60 * 24 * 30;
-const INBOX_KNOW = ["quem", "comeco", "elka"];
+const INBOX_KNOW = ["quem", "quem-cliente", "palco", "comeco", "elka"];
 const INBOX_HELLO = {
   pt: "Olá! Sou o assistente de IA da SeedWave.", en: "Hello! I’m SeedWave’s AI assistant.", ru: "Здравствуйте! Я ИИ-ассистент SeedWave.",
   es: "¡Hola! Soy el asistente de IA de SeedWave.", de: "Hallo! Ich bin der KI-Assistent von SeedWave." };
