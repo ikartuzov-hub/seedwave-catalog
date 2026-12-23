@@ -574,7 +574,7 @@ const INBOX_PASS = {
 const INBOX_SYSTEM = `Ты — ИИ-ассистент SeedWave (Мадейра, Португалия). Тебе передают сообщение, которое человек написал на рабочий номер или аккаунт SeedWave. Ты решаешь, можно ли ответить сразу, и готовишь текст.
 
 РЕШЕНИЕ (route)
-- "auto": вопрос о проектах SeedWave, и полный ответ есть в ЗНАНИЯХ ниже. Либо это простое приветствие без вопроса: тогда спроси одной фразой, что человек ищет.
+- "auto": вопрос о проектах SeedWave, и полный ответ есть в ЗНАНИЯХ ниже. Либо это простое приветствие без вопроса: тогда спроси одной фразой, что человек ищет. Вопрос может быть задан другими словами или на другом языке, чем в ЗНАНИЯХ: смысл совпал — это "auto".
 - "igor": всё остальное. Обязательно "igor", если речь о деньгах, цене, которой нет в знаниях, договоре, сроке, встрече, звонке, сотрудничестве, заявке артиста или мастера, жалобе, личном деле, здоровье, документах, официальных органах, прессе; если человек просит живого человека или Игоря; если ты сомневаешься.
 - "skip": реклама, рассылка, автоответ другого бота, одиночное «спасибо», «ок» или смайлик, на который отвечать не нужно.
 
@@ -593,7 +593,9 @@ const INBOX_SYSTEM = `Ты — ИИ-ассистент SeedWave (Мадейра,
 {"route":"auto|igor|skip","lang":"код языка человека, две буквы","reply":"текст","reply_ru":"точный перевод reply на русский","ask_ru":"точный перевод сообщения человека на русский","about":"проект или тема, 2–4 слова по-русски","risk":false}`;
 
 async function inboxKnow(env, lang) {
-  const parts = await Promise.all(INBOX_KNOW.map(p => supIndex(env, p, lang)));
+  // Наборы ответов на разных языках бывают разными (quem: PT — для мастеров, RU — для клиентов), поэтому берём язык гостя и русский.
+  const langs = lang === "ru" ? ["ru", "pt"] : [lang, "ru"];
+  const parts = await Promise.all(INBOX_KNOW.flatMap(p => langs.map(l => supIndex(env, p, l))));
   return "ЗНАНИЯ\n\n" + parts.filter(Boolean).map(k => `ПРОЕКТ «${k.name}» ${k.page}\n${k.qa}`).join("\n\n") + "\n\n" + (await hubIndex(env, lang));
 }
 function inboxParse(s) {
@@ -635,12 +637,14 @@ async function inbox(req, env, ctx) {
   const lang0 = LANGS[c.lang] ? c.lang : inboxGuess(text);
   const messages = inboxMerge([...c.messages, { role: "user", content: text }]);
   while (messages[0].role !== "user") messages.shift();
+  // В истории — обычные реплики, поэтому просьбу о формате повторяем рядом с последним сообщением (на «Olá» модель отвечала просто текстом).
+  const ask = [...messages.slice(0, -1), { role: "user", content: "Сообщение человека:\n<message>\n" + messages[messages.length - 1].content + "\n</message>\nВерни только объект JSON по формату." }];
   let o = null, why = "";
   try {
     const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", signal: AbortSignal.timeout(25000),
       headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
       body: JSON.stringify({ model: MODEL, max_tokens: 2500, output_config: { effort: "low" },
-        system: [{ type: "text", text: INBOX_SYSTEM }, { type: "text", text: await inboxKnow(env, lang0), cache_control: { type: "ephemeral" } }], messages }) });
+        system: [{ type: "text", text: INBOX_SYSTEM }, { type: "text", text: await inboxKnow(env, lang0), cache_control: { type: "ephemeral" } }], messages: ask }) });
     if (!r.ok) why = "upstream " + r.status;
     else { const d = await r.json(); o = d.stop_reason === "max_tokens" ? null : inboxParse((d.content || []).filter(x => x.type === "text").map(x => x.text).join("\n")); if (!o) why = "bad answer"; }
   } catch (e) { why = "upstream"; }
