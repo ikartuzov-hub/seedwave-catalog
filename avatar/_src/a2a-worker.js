@@ -611,7 +611,21 @@ function inboxLinksOk(t) {
 }
 // Подряд идущие сообщения одной стороны склеиваем: в истории роли чередуются.
 const inboxMerge = list => list.reduce((a, m) => { const l = a[a.length - 1]; if (l && l.role === m.role) l.content = (l.content + "\n" + m.content).slice(-4000); else a.push({ ...m }); return a; }, []).slice(-INBOX_HISTORY);
-const inboxGuess = t => /[а-яё]/i.test(t) ? "ru" : /[¿¡ñ]/i.test(t) ? "es" : /[äöüß]/i.test(t) ? "de" : /[ãõç]|\b(olá|bom dia|boa tarde|boa noite|obrigad[oa]|quero|preciso|como)\b/i.test(t) ? "pt" : "en";
+const inboxGuess = t => /[а-яё]/i.test(t) ? "ru" : /[¿¡ñ]|\b(quiero|tengo|gracias|buenos|hola)\b/i.test(t) ? "es" : /[äöüß]|\b(hallo|ich|und|warteliste)\b/i.test(t) ? "de" : /[ãõç]|\b(olá|bom dia|boa tarde|boa noite|obrigad[oa]|quero|preciso|tenho|gostava)\b/i.test(t) ? "pt" : "en";
+
+// Заявки Palco решает код, а не модель (23.12.2026: модель через раз советовала «нажмите кнопку» тому, кто её уже нажал).
+const INBOX_LEAD = {
+  wait: { ask: "Просит записать в лист ожидания Palco (первый показ).", ru: "Ваша заявка в лист ожидания Palco получена. Первый показ ждём в 2027 году, день назовём здесь, когда он будет известен.",
+    pt: "O seu pedido para a lista de espera do Palco foi recebido. Esperamos a primeira sessão em 2027 e dizemos-lhe o dia aqui, quando estiver marcado.", en: "Your request to join the Palco waiting list has arrived. We expect the first show in 2027 and will tell you the day here once it is set.",
+    es: "Hemos recibido su petición para la lista de espera de Palco. Esperamos la primera función en 2027 y le diremos el día aquí cuando esté fijado.", de: "Ihre Anfrage für die Warteliste von Palco ist angekommen. Wir erwarten die erste Vorstellung 2027 und nennen Ihnen den Tag hier, sobald er feststeht." },
+  avatar: { ask: "Есть аватар (или хочет его), просит рассказать о Palco.", ru: "Спасибо, сообщение получено. В Palco на сцене играет аватар реального человека, только с его согласия. Расскажите, пожалуйста: аватар у вас уже есть или вы хотите его создать, и чем вы занимаетесь?",
+    pt: "Obrigado, a sua mensagem chegou. No Palco atua o avatar de uma pessoa real, só com o consentimento dela. Diga-nos, por favor: já tem um avatar ou gostava de criar um, e o que faz?", en: "Thank you, your message has arrived. In Palco a real person’s avatar performs, only with that person’s consent. Could you tell us whether you already have an avatar or would like to create one, and what you do?",
+    es: "Gracias, su mensaje ha llegado. En Palco actúa el avatar de una persona real, solo con su consentimiento. ¿Ya tiene un avatar o le gustaría crear uno, y a qué se dedica?", de: "Danke, Ihre Nachricht ist angekommen. Bei Palco spielt der Avatar eines echten Menschen, nur mit dessen Zustimmung. Haben Sie schon einen Avatar oder möchten Sie einen erstellen, und was machen Sie beruflich?" } };
+function inboxLead(t) {
+  if (!/palco/i.test(t)) return "";
+  if (/lista de espera|waiting ?list|warteliste|лист\S* ожидания/i.test(t)) return "wait";
+  return /(tenho|tengo|i have|i've got|habe|у меня есть|quero ter|would like|quiero|хочу)[^.?!]{0,40}(avatar|аватар)/i.test(t) ? "avatar" : "";
+}
 
 async function inbox(req, env, ctx) {
   const key = await env.KV.get("inbox:key"), got = req.headers.get("x-inbox-key") || "";
@@ -640,7 +654,9 @@ async function inbox(req, env, ctx) {
   // В истории — обычные реплики, поэтому просьбу о формате повторяем рядом с последним сообщением (на «Olá» модель отвечала просто текстом).
   const ask = [...messages.slice(0, -1), { role: "user", content: "Сообщение человека:\n<message>\n" + messages[messages.length - 1].content + "\n</message>\nВерни только объект JSON по формату." }];
   let o = null, why = "";
-  try {
+  const lead = inboxLead(text), quick = lead && text.length <= 160 ? INBOX_LEAD[lead] : null;   // короткий текст с кнопки страницы — без ИИ
+  if (quick) { const l = LANGS[lang0] ? lang0 : "en"; o = { route: "igor", lang: l, reply: quick[l], reply_ru: quick.ru, ask_ru: quick.ask, about: lead === "wait" ? "Palco, лист ожидания" : "Palco, заявка с аватаром" }; why = "lead"; }
+  else try {
     const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", signal: AbortSignal.timeout(25000),
       headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
       body: JSON.stringify({ model: MODEL, max_tokens: 2500, output_config: { effort: "low" },
@@ -653,7 +669,8 @@ async function inbox(req, env, ctx) {
   const lang = /^[a-z]{2}$/.test(o.lang || "") ? o.lang : lang0, text1 = s(o.reply, 1200);
   let route = o.route;
   if (route === "auto") {
-    if (!text1) { route = "igor"; why = "empty"; }
+    if (lead) { route = "igor"; why = "lead"; }
+    else if (!text1) { route = "igor"; why = "empty"; }
     else if (o.risk === true) { route = "igor"; why = "risk"; }
     else if (!inboxLinksOk(text1)) { route = "igor"; why = "link"; }
     else if ((await env.KV.get("inbox:mode")) !== "auto") { route = "igor"; why = "draft mode"; }
