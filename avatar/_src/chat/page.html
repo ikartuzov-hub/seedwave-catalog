@@ -328,6 +328,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  // Ключ автора (07.12.2026): личная ссылка ?tk=… один раз — браузер запоминает ключ, лимит разговоров на этом устройстве не действует.
  var TK='';try{var tq=new URLSearchParams(location.search).get('tk');if(tq){localStorage.setItem('avatar.tk',tq);history.replaceState(null,'',location.pathname)}TK=localStorage.getItem('avatar.tk')||''}catch(e){}
  var sess=0;try{sess=TK?0:(parseInt(localStorage.getItem('avatar.sess')||'0',10)||0)}catch(e){}
+  var MAXS=2;try{MAXS=parseInt(localStorage.getItem('avatar.max')||'2',10)||2}catch(e){}
  // Поддержка Хаба (10.12.2026, решение Игоря): гость пришёл из панели «Подсказка Аватара» — ?sup={проект}&sec={раздел страницы}.
  // Аватар встречает по делу: без ролика Приёмной и шаблонных кнопок; разговоры поддержки сервер считает отдельно от обычных.
  var SUP='',SEC='';try{var sq=new URLSearchParams(location.search),s1=(sq.get('sup')||'').toLowerCase(),s2=sq.get('sec')||'';
@@ -387,7 +388,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  vctl(vwin,vid);
  (function(){
   var calm=false;try{calm=matchMedia('(prefers-reduced-motion:reduce)').matches||!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
-  if(sess>=2||SUP)return;
+  if(sess>=MAXS||SUP)return;
   var src='/avatar/v/intro-'+LANG+'.mp4';
   fetch(src,{method:'HEAD'}).then(function(r){
    if(!r.ok||!/video/.test(r.headers.get('content-type')||''))return;
@@ -422,7 +423,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   // Маршрут (07.12.2026): разговор закончился или лимит — гость всё равно может сказать, куда прислать то, что не нашёл.
   if(L.m_send&&!log.querySelector('.card[class*="more-"]'))moreCard('send');
  }
- if(sess>=2){start();endCard(true)}
+ if(sess>=MAXS){start();endCard(true)}
  if(SUP){try{sessionStorage.removeItem('avatar.sid')}catch(e){}sid=null;B.classList.add('nopills');
   fetch('/nav/help/'+SUP+'.json').then(function(r){return r.ok?r.json():null}).then(function(d){
    var nm=d&&d.name&&(d.name[LANG]||d.name.pt);if(!nm){SUP='';SEC='';if(sess<1)B.classList.remove('nopills');return}
@@ -480,6 +481,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
    .then(function(r){return r.json()}).then(function(j){
     w.className='tm a';if(first)tsFresh();
     if(j.ts){counted=false;if(!TK&&!SUP){sess=Math.max(0,sess-1);try{localStorage.setItem('avatar.sess',String(sess))}catch(e){}}fill(w,j.reply||L.err);lock(false);return}
+    if(j.ms){MAXS=j.ms;try{localStorage.setItem('avatar.max',String(j.ms))}catch(e){}}
     if(j.guide){w.remove();endCard(true);lock(false);return}
     if(j.sid){sid=j.sid;try{sessionStorage.setItem('avatar.sid',sid)}catch(e){}}
     fill(w,j.reply||L.err);if(j.reply&&!j.limit&&typeof j.i==='number')sayBtn(w,j.sid||sid,j.i);sc.scrollTop=sc.scrollHeight;
@@ -559,7 +561,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   settle();track('avatar_chat_hallvideo',{k:k});
  }
  $('newc').addEventListener('click',function(){
-  if(sess>=2){nav(false);return}
+  if(sess>=MAXS){nav(false);return}
   sid=null;counted=false;started=false;endShown=false;ROOM=null;document.querySelectorAll('.hall').forEach(function(b){b.removeAttribute('aria-current')});try{sessionStorage.removeItem('avatar.sid')}catch(e){}
   log.textContent='';vline.textContent=L.hello;B.classList.remove('started','closed');B.classList.add('fresh','nopills');nav(false);
  });
@@ -594,7 +596,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  })();
  // Вход прямо в зал по ссылке (Лис, LisDemBot, карточка Хаба): /avatar/{язык}/?room=lis — Аватар сразу в зале Лиса.
  (function(){var r=null;try{r=new URLSearchParams(location.search).get('room')||(location.hash==='#lis'?'lis':null)}catch(e){}
-  if(['lis','hub','bib','own'].indexOf(r)<0||sess>=2)return;track('avatar_chat_deeplink',{room:r});
+  if(['lis','hub','bib','own'].indexOf(r)<0||sess>=MAXS)return;track('avatar_chat_deeplink',{room:r});
   // 24.12.2026 (решение Игоря): Хаб и Библиотека ведут гостя прямо к Аватару; pn — название проекта с карточки Хаба.
   var pn='';try{pn=(new URLSearchParams(location.search).get('pn')||'').replace(/[<>\u0000-\u001f]/g,' ').trim().slice(0,90)}catch(e){}
   var PQ={ru:'Мне интересен проект «%». Как в него войти?',en:'I’m interested in the project “%”. How can I join?',pt:'Tenho interesse no projeto «%». Como posso entrar?',es:'Me interesa el proyecto «%». ¿Cómo puedo entrar?',de:'Mich interessiert das Projekt „%“. Wie kann ich einsteigen?'};

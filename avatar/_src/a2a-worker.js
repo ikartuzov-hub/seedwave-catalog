@@ -39,6 +39,17 @@ async function bump(env, key, limit, ttl) {
 // Ключ Claude API — секрет ANTHROPIC_API_KEY, ставит Игорь в Cloudflare. Нет ключа → окно выключено.
 const MODEL = "claude-sonnet-5-5";
 const CHAT_SESSIONS = 2;  // разговоров с одного адреса за 30 дней
+// 24.12.2026 (решение Игоря): первые 10 гостей после выхода ролика в LinkedIn получают больше — до 10 разговоров и 30 сообщений.
+// Список адресов первых гостей — KV "chat:early" (JSON-массив, не больше EARLY_GUESTS). Разговоры поддержки место не занимают.
+const EARLY_GUESTS = 10, EARLY_SESSIONS = 10, EARLY_MAX_TURNS = 30;
+async function earlyGuest(env, ip, mayJoin) {
+  let a = []; try { a = JSON.parse((await env.KV.get("chat:early")) || "[]"); } catch (e) {}
+  if (!Array.isArray(a)) a = [];
+  if (a.includes(ip)) return true;
+  if (!mayJoin || a.length >= EARLY_GUESTS) return false;
+  a.push(ip); await env.KV.put("chat:early", JSON.stringify(a));
+  return true;
+}
 const GUIDE_MSG = {
   ru: "Мы уже поговорили дважды — дальше интереснее со своим Аватаром. Собери его за три шага по инструкции: https://seedwave.pt/avatar/ru/guia/",
   pt: "Já conversámos duas vezes — agora é mais interessante com o seu próprio Avatar. Monte-o em três passos: https://seedwave.pt/avatar/pt/guia/",
@@ -306,15 +317,17 @@ async function chat(req, env, ctx) {
     return json({ sid: null, reply: TS_MSG[lang] || TS_MSG.ru, ts: true });
   const supId = !prev && typeof b?.sup === "string" && /^[a-z0-9-]{2,24}$/.test(b.sup) ? b.sup : "";
   const supNew = supId ? await supIndex(env, supId, lang) : null;
-  if (!prev && !testnet && !(await bump(env, supNew ? `csup:${ip}` : `csess:${ip}`, CHAT_SESSIONS, 60 * 60 * 24 * 30)))
+  const early = prev ? !!prev.early : (!testnet && !supNew && await earlyGuest(env, ip, true));
+  if (!prev && !testnet && !(await bump(env, supNew ? `csup:${ip}` : `csess:${ip}`, early ? EARLY_SESSIONS : CHAT_SESSIONS, 60 * 60 * 24 * 30)))
     return json({ sid: null, reply: GUIDE_MSG[lang] || GUIDE_MSG.ru, limit: true, guide: true });
   const c = prev || { sid, at: new Date().toISOString(), country: req.cf?.country || "", src: cleanSrc(b?.src), messages: [] };
   c.lang = lang;
+  if (early) c.early = true;
   if (["hub", "lis", "bib", "own"].includes(b?.room)) c.room = b.room;
   if (supNew) { c.sup = supId; c.sec = typeof b?.sec === "string" && /^[a-z0-9_-]{1,24}$/i.test(b.sec) ? b.sec : ""; }
   const supK = c.sup ? (supNew || await supIndex(env, c.sup, lang)) : null;
   const turns = c.messages.filter(m => m.role === "user").length;
-  const maxTurns = testnet ? AUTHOR_MAX_TURNS : CHAT_MAX_TURNS;
+  const maxTurns = testnet ? AUTHOR_MAX_TURNS : (c.early ? EARLY_MAX_TURNS : CHAT_MAX_TURNS);
   if (turns >= maxTurns)
     return json({ sid, reply: "На этом остановлюсь: я побежал работать. Поболтать — приезжай на Мадейру. / That’s where I’ll stop: back to work for me. For a chat — come to Madeira.", limit: true });
 
@@ -364,7 +377,7 @@ async function chat(req, env, ctx) {
     ctx.waitUntil(fetch(env.HOOK, { method: "POST", body }).catch(() => {}));
   }
   if (lang === "ru") ctx.waitUntil(prefetchTts(env, sid, c.messages.length - 1, reply, ip, testnet).catch(() => {}));   // голос готовится, пока гость читает
-  return json({ sid, reply, more, chips, left: maxTurns - n, i: c.messages.length - 1, author: testnet || undefined });
+  return json({ sid, reply, more, chips, left: maxTurns - n, ms: c.early ? EARLY_SESSIONS : undefined, i: c.messages.length - 1, author: testnet || undefined });
 }
 
 // ───────── Автоответ гостю (решение Игоря 10.12.2026): обещанное по шаблону Аватар выполняет сам, без «да» автора ─────────
