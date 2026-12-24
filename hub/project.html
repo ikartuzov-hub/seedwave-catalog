@@ -214,11 +214,11 @@
 
   // ---- fallback strings (если ключ ещё не добавлен в ui.{lang}.json) ----
   const FB = {
-    ru:{pageVision:"Куда растём", btnMethod:"Методология", btnBack:"← Все проекты", pageHow:"Как это работает", pageProofs:"Факты и цифры", btnInterested:"Мне интересно", btnDemo:"Демо", interestNote:"Откроется Telegram-бот SeedWave", langTitle:"Выбери язык", langSoon:"скоро", labelInvestment:"Нужно", labelLooking:"Ищем", footer:"© 2026 SeedWave · Игорь Картузов"},
-    en:{pageVision:"Where we're heading", btnMethod:"Method", btnBack:"← All projects", pageHow:"How it works", pageProofs:"Facts & numbers", btnInterested:"I'm interested", btnDemo:"Demo", interestNote:"Opens the SeedWave Telegram bot", langTitle:"Choose a language", langSoon:"soon", labelInvestment:"Needed", labelLooking:"Looking for", footer:"© 2026 SeedWave · Igor Kartuzov"},
-    pt:{pageVision:"Para onde vamos", btnMethod:"Método", btnBack:"← Todos os projetos", pageHow:"Como funciona", pageProofs:"Factos e números", btnInterested:"Tenho interesse", btnDemo:"Demo", interestNote:"Abre o bot SeedWave no Telegram", langTitle:"Escolhe o idioma", langSoon:"em breve", labelInvestment:"Necessário", labelLooking:"Procuramos", footer:"© 2026 SeedWave · Igor Kartuzov"},
-    es:{pageVision:"Hacia dónde vamos", btnMethod:"Método", btnBack:"← Todos los proyectos", pageHow:"Cómo funciona", pageProofs:"Datos y cifras", btnInterested:"Me interesa", btnDemo:"Demo", interestNote:"Se abre el bot de SeedWave en Telegram", langTitle:"Elige idioma", langSoon:"pronto", labelInvestment:"Se necesita", labelLooking:"Buscamos", footer:"© 2026 SeedWave · Igor Kartuzov"},
-    de:{pageVision:"Wohin wir wachsen", btnMethod:"Methode", btnBack:"← Alle Projekte", pageHow:"So funktioniert es", pageProofs:"Fakten & Zahlen", btnInterested:"Ich bin interessiert", btnDemo:"Demo", interestNote:"Öffnet den SeedWave-Telegram-Bot", langTitle:"Sprache wählen", langSoon:"bald", labelInvestment:"Benötigt", labelLooking:"Wir suchen", footer:"© 2026 SeedWave · Igor Kartuzov"}
+    ru:{pageVision:"Куда растём", btnMethod:"Методология", btnBack:"← Все проекты", pageHow:"Как это работает", pageProofs:"Факты и цифры", btnInterested:"Мне интересно", btnDemo:"Демо", interestNote:"Откроется разговор с Аватаром", langTitle:"Выбери язык", langSoon:"скоро", labelInvestment:"Нужно", labelLooking:"Ищем", footer:"© 2026 SeedWave · Игорь Картузов"},
+    en:{pageVision:"Where we're heading", btnMethod:"Method", btnBack:"← All projects", pageHow:"How it works", pageProofs:"Facts & numbers", btnInterested:"I'm interested", btnDemo:"Demo", interestNote:"Opens a chat with the Avatar", langTitle:"Choose a language", langSoon:"soon", labelInvestment:"Needed", labelLooking:"Looking for", footer:"© 2026 SeedWave · Igor Kartuzov"},
+    pt:{pageVision:"Para onde vamos", btnMethod:"Método", btnBack:"← Todos os projetos", pageHow:"Como funciona", pageProofs:"Factos e números", btnInterested:"Tenho interesse", btnDemo:"Demo", interestNote:"Abre a conversa com o Avatar", langTitle:"Escolhe o idioma", langSoon:"em breve", labelInvestment:"Necessário", labelLooking:"Procuramos", footer:"© 2026 SeedWave · Igor Kartuzov"},
+    es:{pageVision:"Hacia dónde vamos", btnMethod:"Método", btnBack:"← Todos los proyectos", pageHow:"Cómo funciona", pageProofs:"Datos y cifras", btnInterested:"Me interesa", btnDemo:"Demo", interestNote:"Se abre la conversación con el Avatar", langTitle:"Elige idioma", langSoon:"pronto", labelInvestment:"Se necesita", labelLooking:"Buscamos", footer:"© 2026 SeedWave · Igor Kartuzov"},
+    de:{pageVision:"Wohin wir wachsen", btnMethod:"Methode", btnBack:"← Alle Projekte", pageHow:"So funktioniert es", pageProofs:"Fakten & Zahlen", btnInterested:"Ich bin interessiert", btnDemo:"Demo", interestNote:"Öffnet das Gespräch mit dem Avatar", langTitle:"Sprache wählen", langSoon:"bald", labelInvestment:"Benötigt", labelLooking:"Wir suchen", footer:"© 2026 SeedWave · Igor Kartuzov"}
   };
 
   // ---- load manifest ----
@@ -288,7 +288,7 @@
   // ---- bot deep link (тот же формат, что в Хабе) ----
   const botBase = manifest.botUrl;
   const safeId  = s => String(s).replace(/[^A-Za-z0-9_-]/g, "");
-  const interestLink = `${botBase}?start=interest_${safeId(p.id)}_${lang}`;
+  const interestLink = `https://seedwave.pt/avatar/${lang}/?room=hub&pn=${encodeURIComponent(String(p.name||p.id).split(' — ')[0].slice(0,90))}&utm_source=hub&utm_medium=interest`;   // 24.12.2026: к Аватару, не в бот
   const withLang = url => url ? url + (url.includes("?") ? "&" : "?") + "lang=" + lang + "&theme=" + theme : url;
 
   // ---- render ----

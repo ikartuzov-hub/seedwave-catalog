@@ -290,8 +290,9 @@
   // Telegram start param allows only A-Za-z0-9_- → sanitize id; carry lang as suffix.
   const botBase = manifest.botUrl;
   const safeId  = s => String(s).replace(/[^A-Za-z0-9_-]/g, "");
-  const interestLink = id => `${botBase}?start=interest_${safeId(id)}_${lang}`;
-  const joinLink     = () => `${botBase}?start=join_${lang}`;
+  // 24.12.2026 (решение Игоря): «Мне интересно» ведёт к Аватару, в зал Хаба, с названием проекта.
+  const interestLink = p => `https://seedwave.pt/avatar/${lang}/?room=hub&pn=${encodeURIComponent(String(p.name||p.id).split(' — ')[0].slice(0,90))}&utm_source=hub&utm_medium=interest`;
+  const joinLink     = () => `https://seedwave.pt/avatar/${lang}/?room=hub&utm_source=hub&utm_medium=join`;
   const withLang     = url => url ? url + (url.includes("?") ? "&" : "?") + "lang=" + lang + "&theme=" + theme : url;
 
   // ---- render ----
@@ -326,7 +327,7 @@
           ${vbtn}
           <a class="btn ${p.demoLink ? "ghost" : ""}" href="${p.moreLink ? esc(withLang(p.moreLink)) : `project.html?id=${encodeURIComponent(p.id)}&lang=${encodeURIComponent(lang)}&theme=${encodeURIComponent(theme)}`}"${p.moreLink ? ` target="_blank" rel="noopener"` : ""}>${esc(ui.btnMore || "Подробнее")} →</a>
           <span class="interest-wrap">
-            <a class="btn ghost" href="${esc(interestLink(p.id))}" target="_blank" rel="noopener">${esc(ui.btnInterested)} →</a>
+            <a class="btn ghost" href="${esc(interestLink(p))}" target="_blank" rel="noopener">${esc(ui.btnInterested)} →</a>
             <span class="note">${esc(ui.interestNote)}</span>
           </span>
         </div>
