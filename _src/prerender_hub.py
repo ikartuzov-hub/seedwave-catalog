@@ -10,6 +10,7 @@
      статический список на этом языке.
   3. Во все версии кладёт hreflang (все языки + x-default).
   4. Дописывает адреса языковых версий в sitemap.xml (если их там нет).
+  5. Кладёт тот же HTML, что /hub/, в корень сайта (index.html) — корень не заглушка.
 
 JS-витрина не меняется: при загрузке она, как и раньше, перерисовывает #app.
 Запуск: python3 _src/prerender_hub.py  (из корня репозитория)
@@ -138,7 +139,14 @@ def main():
         data[c] = (json.loads((HUB / f"projects.{c}.json").read_text())["projects"],
                    json.loads((HUB / f"ui.{c}.json").read_text()))
     d = manifest["defaultLang"]
-    (HUB / "index.html").write_text(build(template, d, codes, *data[d], sub=False, default=d))
+    root_hub = build(template, d, codes, *data[d], sub=False, default=d)
+    (HUB / "index.html").write_text(root_hub)
+    # 25.12.2026 (PU-957, «да» Игоря): корень seedwave.pt — настоящая страница Хаба, а не заглушка
+    # с переадресацией: на корень ведут все внешние ссылки, и в индексе Google стояла именно пустая заглушка.
+    # Тот же HTML, что /hub/ (язык гостю — по браузеру), пути через <base href="/hub/">,
+    # canonical — на /hub/{defaultLang}/, как у /hub/.
+    (ROOT / "index.html").write_text(
+        root_hub.replace("<head>", '<head>\n<base href="/hub/">\n<!-- собрано _src/prerender_hub.py, руками не править -->', 1))
     for c in codes:
         out = HUB / c / "index.html"
         out.parent.mkdir(exist_ok=True)
