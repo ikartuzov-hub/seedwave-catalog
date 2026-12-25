@@ -762,7 +762,7 @@ const tgbOwner = async (env, text, extra = {}) => {
   const chat = await env.KV.get("tgb:owner");
   return chat ? tgbCall(env, "sendMessage", { chat_id: chat, text: tgbCut(text, 4000), link_preview_options: { is_disabled: true }, ...extra }) : { ok: false, description: "Игорь не нажал Старт" };
 };
-const tgbToGuest = (env, p, text) => tgbCall(env, "sendMessage", { business_connection_id: p.conn, chat_id: p.chat, text, link_preview_options: { is_disabled: true } });
+const tgbToGuest = (env, p, text) => p.ch === "wa" ? waSend(env, p.chat, text) : tgbCall(env, "sendMessage", { business_connection_id: p.conn, chat_id: p.chat, text, link_preview_options: { is_disabled: true } });
 const tgbKeys = (id, withSend) => ({ inline_keyboard: [...(withSend ? [[{ text: "✅ Отправить", callback_data: "s:" + id }]] : []),
   [{ text: "✏️ Править", callback_data: "e:" + id }, { text: "🚫 Не отвечать", callback_data: "n:" + id }]] });
 
@@ -849,9 +849,9 @@ async function tgbButton(env, q) {
     if (!p.draft) return done("Черновика нет: нажми «Править».");
     if (/\[уточнить\]/i.test(p.draft)) { await done("В черновике осталось [уточнить]"); return tgbOwner(env, "В черновике осталась пометка [уточнить]: в таком виде он человеку не уйдёт. Нажми «Править» и напиши ответ своими словами."); }
     const r = await tgbToGuest(env, p, p.draft);
-    if (!r.ok) { await done("Не ушло"); return tgbOwner(env, `⚠️ Ответ для ${p.name} не ушёл: ${r.description || "ошибка Telegram"}.\nЕсли с его сообщения прошло больше суток, бот ответить уже не может: напиши ему сам из рабочего Telegram.`); }
+    if (!r.ok) { await done("Не ушло"); return tgbOwner(env, `⚠️ Ответ для ${p.name} не ушёл: ${r.description || "ошибка Telegram"}.\nЕсли с его сообщения прошло больше суток, бот ответить уже не может: напиши ему сам из рабочего мессенджера.`); }
     await env.KV.delete("tgb:p:" + v);
-    const who = "tg:" + p.chat, c = (await env.KV.get("inbox:chat:" + who, "json")) || { at: new Date().toISOString(), messages: [] };
+    const who = (p.ch || "tg") + ":" + p.chat, c = (await env.KV.get("inbox:chat:" + who, "json")) || { at: new Date().toISOString(), messages: [] };
     c.hello = 1; c.messages = inboxMerge([...c.messages, { role: "assistant", content: p.draft }]);
     await env.KV.put("inbox:chat:" + who, JSON.stringify(c), { expirationTtl: INBOX_TTL });
     await mark("✅ Отправлено · " + stamp); return done("Отправлено");
@@ -929,9 +929,60 @@ async function tgbSweep(env) {
       await env.KV.delete("tgb:p:" + id);
       if (!(await bump(env, `tgb:dec:${p.chat}:${new Date().toISOString().slice(0, 10)}`, 1, 90000))) continue;   // одному человеку — один отказ в сутки, сколько бы вопросов ни снялось
       const r = await tgbToGuest(env, p, TGB_DECLINE[p.lang] || TGB_DECLINE.en);
-      await tgbOwner(env, r.ok ? `Мягкий отказ ушёл: ${p.name} ${p.user}.` : `⚠️ Мягкий отказ для ${p.name} ${p.user} не ушёл: ${r.description || "ошибка Telegram"}. Скорее всего, прошло больше суток с его сообщения. Если ответ нужен, напиши ему сам из рабочего Telegram.`);
+      await tgbOwner(env, r.ok ? `Мягкий отказ ушёл: ${p.name} ${p.user}.` : `⚠️ Мягкий отказ для ${p.name} ${p.user} не ушёл: ${r.description || "ошибка Telegram"}. Скорее всего, прошло больше суток с его сообщения. Если ответ нужен, напиши ему сам из рабочего мессенджера.`);
     }
   }
+}
+
+// ───────── Рабочий WhatsApp 923 106 494 тем же приёмом (решение Игоря 25.12.2026, PU-912) ─────────
+// Make принимает сообщение от Meta и пересылает сюда: POST /wa/in, заголовок x-wa-key (KV "wa:key"), тело {from, name, mid, text}.
+// Ответы человеку уходят через Make: KV "wa:send" — адрес сценария отправки. Карточки и кнопки Игорю — в том же боте, что и для Telegram.
+async function waSend(env, to, text) {
+  const hook = await env.KV.get("wa:send");
+  if (!hook) return { ok: false, description: "отправка WhatsApp не настроена" };
+  try {
+    const r = await fetch(hook, { method: "POST", signal: AbortSignal.timeout(20000), headers: { "content-type": "application/json" }, body: JSON.stringify({ to: String(to), text }) });
+    return r.ok ? { ok: true } : { ok: false, description: "WhatsApp не принял сообщение (" + r.status + ")" };
+  } catch (e) { return { ok: false, description: "Make не ответил" }; }
+}
+async function waIn(req, env) {
+  const key = await env.KV.get("wa:key");
+  if (!key || key.length < 24) return json({ error: "off" }, 503);
+  if (req.headers.get("x-wa-key") !== key) return json({ error: "forbidden" }, 403);
+  const raw = await req.text();
+  if (raw.length > MAX_BODY) return json({ error: "too long" }, 413);
+  let b; try { b = JSON.parse(raw); } catch { return json({ error: "bad request" }, 400); }
+  const from = String(b?.from ?? "").replace(/\D/g, "").slice(0, 20), mid = String(b?.mid ?? "").trim().slice(0, 200);
+  if (!from || !mid) return json({ error: "bad request" }, 400);
+  if (!(await env.KV.get("tgb:owner"))) return json({ ok: true, route: "off", why: "Игорь не нажал Старт в боте" });
+  const b64 = v => { try { return new TextDecoder().decode(Uint8Array.from(atob(String(v || "")), c => c.charCodeAt(0))); } catch { return ""; } };   // Make шлёт текст в base64: кавычки и переносы не ломают JSON
+  const text = tgbCut(b?.text || b64(b?.text64), 2000), name = tgbCut(b?.name || b64(b?.name64), 80), who = "wa:" + from;
+  const d = await inboxDecide(env, { ch: "wa", from, name, mid, text });
+  if (d.route === "skip") return json({ ok: true, route: "skip", why: d.why || "" });
+  const p = { at: Date.now(), ch: "wa", conn: "", chat: from, lang: d.lang || inboxGuess(text), name, user: "+" + from, text, draft: d.draft || "" };
+  if (d.route === "auto") {
+    if ((await waSend(env, from, d.reply)).ok) { await tgbOwner(env, `🤖 Автоответ ушёл · WhatsApp · ${name} +${from}\nТема: ${d.about || "—"}\n\nВопрос:\n${tgbCut(text, 900)}\n\nОтвет:\n${tgbCut(d.reply, 1500)}`); return json({ ok: true, route: "auto" }); }
+    p.draft = d.reply;
+  }
+  let ack = "";
+  const open = (await tgbPending(env)).some(x => x.p.ch === "wa" && String(x.p.chat) === from);
+  if (open) ack = "";
+  else if (d.reply) { if ((await waSend(env, from, d.reply)).ok) ack = d.reply; }
+  else {
+    const c = (await env.KV.get("inbox:chat:" + who, "json")) || { at: new Date().toISOString(), messages: [] };
+    ack = (c.hello ? "" : (INBOX_HELLO[p.lang] || INBOX_HELLO.en) + " ") + (INBOX_PASS[p.lang] || INBOX_PASS.en);
+    if ((await waSend(env, from, ack)).ok) { c.hello = 1; c.lang = c.lang || p.lang; c.messages = inboxMerge([...c.messages, { role: "assistant", content: ack }]); await env.KV.put("inbox:chat:" + who, JSON.stringify(c), { expirationTtl: INBOX_TTL }); }
+    else ack = "";
+  }
+  const id = tgbId();
+  await env.KV.put("tgb:p:" + id, JSON.stringify(p), { expirationTtl: TGB_PENDING_TTL });
+  const warn = d.why === "link" ? "\n⚠️ В черновике ссылка не на SeedWave: проверь её перед отправкой." : d.risk ? "\n⚠️ Похоже на попытку выманить данные или сменить правила: осторожно." : "";
+  const card = `📨 Рабочий WhatsApp · ${name} +${from}\nТема: ${d.about || "—"}${warn}\n\nСообщение:\n${tgbCut(text || "(не текст: фото, голос или файл)", 900)}`
+    + (d.ask_ru && p.lang !== "ru" ? `\n\nПеревод:\n${tgbCut(d.ask_ru, 900)}` : "")
+    + (p.draft ? `\n\nЧерновик ответа (${p.lang}):\n${tgbCut(p.draft, 1000)}` + (d.draft_ru && p.lang !== "ru" ? `\n\nПо-русски:\n${tgbCut(d.draft_ru, 800)}` : "") : "\n\nЧерновика нет.")
+    + `\n\n${ack ? "Человеку ушло: сообщение получено, ответ будет." : open ? "Подтверждение человеку уже уходило по прошлому вопросу." : "Подтверждение человеку не уходило."}\nЖдёт твоего решения 3 дня.`;
+  await tgbOwner(env, card, { reply_markup: tgbKeys(id, !!p.draft) });
+  return json({ ok: true, route: "igor", ack: !!ack });
 }
 
 export default {
@@ -942,6 +993,7 @@ export default {
     if (url.pathname === "/inbox") return req.method === "POST" ? inbox(req, env, ctx) : json({ error: "use POST" }, 405);
     if (url.pathname === "/tgb/hook") return req.method === "POST" ? tgbHook(req, env, ctx) : json({ error: "use POST" }, 405);
     if (url.pathname === "/tgb/setup") return tgbSetup(req, url, env);
+    if (url.pathname === "/wa/in") return req.method === "POST" ? waIn(req, env) : json({ error: "use POST" }, 405);
     if (url.pathname === "/claim" && req.method === "POST") return claim(req, env, ctx);
     if (url.pathname === "/tgstart" && req.method === "POST") return tgStart(req, env, ctx);
     if (url.pathname === "/speak/admin" && req.method === "GET") return ttsAdmin(url, env);
