@@ -847,6 +847,7 @@ async function tgbButton(env, q) {
   if (k === "e") { await env.KV.put("tgb:edit", v, { expirationTtl: 3600 }); await done("Жду твой текст"); return tgbOwner(env, `Напиши ответ для ${p.name || "человека"} одним сообщением, по-русски. Переведу на его язык (${p.lang}) и покажу перед отправкой.`); }
   if (k === "s") {
     if (!p.draft) return done("Черновика нет: нажми «Править».");
+    if (/\[уточнить\]/i.test(p.draft)) { await done("В черновике осталось [уточнить]"); return tgbOwner(env, "В черновике осталась пометка [уточнить]: в таком виде он человеку не уйдёт. Нажми «Править» и напиши ответ своими словами."); }
     const r = await tgbToGuest(env, p, p.draft);
     if (!r.ok) { await done("Не ушло"); return tgbOwner(env, `⚠️ Ответ для ${p.name} не ушёл: ${r.description || "ошибка Telegram"}.\nЕсли с его сообщения прошло больше суток, бот ответить уже не может: напиши ему сам из рабочего Telegram.`); }
     await env.KV.delete("tgb:p:" + v);
