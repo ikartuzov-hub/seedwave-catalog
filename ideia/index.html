@@ -35,6 +35,9 @@ h1{font-size:clamp(28px,7.4vw,40px);line-height:1.1;letter-spacing:-.02em;font-w
 .l:hover,.l:focus-visible{border-color:var(--glow);transform:translateY(-1px);outline:none}.l b{display:block;font-size:18px;line-height:1.25}.l small{display:block;color:var(--ink-soft);font-size:15px;line-height:1.4;margin-top:3px}.ar{color:var(--accent);font-weight:800}
 .dot{width:14px;height:14px;border-radius:50%;margin:0 auto;background:var(--line);position:relative;z-index:1;transition:.35s}.l:hover .dot,.l:focus-visible .dot,.l.on .dot{background:#fff3cf;box-shadow:0 0 0 4px var(--glow),0 0 22px 9px color-mix(in srgb,var(--glow) 55%,transparent)}
 .l.next .dot{background:var(--glow);animation:br 2.2s ease-in-out infinite}@keyframes br{50%{box-shadow:0 0 0 3px color-mix(in srgb,var(--glow) 40%,transparent),0 0 18px 7px color-mix(in srgb,var(--glow) 45%,transparent)}}
+.idea{margin:18px 0 22px;padding:18px 16px 16px;border-radius:20px;border:1.5px solid var(--glow);background:var(--surface)}.idea h2{display:flex;gap:12px;align-items:center;margin:0;font-size:22px;line-height:1.2}.idea h2 img{border-radius:50%}.idea p{margin:10px 0 14px;color:var(--ink-soft);font-size:16px}
+.ch{display:flex;flex-wrap:wrap;gap:9px}.ch a{padding:11px 15px;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:700;font-size:16px;text-decoration:none}.ch a:last-child{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.ms{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-top:12px;font-size:15px;color:var(--ink-soft)}.ms span{flex-basis:100%}.ms a{font-weight:800;color:var(--accent);padding:9px 0;text-underline-offset:4px}
 .web{margin:16px 0 0;padding:13px 16px;border-radius:14px;background:var(--chip-on)}.web a{font-weight:800;color:var(--accent);white-space:nowrap}
 .two{display:grid;gap:10px;margin:26px 0 0}.big{display:block;width:100%;text-align:center;border:0;border-radius:14px;background:var(--accent);color:var(--bg);font-weight:800;padding:15px 18px}
 .av{display:grid;grid-template-columns:44px 1fr 18px;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:16px;text-decoration:none}.av img{border-radius:50%;display:block}.av small{display:block;color:var(--ink-soft);font-size:15px}
@@ -50,7 +53,10 @@ footer{text-align:center;padding:26px 0 64px;font-size:15px;color:var(--ink-soft
 <main>
 <div class="film"><video id="film" playsinline muted preload="auto" poster="/ideia/poster-pt.jpg?v=20261226a" src="/ideia/ideia-pt.mp4?v=20261226a"></video><button class="snd" id="snd" type="button">🔊 Com som</button></div>
 <h1>Uma ideia acende outra.<span>E a sua, qual é?</span></h1>
-<p class="hint">Escolha uma luz.</p>
+<section class="idea"><h2><img src="/nav/avatar-face.jpg" alt="" width="44" height="44">Conte a sua ideia</h2><p>O Avatar do Igor (IA) responde logo, de graça: põe a ideia em três linhas e mostra por onde começar e que apoios existem. O Igor lê todas as conversas.</p>
+<div class="ch"><a data-idea="food" data-door="avatar" href="https://seedwave.pt/avatar/pt/?room=hub&amp;idea=food&amp;utm_source=ideia&amp;utm_medium=door">Comida e turismo</a><a data-idea="ai" data-door="avatar" href="https://seedwave.pt/avatar/pt/?room=hub&amp;idea=ai&amp;utm_source=ideia&amp;utm_medium=door">IA e tecnologia</a><a data-idea="health" data-door="avatar" href="https://seedwave.pt/avatar/pt/?room=hub&amp;idea=health&amp;utm_source=ideia&amp;utm_medium=door">Saúde e longevidade</a><a data-idea="serv" data-door="avatar" href="https://seedwave.pt/avatar/pt/?room=hub&amp;idea=serv&amp;utm_source=ideia&amp;utm_medium=door">Um serviço para a ilha</a><a data-idea="none" data-door="avatar" href="https://seedwave.pt/avatar/pt/?room=hub&amp;idea=none&amp;utm_source=ideia&amp;utm_medium=door">Ainda não tenho ideia</a></div>
+<div class="ms"><span>Prefere escrever numa mensagem?</span><a data-idea="whatsapp" href="https://wa.me/351923106494?text=Ol%C3%A1%21%20Tenho%20uma%20ideia%20para%20a%20Madeira%3A%20" target="_blank" rel="noopener">WhatsApp</a><a data-idea="telegram" href="https://t.me/SeedWaveMadeira?text=Ol%C3%A1%21%20Tenho%20uma%20ideia%20para%20a%20Madeira%3A%20" target="_blank" rel="noopener">Telegram</a></div></section>
+<p class="hint">Ou escolha uma luz.</p>
 <ul class="lights">
 <li><a class="l" data-door="comeco" href="https://seedwave.pt/comeco/?utm_source=ideia&amp;utm_medium=door"><span class="dot" aria-hidden="true"></span><span><b>Abrir um negócio na Madeira</b><small>Que apoios existem e por que ordem avançar.</small></span><span class="ar" aria-hidden="true">→</span></a></li>
 <li><a class="l" data-door="painel" href="https://painel.seedwave.pt/?utm_source=ideia&amp;utm_medium=door"><span class="dot" aria-hidden="true"></span><span><b>Fazer crescer o meu negócio</b><small>Base Territorial 2030: 50% do investimento elegível a fundo perdido. Candidaturas até 19 de fevereiro.</small></span><span class="ar" aria-hidden="true">→</span></a></li>
@@ -58,7 +64,7 @@ footer{text-align:center;padding:26px 0 64px;font-size:15px;color:var(--ink-soft
 </ul>
 <p class="web" id="web">7 de janeiro, 10h00: webinar do IDE, online. <a href="https://forms.cloud.microsoft/e/c4g7K4m5QH" target="_blank" rel="noopener">Inscrição ↗</a></p>
 <div class="two"><button class="big" id="share" type="button" data-t="Uma ideia acende outra. E a sua, qual é?">Reencaminhar a um amigo</button>
-<a class="av" id="av" data-door="avatar" href="https://seedwave.pt/avatar/pt/?utm_source=ideia&amp;utm_medium=door"><img src="/nav/avatar-face.jpg" alt="" width="44" height="44"><span><b>Perguntar ao Avatar</b><small>Responde logo, na sua língua.</small></span><span class="ar" aria-hidden="true">→</span></a></div>
+</div>
 <p class="ai">Animação criada com IA.</p>
 </main>
 <footer><span class="fl"><a href="https://seedwave.pt/hub/?lang=pt">SeedWave</a> · <a data-mad href="https://seedwave.pt/madeira/?lang=pt&amp;utm_source=ideia&amp;utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/" target="_blank" rel="noopener">Igor Kartuzov</a></span><span class="fy">© <span id="year">2026</span></span>
@@ -78,7 +84,7 @@ var ls=[].slice.call(document.querySelectorAll('.l')),on=(get('on')||'').split('
 function paint(){var n=0;ls.forEach(function(a){var i=on.indexOf(a.dataset.door)>=0;a.classList.toggle('on',i);a.classList.toggle('next',!i&&!n&&(n=1)===1)})}paint();
 ls.forEach(function(a){a.addEventListener('click',function(){if(on.indexOf(a.dataset.door)<0)on.push(a.dataset.door);set('on',on.join(','));paint();tr('ideia_door',{door:a.dataset.door,from:from})})});
 addEventListener('pageshow',function(){on=(get('on')||'').split(',').filter(Boolean);paint()});
-$('#av').addEventListener('click',function(){tr('ideia_door',{door:'avatar',from:from})});
+document.querySelectorAll('[data-idea]').forEach(function(a){a.addEventListener('click',function(){tr('ideia_idea',{topic:a.dataset.idea,from:from})})});
 if(Date.now()>Date.UTC(2027,0,7,11,30))$('#web').hidden=true;$('#web a').addEventListener('click',function(){tr('ideia_webinar',{from:from})});
 $('#share').onclick=function(){var u=D.dataset.url+'?utm_source=share&utm_medium=friend',t=this.dataset.t;tr('ideia_share',{from:from});if(navigator.share){navigator.share({title:document.title,text:t,url:u}).catch(function(){})}else{navigator.clipboard.writeText(t+' '+u).then(function(){var x=$('#toast');x.classList.add('on');setTimeout(function(){x.classList.remove('on')},1800)})}};
 $('#year').textContent=new Date().getFullYear()})();</script>

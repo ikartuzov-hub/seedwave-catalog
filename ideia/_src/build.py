@@ -4,6 +4,7 @@
 Запуск из корня репозитория: python3 ideia/_src/build.py
 Сменить ролик (после 07.01.2027): заменить ideia-{язык}.mp4 и poster-{язык}.jpg, поднять V."""
 import html, json, pathlib
+from urllib.parse import quote
 R = pathlib.Path(__file__).resolve().parents[1]; REPO = R.parent; V = "20261226a"
 L = ["pt", "en", "ru", "es", "de"]; LOC = dict(pt="pt_PT", en="en_GB", ru="ru_RU", es="es_ES", de="de_DE")
 VID = dict(pt="pt", en="en", ru="ru", es="es", de="en")
@@ -33,6 +34,14 @@ T = {
   c=("In die Zukunft schauen", "Zehnmal mehr Gehirn: Igors Idee, mit einem Kommentar von Claude."), av=("Den Avatar fragen", "Antwortet sofort, in deiner Sprache."),
   web="7. Januar, 10:00: IDE-Webinar, online.", webl="Anmeldung", snd="Mit Ton", sh="An Freunde weiterleiten", sht="Eine Idee entzündet die nächste. Und deine?", cp="Link kopiert", ai="Animation mit KI erstellt."),
 }
+# 27.12.2026 (решение Игоря): «Расскажи свою идею» — разговор с Аватаром и рабочие контакты приёмной (WhatsApp Business, @SeedWaveMadeira); личный номер не ставим
+IDEA = {'pt': {'ih': 'Conte a sua ideia', 'ip': 'O Avatar do Igor (IA) responde logo, de graça: põe a ideia em três linhas e mostra por onde começar e que apoios existem. O Igor lê todas as conversas.', 'ic': ['Comida e turismo', 'IA e tecnologia', 'Saúde e longevidade', 'Um serviço para a ilha', 'Ainda não tenho ideia'], 'im': 'Prefere escrever numa mensagem?', 'iw': 'Olá! Tenho uma ideia para a Madeira: ', 'hint': 'Ou escolha uma luz.'},
+'en': {'ih': 'Tell us your idea', 'ip': 'Igor’s Avatar (AI) answers right away, for free: it puts your idea into three lines and shows where to start and which support exists. Igor reads every conversation.', 'ic': ['Food and tourism', 'AI and technology', 'Health and longevity', 'A service for the island', 'No idea yet'], 'im': 'Rather send a message?', 'iw': 'Hello! I have an idea for Madeira: ', 'hint': 'Or pick a light.'},
+'ru': {'ih': 'Расскажи свою идею', 'ip': 'Аватар Игоря (ИИ) ответит сразу и бесплатно: соберёт идею в три строки, покажет, с чего начать и какая поддержка есть. Игорь читает каждый разговор.', 'ic': ['Еда и туризм', 'ИИ и технологии', 'Здоровье и долголетие', 'Услуга для острова', 'Идеи пока нет, ищу'], 'im': 'Удобнее сообщением?', 'iw': 'Привет! У меня есть идея для Мадейры: ', 'hint': 'Или выбери огонёк.'},
+'es': {'ih': 'Cuéntanos tu idea', 'ip': 'El Avatar de Igor (IA) responde al momento y gratis: pone tu idea en tres líneas y muestra por dónde empezar y qué ayudas hay. Igor lee todas las conversaciones.', 'ic': ['Comida y turismo', 'IA y tecnología', 'Salud y longevidad', 'Un servicio para la isla', 'Aún no tengo idea'], 'im': '¿Prefieres un mensaje?', 'iw': '¡Hola! Tengo una idea para Madeira: ', 'hint': 'O elige una luz.'},
+'de': {'ih': 'Erzähl deine Idee', 'ip': 'Igors Avatar (KI) antwortet sofort und kostenlos: Er fasst deine Idee in drei Zeilen und zeigt, womit du anfängst und welche Förderung es gibt. Igor liest jedes Gespräch.', 'ic': ['Essen und Tourismus', 'KI und Technik', 'Gesundheit und langes Leben', 'Ein Service für die Insel', 'Noch keine Idee'], 'im': 'Lieber eine Nachricht?', 'iw': 'Hallo! Ich habe eine Idee für Madeira: ', 'hint': 'Oder wähl ein Licht.'}}
+for _l in L: T[_l].update(IDEA[_l])
+WA, TG, IK = '351923106494', 'SeedWaveMadeira', ['food','ai','health','serv','none']
 CSS = """:root{--bg:#fdf6ea;--ink:#0d2a3f;--ink-soft:#4d6472;--line:#e3dccb;--accent:#0b5a63;--surface:#fff;--glow:#f2a93b;--chip-on:#e4f1f0}
 [data-theme=dark]{--bg:#071427;--ink:#eaf2f6;--ink-soft:#a9bcc8;--line:#21384f;--accent:#7fd0cc;--surface:#0f2338;--glow:#ffd27a;--chip-on:#153249}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -49,6 +58,9 @@ h1{font-size:clamp(28px,7.4vw,40px);line-height:1.1;letter-spacing:-.02em;font-w
 .l:hover,.l:focus-visible{border-color:var(--glow);transform:translateY(-1px);outline:none}.l b{display:block;font-size:18px;line-height:1.25}.l small{display:block;color:var(--ink-soft);font-size:15px;line-height:1.4;margin-top:3px}.ar{color:var(--accent);font-weight:800}
 .dot{width:14px;height:14px;border-radius:50%;margin:0 auto;background:var(--line);position:relative;z-index:1;transition:.35s}.l:hover .dot,.l:focus-visible .dot,.l.on .dot{background:#fff3cf;box-shadow:0 0 0 4px var(--glow),0 0 22px 9px color-mix(in srgb,var(--glow) 55%,transparent)}
 .l.next .dot{background:var(--glow);animation:br 2.2s ease-in-out infinite}@keyframes br{50%{box-shadow:0 0 0 3px color-mix(in srgb,var(--glow) 40%,transparent),0 0 18px 7px color-mix(in srgb,var(--glow) 45%,transparent)}}
+.idea{margin:18px 0 22px;padding:18px 16px 16px;border-radius:20px;border:1.5px solid var(--glow);background:var(--surface)}.idea h2{display:flex;gap:12px;align-items:center;margin:0;font-size:22px;line-height:1.2}.idea h2 img{border-radius:50%}.idea p{margin:10px 0 14px;color:var(--ink-soft);font-size:16px}
+.ch{display:flex;flex-wrap:wrap;gap:9px}.ch a{padding:11px 15px;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:700;font-size:16px;text-decoration:none}.ch a:last-child{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.ms{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-top:12px;font-size:15px;color:var(--ink-soft)}.ms span{flex-basis:100%}.ms a{font-weight:800;color:var(--accent);padding:9px 0;text-underline-offset:4px}
 .web{margin:16px 0 0;padding:13px 16px;border-radius:14px;background:var(--chip-on)}.web a{font-weight:800;color:var(--accent);white-space:nowrap}
 .two{display:grid;gap:10px;margin:26px 0 0}.big{display:block;width:100%;text-align:center;border:0;border-radius:14px;background:var(--accent);color:var(--bg);font-weight:800;padding:15px 18px}
 .av{display:grid;grid-template-columns:44px 1fr 18px;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:16px;text-decoration:none}.av img{border-radius:50%;display:block}.av small{display:block;color:var(--ink-soft);font-size:15px}
@@ -69,7 +81,7 @@ var ls=[].slice.call(document.querySelectorAll('.l')),on=(get('on')||'').split('
 function paint(){var n=0;ls.forEach(function(a){var i=on.indexOf(a.dataset.door)>=0;a.classList.toggle('on',i);a.classList.toggle('next',!i&&!n&&(n=1)===1)})}paint();
 ls.forEach(function(a){a.addEventListener('click',function(){if(on.indexOf(a.dataset.door)<0)on.push(a.dataset.door);set('on',on.join(','));paint();tr('ideia_door',{door:a.dataset.door,from:from})})});
 addEventListener('pageshow',function(){on=(get('on')||'').split(',').filter(Boolean);paint()});
-$('#av').addEventListener('click',function(){tr('ideia_door',{door:'avatar',from:from})});
+document.querySelectorAll('[data-idea]').forEach(function(a){a.addEventListener('click',function(){tr('ideia_idea',{topic:a.dataset.idea,from:from})})});
 if(Date.now()>Date.UTC(2027,0,7,11,30))$('#web').hidden=true;$('#web a').addEventListener('click',function(){tr('ideia_webinar',{from:from})});
 $('#share').onclick=function(){var u=D.dataset.url+'?utm_source=share&utm_medium=friend',t=this.dataset.t;tr('ideia_share',{from:from});if(navigator.share){navigator.share({title:document.title,text:t,url:u}).catch(function(){})}else{navigator.clipboard.writeText(t+' '+u).then(function(){var x=$('#toast');x.classList.add('on');setTimeout(function(){x.classList.remove('on')},1800)})}};
 $('#year').textContent=new Date().getFullYear()})();"""
@@ -79,6 +91,7 @@ for l in L:
     t = T[l]; v = VID[l]; ent = json.loads((REPO / "hub" / f"ui.{l}.json").read_text("utf-8"))["entity"]
     utm = "utm_source=ideia&amp;utm_medium=door"
     door = lambda k, href, x, ic="": f'<li><a class="l" data-door="{k}" href="{href}"><span class="dot" aria-hidden="true"></span><span><b>{ic}{e(x[0])}</b><small>{e(x[1])}</small></span><span class="ar" aria-hidden="true">→</span></a></li>'
+    chips = "".join(f'<a data-idea="{k}" data-door="avatar" href="https://seedwave.pt/avatar/{l}/?room=hub&amp;idea={k}&amp;{utm}">{e(x)}</a>' for k, x in zip(IK, t["ic"]))
     alt = "\n".join(f'<link rel="alternate" hreflang="{x}" href="{url(x)}">' for x in L) + f'\n<link rel="alternate" hreflang="x-default" href="{B}">'
     menu = "".join(f'<a href="{url(x).replace("https://seedwave.pt","")}" hreflang="{x}"{" aria-current=true" if x == l else ""}>{x.upper()}</a>' for x in L)
     ld = json.dumps({"@context": "https://schema.org", "@type": "VideoObject", "name": t["t"], "description": t["d"], "inLanguage": v, "uploadDate": "2026-12-26T17:00:00+00:00", "duration": "PT16S", "thumbnailUrl": f"{B}og-{l}.jpg", "contentUrl": f"{B}ideia-{v}.mp4", "author": {"@type": "Person", "name": "Igor Kartuzov", "url": "https://www.linkedin.com/in/igor-kartuzov/"}}, ensure_ascii=False)
@@ -107,6 +120,9 @@ for l in L:
 <main>
 <div class="film"><video id="film" playsinline muted preload="auto" poster="/ideia/poster-{v}.jpg?v={V}" src="/ideia/ideia-{v}.mp4?v={V}"></video><button class="snd" id="snd" type="button">🔊 {e(t["snd"])}</button></div>
 <h1>{e(t["h"])}<span>{e(t["q"])}</span></h1>
+<section class="idea"><h2><img src="/nav/avatar-face.jpg" alt="" width="44" height="44">{e(t["ih"])}</h2><p>{e(t["ip"])}</p>
+<div class="ch">{chips}</div>
+<div class="ms"><span>{e(t["im"])}</span><a data-idea="whatsapp" href="https://wa.me/{WA}?text={quote(t["iw"])}" target="_blank" rel="noopener">WhatsApp</a><a data-idea="telegram" href="https://t.me/{TG}?text={quote(t["iw"])}" target="_blank" rel="noopener">Telegram</a></div></section>
 <p class="hint">{e(t["hint"])}</p>
 <ul class="lights">
 {door("comeco", come(l) + "?" + utm, t["a"])}
@@ -115,7 +131,7 @@ for l in L:
 </ul>
 <p class="web" id="web">{e(t["web"])} <a href="https://forms.cloud.microsoft/e/c4g7K4m5QH" target="_blank" rel="noopener">{e(t["webl"])} ↗</a></p>
 <div class="two"><button class="big" id="share" type="button" data-t="{e(t["sht"])}">{e(t["sh"])}</button>
-<a class="av" id="av" data-door="avatar" href="https://seedwave.pt/avatar/{l}/?{utm}"><img src="/nav/avatar-face.jpg" alt="" width="44" height="44"><span><b>{e(t["av"][0])}</b><small>{e(t["av"][1])}</small></span><span class="ar" aria-hidden="true">→</span></a></div>
+</div>
 <p class="ai">{e(t["ai"])}</p>
 </main>
 <footer><span class="fl"><a href="https://seedwave.pt/hub/?lang={l}">SeedWave</a> · <a data-mad href="https://seedwave.pt/madeira/?lang={l}&amp;utm_source=ideia&amp;utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/" target="_blank" rel="noopener">Igor Kartuzov</a></span><span class="fy">© <span id="year">2026</span></span>
