@@ -9,7 +9,7 @@
   const CLIENT = MODE === 'full' || MODE === 'lite';
   const LANGS = ['pt', 'en', 'ru', 'es', 'de'];
   const LANG = LANGS.includes(document.documentElement.lang) ? document.documentElement.lang : 'pt';
-  const CONTACT = 'i.kartuzov@gmail.com';
+  const CONTACT = 'avatar@seedwave.pt';
   const WHEN = ['asap', 'week', 'next', 'nopress'];
   const HOOK = 'https://hook.eu1.make.com/6m743i4j3hifspxsq8657wtg96qxfcrd'; /* Make «nTq · Заявка → мастеру»: Notion «Заявки» + шаблон pedido_novo мастеру */
   const VOICE = { pt: 'pt-PT', ru: 'ru-RU', en: 'en-GB', es: 'es-ES', de: 'de-DE' };

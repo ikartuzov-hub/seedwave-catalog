@@ -348,7 +348,7 @@ footer small{display:block;font-size:13px;margin-top:6px}
   <input name="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
   <label class="chk"><input type="checkbox" name="ok" required> Согласен, что Игорь Картузов и его ИИ-Аватар сохранят эти данные, чтобы ответить мне и подобрать общие темы.</label>
   <details style="margin:0 0 12px"><summary style="font-size:14px;color:var(--mute);cursor:pointer">Что происходит с моими данными</summary>
-   <div style="font-size:14px;color:var(--mute);padding-top:6px">Данные получает только Игорь Картузов (SeedWave, Фуншал, Мадейра) и его ИИ-Аватар. Они хранятся в его рабочей базе и используются для одного: ответить тебе и найти общие темы. Третьим лицам и в рассылки они не передаются. Срок хранения — 12 месяцев с последнего контакта. Удалить или исправить данные можно в любой момент письмом на igor@seedwave.pt.</div></details>
+   <div style="font-size:14px;color:var(--mute);padding-top:6px">Данные получает только Игорь Картузов (SeedWave, Фуншал, Мадейра) и его ИИ-Аватар. Они хранятся в его рабочей базе и используются для одного: ответить тебе и найти общие темы. Третьим лицам и в рассылки они не передаются. Срок хранения — 12 месяцев с последнего контакта. Удалить или исправить данные можно в любой момент письмом на avatar@seedwave.pt.</div></details>
   <button class="btn" type="submit">Отметиться и получить ссылку</button>
   <p id="msg" role="status" style="margin:10px 0 0;font-size:15px"></p>
  </form>
@@ -449,7 +449,7 @@ footer small{display:block;font-size:13px;margin-top:6px}
    f.reset();chips.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});cnt.textContent='0 из 5';b.disabled=false;
    try{window.swTrack&&swTrack('avatar_checkin',{n:list.length})}catch(_){}
    msg.textContent='Готово. Игорь или его Аватар пришлёт личную ссылку на твою почту.';
-  }).catch(function(){b.disabled=false;msg.textContent='Не получилось отправить. Попробуй ещё раз или напиши на igor@seedwave.pt.'});
+  }).catch(function(){b.disabled=false;msg.textContent='Не получилось отправить. Попробуй ещё раз или напиши на avatar@seedwave.pt.'});
  });
 })();
 </script>

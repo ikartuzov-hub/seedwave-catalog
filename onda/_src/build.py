@@ -8,7 +8,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T=json.load(open(os.path.join(ROOT,'_src','igor.json'),encoding='utf-8'))
 SLUG='igor'; BASE='https://seedwave.pt/onda/'+SLUG+'/'
 LANGS=['pt','en','ru','es','de']; LOC={'pt':'pt_PT','en':'en_GB','ru':'ru_RU','es':'es_ES','de':'de_DE'}
-MAIL='i.kartuzov+onda@gmail.com'; TG='https://t.me/m/Ai7hpWwzOGEy'; LI='https://www.linkedin.com/in/igor-kartuzov/'
+MAIL='avatar@seedwave.pt'; TG='https://t.me/SeedWaveMadeira'; LI='https://www.linkedin.com/in/igor-kartuzov/'
 LINKS=[LI,TG,'https://wa.me/351923106494','mailto:'+MAIL,'sms:+351923106494']
 V=time.strftime('%Y%m%d%H%M'); e=html.escape
 def url(l): return BASE if l=='pt' else BASE+l+'/'
