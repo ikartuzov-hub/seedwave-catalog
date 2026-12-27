@@ -206,6 +206,48 @@
 @media(prefers-reduced-motion:reduce){.sw-help__bub,.sw-help__bub.is-out,.sw-help__btn.is-blink,.sw-help__pan{animation:none}.sw-help__btn{transition:none}}\
 @media print{.sw-help{display:none}}';
 
+  // ───── «Расскажите свою идею» (решение Игоря 27.12.2026): блок с темами кнопками → Аватар, рабочие WhatsApp и Telegram.
+  // Эталон вида — seedwave.pt/ideia/. Стоит на главных страницах сайтов из IDEA_AT; отключить на странице: <meta name="sw-idea" content="off">.
+  // where — куда вставить: [селектор, 'before' | 'after']; k — темы (их фразы — в avatar/_src/chat/page.html, IQ).
+  var IDEA_AT = { 'painel.seedwave.pt': { id: 'painel', where: ['#abertos', 'before'], k: ['fit', 'own', 'any'] },
+    'prazos.seedwave.pt': { id: 'prazos', where: ['main > .hero', 'after'], k: ['date', 'own', 'any'] },
+    'ajuda.seedwave.pt': { id: 'ajuda', where: ['.bridge', 'before'], k: ['own', 'any', 'none'] } };
+  var IDEA_T = {"ru": {"p": "Аватар Игоря (ИИ) ответит сразу и бесплатно: расспросит о вашем плане, запишет его в три строки и подскажет, с чего начать. Игорь читает каждый разговор.", "m": "Удобнее сообщением?", "w": "Здравствуйте! У меня есть вопрос: ", "fit": "Подобрать под мой план", "own": "Открываю своё дело", "any": "У меня есть идея", "date": "Какие сроки мои?", "none": "Идеи пока нет, ищу", "painel": "Какая программа подходит вам?", "prazos": "Не уверены, что касается вас?", "ajuda": "Есть идея для Мадейры?"},
+    "pt": {"p": "O Avatar do Igor (IA) responde logo, de graça: pergunta pelo seu plano, põe-no em três linhas e mostra por onde começar. O Igor lê todas as conversas.", "m": "Prefere escrever numa mensagem?", "w": "Olá! Tenho uma pergunta: ", "fit": "Ver o que se adequa ao meu plano", "own": "Vou abrir um negócio", "any": "Tenho uma ideia", "date": "Que prazos são os meus?", "none": "Ainda não tenho ideia", "painel": "Que programa é para si?", "prazos": "Não sabe o que se aplica a si?", "ajuda": "Tem uma ideia para a Madeira?"},
+    "en": {"p": "Igor’s Avatar (AI) answers right away, for free: it asks about your plan, puts it into three lines and shows where to start. Igor reads every conversation.", "m": "Rather send a message?", "w": "Hello! I have a question: ", "fit": "Match my plan", "own": "I’m starting a business", "any": "I have an idea", "date": "Which deadlines are mine?", "none": "No idea yet", "painel": "Which programme is for you?", "prazos": "Not sure what applies to you?", "ajuda": "Do you have an idea for Madeira?"},
+    "es": {"p": "El Avatar de Igor (IA) responde al momento y gratis: pregunta por su plan, lo pone en tres líneas y muestra por dónde empezar. Igor lee todas las conversaciones.", "m": "¿Prefiere un mensaje?", "w": "¡Hola! Tengo una pregunta: ", "fit": "Ver qué encaja con mi plan", "own": "Voy a abrir un negocio", "any": "Tengo una idea", "date": "¿Qué plazos son los míos?", "none": "Aún no tengo idea", "painel": "¿Qué programa es para usted?", "prazos": "¿No sabe qué le afecta?", "ajuda": "¿Tiene una idea para Madeira?"},
+    "de": {"p": "Igors Avatar (KI) antwortet sofort und kostenlos: Er fragt nach Ihrem Plan, fasst ihn in drei Zeilen und zeigt, womit Sie anfangen. Igor liest jedes Gespräch.", "m": "Lieber eine Nachricht?", "w": "Hallo! Ich habe eine Frage: ", "fit": "Passend zu meinem Plan", "own": "Ich gründe ein Geschäft", "any": "Ich habe eine Idee", "date": "Welche Fristen gelten für mich?", "none": "Noch keine Idee", "painel": "Welches Programm passt zu Ihnen?", "prazos": "Unsicher, was für Sie gilt?", "ajuda": "Haben Sie eine Idee für Madeira?"}};
+  var IDEA_CSS = '\
+.sw-idea{--i-acc:var(--accent,#0b5a63);box-sizing:border-box;max-width:980px;margin:22px auto;padding:18px 16px;border:1.5px solid #f2a93b;border-radius:18px;background:var(--surface,var(--card,var(--bg,#fff)));color:var(--ink,inherit);font-family:inherit;text-align:left}\
+.sw-idea *{box-sizing:border-box}\
+.sw-idea--painel{width:calc(100% - 32px)}\
+.sw-idea__h{display:flex;gap:12px;align-items:center;font-size:21px;line-height:1.2;font-weight:800;margin:0}\
+.sw-idea__h img{width:44px;height:44px;border-radius:50%;flex:none}\
+.sw-idea__p{margin:10px 0 14px;font-size:16px;line-height:1.5;opacity:.85}\
+.sw-idea__k{display:flex;flex-wrap:wrap;gap:9px}\
+.sw-idea .sw-idea__k a{padding:11px 16px;min-height:44px;border-radius:999px;background:var(--i-acc);color:var(--i-on,#fff);font-weight:700;font-size:16px;line-height:1.35;text-decoration:none}\
+.sw-idea__m{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:12px;font-size:15px}\
+.sw-idea__m span{flex-basis:100%;opacity:.8}\
+.sw-idea .sw-idea__m a{padding:9px 0;font-weight:700;color:var(--i-acc);text-decoration:underline;text-underline-offset:4px}\
+@media print{.sw-idea{display:none}}';
+  function idea() {
+    var at = IDEA_AT[window.__swHost || location.hostname], off = document.querySelector('meta[name="sw-idea"]');
+    if (!at || (off && off.content === 'off') || !/^\/((pt|en|ru|es|de)\/)?(index\.html)?$/.test(location.pathname) || document.querySelector('.sw-idea')) return;
+    var a = document.querySelector(at.where[0]); if (!a) return;
+    var L = madLang(), t = IDEA_T[L] || IDEA_T.pt; if (!IDEA_T[L]) L = 'pt';
+    var utm = 'utm_source=' + at.id + '&utm_medium=idea', q = encodeURIComponent(t.w);
+    var st = document.createElement('style'); st.textContent = IDEA_CSS; document.head.appendChild(st);
+    var s = document.createElement('section'); s.className = 'sw-idea sw-idea--' + at.id; s.lang = L; s.setAttribute('data-sec', 'ideia');
+    s.innerHTML = '<div class="sw-idea__h" role="heading" aria-level="2"><img src="' + BASE + 'avatar-face.jpg" alt=""><span>' + esc(t[at.id]) + '</span></div><p class="sw-idea__p">' + esc(t.p) + '</p><div class="sw-idea__k">' +
+      at.k.map(function (k) { return '<a data-k="' + k + '" href="https://seedwave.pt/avatar/' + L + '/?room=hub&idea=' + k + '&' + utm + '">' + esc(t[k]) + '</a>'; }).join('') + '</div><div class="sw-idea__m"><span>' + esc(t.m) + '</span>' +
+      '<a data-k="whatsapp" target="_blank" rel="noopener" href="https://wa.me/351923106494?text=' + q + '">WhatsApp</a><a data-k="telegram" target="_blank" rel="noopener" href="https://t.me/SeedWaveMadeira?text=' + q + '">Telegram</a></div>';
+    a.parentNode.insertBefore(s, at.where[1] === 'before' ? a : a.nextSibling);
+    // Текст на кнопке: тёмный на светлом акценте (тёмная тема), белый на тёмном.
+    function on() { var c = getComputedStyle(s.querySelector('.sw-idea__k a')).backgroundColor.match(/[\d.]+/g) || [0, 0, 0]; s.style.setProperty('--i-on', (c[0] * 299 + c[1] * 587 + c[2] * 114) / 1000 > 140 ? '#0e1725' : '#fff'); }
+    on(); try { new MutationObserver(on).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] }); } catch (e) {}
+    s.addEventListener('click', function (e) { var x = e.target.closest('a[data-k]'); if (x) try { window.swTrack && window.swTrack('idea_block_click', { site: at.id, topic: x.getAttribute('data-k') }); } catch (er) {} });
+  }
+
   function help() {
     var meta = document.querySelector('meta[name="sw-help"]');
     var prod = meta ? String(meta.content || '').trim().toLowerCase() : '';
@@ -312,7 +354,10 @@
   function go() {
     madFix();
     try { help(); } catch (e) {}
+    try { idea(); } catch (e) {}
     if (window.MutationObserver) new MutationObserver(madFix)
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    if (window.MutationObserver) new MutationObserver(function () { var o = document.querySelector('.sw-idea'); if (!o || o.lang === madLang()) return; o.parentNode.removeChild(o); try { idea(); } catch (e) {} })
       .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     fetch(BASE + 'nav.json', { cache: 'default' }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d) mount(d); }).catch(function () {});
