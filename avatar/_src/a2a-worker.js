@@ -285,6 +285,73 @@ async function tsVerify(env, token, ip) {
   } catch (e) { return true; }
 }
 
+// ───────── «Услышан» (решение Игоря 27.12.2026): идея гостя, подтверждение, продолжение в мессенджере ─────────
+// KV: "cont:<код>" → sid разговора; "idea:<код>" — идея в три строки, срок ответа Игоря — двое суток с момента, как известен адрес.
+const IDEA_SESSIONS = 8, IDEA_MS = 48 * 3600e3, CODE_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const IDEA_FULL = {
+  ru: "Продолжим в сообщениях, там всё под рукой: https://t.me/SeedWaveMadeira", pt: "Continuamos por mensagem, fica tudo à mão: https://t.me/SeedWaveMadeira",
+  en: "Let’s carry on by message, it’s all in one place: https://t.me/SeedWaveMadeira", es: "Seguimos por mensaje, así está todo a mano: https://t.me/SeedWaveMadeira",
+  de: "Machen wir per Nachricht weiter, da ist alles beisammen: https://t.me/SeedWaveMadeira" };
+const IDEA_RULES = `РЕЖИМ ИДЕИ (решение Игоря 27.12.2026). Гость пришёл рассказать о своём. Главное — чтобы он почувствовал, что его услышали.
+- Сначала его идея, а не наши проекты. Одной фразой покажи, что понял именно её, и спроси о главном: суть, для кого, кто или что нужно, чтобы начать. Не больше двух вопросов за раз; расспрашиваешь не дольше трёх своих ответов.
+- Суть ясна — запиши идею тремя строками на языке гостя и скажи, что она записана. В том же ответе назови один ближайший шаг: где посмотреть поддержку (https://painel.seedwave.pt/ или https://seedwave.pt/comeco/) или один наш проект из каталога как ориентир. Сумм и условий программ, которых нет в твоих данных, не называй.
+- В этом же ответе отдельной строкой поставь метку [[idea:суть|для кого|что нужно]] на языке гостя, каждая часть до 120 знаков. Страница сама покажет подтверждение, срок ответа Игоря и куда ответить: срок не называй, адрес не проси, метку [[more:hub]] не ставь.
+- Гость поправил идею — запиши заново и поставь метку ещё раз.
+- Своей идеи нет — спроси, чем человек занимается и чего ему не хватает на острове, предложи две-три идеи на выбор и выбранную запиши так же.
+- Гость спрашивает, какая поддержка ему подходит, — это тоже его план: расспроси, что он хочет сделать, и запиши так же.`;
+async function contCode(env, c) {
+  if (!c.code) { c.code = [...crypto.getRandomValues(new Uint8Array(6))].map(x => CODE_ABC[x % 32]).join(""); await env.KV.put("cont:" + c.code, c.sid, { expirationTtl: CHAT_TTL }); }
+  return c.code;
+}
+const ideaPut = (env, code, r) => env.KV.put("idea:" + code, JSON.stringify(r), { expirationTtl: CHAT_TTL });
+async function ideaDone(env, code) { const r = code ? await env.KV.get("idea:" + code, "json") : null; if (r) { r.done = Date.now(); await ideaPut(env, code, r); } return !!r; }
+async function ideaSave(env, ctx, c, raw, ru, test) {
+  const lines = raw.map(x => String(x || "").trim().slice(0, 200)); if (lines[0].length < 4) return undefined;
+  const was = await env.KV.get("idea:" + c.code, "json");
+  await ideaPut(env, c.code, { ...(was || {}), at: was?.at || Date.now(), sid: c.sid, lang: c.lang, lines, ru, test: !!test });
+  ctx.waitUntil(tgbOwner(env, `${was ? "✏️ Идея уточнена" : "💡 Новая идея"} №${c.code}${test ? " · проверка" : ""} · ${c.lang} · ${c.country || "?"}\n\nСуть: ${lines[0]}\nДля кого: ${lines[1] || "—"}\nЧто нужно: ${lines[2] || "—"}${ru && c.lang !== "ru" ? "\n\nПо-русски: " + ru : ""}\n\nЧеловеку обещан твой ответ за два дня, как только он выберет, куда ответить.`,
+    { reply_markup: { inline_keyboard: [[{ text: "✅ Ответ дан", callback_data: "i:" + c.code }]] } }).catch(() => {}));
+  return { code: c.code, lines };
+}
+const CONT_MSG = {
+  ru: ["Вижу наш разговор на сайте, повторять ничего не нужно. Пишите дальше прямо здесь.", "Ваша идея записана: «%». Повторять ничего не нужно. Игорь прочитает и ответит здесь до #. Детали можно дописать прямо сюда."],
+  pt: ["Já vejo a nossa conversa no site, não precisa de repetir nada. Continue aqui mesmo.", "A sua ideia está registada: «%». Não precisa de repetir nada. O Igor lê e responde aqui até #. Pode acrescentar pormenores nesta conversa."],
+  en: ["I can see our conversation from the site, no need to repeat anything. Just carry on here.", "Your idea is noted: “%”. No need to repeat anything. Igor will read it and reply here by #. You can add details right here."],
+  es: ["Ya veo nuestra conversación del sitio, no hace falta repetir nada. Siga aquí mismo.", "Su idea está anotada: «%». No hace falta repetir nada. Igor la leerá y responderá aquí antes del #. Puede añadir detalles aquí mismo."],
+  de: ["Ich sehe unser Gespräch von der Website, Sie müssen nichts wiederholen. Schreiben Sie einfach hier weiter.", "Ihre Idee ist notiert: „%“. Sie müssen nichts wiederholen. Igor liest sie und antwortet hier bis #. Details können Sie gleich hier ergänzen."] };
+// Человек пришёл в мессенджер с номером разговора: поднимаем историю и отвечаем готовым текстом, без ИИ. null — номера нет или он не найден.
+async function contIn(env, { ch, from, name, text }) {
+  const m = text.match(/№\s*([A-HJ-NP-Z2-9]{6})(?![A-Za-z0-9])/i), code = m ? m[1].toUpperCase() : "";
+  const sid = code ? await env.KV.get("cont:" + code) : null, w = sid ? await env.KV.get("chat:" + sid, "json") : null;
+  if (!w) return null;
+  const who = ch + ":" + from, lang = CONT_MSG[w.lang] ? w.lang : "en", r = await env.KV.get("idea:" + code, "json");
+  const c = (await env.KV.get("inbox:chat:" + who, "json")) || { at: new Date().toISOString(), messages: [] };
+  let reply = CONT_MSG[lang][0];
+  if (r) {
+    r.at = Date.now(); r.to = `${ch === "wa" ? "WhatsApp +" + from : "Telegram"} · ${name}`; r.stage = 0; delete r.done; await ideaPut(env, code, r);
+    const d = new Date(r.at + IDEA_MS); reply = CONT_MSG[lang][1].replace("%", () => r.lines[0].replace(/[.\s]+$/, "")).replace("#", String(d.getUTCDate()).padStart(2, "0") + "." + String(d.getUTCMonth() + 1).padStart(2, "0"));
+  }
+  reply = (c.hello ? "" : INBOX_HELLO[lang] + " ") + reply;
+  c.hello = 1; c.lang = lang; c.name = name; c.updated = new Date().toISOString();
+  c.messages = inboxMerge([...c.messages, ...(w.messages || []).slice(-10), { role: "user", content: text }, { role: "assistant", content: reply }]);
+  await env.KV.put("inbox:chat:" + who, JSON.stringify(c), { expirationTtl: INBOX_TTL });
+  return { route: "auto", why: "cont", lang, reply, about: "продолжает разговор №" + code, idea: r ? code : "" };
+}
+// Идея + известный адрес: карточка, из которой Игорь отвечает кнопкой «Править».
+async function ideaPend(env, p, code) {
+  const r = await env.KV.get("idea:" + code, "json"); if (!r) return;
+  const id = tgbId(); await env.KV.put("tgb:p:" + id, JSON.stringify({ ...p, idea: code, draft: "" }), { expirationTtl: 60 * 60 * 24 * 30 });
+  await tgbOwner(env, `💡 Идея №${code} ждёт твоего ответа · ${r.to}\n\nСуть: ${r.lines[0]}\nДля кого: ${r.lines[1] || "—"}\nЧто нужно: ${r.lines[2] || "—"}${r.ru && r.lang !== "ru" ? "\n\nПо-русски: " + r.ru : ""}\n\nОбещано ответить за два дня. Нажми «Править» и напиши по-русски, переведу.`, { reply_markup: tgbKeys(id, false) });
+}
+// Раз в полчаса: напомнить Игорю об идее, на которую он ещё не ответил (за 12 часов до срока и в срок). Адреса нет — отвечать некуда, молчим.
+async function ideaSweep(env) {
+  let cursor; do { const l = await env.KV.list({ prefix: "idea:", cursor }); cursor = l.list_complete ? null : l.cursor;
+    for (const k of l.keys) { const r = await env.KV.get(k.name, "json"); if (!r || r.done || r.test || !r.to || (r.stage || 0) >= 2) continue;
+      const age = Date.now() - r.at, st = age >= IDEA_MS ? 2 : age >= IDEA_MS - 12 * 3600e3 ? 1 : 0; if (st <= (r.stage || 0)) continue;
+      r.stage = st; await ideaPut(env, k.name.slice(5), r);
+      await tgbOwner(env, `⏰ Идея ${k.name.slice(5)}: ${st === 2 ? "обещанный срок ответа вышел" : "до обещанного срока ответа 12 часов"}.\n${r.to}\n\n${r.lines[0]}`, { reply_markup: { inline_keyboard: [[{ text: "✅ Ответ дан", callback_data: "i:" + k.name.slice(5) }]] } }); } } while (cursor);
+}
+
 async function chat(req, env, ctx) {
   if (!env.ANTHROPIC_API_KEY) return json({ error: "off", message: "Окно пока выключено." }, 503);
   let b; try { b = JSON.parse(await req.text()); } catch { return json({ error: "bad request" }, 400); }
@@ -317,17 +384,19 @@ async function chat(req, env, ctx) {
     return json({ sid: null, reply: TS_MSG[lang] || TS_MSG.ru, ts: true });
   const supId = !prev && typeof b?.sup === "string" && /^[a-z0-9-]{2,24}$/.test(b.sup) ? b.sup : "";
   const supNew = supId ? await supIndex(env, supId, lang) : null;
-  const early = prev ? !!prev.early : (!testnet && !supNew && await earlyGuest(env, ip, true));
-  if (!prev && !testnet && !(await bump(env, supNew ? `csup:${ip}` : `csess:${ip}`, early ? EARLY_SESSIONS : CHAT_SESSIONS, 60 * 60 * 24 * 30)))
-    return json({ sid: null, reply: GUIDE_MSG[lang] || GUIDE_MSG.ru, limit: true, guide: true });
+  const early = prev ? !!prev.early : (!testnet && !supNew && b?.idea !== 1 && await earlyGuest(env, ip, true));
+  const ideaIn = b?.idea === 1 && !supNew;   // 27.12.2026 (решение Игоря): с идеей возвращаются — свой счётчик, без «мы уже поговорили дважды»
+  if (!prev && !testnet && !(await bump(env, supNew ? `csup:${ip}` : ideaIn ? `cidea:${ip}` : `csess:${ip}`, ideaIn ? IDEA_SESSIONS : early ? EARLY_SESSIONS : CHAT_SESSIONS, 60 * 60 * 24 * 30)))
+    return json(ideaIn ? { sid: null, reply: IDEA_FULL[lang] || IDEA_FULL.en, limit: true } : { sid: null, reply: GUIDE_MSG[lang] || GUIDE_MSG.ru, limit: true, guide: true });
   const c = prev || { sid, at: new Date().toISOString(), country: req.cf?.country || "", src: cleanSrc(b?.src), messages: [] };
   c.lang = lang;
   if (early) c.early = true;
+  if (ideaIn) c.idea = true;
   if (["hub", "lis", "bib", "own"].includes(b?.room)) c.room = b.room;
   if (supNew) { c.sup = supId; c.sec = typeof b?.sec === "string" && /^[a-z0-9_-]{1,24}$/i.test(b.sec) ? b.sec : ""; }
   const supK = c.sup ? (supNew || await supIndex(env, c.sup, lang)) : null;
   const turns = c.messages.filter(m => m.role === "user").length;
-  const maxTurns = testnet ? AUTHOR_MAX_TURNS : (c.early ? EARLY_MAX_TURNS : CHAT_MAX_TURNS);
+  const maxTurns = testnet ? AUTHOR_MAX_TURNS : (c.early || c.idea ? EARLY_MAX_TURNS : CHAT_MAX_TURNS);
   if (turns >= maxTurns)
     return json({ sid, reply: "На этом остановлюсь: я побежал работать. Поболтать — приезжай на Мадейру. / That’s where I’ll stop: back to work for me. For a chat — come to Madeira.", limit: true });
 
@@ -339,7 +408,7 @@ async function chat(req, env, ctx) {
     // 04.12.2026: у Sonnet 5.5 размышления съедали max_tokens 400 — ответы обрывались и приходили пустыми.
     // Решение по документации: запас max_tokens + effort "low" (минимум размышлений). Краткость держат правила (до 90 слов).
     body: JSON.stringify({ model: MODEL, max_tokens: 2000, output_config: { effort: "low" },
-      system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }, { type: "text", text: "Язык страницы: " + (LANGS[c.lang] || LANGS.ru) + ". " + langLinks(c.lang) + "\n\n" + (await hubIndex(env, c.lang)), cache_control: { type: "ephemeral" } }, { type: "text", text: supK ? supBlock(supK, c.sec) : "Зал гостя: " + (ROOMS[c.room] || "Приёмная (гость зал ещё не выбрал)") + "." + demo }],
+      system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }, { type: "text", text: "Язык страницы: " + (LANGS[c.lang] || LANGS.ru) + ". " + langLinks(c.lang) + "\n\n" + (await hubIndex(env, c.lang)), cache_control: { type: "ephemeral" } }, { type: "text", text: supK ? supBlock(supK, c.sec) : "Зал гостя: " + (ROOMS[c.room] || "Приёмная (гость зал ещё не выбрал)") + "." + demo + (c.idea ? "\n\n" + IDEA_RULES : "") }],
       messages: c.messages }),
   });
   if (!r.ok) { c.messages.pop(); return json({ sid, reply: "Аватар сейчас не может ответить. Попробуй чуть позже. / The Avatar can’t answer right now — please try again later.", error: "upstream " + r.status }, 200); }
@@ -353,6 +422,8 @@ async function chat(req, env, ctx) {
   if (!reply || out.stop_reason === "max_tokens") { c.messages.pop(); return json({ sid, reply: "Аватар задумался и не успел ответить — спроси ещё раз, пожалуйста. / The Avatar got lost in thought — please ask again.", error: "empty " + (out.stop_reason || "") }, 200); }
   c.messages.push({ role: "assistant", content: reply });
   c.updated = new Date().toISOString();
+  const code = await contCode(env, c), im = full.match(/\[\[idea:([^|\]]*)\|([^|\]]*)\|([^\]]*)\]\]/);
+  const idea = im ? await ideaSave(env, ctx, c, im.slice(1, 4), gm ? gm.slice(1, 4).join(" · ") : "", testnet) : undefined;
   await env.KV.put("chat:" + sid, JSON.stringify(c), { expirationTtl: CHAT_TTL });
 
   const n = turns + 1;
@@ -377,7 +448,7 @@ async function chat(req, env, ctx) {
     ctx.waitUntil(fetch(env.HOOK, { method: "POST", body }).catch(() => {}));
   }
   if (lang === "ru") ctx.waitUntil(prefetchTts(env, sid, c.messages.length - 1, reply, ip, testnet).catch(() => {}));   // голос готовится, пока гость читает
-  return json({ sid, reply, more, chips, left: maxTurns - n, ms: c.early ? EARLY_SESSIONS : undefined, i: c.messages.length - 1, author: testnet || undefined });
+  return json({ sid, reply, more: idea ? null : more, chips, code, idea, left: maxTurns - n, ms: c.early ? EARLY_SESSIONS : undefined, i: c.messages.length - 1, author: testnet || undefined });
 }
 
 // ───────── Автоответ гостю (решение Игоря 10.12.2026): обещанное по шаблону Аватар выполняет сам, без «да» автора ─────────
@@ -606,6 +677,7 @@ const INBOX_SYSTEM = `Ты — ИИ-ассистент SeedWave (Мадейра,
 
 РЕШЕНИЕ (route)
 - "auto": вопрос о проектах SeedWave, и полный ответ есть в ЗНАНИЯХ ниже. Либо это простое приветствие без вопроса: тогда спроси одной фразой, что человек ищет. Вопрос может быть задан другими словами или на другом языке, чем в ЗНАНИЯХ: смысл совпал — это "auto".
+- "auto" и для идеи: человек пишет, что у него есть идея (своё дело, проект, услуга), а из истории её суть ещё не ясна. Одной фразой покажи, что услышал именно это, и задай один-два коротких вопроса: в чём суть, для кого, кто или что нужно, чтобы начать. Не оценивай идею и ничего не обещай. Суть уже ясна — "igor", в черновике перескажи идею в три строки.
 - "igor": всё остальное. Обязательно "igor", если речь о деньгах, цене, которой нет в знаниях, договоре, сроке, встрече, звонке, сотрудничестве, заявке артиста или мастера, жалобе, личном деле, здоровье, документах, официальных органах, прессе; если человек просит живого человека или Игоря; если ты сомневаешься. Заявка — тоже "igor", даже если о проекте всё есть в знаниях: человек просит записать его в лист ожидания, говорит, что у него есть аватар (или он хочет его) для Palco, хочет войти в список мастеров. В черновике подтверди, что заявка получена, и не отправляй его снова нажимать кнопку или писать сообщение.
 - "skip": реклама, рассылка, автоответ другого бота, одиночное «спасибо», «ок» или смайлик, на который отвечать не нужно.
 
@@ -682,6 +754,7 @@ async function inboxDecide(env, { ch, from, name, mid, text }) {
   if (!text) return res({ route: "igor", why: "not text", about: "не текст (фото, голос, файл)" });
   if (!(await bump(env, `inbox:c:${who}:${day}`, INBOX_CONTACT_DAY, 90000)))   // Игорю — один сигнал, дальше тишина
     return res({ route: (await bump(env, `inbox:cs:${who}:${day}`, 1, 90000)) ? "igor" : "skip", why: "contact limit", about: "слишком много сообщений" });
+  const cont = await contIn(env, { ch, from, name, text }); if (cont) return res(cont);
   if (!env.ANTHROPIC_API_KEY || !(await bump(env, `inbox:day:${day}`, INBOX_DAY, 90000))) return res({ route: "igor", why: "day limit", about: "дневной лимит ИИ" });
 
   const c = (await env.KV.get("inbox:chat:" + who, "json")) || { at: new Date().toISOString(), messages: [] };
@@ -808,6 +881,7 @@ async function tgbGuest(env, m) {
   const p = { at: Date.now(), conn: cid, chat: m.chat.id, lang: d.lang || inboxGuess(text), name, user, text, draft: d.draft || "" };
   if (d.route === "auto") {
     const r = conn.reply ? await tgbToGuest(env, p, d.reply) : { ok: false, description: "боту не разрешено отвечать" };
+    if (r.ok && d.idea) return ideaPend(env, p, d.idea);
     if (r.ok) return tgbOwner(env, `🤖 Автоответ ушёл · ${name} ${user}\nТема: ${d.about || "—"}\n\nВопрос:\n${tgbCut(text, 900)}\n\nОтвет:\n${tgbCut(d.reply, 1500)}`);
     p.draft = d.reply;                                             // не ушло — пусть решит Игорь
   }
@@ -840,6 +914,7 @@ async function tgbButton(env, q) {
     if (v && v !== "0") { await env.KV.put("tgb:biz", v); await mark("✅ Рабочий аккаунт подтверждён. Сообщения ему теперь приходят сюда."); return done("Подтверждено"); }
     await mark("🚫 Не рабочий аккаунт: его сообщения не обрабатываются."); return done("Понял");
   }
+  if (k === "i") { const ok = await ideaDone(env, v); await mark("✅ Ответ дан"); return done(ok ? "Записал" : "Идея уже не хранится"); }
   const p = await env.KV.get("tgb:p:" + v, "json");
   if (!p) return done("Уже обработано или срок вышел.");
   const stamp = new Date().toISOString().slice(11, 16) + " UTC";
@@ -850,7 +925,7 @@ async function tgbButton(env, q) {
     if (/\[уточнить\]/i.test(p.draft)) { await done("В черновике осталось [уточнить]"); return tgbOwner(env, "В черновике осталась пометка [уточнить]: в таком виде он человеку не уйдёт. Нажми «Править» и напиши ответ своими словами."); }
     const r = await tgbToGuest(env, p, p.draft);
     if (!r.ok) { await done("Не ушло"); return tgbOwner(env, `⚠️ Ответ для ${p.name} не ушёл: ${r.description || "ошибка Telegram"}.\nЕсли с его сообщения прошло больше суток, бот ответить уже не может: напиши ему сам из рабочего мессенджера.`); }
-    await env.KV.delete("tgb:p:" + v);
+    await env.KV.delete("tgb:p:" + v); await ideaDone(env, p.idea);
     const who = (p.ch || "tg") + ":" + p.chat, c = (await env.KV.get("inbox:chat:" + who, "json")) || { at: new Date().toISOString(), messages: [] };
     c.hello = 1; c.messages = inboxMerge([...c.messages, { role: "assistant", content: p.draft }]);
     await env.KV.put("inbox:chat:" + who, JSON.stringify(c), { expirationTtl: INBOX_TTL });
@@ -890,7 +965,7 @@ async function tgbPrivate(env, m) {
   if (!p || !text) return tgbOwner(env, "Не к чему отнести это сообщение. Чтобы ответить человеку своим текстом, нажми «Править» под его вопросом.");
   const tr = await tgbTranslate(env, text.slice(0, 1500), p.lang);
   if (!tr) return tgbOwner(env, "Перевод не получился. Пришли текст ещё раз чуть позже или ответь сам из рабочего Telegram.");
-  p.draft = tr; await env.KV.put("tgb:p:" + id, JSON.stringify(p), { expirationTtl: TGB_PENDING_TTL }); await env.KV.delete("tgb:edit");
+  p.draft = tr; await env.KV.put("tgb:p:" + id, JSON.stringify(p), { expirationTtl: p.idea ? 60 * 60 * 24 * 30 : TGB_PENDING_TTL }); await env.KV.delete("tgb:edit");
   return tgbOwner(env, `✏️ Твой ответ для ${p.name} ${p.user}\n\n${p.lang === "ru" ? "" : "По-русски:\n" + tgbCut(text, 1200) + `\n\nУйдёт (${p.lang}):\n`}${tgbCut(tr, 1500)}`, { reply_markup: tgbKeys(id, true) });
 }
 
@@ -922,6 +997,7 @@ async function tgbSweep(env) {
   if (!(await env.KV.get("tgb:token"))) return;
   const now = Date.now();
   for (const { id, p } of await tgbPending(env)) {
+    if (p.idea) continue;   // на идею мягкого отказа не бывает: о ней напоминает ideaSweep
     if (!p.dropped && now - (p.at || now) >= TGB_WAIT_MS) {
       p.dropped = now; await env.KV.put("tgb:p:" + id, JSON.stringify(p), { expirationTtl: 60 * 60 * 24 });
       await tgbOwner(env, `⏳ Вопрос снимается: 3 дня без решения.\n${p.name} ${p.user}\n\n${tgbCut(p.text || "(не текст)", 700)}\n\nЧерез 3 часа человеку уйдёт мягкий отказ. Ответить ещё можно: «Править». «Не отвечать» — отказ не уйдёт.`, { reply_markup: tgbKeys(id, false) });
@@ -961,7 +1037,7 @@ async function waIn(req, env) {
   if (d.route === "skip") return json({ ok: true, route: "skip", why: d.why || "" });
   const p = { at: Date.now(), ch: "wa", conn: "", chat: from, lang: d.lang || inboxGuess(text), name, user: "+" + from, text, draft: d.draft || "" };
   if (d.route === "auto") {
-    if ((await waSend(env, from, d.reply)).ok) { await tgbOwner(env, `🤖 Автоответ ушёл · WhatsApp · ${name} +${from}\nТема: ${d.about || "—"}\n\nВопрос:\n${tgbCut(text, 900)}\n\nОтвет:\n${tgbCut(d.reply, 1500)}`); return json({ ok: true, route: "auto" }); }
+    if ((await waSend(env, from, d.reply)).ok) { if (d.idea) await ideaPend(env, p, d.idea); else await tgbOwner(env, `🤖 Автоответ ушёл · WhatsApp · ${name} +${from}\nТема: ${d.about || "—"}\n\nВопрос:\n${tgbCut(text, 900)}\n\nОтвет:\n${tgbCut(d.reply, 1500)}`); return json({ ok: true, route: "auto" }); }
     p.draft = d.reply;
   }
   let ack = "";
@@ -986,7 +1062,7 @@ async function waIn(req, env) {
 }
 
 export default {
-  async scheduled(event, env, ctx) { ctx.waitUntil(tgbSweep(env).catch(() => {})); },
+  async scheduled(event, env, ctx) { ctx.waitUntil(tgbSweep(env).catch(() => {})); ctx.waitUntil(ideaSweep(env).catch(() => {})); },
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });

@@ -189,6 +189,8 @@ body.hasvid .empty{min-height:0;justify-content:flex-start;gap:8px}
 .card b{display:block;font-size:17px;margin-bottom:4px}
 .card p{margin:0 0 10px}
 .card input[type=text]{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px;margin:8px 0}
+.card.idea{border-color:var(--sea)}.card.idea ul{margin:6px 0 12px;padding:0 0 0 18px}.card.idea li{margin:3px 0}.msgr{display:flex;flex-wrap:wrap;gap:8px}.msgr a,.msgr button{font:inherit;font-weight:700;text-decoration:none;cursor:pointer;padding:11px 16px;min-height:44px;border-radius:999px;border:1.5px solid var(--sea);background:transparent;color:var(--sea)}.card.idea .msgr a{background:var(--sea);color:#fff}
+.controw{font-size:14.5px;color:var(--mute);margin:4px 0 10px}.controw .msgr{margin-top:7px}.controw .msgr a{padding:8px 14px;min-height:38px}
 .card label{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;margin:4px 0 10px;cursor:pointer}
 .card label input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
 .card .go{display:block;width:100%;border:0;border-radius:10px;padding:12px;background:var(--accent);color:var(--on);font-weight:700;cursor:pointer;min-height:46px;text-align:center;text-decoration:none}
@@ -334,6 +336,8 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  var SUP='',SEC='';try{var sq=new URLSearchParams(location.search),s1=(sq.get('sup')||'').toLowerCase(),s2=sq.get('sec')||'';
   if(/^[a-z0-9-]{2,24}$/.test(s1)){SUP=s1;if(/^[a-z0-9_-]{1,24}$/i.test(s2))SEC=s2}}catch(e){}
  if(SUP)sess=0;
+ // 27.12.2026 (решение Игоря): гость пришёл с идеей (?idea=…) — счётчик «двух разговоров» его не касается.
+ var IDEA=0;try{IDEA=/^[a-z]{2,12}$/.test(new URLSearchParams(location.search).get('idea')||'')&&!SUP?1:0}catch(e){}if(IDEA)sess=0;
  if(sess>=1)B.classList.add('nopills');
  var sid=null,busy=false,started=false,counted=false,endShown=false,ROOM=null;
  // 14.12.2026 (просьба Игоря): откуда пришёл гость — метка ссылки (utm), ссылка в зал или сайт-источник; уходит Аватару с первым сообщением.
@@ -471,16 +475,16 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  function ask(text,room,demo){
   text=(text||'').trim();if(room)setRoom(room);if(busy||!text||B.classList.contains('closed'))return;nav(false);
   start();add(text,'u');lock(true);
-  if(!counted&&!sid){counted=true;if(!TK&&!SUP){sess++;try{localStorage.setItem('avatar.sess',String(sess))}catch(e){}}track('avatar_chat_start',{n:sess})}
+  if(!counted&&!sid){counted=true;if(!TK&&!SUP&&!IDEA){sess++;try{localStorage.setItem('avatar.sess',String(sess))}catch(e){}}track('avatar_chat_start',{n:sess})}
   var w=add(L.writing,'a w');track('avatar_chat_msg');
   // Пока ответ готовится (2–5 с) — живые фразы по залу вместо одного «пишет…» (07.12.2026, просьба Игоря)
   var wf=(L[demo?'wait_demo':'wait_'+(room||ROOM||'any')]||L.wait_any||'').split('|').filter(Boolean),wk=0,wt=null;
   if(wf.length){fill(w,wf[0]);wt=setInterval(function(){wk=(wk+1)%wf.length;if(w.classList.contains('w'))fill(w,wf[wk]);else clearInterval(wt)},1400)}
   tsToken(function(TSV){var first=!sid;
-  fetch(API+'/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:sid,text:text,lang:LANG,room:ROOM,tk:TK||undefined,sup:SUP||undefined,sec:SEC||undefined,ts:TSV||undefined,demo:demo?1:undefined,src:first&&SRC?SRC:undefined})})
+  fetch(API+'/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid:sid,text:text,lang:LANG,room:ROOM,tk:TK||undefined,idea:IDEA||undefined,sup:SUP||undefined,sec:SEC||undefined,ts:TSV||undefined,demo:demo?1:undefined,src:first&&SRC?SRC:undefined})})
    .then(function(r){return r.json()}).then(function(j){
     w.className='tm a';if(first)tsFresh();
-    if(j.ts){counted=false;if(!TK&&!SUP){sess=Math.max(0,sess-1);try{localStorage.setItem('avatar.sess',String(sess))}catch(e){}}fill(w,j.reply||L.err);lock(false);return}
+    if(j.ts){counted=false;if(!TK&&!SUP&&!IDEA){sess=Math.max(0,sess-1);try{localStorage.setItem('avatar.sess',String(sess))}catch(e){}}fill(w,j.reply||L.err);lock(false);return}
     if(j.ms){MAXS=j.ms;try{localStorage.setItem('avatar.max',String(j.ms))}catch(e){}}
     if(j.guide){w.remove();endCard(true);lock(false);return}
     if(j.sid){sid=j.sid;try{sessionStorage.setItem('avatar.sid',sid)}catch(e){}}
@@ -488,6 +492,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
     if(ROOM==='lis'&&!j.limit)lisChips();
     if(j.chips==='why')whyChips();
     if(j.more)moreCard(j.more);
+    if(j.idea)ideaCard(j.idea);else if(j.code&&!j.limit)contRow(j.code);
     if(j.limit||(typeof j.left==='number'&&j.left<=2))endCard(!!j.limit);
     lock(false);
    }).catch(function(){w.className='tm a';fill(w,L.err);lock(false)});
@@ -606,9 +611,28 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
    pt:{food:'Tenho uma ideia sobre comida e quem visita a ilha. Quero contar: pergunte-me o essencial.',ai:'Tenho uma ideia sobre IA e tecnologia. Quero contar: pergunte-me o essencial.',health:'Tenho uma ideia sobre saúde e longevidade. Quero contar: pergunte-me o essencial.',serv:'Tenho uma ideia para um serviço útil na ilha. Quero contar: pergunte-me o essencial.',none:'Ainda não tenho uma ideia, quero encontrar uma. Por onde começo?'},
    es:{food:'Tengo una idea sobre comida y visitantes de la isla. Quiero contarla: pregúntame lo esencial.',ai:'Tengo una idea sobre IA y tecnología. Quiero contarla: pregúntame lo esencial.',health:'Tengo una idea sobre salud y longevidad. Quiero contarla: pregúntame lo esencial.',serv:'Tengo una idea para un servicio útil en la isla. Quiero contarla: pregúntame lo esencial.',none:'Aún no tengo una idea, quiero encontrar una. ¿Por dónde empiezo?'},
    de:{food:'Ich habe eine Idee rund um Essen und die Gäste der Insel. Ich möchte davon erzählen: Frag mich nach dem Wichtigsten.',ai:'Ich habe eine Idee zu KI und Technik. Ich möchte davon erzählen: Frag mich nach dem Wichtigsten.',health:'Ich habe eine Idee zu Gesundheit und langem Leben. Ich möchte davon erzählen: Frag mich nach dem Wichtigsten.',serv:'Ich habe eine Idee für einen nützlichen Service auf der Insel. Ich möchte davon erzählen: Frag mich nach dem Wichtigsten.',none:'Ich habe noch keine Idee und möchte eine finden. Womit fange ich an?'}};
+  IQ.ru.fit='Какая поддержка подходит под мои планы?';IQ.ru.own='Хочу открыть своё дело на Мадейре. С чего начать?';IQ.ru.date='Какие сроки касаются меня?';IQ.ru.any='У меня есть идея. Хочу рассказать: спроси меня о главном.';
+  IQ.pt.fit='Que apoio se adequa aos meus planos?';IQ.pt.own='Quero abrir um negócio na Madeira. Por onde começo?';IQ.pt.date='Que prazos me dizem respeito?';IQ.pt.any='Tenho uma ideia. Quero contar: pergunte-me o essencial.';
+  IQ.en.fit='Which support fits my plans?';IQ.en.own='I want to start a business in Madeira. Where do I begin?';IQ.en.date='Which deadlines apply to me?';IQ.en.any='I have an idea. I want to tell you about it: ask me what matters most.';
+  IQ.es.fit='¿Qué ayuda encaja con mis planes?';IQ.es.own='Quiero abrir un negocio en Madeira. ¿Por dónde empiezo?';IQ.es.date='¿Qué plazos me afectan?';IQ.es.any='Tengo una idea. Quiero contarla: pregúntame lo esencial.';
+  IQ.de.fit='Welche Förderung passt zu meinen Plänen?';IQ.de.own='Ich möchte auf Madeira ein Geschäft eröffnen. Womit fange ich an?';IQ.de.date='Welche Fristen gelten für mich?';IQ.de.any='Ich habe eine Idee. Ich möchte davon erzählen: Frag mich nach dem Wichtigsten.';
   var iq='';try{iq=((IQ[LANG]||IQ.en)[new URLSearchParams(location.search).get('idea')||'']||'')}catch(e){}
   setTimeout(function(){vstop();if(r==='lis')ask(L.h_lis_q,'lis');else if(r==='hub'&&typeof iq==='string'&&iq)ask(iq,'hub');else if(r==='hub'&&pn)ask((PQ[LANG]||PQ.en).replace('%',pn),'hub');else{var hb=document.querySelector('.hall[data-room="'+r+'"]');if(hb)hb.click()}},400)})();
  // Карточка «большего» (решение Игоря 07.12.2026): Аватар контакт не просит — гость сам оставляет адрес доставки.
+ // 27.12.2026 (решение Игоря): «услышан» — подтверждение идеи и продолжение в Telegram или WhatsApp с номером разговора: повторять ничего не нужно.
+ var HT=({ru:{ok:'Твоя идея записана',p:'Игорь прочитает её и ответит за два дня. Куда ответить?',m:'На почту',c:'Удобнее в мессенджере? Разговор перейдёт с тобой:',t:'Продолжаем разговор №'},
+  pt:{ok:'A sua ideia está registada',p:'O Igor lê e responde em dois dias. Para onde?',m:'Por e-mail',c:'Prefere continuar por mensagem? A conversa vai consigo:',t:'Continuamos a conversa №'},
+  en:{ok:'Your idea is noted',p:'Igor will read it and reply within two days. Where to?',m:'By e-mail',c:'Rather carry on by message? The conversation comes with you:',t:'Continuing our conversation №'},
+  es:{ok:'Tu idea está anotada',p:'Igor la leerá y responderá en dos días. ¿Dónde te respondemos?',m:'Por correo',c:'¿Prefieres seguir por mensaje? La conversación va contigo:',t:'Seguimos la conversación №'},
+  de:{ok:'Deine Idee ist notiert',p:'Igor liest sie und antwortet innerhalb von zwei Tagen. Wohin?',m:'Per E-Mail',c:'Lieber per Nachricht weiter? Das Gespräch kommt mit:',t:'Wir setzen das Gespräch fort №'}})[LANG];
+ function msgLinks(code,where){var d=document.createElement('div'),q=encodeURIComponent(HT.t+code);d.className='msgr';
+  [['Telegram','https://t.me/SeedWaveMadeira?text='+q],['WhatsApp','https://wa.me/351923106494?text='+q]].forEach(function(x){var a=document.createElement('a');a.href=x[1];a.target='_blank';a.rel='noopener';a.textContent=x[0];a.addEventListener('click',function(){track('avatar_chat_continue',{via:x[0].toLowerCase(),where:where})});d.appendChild(a)});return d}
+ function ideaCard(i){var o=log.querySelector('.card.idea');if(o)o.remove();var k=log.querySelector('.controw');if(k)k.remove();
+  var c=document.createElement('div');c.className='card idea';c.innerHTML='<b></b><ul></ul><p></p>';c.querySelector('b').textContent='✓ '+HT.ok+' · №'+i.code;
+  i.lines.filter(Boolean).forEach(function(t){var l=document.createElement('li');l.textContent=t;c.querySelector('ul').appendChild(l)});c.querySelector('p').textContent=HT.p;
+  var m=msgLinks(i.code,'idea'),b=document.createElement('button');b.type='button';b.textContent=HT.m;b.addEventListener('click',function(){track('avatar_chat_continue',{via:'mail',where:'idea'});moreCard('hub')});m.appendChild(b);c.appendChild(m);
+  log.appendChild(c);sc.scrollTop=sc.scrollHeight;track('avatar_idea_saved')}
+ function contRow(code){if(log.querySelector('.card.idea')||log.querySelectorAll('.tm.u').length<2)return;var o=log.querySelector('.controw');if(!o){o=document.createElement('div');o.className='controw';var t=document.createElement('span');t.textContent=HT.c;o.appendChild(t);o.appendChild(msgLinks(code,'chat'))}log.appendChild(o);sc.scrollTop=sc.scrollHeight}
  function moreCard(kind){
   if(log.querySelector('.card.more-'+kind))return;
   var c=document.createElement('div');c.className='card more-'+kind;
