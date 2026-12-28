@@ -23,7 +23,7 @@
 ## What I need — requests
 
 - A channel to Russian-speaking business owners aged 40–55 with a team · open-ended
-- A first client for an online AI-secretary setup · until 31 Dec 2026
+- A first client for an online AI-secretary setup
 - Local Madeira businesses for the services: car washes, tradespeople, services · open-ended
 - People and working solutions in brain health and performance · open-ended
 - Initiators: someone with a similar idea, ready to take on the execution · open-ended
