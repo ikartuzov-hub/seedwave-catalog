@@ -5,9 +5,9 @@
 Сменить ролик: заменить futuro-{язык}.mp4 и poster-{язык}.jpg, поднять V."""
 import html, json, pathlib
 from urllib.parse import quote
-R = pathlib.Path(__file__).resolve().parents[1]; REPO = R.parent; V = "20261229b"
+R = pathlib.Path(__file__).resolve().parents[1]; REPO = R.parent; V = "20261229c"
 L = ["pt", "en", "ru", "es", "de"]; LOC = dict(pt="pt_PT", en="en_GB", ru="ru_RU", es="es_ES", de="de_DE")
-VID = dict(pt="pt", en="en", ru="ru", es="es", de="en")
+VID = dict(pt="pt", en="en", ru="ru", es="es", de="de")
 B = "https://seedwave.pt/futuro/"; url = lambda l: B if l == "pt" else f"{B}{l}/"
 come = lambda l: "https://seedwave.pt/comeco/" + ("" if l == "pt" else l + "/")
 pain = lambda l: "https://painel.seedwave.pt/" + ("" if l == "pt" else l + "/")
@@ -91,7 +91,7 @@ h2{margin:0;font-weight:600;font-size:clamp(28px,3.6vw,52px);line-height:1.08;le
 h3{margin:0 0 10px;font-size:20px;font-weight:600}.cols p{margin:0;color:var(--soft)}
 .say{padding:88px var(--pad) 72px}.say p{margin:22px 0;font-size:19px;color:var(--soft)}.ms{display:flex;flex-wrap:wrap;gap:12px}.ms a,.ms button{display:inline-flex;align-items:center;height:56px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;border:0}.ms button{background:transparent;color:var(--ink);border:1px solid var(--line2)}
 footer{text-align:center;padding:32px 24px 64px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-soft)}.ai{margin:0 0 14px}footer a{display:inline-block;padding:11px 3px;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px;color:var(--ink)}.fl{display:block}.fy{display:block}.entity-card{margin:12px auto 0;max-width:560px;font-size:14px;line-height:1.5}
-dialog{width:min(92vw,86svh,720px);padding:0;border:0;border-radius:20px;background:#071427;overflow:visible}dialog::backdrop{background:rgba(3,10,16,.86)}dialog video{display:block;width:100%;aspect-ratio:1/1;border-radius:20px}
+dialog{width:min(94vw,150svh,1100px);padding:0;border:0;border-radius:20px;background:#071427;overflow:visible}dialog::backdrop{background:rgba(3,10,16,.86)}dialog video{display:block;width:100%;aspect-ratio:16/9;border-radius:20px}
 .x{position:absolute;right:0;top:-56px;height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(234,242,244,.4);background:transparent;color:#eaf2f4;font-weight:600}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s}.toast.on{opacity:1;transform:translate(-50%,0)}
 @keyframes tw{from{opacity:.25}to{opacity:1}}@keyframes draw{from{stroke-dashoffset:2200}to{stroke-dashoffset:0}}@keyframes ring{from{r:7;opacity:.9}to{r:26;opacity:0}}@keyframes breathe{from{transform:scale(.94)}to{transform:scale(1.04)}}@keyframes wave{from{transform:scale(.7);opacity:.7}to{transform:scale(1.5);opacity:0}}
