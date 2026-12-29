@@ -315,7 +315,9 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
 (function(){
  var L=JSON.parse(document.getElementById('L').textContent),LANG='ru',API='https://a2a.seedwave.pt';
  var $=function(id){return document.getElementById(id)},root=document.documentElement,B=document.body;
- var track=function(e,p){try{window.swTrack&&swTrack(e,p)}catch(_){}};
+ // Счётчик (nav/ph.js) подгружается позже этого скрипта: ранние события ждут его до 15 секунд, а не теряются (29.12.2026, PU-956).
+ var trq=[],trn=0,track=function(e,p){try{if(window.swTrack)return swTrack(e,p)}catch(_){return}
+  trq.push([e,p]);if(trq.length>1)return;var iv=setInterval(function(){if(window.swTrack){clearInterval(iv);var q=trq;trq=[];q.forEach(function(x){try{swTrack(x[0],x[1])}catch(_){}})}else if(++trn>60){clearInterval(iv);trq=[]}},250)};
  $('yr').textContent=new Date().getFullYear();
  // тема (две кнопки: панель и верхняя строка телефона)
  var tbs=document.querySelectorAll('.themeb');
@@ -451,7 +453,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  if(SUP){try{sessionStorage.removeItem('avatar.sid')}catch(e){}sid=null;B.classList.add('nopills');
   fetch('/nav/help/'+SUP+'.json').then(function(r){return r.ok?r.json():null}).then(function(d){
    var nm=d&&d.name&&(d.name[LANG]||d.name.pt);if(!nm){SUP='';SEC='';if(sess<1)B.classList.remove('nopills');return}
-   L.hello=(L.sup_hello||L.hello).replace('{p}',nm);vline.textContent=L.hello;track('avatar_chat_support',{sup:SUP,sec:SEC});start();
+   L.hello=(L.sup_hello||L.hello).replace('{p}',nm);vline.textContent=L.hello;track('avatar_chat_support',{sup:SUP,sec:SEC,help_product:SUP,help_sec:SEC,how:(function(){try{return new URLSearchParams(location.search).get('utm_medium')||''}catch(e){return ''}})().replace(/[^a-z0-9_-]/gi,'').slice(0,24)});start();
   }).catch(function(){SUP='';SEC=''})}
  // Голос Аватара (05.12.2026): только RU, только если сервер включил; звук — клон голоса автора, синтез ИИ.
  var sayOn=false,sayNow=null;

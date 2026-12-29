@@ -13,6 +13,9 @@
    Включение на странице: <meta name="sw-help" content="{продукт}">, например content="elka".
    Правила (Досье «ТЕХПОДДЕРЖКА ХАБА»): не сразу; один раз за визит; после «Не сейчас» пузырь на сайте больше
    не всплывает, остаётся кнопка; текст на телефоне не закрывать. Проверка вида: ?swhelp=show.
+   Визит (29.12.2026, PU-956) — пока между заходами меньше 30 минут, как сессия в PostHog. Отметка показа живёт
+   на устройстве (localStorage sw.help.at), а не во вкладке: новая вкладка, повторный вход по ссылке из мессенджера
+   и перезапуск приложения — тот же визит.
    Единый механизм для всех проектов Хаба (Игорь 10.12.2026, 22:51): раздел 1 — вопросы-ответы проекта
    (контент nav/help/{продукт}.json, по языкам), раздел 2 — Аватар (ИИ в чате). Новый проект = meta + свой json. */
 (function () {
@@ -305,6 +308,11 @@
     box.appendChild(btn); document.body.appendChild(box);
 
     var shown = false, bub = null, timer = null;
+    // «Один раз за визит»: время показа пишем на устройство и продлеваем, пока человек на сайте (см. шапку).
+    var VISIT = 30 * 60 * 1000;
+    function inVisit() { try { var v = +localStorage.getItem('sw.help.at') || 0; return v > 0 && Date.now() - v < VISIT; } catch (e) { return false; } }
+    function mark() { try { localStorage.setItem('sw.help.at', String(Date.now())); } catch (e) {} }
+    if (!force && inVisit()) mark();
     function away(blinkText) {
       if (!bub) return; clearTimeout(timer);
       var b = bub; bub = null;
@@ -317,8 +325,8 @@
     }
     function show(reason) {
       if (shown) return;
-      if (!force && (sget(sessionStorage, 'sw.help.seen') || sget(localStorage, 'sw.help.no'))) return;
-      shown = true; sset(sessionStorage, 'sw.help.seen');
+      if (!force && (sget(sessionStorage, 'sw.help.seen') || sget(localStorage, 'sw.help.no') || inVisit())) return;
+      shown = true; sset(sessionStorage, 'sw.help.seen'); if (!force) mark();
       var t = T();
       bub = document.createElement('div'); bub.className = 'sw-help__bub'; bub.setAttribute('role', 'dialog'); bub.setAttribute('aria-label', t.a);
       bub.innerHTML = '<div class="sw-help__row"><img src="' + BASE + 'avatar-face.jpg" alt="" width="40" height="40"><b>' + esc(t.q) + '</b></div>' +
@@ -343,7 +351,9 @@
       if (d < 0 && deep > 900 && y < 160 && ripe()) show('leaving');
       dir = d; lastY = y;
     }, { passive: true });
+    var beat = 0;
     setInterval(function () {
+      if (document.visibilityState !== 'hidden' && ++beat % 20 === 0 && inVisit()) mark(); // раз в минуту: визит продолжается
       if (shown || document.visibilityState === 'hidden') return;
       var s = sec(); if (s !== lastSec) { lastSec = s; secAt = Date.now(); return; }
       if (s && s !== 'hero' && s !== 'doors' && Date.now() - secAt > 45000 && ripe()) show('dwell');
