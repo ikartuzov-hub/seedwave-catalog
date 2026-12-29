@@ -253,6 +253,9 @@ body.hasvid .empty{min-height:0;justify-content:flex-start;gap:8px}
 .rtx.ph{color:var(--mute);direction:ltr}
 .box .rbtn{flex:none}.box .rno{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-size:17px;font-weight:600}
 body.closed .box{opacity:.5;pointer-events:none}
+#keycopy{text-align:left;justify-content:flex-start;width:100%}
+.keyb{display:block;margin:10px auto 0;min-height:44px;padding:8px 12px;border:0;background:none;color:var(--mute);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+.keyi{display:block;width:100%;box-sizing:border-box;margin-top:10px;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 2px}
 .pills button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14.5px;cursor:pointer;min-height:40px}
 body.started .pills,body.nopills .pills{display:none}
@@ -336,6 +339,18 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  var TK='';try{var tq=new URLSearchParams(location.search).get('tk');if(tq){localStorage.setItem('avatar.tk',tq);history.replaceState(null,'',location.pathname)}TK=localStorage.getItem('avatar.tk')||''}catch(e){}
  var sess=0;try{sess=TK?0:(parseInt(localStorage.getItem('avatar.sess')||'0',10)||0)}catch(e){}
   var MAXS=2;try{MAXS=parseInt(localStorage.getItem('avatar.max')||'2',10)||2}catch(e){}
+ // Ключ автора в приложении (29.12.2026, просьба Игоря): у значка на экране iPhone своя память, ключ из Safari туда не попадает.
+ // В браузере с ключом в панели есть «Ключ для приложения» (копирует), в приложении на карточке окончания — «У меня есть ключ» (вставляет).
+ var APP=false;try{APP=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches}catch(e){}
+ var KT={ru:['Ключ для приложения','Ключ скопирован','У меня есть ключ','Вставь ключ сюда'],pt:['Chave para a aplicação','Chave copiada','Tenho uma chave','Cole a chave aqui'],en:['Key for the app','Key copied','I have a key','Paste the key here'],es:['Clave para la aplicación','Clave copiada','Tengo una clave','Pega la clave aquí'],de:['Schlüssel für die App','Schlüssel kopiert','Ich habe einen Schlüssel','Schlüssel hier einfügen']}[LANG];
+ function takeKey(v){v=String(v||'').trim();var m=v.match(/[?&]tk=([\w-]{16,64})(?![\w-])/)||v.match(/^([\w-]{16,64})$/);if(!m)return false;try{localStorage.setItem('avatar.tk',m[1]);localStorage.removeItem('avatar.sess');if(localStorage.getItem('avatar.tk')!==m[1])return false}catch(e){return false}location.reload();return true}
+ if(TK&&!APP)(function(){var b=document.createElement('button');b.type='button';b.id='keycopy';b.className='shr';b.textContent=KT[0];
+  b.addEventListener('click',function(){try{navigator.clipboard.writeText(TK).then(function(){b.textContent=KT[1]+' ✓'},function(){})}catch(e){}});
+  var ab=document.querySelector('.side .about');ab.parentNode.insertBefore(b,ab)})();
+ function keyRow(c){var b=document.createElement('button');b.type='button';b.className='keyb';b.textContent=KT[2];c.appendChild(b);
+  b.addEventListener('click',function(){var i=document.createElement('input');i.type='text';i.className='keyi';i.autocomplete='off';i.placeholder=KT[3];i.setAttribute('aria-label',KT[3]);
+   i.addEventListener('input',function(){takeKey(i.value)});b.replaceWith(i);
+   try{navigator.clipboard.readText().then(function(t){if(!takeKey(t))i.focus()},function(){i.focus()})}catch(e){i.focus()}})}
  // Поддержка Хаба (10.12.2026, решение Игоря): гость пришёл из панели «Подсказка Аватара» — ?sup={проект}&sec={раздел страницы}.
  // Аватар встречает по делу: без ролика Приёмной и шаблонных кнопок; разговоры поддержки сервер считает отдельно от обычных.
  var SUP='',SEC='';try{var sq=new URLSearchParams(location.search),s1=(sq.get('sup')||'').toLowerCase(),s2=sq.get('sec')||'';
@@ -428,7 +443,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
    a.addEventListener('click',function(){track('avatar_chat_endgo',{to:g[0]})});c.appendChild(a)});
   if(ROOM==='lis'&&L.m_lis&&!log.querySelector('.card.more-lis')){log.appendChild(c);moreCard('lis')}else log.appendChild(c);
   sc.scrollTop=sc.scrollHeight;track('avatar_chat_end',{closed:!!closed});
-  if(closed)B.classList.add('closed');
+  if(closed){B.classList.add('closed');if(APP)keyRow(c)}
   // Маршрут (07.12.2026): разговор закончился или лимит — гость всё равно может сказать, куда прислать то, что не нашёл.
   if(L.m_send&&!log.querySelector('.card[class*="more-"]'))moreCard('send');
  }
