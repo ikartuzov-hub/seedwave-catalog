@@ -17,7 +17,7 @@ for g in G:
 EX=[("Бот Аватара · @AvatarSeedWaveBot","аватарка бота = тёмная плитка Avatar, PNG 640 (avatar-avatar-dark-640.png)",open(O/'avatar-icon-dark.svg').read()),
     ("Чат Аватара с участником","группа «Имя · Игорь · Аватар»: «А» в пузыре + волна (avatar/avatar-chat-icon-dark.svg), PNG 640",open(R+'avatar/avatar-chat-icon-dark.svg').read())]
 ext=''.join(f'<tr><td class="n"><b>{a}</b><br><span>{b}</span></td><td class="dk">{inl(c,72)}</td><td class="dk">{inl(c,60,True)}</td></tr>' for a,b,c in EX)
-html=f'''<!doctype html><html lang="ru"><meta charset="utf-8"><title>Стандарт значков SeedWave · 17.11.2026</title>
+html=f'''<!doctype html><html lang="ru"><meta charset="utf-8"><title>Стандарт значков SeedWave.pt · 17.11.2026</title>
 <style>body{{font-family:-apple-system,Segoe UI,Roboto,sans-serif;margin:32px;color:#14202e;background:#fff;max-width:900px}}
 h1{{font-size:26px;margin:0 0 4px}}.sub{{color:#5b6775;margin:0 0 18px}}
 table{{border-collapse:collapse;width:100%}}th{{text-align:left;font-size:13px;color:#5b6775;font-weight:600;padding:8px}}

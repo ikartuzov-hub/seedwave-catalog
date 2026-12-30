@@ -113,7 +113,7 @@ def page(shelf):
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Biblioteca · SeedWave">
+<meta property="og:site_name" content="Biblioteca · SeedWave.pt">
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">

@@ -2,7 +2,7 @@
   "projects": [
     {
       "id": "avatar",
-      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Avatar · SeedWave\"><title>Avatar · SeedWave</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#0E1725\"/><g transform=\"translate(7.55 5.54) scale(0.8491)\"><path d=\"M29 63 L50 17 L71 63 M38 46 H62\" fill=\"none\" stroke=\"#F0935A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#F0935A\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
+      "icon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Avatar · SeedWave\"><title>Avatar · SeedWave.pt</title><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#0E1725\"/><g transform=\"translate(7.55 5.54) scale(0.8491)\"><path d=\"M29 63 L50 17 L71 63 M38 46 H62\" fill=\"none\" stroke=\"#F0935A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#F0935A\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>",
       "category": "AI / Digital twin",
       "name": "Avatar · SeedWave — it’s day for your client and night for you. Your Avatar answers for you",
       "hook": "What matters arrives on someone else’s clock: a client, a partner, an email, news in your field. Your Avatar is on call around the clock, replies in the visitor’s language and calls you only when the decision is yours.",

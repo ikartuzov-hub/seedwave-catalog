@@ -591,9 +591,9 @@ assert not missing, ("строки словаря не нашлись в шаб�
 
 # /avatar/ — выбор языка: сохранённый → язык браузера → PT
 (ROOT / "index.html").write_text("""<!doctype html>
-<html lang="pt"><head><meta charset="utf-8"><title>Avatar · SeedWave</title><meta name="robots" content="noindex">
+<html lang="pt"><head><meta charset="utf-8"><title>Avatar · SeedWave.pt</title><meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
-<meta property="og:site_name" content="Avatar · SeedWave">
+<meta property="og:site_name" content="Avatar · SeedWave.pt">
 <meta property="og:title" content="Ты — о главном. Аватар — обо всём остальном">
 <meta property="og:description" content="Рутину Аватар заберёт. Важное не пропустит.">
 <meta property="og:image" content="https://seedwave.pt/avatar/preview/avatar-vertical.jpg">

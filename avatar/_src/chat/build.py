@@ -18,7 +18,7 @@ ICON = ('<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height=
 U = {
 "ru": dict(
  more_q="Нужны подробности?", more_a="О проекте Avatar",
- title="Поговори с цифровым Аватаром · Avatar · SeedWave", desc="Живой цифровой Аватар: спроси что угодно, проверь, где у него граница, и собери свою полку в Библиотеке SeedWave. Бесплатно.",
+ title="Поговори с цифровым Аватаром · Avatar · SeedWave.pt", desc="Живой цифровой Аватар: спроси что угодно, проверь, где у него граница, и собери свою полку в Библиотеке SeedWave. Бесплатно.",
  h1="Поговори с цифровым Аватаром", sub="Спроси что угодно — и примерь такого себе.", ph="Спроси Аватара…", send="Отправить",
  p1="Что ты вообще такое?", p2="Что ты расскажешь, а что — никогда?", p3="Как мне собрать своего Аватара?", p4="Собери мою полку в Библиотеке",
  hint="Это ИИ. Разговоры видит автор Аватара — чтобы делать его лучше.", offline="Аватар сейчас отдыхает. Загляни чуть позже.",
@@ -39,7 +39,7 @@ U = {
  man_desc="Поговори с цифровым Аватаром и примерь такого себе."),
 "pt": dict(
  more_q="Quer mais detalhes?", more_a="Sobre o projeto Avatar",
- title="Fale com um Avatar digital · Avatar · SeedWave", desc="Um Avatar digital vivo: pergunte o que quiser, veja onde está o limite dele e monte a sua estante na Biblioteca SeedWave. Grátis.",
+ title="Fale com um Avatar digital · Avatar · SeedWave.pt", desc="Um Avatar digital vivo: pergunte o que quiser, veja onde está o limite dele e monte a sua estante na Biblioteca SeedWave. Grátis.",
  h1="Fale com um Avatar digital", sub="Pergunte o que quiser — e imagine um assim para si.", ph="Pergunte ao Avatar…", send="Enviar",
  p1="Afinal, o que és tu?", p2="O que contas e o que nunca contas?", p3="Como monto o meu próprio Avatar?", p4="Monta a minha estante na Biblioteca",
  hint="Isto é IA. O autor do Avatar vê as conversas — para o tornar melhor.", offline="O Avatar está a descansar. Volte daqui a pouco.",
@@ -60,7 +60,7 @@ U = {
  man_desc="Fale com um Avatar digital e imagine um assim para si."),
 "en": dict(
  more_q="Want the details?", more_a="About the Avatar project",
- title="Talk to a digital Avatar · Avatar · SeedWave", desc="A live digital Avatar: ask anything, see where its limits are and build your shelf in the SeedWave Library. Free.",
+ title="Talk to a digital Avatar · Avatar · SeedWave.pt", desc="A live digital Avatar: ask anything, see where its limits are and build your shelf in the SeedWave Library. Free.",
  h1="Talk to a digital Avatar", sub="Ask anything — and picture one of your own.", ph="Ask the Avatar…", send="Send",
  p1="So what are you, exactly?", p2="What will you share — and what never?", p3="How do I build my own Avatar?", p4="Build my shelf in the Library",
  hint="This is AI. The Avatar’s author sees the conversations — to make it better.", offline="The Avatar is taking a break. Come back a little later.",
@@ -81,7 +81,7 @@ U = {
  man_desc="Talk to a digital Avatar and picture one of your own."),
 "es": dict(
  more_q="¿Quieres más detalles?", more_a="Sobre el proyecto Avatar",
- title="Habla con un Avatar digital · Avatar · SeedWave", desc="Un Avatar digital vivo: pregúntale lo que quieras, mira dónde está su límite y crea tu estantería en la Biblioteca SeedWave. Gratis.",
+ title="Habla con un Avatar digital · Avatar · SeedWave.pt", desc="Un Avatar digital vivo: pregúntale lo que quieras, mira dónde está su límite y crea tu estantería en la Biblioteca SeedWave. Gratis.",
  h1="Habla con un Avatar digital", sub="Pregunta lo que quieras — e imagina uno así para ti.", ph="Pregúntale al Avatar…", send="Enviar",
  p1="¿Qué eres, en realidad?", p2="¿Qué cuentas y qué nunca?", p3="¿Cómo creo mi propio Avatar?", p4="Crea mi estantería en la Biblioteca",
  hint="Esto es IA. El autor del Avatar ve las conversaciones — para mejorarlo.", offline="El Avatar está descansando. Vuelve en un rato.",
@@ -102,7 +102,7 @@ U = {
  man_desc="Habla con un Avatar digital e imagina uno así para ti."),
 "de": dict(
  more_q="Mehr Details?", more_a="Über das Projekt Avatar",
- title="Sprich mit einem digitalen Avatar · Avatar · SeedWave", desc="Ein lebendiger digitaler Avatar: Frag ihn, was du willst, sieh, wo seine Grenze liegt, und stell dein Regal in der SeedWave-Bibliothek zusammen. Kostenlos.",
+ title="Sprich mit einem digitalen Avatar · Avatar · SeedWave.pt", desc="Ein lebendiger digitaler Avatar: Frag ihn, was du willst, sieh, wo seine Grenze liegt, und stell dein Regal in der SeedWave-Bibliothek zusammen. Kostenlos.",
  h1="Sprich mit einem digitalen Avatar", sub="Frag, was du willst — und stell dir deinen eigenen vor.", ph="Frag den Avatar…", send="Senden",
  p1="Was bist du eigentlich?", p2="Was erzählst du — und was nie?", p3="Wie baue ich meinen eigenen Avatar?", p4="Stell mein Regal in der Bibliothek zusammen",
  hint="Das ist KI. Der Autor des Avatars sieht die Gespräche — um ihn besser zu machen.", offline="Der Avatar macht gerade Pause. Schau etwas später wieder vorbei.",
@@ -127,7 +127,7 @@ U = {
 # Аватар контакт не просит — гость сам оставляет адрес в карточке «большего». Эти ключи перекрывают старые.
 N = {
 "ru": dict(
- title="Поговори с цифровым Аватаром · Avatar · SeedWave", desc="Цифровой Аватар Игоря Картузова: говорит на твоём языке, знает проекты Хаба SeedWave, Библиотеку и как собрать такого же себе.",
+ title="Поговори с цифровым Аватаром · Avatar · SeedWave.pt", desc="Цифровой Аватар Игоря Картузова: говорит на твоём языке, знает проекты Хаба SeedWave, Библиотеку и как собрать такого же себе.",
  sub="Скажи, что ты ищешь, или выбери зал.", halls="Залы", about="О проекте",
  h_hub="Хаб", h_hub_s="Проекты и идеи. Найти своё или разместить свою", h_hub_q="Покажи Хаб: какие там проекты?",
  h_bib="Библиотека", h_bib_s="Полки книг и фильмов. По ним находят своих", h_bib_q="Расскажи про Библиотеку",
@@ -146,7 +146,7 @@ N = {
  fin="Я побежал работать, а голос и строку оставляю тебе. Поболтать — приезжай на Мадейру.",
  man_desc="Поговори с цифровым Аватаром и примерь такого себе."),
 "pt": dict(
- title="Fale com um Avatar digital · Avatar · SeedWave", desc="O Avatar digital de Igor Kartuzov: fala a sua língua, conhece os projetos do Hub SeedWave, a Biblioteca e como montar um igual para si.",
+ title="Fale com um Avatar digital · Avatar · SeedWave.pt", desc="O Avatar digital de Igor Kartuzov: fala a sua língua, conhece os projetos do Hub SeedWave, a Biblioteca e como montar um igual para si.",
  sub="Diga o que procura ou escolha uma sala.", halls="Salas", about="Sobre o projeto",
  h_hub="Hub", h_hub_s="Projetos e ideias. Encontre o seu ou publique a sua", h_hub_q="Mostre-me o Hub: que projetos há?",
  h_bib="Biblioteca", h_bib_s="Estantes de livros e filmes. É por elas que nos encontramos", h_bib_q="Fale-me da Biblioteca",
@@ -165,7 +165,7 @@ N = {
  fin="Eu vou trabalhar; a voz e o texto ficam consigo. Para conversar — venha à Madeira.",
  man_desc="Fale com um Avatar digital e imagine um assim para si."),
 "en": dict(
- title="Talk to a digital Avatar · Avatar · SeedWave", desc="Igor Kartuzov’s digital Avatar: speaks your language, knows the SeedWave Hub projects, the Library, and how to build one like it for yourself.",
+ title="Talk to a digital Avatar · Avatar · SeedWave.pt", desc="Igor Kartuzov’s digital Avatar: speaks your language, knows the SeedWave Hub projects, the Library, and how to build one like it for yourself.",
  sub="Say what you’re looking for, or pick a room.", halls="Rooms", about="About the project",
  h_hub="Hub", h_hub_s="Projects and ideas. Find yours or post your own", h_hub_q="Show me the Hub: what projects are there?",
  h_bib="Library", h_bib_s="Shelves of books and films. That’s how people find each other", h_bib_q="Tell me about the Library",
@@ -184,7 +184,7 @@ N = {
  fin="I’m off to work — the voice and the text stay with you. For a chat — come to Madeira.",
  man_desc="Talk to a digital Avatar and picture one for yourself."),
 "es": dict(
- title="Habla con un Avatar digital · Avatar · SeedWave", desc="El Avatar digital de Igor Kartuzov: habla tu idioma, conoce los proyectos del Hub SeedWave, la Biblioteca y cómo crear uno igual para ti.",
+ title="Habla con un Avatar digital · Avatar · SeedWave.pt", desc="El Avatar digital de Igor Kartuzov: habla tu idioma, conoce los proyectos del Hub SeedWave, la Biblioteca y cómo crear uno igual para ti.",
  sub="Di qué buscas o elige una sala.", halls="Salas", about="Sobre el proyecto",
  h_hub="Hub", h_hub_s="Proyectos e ideas. Encuentra el tuyo o publica la tuya", h_hub_q="Enséñame el Hub: ¿qué proyectos hay?",
  h_bib="Biblioteca", h_bib_s="Estanterías de libros y películas. Así nos encontramos", h_bib_q="Háblame de la Biblioteca",
@@ -203,7 +203,7 @@ N = {
  fin="Yo me voy a trabajar; la voz y el texto se quedan contigo. Para charlar — ven a Madeira.",
  man_desc="Habla con un Avatar digital e imagina uno para ti."),
 "de": dict(
- title="Sprich mit einem digitalen Avatar · Avatar · SeedWave", desc="Der digitale Avatar von Igor Kartuzov: spricht deine Sprache, kennt die Projekte im SeedWave-Hub, die Bibliothek und den Weg zum eigenen Avatar.",
+ title="Sprich mit einem digitalen Avatar · Avatar · SeedWave.pt", desc="Der digitale Avatar von Igor Kartuzov: spricht deine Sprache, kennt die Projekte im SeedWave-Hub, die Bibliothek und den Weg zum eigenen Avatar.",
  sub="Sag mir, wonach du suchst, oder wähle einen Raum.", halls="Räume", about="Über das Projekt",
  h_hub="Hub", h_hub_s="Projekte und Ideen. Finde deins oder stell deine ein", h_hub_q="Zeig mir den Hub: Welche Projekte gibt es?",
  h_bib="Bibliothek", h_bib_s="Regale mit Büchern und Filmen. So findet man seine Leute", h_bib_q="Erzähl mir von der Bibliothek",
@@ -386,7 +386,7 @@ for lang in LANGS:
 
 # /avatar/chat/ и /avatar/{lang}/chat/ — старые адреса чата (до 07.12.2026): чат теперь главная /avatar/{lang}/
 STUB = """<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8"><title>Avatar · SeedWave</title><meta name="robots" content="noindex">
+<html lang="{lang}"><head><meta charset="utf-8"><title>Avatar · SeedWave.pt</title><meta name="robots" content="noindex">
 <link rel="canonical" href="https://seedwave.pt/avatar/{lang}/"><link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
 <meta http-equiv="refresh" content="0;url=/avatar/{lang}/">
 <script>location.replace('/avatar/{lang}/'+location.search+location.hash)</script></head>
@@ -397,7 +397,7 @@ for lang in LANGS:
     (ROOT / lang / "chat" / "index.html").write_text(STUB.replace("{lang}", lang), encoding="utf-8")
 (ROOT / "chat").mkdir(exist_ok=True)
 (ROOT / "chat" / "index.html").write_text("""<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><title>Avatar · SeedWave</title><meta name="robots" content="noindex">
+<html lang="ru"><head><meta charset="utf-8"><title>Avatar · SeedWave.pt</title><meta name="robots" content="noindex">
 <link rel="canonical" href="https://seedwave.pt/avatar/"><link rel="icon" type="image/svg+xml" href="/avatar/avatar-icon.svg">
 <script>(function(){var L=['pt','en','ru','es','de'],l=null;try{l=localStorage.getItem('avatar.lang')}catch(e){}
 if(L.indexOf(l)<0){l=(navigator.language||'ru').slice(0,2).toLowerCase();if(L.indexOf(l)<0)l='ru'}

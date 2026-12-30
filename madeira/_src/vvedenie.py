@@ -173,7 +173,7 @@ def build(lang):
       <div class="row"><a class="btn" href="{blog_path(lang)}">{e(U["toDiary"])}</a><a class="btn ghost" href="{blog_path(lang)}#mechta">{e(DREAM[lang])}</a><button class="btn ghost" id="shareBtn" type="button" data-url="{url}" data-text="{e(U["title"])}: {e(U["sub"])}" data-copied="{e(T["copied"])}">{e(T["share"])}</button></div>
       <p class="door">{door}</p></div>
   </main>
-  <footer class="sw">© <span id="year">2026</span> <a id="hubLink" href="https://seedwave.pt/hub/?lang={lang}">SeedWave</a> · <a href="{blog_path(lang)}">Madeira</a> · <a href="{LI}" target="_blank" rel="noopener">Igor Kartuzov</a></footer>
+  <footer class="sw">© <span id="year">2026</span> <a id="hubLink" href="https://seedwave.pt/hub/?lang={lang}">SeedWave.pt</a> · <a href="{blog_path(lang)}">Madeira</a> · <a href="{LI}" target="_blank" rel="noopener">Igor Kartuzov</a></footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>

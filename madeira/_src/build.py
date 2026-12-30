@@ -205,7 +205,7 @@ for lang in LANGS:
     </section>
   </main>
 
-  <footer class="sw">© <span id="year">{time.strftime("%Y")}</span> <a id="hubLink" href="https://seedwave.pt/hub/?lang={lang}">SeedWave</a> · <a href="{path(lang)}" aria-current="page">Madeira</a> · <a href="{LI}" target="_blank" rel="noopener">Igor Kartuzov</a></footer>
+  <footer class="sw">© <span id="year">{time.strftime("%Y")}</span> <a id="hubLink" href="https://seedwave.pt/hub/?lang={lang}">SeedWave.pt</a> · <a href="{path(lang)}" aria-current="page">Madeira</a> · <a href="{LI}" target="_blank" rel="noopener">Igor Kartuzov</a></footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script defer src="/madeira/engine.js?v={V}"></script>
@@ -280,7 +280,7 @@ for lang in LANGS:
     </form>
     <p class="del"><button type="button" id="delBtn" class="linkbtn" hidden>{e("ldel")}</button></p>
   </main>
-  <footer class="sw">© <span id="year">{time.strftime("%Y")}</span> <a href="https://seedwave.pt/hub/?lang={lang}">SeedWave</a> · <a href="{path(lang)}">Madeira</a> · <a href="{LI}" target="_blank" rel="noopener">Igor Kartuzov</a></footer>
+  <footer class="sw">© <span id="year">{time.strftime("%Y")}</span> <a href="https://seedwave.pt/hub/?lang={lang}">SeedWave.pt</a> · <a href="{path(lang)}">Madeira</a> · <a href="{LI}" target="_blank" rel="noopener">Igor Kartuzov</a></footer>
 </div>
 <script defer src="/madeira/engine.js?v={V}"></script>
 </body>

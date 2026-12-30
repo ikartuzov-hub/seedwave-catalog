@@ -100,13 +100,13 @@ for l in L:
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 {REDIR if l == "pt" else ""}
-<title>{e(t["t"])} · SeedWave</title>
+<title>{e(t["t"])} · SeedWave.pt</title>
 <meta name="description" content="{e(t["d"])}">
 <link rel="canonical" href="{url(l)}">
 {alt}
 <link rel="icon" type="image/svg+xml" href="/hub/icon.svg">
 <meta name="theme-color" content="#071427">
-<meta property="og:site_name" content="SeedWave"><meta property="og:type" content="website"><meta property="og:title" content="{e(t["t"])}"><meta property="og:description" content="{e(t["d"])}">
+<meta property="og:site_name" content="SeedWave.pt"><meta property="og:type" content="website"><meta property="og:title" content="{e(t["t"])}"><meta property="og:description" content="{e(t["d"])}">
 <meta property="og:url" content="{url(l)}"><meta property="og:locale" content="{LOC[l]}"><meta property="og:image" content="{B}og-{l}.jpg?v={V}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(t["t"])}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;display=swap" rel="stylesheet">
@@ -134,7 +134,7 @@ for l in L:
 </div>
 <p class="ai">{e(t["ai"])}</p>
 </main>
-<footer><span class="fl"><a href="https://seedwave.pt/hub/?lang={l}">SeedWave</a> · <a data-mad href="https://seedwave.pt/madeira/?lang={l}&amp;utm_source=ideia&amp;utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/" target="_blank" rel="noopener">Igor Kartuzov</a></span><span class="fy">© <span id="year">2026</span></span>
+<footer><span class="fl"><a href="https://seedwave.pt/hub/?lang={l}">SeedWave.pt</a> · <a data-mad href="https://seedwave.pt/madeira/?lang={l}&amp;utm_source=ideia&amp;utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/" target="_blank" rel="noopener">Igor Kartuzov</a></span><span class="fy">© <span id="year">2026</span></span>
 <p class="entity-card">{e(ent)}</p>
 </footer></div>
 <div class="toast" id="toast" role="status">{e(t["cp"])}</div>

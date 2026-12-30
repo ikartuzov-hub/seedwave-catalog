@@ -331,7 +331,7 @@ def doc(l, path, ttl, desc, body, preview, search="", tab="", ld="", js="", robo
 <link rel="canonical" href="{url(path, l)}">
 {alt}
 <link rel="alternate" hreflang="x-default" href="{url(path, 'pt')}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Biblioteca · SeedWave">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Biblioteca · SeedWave.pt">
 <meta property="og:title" content="{e(ttl)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url(path, l)}"><meta property="og:image" content="https://seedwave.pt/biblioteca/{'og-image.png' if l == 'pt' else 'og-' + l + '.png'}">
 <link rel="icon" href="/biblioteca/biblioteca-icon.svg" type="image/svg+xml">
@@ -352,7 +352,7 @@ def doc(l, path, ttl, desc, body, preview, search="", tab="", ld="", js="", robo
 const st=()=>{{tb.textContent=d.dataset.theme==="dark"?"☀":"☾";m.querySelectorAll("a").forEach(a=>{{a.href=a.href.split("?")[0]+(d.dataset.theme==="dark"?"?theme=dark":"")}})}};st();
 tb.onclick=()=>{{d.dataset.theme=d.dataset.theme==="dark"?"light":"dark";try{{localStorage.setItem("biblioteca.theme",d.dataset.theme)}}catch(e){{}}st()}};
 lb.onclick=ev=>{{ev.stopPropagation();m.classList.toggle("open");lb.setAttribute("aria-expanded",m.classList.contains("open"))}};document.addEventListener("click",()=>m.classList.remove("open"))}})()</script>
-<footer>© 2026 <a href="https://seedwave.pt/hub/{utm}">SeedWave</a> · <a href="https://seedwave.pt/madeira/{utm}">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/">Igor Kartuzov</a></footer>
+<footer>© 2026 <a href="https://seedwave.pt/hub/{utm}">SeedWave.pt</a> · <a href="https://seedwave.pt/madeira/{utm}">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/">Igor Kartuzov</a></footer>
 </main></body></html>
 """
 
