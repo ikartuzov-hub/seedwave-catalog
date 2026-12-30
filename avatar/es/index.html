@@ -493,12 +493,15 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  // Щит платного адреса (10.12.2026): перед первым сообщением нового разговора — жетон Cloudflare Turnstile («человек или робот»).
  // Виджет невидим, пока проверка проходит сама; окошко появляется над полем, только если Cloudflare просит действие. Автор с ключом — без проверки.
  var TS='',TSW=null,TSK='0x4AAAAAAGp_oeUi94FWIB3Y';
- function tsInit(){if(TSW!==null||!window.turnstile)return;try{TSW=window.turnstile.render('#tsw',{sitekey:TSK,appearance:'interaction-only',size:'flexible',language:LANG,
-   callback:function(t){TS=t},'expired-callback':function(){TS='';try{window.turnstile.reset(TSW)}catch(e){}},'error-callback':function(){TS='';return true}})}catch(e){}}
- function tsFresh(){TS='';try{if(TSW!==null)window.turnstile.reset(TSW)}catch(e){}}
- function tsToken(cb){if(sid||TK)return cb('');tsInit();var n=0;(function wait(){if(TS||n++>(window.turnstile?40:15))return cb(TS);tsInit();setTimeout(wait,200)})()}
- window.__tsLoad=tsInit;
- (function(){var x=document.createElement('script');x.async=true;x.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsLoad';document.head.appendChild(x)})();
+ // 30.12.2026 (Игорь: «проверка постоянно выскакивает»): окошко не живёт на странице. Проверяем один раз на разговор — когда гость взялся писать;
+ // после первого ответа, по истечении жетона и у автора с ключом виджет убран. Сервер проверяет как раньше.
+ var TSI=false;
+ function tsInit(){if(sid||TK||TSW!==null||!window.turnstile)return;try{TSW=window.turnstile.render('#tsw',{sitekey:TSK,appearance:'interaction-only',size:'flexible',language:LANG,
+   callback:function(t){TS=t;TSI=false},'before-interactive-callback':function(){TSI=true},'expired-callback':function(){tsFresh()},'error-callback':function(){TS='';return true}})}catch(e){}}
+ function tsFresh(){TS='';TSI=false;try{if(TSW!==null)window.turnstile.remove(TSW)}catch(e){}TSW=null}
+ function tsToken(cb){if(sid||TK)return cb('');tsInit();var n=0;(function wait(){if(TS||n++>(TSI?300:window.turnstile?40:15))return cb(TS);tsInit();setTimeout(wait,200)})()}
+ $('tin').addEventListener('focus',tsInit);
+ (function(){var x=document.createElement('script');x.async=true;x.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';document.head.appendChild(x)})();
  function ask(text,room,demo){
   text=(text||'').trim();if(room)setRoom(room);if(busy||!text||B.classList.contains('closed'))return;nav(false);
   start();add(text,'u');lock(true);
