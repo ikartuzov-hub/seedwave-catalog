@@ -100,6 +100,7 @@ button,input,textarea{font:inherit}
  <nav class="snav">
   <div class="slab">{{halls}}</div>
   <button class="hall" type="button" data-room="hub" data-q="{{h_hub_q}}"><b>{{h_hub}}</b><small>{{h_hub_s}}</small></button>
+  <button class="hall" type="button" data-room="apo" data-q="{{h_apo_q}}"><b>{{h_apo}}</b><small>{{h_apo_s}}</small></button>
   <button class="hall" type="button" data-room="lis" data-q="{{h_lis_q}}"><b>{{h_lis}}</b><small>{{h_lis_s}}</small></button>
   <button class="hall" type="button" data-room="bib" data-q="{{h_bib_q}}"><b>{{h_bib}}</b><small>{{h_bib_s}}</small></button>
   <button class="hall" type="button" data-room="own" data-q="{{h_own_q}}"><b>{{h_own}}</b><small>{{h_own_s}}</small></button>
@@ -212,6 +213,7 @@ body.hasvid .empty{min-height:0;justify-content:flex-start;gap:8px}
     <p class="htip">{{halls_tip}}</p>
     <div class="hg">
      <button class="hall" type="button" data-room="hub" data-q="{{h_hub_q}}"><b>{{h_hub}}</b><small>{{hg_hub_s}}</small></button>
+     <button class="hall" type="button" data-room="apo" data-q="{{h_apo_q}}"><b>{{hg_apo}}</b><small>{{hg_apo_s}}</small></button>
      <button class="hall" type="button" data-room="lis" data-q="{{h_lis_q}}"><b>{{hg_lis}}</b><small>{{hg_lis_s}}</small></button>
      <button class="hall" type="button" data-room="bib" data-q="{{h_bib_q}}"><b>{{h_bib}}</b><small>{{hg_bib_s}}</small></button>
      <button class="hall" type="button" data-room="own" data-q="{{h_own_q}}"><b>{{h_own}}</b><small>{{hg_own_s}}</small></button>
@@ -279,6 +281,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  .hg .hall{margin:0;text-align:center;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:8px 6px;min-height:52px}
  .hg .hall b{font-size:15px}.hg .hall small{font-size:12.5px}
  .hg .hall[aria-current=true]{box-shadow:none;border-color:var(--accent)}
+ .hg .hall:last-child:nth-child(odd){grid-column:1/-1}
  body.hasvid .pills{display:none}
  body.fresh:not(.nav) .pfing{display:block;position:absolute;left:34px;top:46px;font-size:26px;line-height:1;z-index:12;pointer-events:none;opacity:0;animation:pfing 1.1s ease-in-out 1.2s 7}
  body.fresh #menu{animation:blink 2.2s ease-in-out 4}
@@ -548,13 +551,13 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  // Видео Залов (07.12.2026, решение Игоря): вошёл в Зал — Аватар говорит с лицом, окно большое; договорил — маленькое.
  // Без «привет» (приветствие только во вступлении). Текст ролика идёт строкой; в зале «Свой Аватар» — серия из четырёх роликов кнопками.
  // Ролика на язык нет — зал работает как раньше, ответом Аватара.
- var HV={};['hub','bib','own1','own2','own3','own4'].forEach(function(k){if(!L['hv_'+k])return;fetch('/avatar/v/'+k+'-'+LANG+'.mp4',{method:'HEAD'}).then(function(r){if(r.ok&&/video/.test(r.headers.get('content-type')||''))HV[k]=1}).catch(function(){})});
+ var HV={};['hub','apo','bib','own1','own2','own3','own4'].forEach(function(k){if(!L['hv_'+k])return;fetch('/avatar/v/'+k+'-'+LANG+'.mp4',{method:'HEAD'}).then(function(r){if(r.ok&&/video/.test(r.headers.get('content-type')||''))HV[k]=1}).catch(function(){})});
  function hallVideo(k,room,from){
   if(busy||B.classList.contains('closed'))return;nav(false);if(room)setRoom(room);start();
   if(sayNow)try{sayNow.pause()}catch(e){}
   document.querySelectorAll('.tm.hv video').forEach(function(x){x.pause();try{x.dispatchEvent(new Event('hvfull'))}catch(e){}});if(from)from.classList.add('seen');
   var d=document.createElement('div');d.className='tm a hv';var box=document.createElement('div');
-  box.innerHTML='<div class="vwin big"><video playsinline preload="auto" poster="/avatar/v/intro-poster.jpg"></video></div><div class="hvt"></div><div class="hvn"></div>';
+  box.innerHTML='<div class="vwin big"><video playsinline preload="auto" poster="/avatar/v/'+(k==='apo'?'apo':'intro')+'-poster.jpg"></video></div><div class="hvt"></div><div class="hvn"></div>';
   d.appendChild(box);log.appendChild(d);
   var v=box.querySelector('video'),w=box.querySelector('.vwin'),tx=box.querySelector('.hvt'),nx=box.querySelector('.hvn'),S=L['hv_'+k],tt=null,typed=false;
   var lab=vctl(w,v);
@@ -575,7 +578,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   v.addEventListener('ended',function(){full();w.classList.remove('big');v.load();mode();lab();settle()});
   w.addEventListener('click',function(){if(v.paused){v.muted=UMUTE;v.currentTime=0;v.play()}else if(v.muted)soundOn();else soundOff()});
   // Кнопка-ссылка в сам Зал (07.12.2026, вопрос Игоря): после рассказа гость одним нажатием открывает Хаб, Библиотеку или страницу проекта.
-  var GO={hub:'/hub/?lang='+LANG,bib:'/biblioteca/'+(LANG==='pt'?'':LANG+'/'),own:'/avatar/'+LANG+'/about/'}[room];
+  var GO={hub:'/hub/?lang='+LANG,apo:'https://painel.seedwave.pt/'+LANG+'/',bib:'/biblioteca/'+(LANG==='pt'?'':LANG+'/'),own:'/avatar/'+LANG+'/about/'}[room];
   if(GO&&L['go_'+room]){var ga=document.createElement('a');ga.href=GO;ga.target='_blank';ga.rel='noopener';ga.textContent=L['go_'+room];ga.addEventListener('click',function(){track('avatar_chat_hallgo',{room:room})});nx.appendChild(ga)}
   if(room==='own'&&k==='own1')['own2','own3','own4'].forEach(function(q){if(!HV[q])return;var b=document.createElement('button');b.type='button';b.textContent=L['ht_'+q];b.addEventListener('click',function(){hallVideo(q,'own',b)});nx.appendChild(b)});
   v.src='/avatar/v/'+k+'-'+LANG+'.mp4';v.volume=VOL;v.muted=UMUTE;lab();
@@ -618,7 +621,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  })();
  // Вход прямо в зал по ссылке (Лис, LisDemBot, карточка Хаба): /avatar/{язык}/?room=lis — Аватар сразу в зале Лиса.
  (function(){var r=null;try{r=new URLSearchParams(location.search).get('room')||(location.hash==='#lis'?'lis':null)}catch(e){}
-  if(['lis','hub','bib','own'].indexOf(r)<0||sess>=MAXS)return;track('avatar_chat_deeplink',{room:r});
+  if(['lis','hub','apo','bib','own'].indexOf(r)<0||sess>=MAXS)return;track('avatar_chat_deeplink',{room:r});
   // 24.12.2026 (решение Игоря): Хаб и Библиотека ведут гостя прямо к Аватару; pn — название проекта с карточки Хаба.
   var pn='';try{pn=(new URLSearchParams(location.search).get('pn')||'').replace(/[<>\u0000-\u001f]/g,' ').trim().slice(0,90)}catch(e){}
   var PQ={ru:'Мне интересен проект «%». Как в него войти?',en:'I’m interested in the project “%”. How can I join?',pt:'Tenho interesse no projeto «%». Como posso entrar?',es:'Me interesa el proyecto «%». ¿Cómo puedo entrar?',de:'Mich interessiert das Projekt „%“. Wie kann ich einsteigen?'};

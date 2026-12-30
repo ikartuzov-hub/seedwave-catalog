@@ -319,10 +319,33 @@ SUP_HELLO = {'ru': 'Ты со страницы «{p}». Напиши или ск
 for _l in U:
     U[_l]['sup_hello'] = SUP_HELLO[_l]
 
+# 30.12.2026 — зал «Субсидии малому бизнесу» (решение Игоря 16:14–18:24): сразу после Хаба, над Лисом; Деловой Аватар в костюме,
+# обращение на «вы»; ролик apo-{язык}.mp4 — текущая программа Base Territorial (до 19.02.2027), с 20.02.2027 сменить на универсальный
+# (текст hv_apo и файлы). Цифры — из Табло (painel.seedwave.pt); карточка контакта — «Вопрос лично Игорю» (more:igor).
+APO = {
+"ru": dict(h_apo="Субсидии малому бизнесу", h_apo_s="Мадейра: что открыто сейчас и подходит ли вам", h_apo_q="Какие субсидии сейчас открыты для малого бизнеса на Мадейре?",
+ hg_apo="Субсидии", hg_apo_s="малому бизнесу", go_apo="Открыть Табло субсидий →",
+ hv_apo="Сейчас на Мадейре открыта программа для микро- и малых компаний: регион безвозвратно покрывает половину вложений. Проект от двадцати пяти до трёхсот тысяч евро: оборудование, техника, программы, работы под проект. В Порту-Мониш, Сан-Висенти, Сантане и на Порту-Санту ставка шестьдесят процентов. Заявки принимают до девятнадцатого февраля. Расходы до подачи не засчитываются, поэтому сначала заявка, потом покупки. Напишите ниже, чем занимаетесь и что планируете купить. Разберу условия под ваш случай."),
+"pt": dict(h_apo="Apoios às pequenas empresas", h_apo_s="Madeira: o que está aberto agora e se serve para si", h_apo_q="Que apoios estão abertos agora para pequenas empresas na Madeira?",
+ hg_apo="Apoios", hg_apo_s="às pequenas empresas", go_apo="Abrir o Painel de Apoios →",
+ hv_apo="Está aberto na Madeira um programa para micro e pequenas empresas: a Região cobre, a fundo perdido, metade do investimento. Projetos de vinte e cinco mil a trezentos mil euros: equipamento, máquinas, software e obras ligadas ao projeto. No Porto Moniz, em São Vicente, em Santana e no Porto Santo, a taxa é de sessenta por cento. As candidaturas estão abertas até dezanove de fevereiro. As despesas feitas antes da candidatura não contam: primeiro a candidatura, depois as compras. Escreva abaixo o que faz e o que pretende comprar. Analiso as condições para o seu caso."),
+"en": dict(h_apo="Grants for small business", h_apo_s="Madeira: what is open now and whether it fits you", h_apo_q="Which grants are open right now for small businesses in Madeira?",
+ hg_apo="Grants", hg_apo_s="for small business", go_apo="Open the grants board →",
+ hv_apo="Right now Madeira has an open programme for micro and small companies: the Region covers half of your investment as a non-repayable grant. Projects from twenty-five thousand to three hundred thousand euros: equipment, machinery, software, and works tied to the project. In Porto Moniz, São Vicente, Santana and Porto Santo the rate is sixty percent. Applications are open until the nineteenth of February. Costs paid before you apply don’t count, so apply first, buy after. Write below what you do and what you plan to buy. I’ll go through the conditions for your case."),
+"es": dict(h_apo="Ayudas a pequeñas empresas", h_apo_s="Madeira: qué está abierto ahora y si le encaja", h_apo_q="¿Qué ayudas hay abiertas ahora para pequeñas empresas en Madeira?",
+ hg_apo="Ayudas", hg_apo_s="a pequeñas empresas", go_apo="Abrir el panel de ayudas →",
+ hv_apo="Ahora mismo hay en Madeira un programa abierto para microempresas y pequeñas empresas: la Región cubre a fondo perdido la mitad de la inversión. Proyectos de veinticinco mil a trescientos mil euros: equipos, maquinaria, software y obras vinculadas al proyecto. En Porto Moniz, São Vicente, Santana y Porto Santo el porcentaje es del sesenta por ciento. Las solicitudes se aceptan hasta el diecinueve de febrero. Los gastos anteriores a la solicitud no cuentan: primero la solicitud, después las compras. Escriba abajo a qué se dedica y qué piensa comprar. Analizo las condiciones para su caso."),
+"de": dict(h_apo="Förderung für kleine Unternehmen", h_apo_s="Madeira: was jetzt offen ist und ob es zu Ihnen passt", h_apo_q="Welche Förderungen sind auf Madeira gerade für kleine Unternehmen offen?",
+ hg_apo="Förderung", hg_apo_s="für kleine Unternehmen", go_apo="Fördertafel öffnen →",
+ hv_apo="Auf Madeira läuft gerade ein Förderprogramm für Kleinst- und Kleinunternehmen: Die Region übernimmt die Hälfte der Investition als nicht rückzahlbaren Zuschuss. Projekte von fünfundzwanzigtausend bis dreihunderttausend Euro: Ausstattung, Maschinen, Software und Bauarbeiten für das Projekt. In Porto Moniz, São Vicente, Santana und auf Porto Santo sind es sechzig Prozent. Anträge sind bis zum neunzehnten Februar möglich. Ausgaben vor der Antragstellung zählen nicht, also erst der Antrag, dann der Einkauf. Schreiben Sie unten, was Sie machen und was Sie anschaffen möchten. Ich prüfe die Bedingungen für Ihren Fall."),
+}
+assert set(APO["ru"]) == set(APO["pt"]) == set(APO["en"]) == set(APO["es"]) == set(APO["de"]), "ключи зала Субсидий разошлись"
+for _l in U: U[_l].update(APO[_l])
+
 JSKEYS = ["sup_hello", "sh_txt", "hello", "writing", "err", "end_h", "end_t", "end_btn", "guide_note_t", "m_hub", "mp_hub", "m_bib", "mp_bib", "m_own", "mp_own", "m_send", "mp_send", "m_proj", "mp_proj", "m_igor", "mp_igor", "more_ph_igor", "more_ok_igor",
           "more_ph", "more_go", "more_small", "more_ok", "more_err", "more_sent", "more_tg_t", "more_tg", "fin",
           "v_on", "v_off", "v_again", "mic_on", "wait_any", "wait_hub", "wait_bib", "wait_own",
-          "go_hub", "go_bib", "go_own", "go_lis", "h_lis_q", "lq0", "lq1", "lq2", "lq3", "lq4", "lx1", "lx2", "wait_demo", "m_lis", "mp_lis", "lisq1", "lisq2", "lisq3", "wait_lis", "hv_hub", "hv_bib", "hv_own1", "hv_own2", "hv_own3", "hv_own4", "ht_own2", "ht_own3", "ht_own4"]
+          "go_hub", "go_bib", "go_own", "go_lis", "h_lis_q", "lq0", "lq1", "lq2", "lq3", "lq4", "lx1", "lx2", "wait_demo", "m_lis", "mp_lis", "lisq1", "lisq2", "lisq3", "wait_lis", "hv_hub", "hv_apo", "go_apo", "h_apo_q", "hv_bib", "hv_own1", "hv_own2", "hv_own3", "hv_own4", "ht_own2", "ht_own3", "ht_own4"]
 RAW = {"s_open_tx", "guide_note"}  # в словаре уже размечено
 
 tpl = (ROOT / "_src" / "chat" / "page.html").read_text(encoding="utf-8")
