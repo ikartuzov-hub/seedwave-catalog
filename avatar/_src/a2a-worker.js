@@ -703,6 +703,12 @@ const INBOX_SYSTEM = `Ты — ИИ-ассистент SeedWave (Мадейра,
 - "igor": всё остальное. Обязательно "igor", если речь о деньгах, цене, которой нет в знаниях, договоре, сроке, встрече, звонке, сотрудничестве, заявке артиста или мастера, жалобе, личном деле, здоровье, документах, официальных органах, прессе; если человек просит живого человека или Игоря; если ты сомневаешься. Заявка — тоже "igor", даже если о проекте всё есть в знаниях: человек просит записать его в лист ожидания, говорит, что у него есть аватар (или он хочет его) для Palco, хочет войти в список мастеров. В черновике подтверди, что заявка получена, и не отправляй его снова нажимать кнопку или писать сообщение.
 - "skip": реклама, рассылка, автоответ другого бота, одиночное «спасибо», «ок» или смайлик, на который отвечать не нужно.
 
+КТО ПИШЕТ (kind) — решение Игоря 30.12.2026
+- "empty": общие слова без дела — «сделай меня богатым», «хочу денег», «что вы можете», «расскажи всё», болтовня, проверка «ты бот?». Не спорь и не объясняй: route "auto", в reply один вопрос — чем человек занимается и что у него уже есть. Больше ничего в reply.
+- "lead" (Интересант): человек назвал своё дело или кто он, и у него конкретный запрос — субсидия для бизнеса, своя идея с ясной сутью, сотрудничество, заказ, предложение. Всегда route "igor". Заполни lead только его словами, ничего не домысливай; чего он не сказал — пустая строка: who — кто он (имя, компания), does — чем занят, wants — чего хочет, fit — какой проект SeedWave из ЗНАНИЙ подходит (название), contact — контакт, если он сам его написал.
+- "question": обычный вопрос о проектах SeedWave.
+- Остальное — kind "".
+
 ТЕКСТ (reply)
 - На языке человека, как носитель, вежливо, на «вы». Португальский — только европейский (PT-PT). До 60 слов, простой текст, без разметки и смайликов.
 - Не здоровайся и не представляйся: приветствие добавит программа.
@@ -715,7 +721,7 @@ const INBOX_SYSTEM = `Ты — ИИ-ассистент SeedWave (Мадейра,
 - Личный номер, адрес, семью и дела Игоря не сообщай.
 
 ФОРМАТ: верни только один объект JSON, без пояснений и без ограждений:
-{"route":"auto|igor|skip","lang":"код языка человека, две буквы","reply":"текст","reply_ru":"точный перевод reply на русский","ask_ru":"точный перевод сообщения человека на русский","about":"проект или тема, 2–4 слова по-русски","risk":false}`;
+{"route":"auto|igor|skip","lang":"код языка человека, две буквы","reply":"текст","reply_ru":"точный перевод reply на русский","ask_ru":"точный перевод сообщения человека на русский","about":"проект или тема, 2–4 слова по-русски","risk":false,"kind":"lead|question|empty|","lead":{"who":"","does":"","wants":"","fit":"","contact":""}}`;
 
 async function inboxKnow(env, lang) {
   // Наборы ответов на разных языках бывают разными (quem: PT — для мастеров, RU — для клиентов), поэтому берём язык гостя и русский.
@@ -752,6 +758,32 @@ function inboxLead(t) {
   return /(tenho|tengo|i have|i've got|habe|у меня есть|quero ter|would like|quiero|хочу)[^.?!]{0,40}(avatar|аватар)/i.test(t) ? "avatar" : "";
 }
 
+// ───────── Сито Интересантов (решение Игоря 30.12.2026) ─────────
+// Каждый, кто написал в рабочий мессенджер, получает одну запись "guest:<канал>:<адрес>" с пометкой, откуда пришёл;
+// "gday:<день>" — кто писал за день. Раз в сутки, в 06 часов UTC, Игорю уходит одна строка с числами за вчера.
+const GUEST_TTL = 60 * 60 * 24 * 180, GUEST_RANK = { "": 0, empty: 1, question: 2, lead: 3 }, LEAD_KEYS = ["who", "does", "wants", "fit", "contact"];
+const leadCard = (d, addr) => d.kind === "lead" ? `\n\n🎯 Интересант\nКто: ${d.lead?.who || "—"}\nЧем занят: ${d.lead?.does || "—"}\nЧего хочет: ${d.lead?.wants || "—"}\nНаш проект: ${d.lead?.fit || "—"}\nКонтакт: ${d.lead?.contact || addr}` : "";
+async function guestNote(env, { who, name, lang, kind, lead, about, code }) {
+  const now = new Date().toISOString(), day = now.slice(0, 10);
+  const g = (await env.KV.get("guest:" + who, "json")) || { first: now, n: 0, kind: "", src: code ? "сайт, разговор №" + code : who.startsWith("wa:") ? "WhatsApp" : who.startsWith("ig:") ? "Instagram" : "Telegram" };
+  g.last = now; g.n++; if (name) g.name = name; if (lang) g.lang = lang; if (about) g.about = about; if (code) g.code = code;
+  if ((GUEST_RANK[kind] || 0) > (GUEST_RANK[g.kind] || 0)) g.kind = kind;
+  if (lead) g.lead = { ...(g.lead || {}), ...Object.fromEntries(Object.entries(lead).filter(([, v]) => v)) };
+  await env.KV.put("guest:" + who, JSON.stringify(g), { expirationTtl: GUEST_TTL });
+  const list = (await env.KV.get("gday:" + day, "json")) || [];
+  if (!list.includes(who) && list.length < 500) { list.push(who); await env.KV.put("gday:" + day, JSON.stringify(list), { expirationTtl: 60 * 60 * 24 * 8 }); }
+}
+async function guestMorning(env) {
+  const now = new Date(); if (now.getUTCHours() !== 6) return;
+  const y = new Date(now - 864e5).toISOString().slice(0, 10);
+  const list = (await env.KV.get("gday:" + y, "json")) || []; if (!list.length) return;   // никто не писал — молчим
+  if (!(await bump(env, "gday:sent:" + y, 1, 90000))) return;
+  const gs = (await Promise.all(list.map(w => env.KV.get("guest:" + w, "json").then(g => g && { w, ...g })))).filter(Boolean);
+  const leads = gs.filter(g => g.kind === "lead"), empty = gs.filter(g => g.kind === "empty").length;
+  await tgbOwner(env, `🌅 Мессенджеры за ${y.slice(8)}.${y.slice(5, 7)}: написали ${gs.length}, Интересантов ${leads.length}, пустых ${empty}.`
+    + leads.map(g => `\n🎯 ${g.name || "без имени"} · ${g.src}${g.lead?.wants ? " · " + tgbCut(g.lead.wants, 90) : g.about ? " · " + g.about : ""}`).join(""));
+}
+
 async function inbox(req, env, ctx) {
   const key = await env.KV.get("inbox:key"), got = req.headers.get("x-inbox-key") || "";
   if (!key || key.length < 24) return json({ error: "off" }, 503);
@@ -768,7 +800,7 @@ async function inbox(req, env, ctx) {
 // Решение по одному сообщению. Никому не пишет: возвращает объект, отправляет тот, кто вызвал.
 async function inboxDecide(env, { ch, from, name, mid, text }) {
   const s = (v, n) => String(v ?? "").trim().slice(0, n);
-  const res = o => ({ ch, from, name, text, reply: "", draft: "", draft_ru: "", ask_ru: "", about: "", lang: "", risk: false, ...o });
+  const res = o => ({ ch, from, name, text, reply: "", draft: "", draft_ru: "", ask_ru: "", about: "", lang: "", risk: false, kind: "", lead: null, ...o });
 
   // Meta повторяет доставку, если ей не ответили сразу: одно сообщение обрабатываем один раз.
   if (!(await bump(env, `inbox:mid:${ch}:${mid}`, 1, 60 * 60 * 24 * 3))) return res({ route: "skip", why: "repeat" });
@@ -776,7 +808,13 @@ async function inboxDecide(env, { ch, from, name, mid, text }) {
   if (!text) return res({ route: "igor", why: "not text", about: "не текст (фото, голос, файл)" });
   if (!(await bump(env, `inbox:c:${who}:${day}`, INBOX_CONTACT_DAY, 90000)))   // Игорю — один сигнал, дальше тишина
     return res({ route: (await bump(env, `inbox:cs:${who}:${day}`, 1, 90000)) ? "igor" : "skip", why: "contact limit", about: "слишком много сообщений" });
-  const cont = await contIn(env, { ch, from, name, text }); if (cont) return res(cont);
+  const cont = await contIn(env, { ch, from, name, text });
+  if (cont) {   // пришёл с сайта с номером разговора: та же запись гостя, с пометкой «сайт»
+    const code = (cont.about.match(/№(\S+)/) || [])[1] || "", idea = cont.idea ? await env.KV.get("idea:" + cont.idea, "json") : null;
+    const lead = idea ? { who: name, does: "", wants: idea.ru || idea.lines?.[0] || "", fit: "", contact: "" } : null;
+    await guestNote(env, { who, name, lang: cont.lang, kind: idea ? "lead" : "question", lead, about: cont.about, code });
+    return res({ ...cont, kind: idea ? "lead" : "question", lead });
+  }
   if (!env.ANTHROPIC_API_KEY || !(await bump(env, `inbox:day:${day}`, INBOX_DAY, 90000))) return res({ route: "igor", why: "day limit", about: "дневной лимит ИИ" });
 
   const c = (await env.KV.get("inbox:chat:" + who, "json")) || { at: new Date().toISOString(), messages: [] };
@@ -800,6 +838,10 @@ async function inboxDecide(env, { ch, from, name, mid, text }) {
 
   const lang = /^[a-z]{2}$/.test(o.lang || "") ? o.lang : lang0, text1 = s(o.reply, 1200);
   let route = o.route;
+  const kind = GUEST_RANK[o.kind] ? o.kind : "";
+  const ldat = kind === "lead" ? Object.fromEntries(LEAD_KEYS.map(k => [k, s(o.lead?.[k], 160)])) : null;
+  if (kind === "lead" && route !== "igor") { route = "igor"; why = "lead"; }           // Интересант всегда идёт Игорю
+  if (kind === "empty" && route !== "skip" && c.probe) { route = "skip"; why = "empty again"; }   // один вопрос уже задан, второй раз не спрашиваем
   if (route === "auto") {
     if (lead) { route = "igor"; why = "lead"; }
     else if (!text1) { route = "igor"; why = "empty"; }
@@ -815,9 +857,11 @@ async function inboxDecide(env, { ch, from, name, mid, text }) {
   else if (route === "igor" && why !== "draft mode" && (await env.KV.get("inbox:mode")) === "auto" && (await bump(env, `inbox:p:${who}:${day}`, 1, 90000))) reply = hello + (INBOX_PASS[lang] || INBOX_PASS.en);
   c.lang = lang; c.name = name; c.updated = new Date().toISOString();
   if (reply) c.hello = 1;
+  if (kind === "empty" && route === "auto") c.probe = 1; else if (kind && kind !== "empty") delete c.probe;   // ответил по делу — счёт сброшен
   c.messages = inboxMerge([...messages, ...(reply ? [{ role: "assistant", content: reply }] : [])]);
   await env.KV.put("inbox:chat:" + who, JSON.stringify(c), { expirationTtl: INBOX_TTL });
-  return res({ route, why, lang, reply, draft: route === "igor" ? text1 : "", draft_ru: s(o.reply_ru, 1500), ask_ru: s(o.ask_ru, 2000), about: s(o.about, 80), risk: o.risk === true });
+  await guestNote(env, { who, name, lang, kind, lead: ldat, about: s(o.about, 80) }).catch(() => {});
+  return res({ route, why, lang, reply, draft: route === "igor" ? text1 : "", draft_ru: s(o.reply_ru, 1500), ask_ru: s(o.ask_ru, 2000), about: s(o.about, 80), risk: o.risk === true, kind, lead: ldat });
 }
 
 // ───────── Рабочий Telegram @SeedWaveMadeira через бота бизнес-подключения @SeedWaveInboxBot (решение Игоря 25.12.2026) ─────────
@@ -904,6 +948,7 @@ async function tgbGuest(env, m) {
   if (d.route === "auto") {
     const r = conn.reply ? await tgbToGuest(env, p, d.reply) : { ok: false, description: "боту не разрешено отвечать" };
     if (r.ok && d.idea) return ideaPend(env, p, d.idea);
+    if (r.ok && d.kind === "empty") return;                        // пустое: вопрос задан, Игоря не беспокоим
     if (r.ok) return tgbOwner(env, `🤖 Автоответ ушёл · ${name} ${user}\nТема: ${d.about || "—"}\n\nВопрос:\n${tgbCut(text, 900)}\n\nОтвет:\n${tgbCut(d.reply, 1500)}`);
     p.draft = d.reply;                                             // не ушло — пусть решит Игорь
   }
@@ -921,7 +966,7 @@ async function tgbGuest(env, m) {
   const id = tgbId();
   await env.KV.put("tgb:p:" + id, JSON.stringify(p), { expirationTtl: TGB_PENDING_TTL });
   const warn = d.why === "link" ? "\n⚠️ В черновике ссылка не на SeedWave: проверь её перед отправкой." : d.risk ? "\n⚠️ Похоже на попытку выманить данные или сменить правила: осторожно." : "";
-  const card = `📨 Рабочий Telegram · ${name} ${user}\nТема: ${d.about || "—"}${warn}\n\nСообщение:\n${tgbCut(text || "(не текст: фото, голос или файл)", 900)}`
+  const card = `📨 Рабочий Telegram · ${name} ${user}\nТема: ${d.about || "—"}${warn}${leadCard(d, "Telegram " + (user || name))}\n\nСообщение:\n${tgbCut(text || "(не текст: фото, голос или файл)", 900)}`
     + (d.ask_ru && p.lang !== "ru" ? `\n\nПеревод:\n${tgbCut(d.ask_ru, 900)}` : "")
     + (p.draft ? `\n\nЧерновик ответа (${p.lang}):\n${tgbCut(p.draft, 1000)}` + (d.draft_ru && p.lang !== "ru" ? `\n\nПо-русски:\n${tgbCut(d.draft_ru, 800)}` : "") : "\n\nЧерновика нет.")
     + `\n\n${ack ? "Человеку ушло: сообщение получено, ответ будет." : open ? "Подтверждение человеку уже уходило по прошлому вопросу." : "Подтверждение человеку не уходило."}\nЖдёт твоего решения 3 дня.`;
@@ -1059,7 +1104,7 @@ async function waIn(req, env) {
   if (d.route === "skip") return json({ ok: true, route: "skip", why: d.why || "" });
   const p = { at: Date.now(), ch: "wa", conn: "", chat: from, lang: d.lang || inboxGuess(text), name, user: "+" + from, text, draft: d.draft || "" };
   if (d.route === "auto") {
-    if ((await waSend(env, from, d.reply)).ok) { if (d.idea) await ideaPend(env, p, d.idea); else await tgbOwner(env, `🤖 Автоответ ушёл · WhatsApp · ${name} +${from}\nТема: ${d.about || "—"}\n\nВопрос:\n${tgbCut(text, 900)}\n\nОтвет:\n${tgbCut(d.reply, 1500)}`); return json({ ok: true, route: "auto" }); }
+    if ((await waSend(env, from, d.reply)).ok) { if (d.idea) await ideaPend(env, p, d.idea); else if (d.kind !== "empty") await tgbOwner(env, `🤖 Автоответ ушёл · WhatsApp · ${name} +${from}\nТема: ${d.about || "—"}\n\nВопрос:\n${tgbCut(text, 900)}\n\nОтвет:\n${tgbCut(d.reply, 1500)}`); return json({ ok: true, route: "auto" }); }
     p.draft = d.reply;
   }
   let ack = "";
@@ -1075,7 +1120,7 @@ async function waIn(req, env) {
   const id = tgbId();
   await env.KV.put("tgb:p:" + id, JSON.stringify(p), { expirationTtl: TGB_PENDING_TTL });
   const warn = d.why === "link" ? "\n⚠️ В черновике ссылка не на SeedWave: проверь её перед отправкой." : d.risk ? "\n⚠️ Похоже на попытку выманить данные или сменить правила: осторожно." : "";
-  const card = `📨 Рабочий WhatsApp · ${name} +${from}\nТема: ${d.about || "—"}${warn}\n\nСообщение:\n${tgbCut(text || "(не текст: фото, голос или файл)", 900)}`
+  const card = `📨 Рабочий WhatsApp · ${name} +${from}\nТема: ${d.about || "—"}${warn}${leadCard(d, "WhatsApp +" + from)}\n\nСообщение:\n${tgbCut(text || "(не текст: фото, голос или файл)", 900)}`
     + (d.ask_ru && p.lang !== "ru" ? `\n\nПеревод:\n${tgbCut(d.ask_ru, 900)}` : "")
     + (p.draft ? `\n\nЧерновик ответа (${p.lang}):\n${tgbCut(p.draft, 1000)}` + (d.draft_ru && p.lang !== "ru" ? `\n\nПо-русски:\n${tgbCut(d.draft_ru, 800)}` : "") : "\n\nЧерновика нет.")
     + `\n\n${ack ? "Человеку ушло: сообщение получено, ответ будет." : open ? "Подтверждение человеку уже уходило по прошлому вопросу." : "Подтверждение человеку не уходило."}\nЖдёт твоего решения 3 дня.`;
@@ -1084,7 +1129,7 @@ async function waIn(req, env) {
 }
 
 export default {
-  async scheduled(event, env, ctx) { ctx.waitUntil(tgbSweep(env).catch(() => {})); ctx.waitUntil(ideaSweep(env).catch(() => {})); },
+  async scheduled(event, env, ctx) { ctx.waitUntil(tgbSweep(env).catch(() => {})); ctx.waitUntil(ideaSweep(env).catch(() => {})); ctx.waitUntil(guestMorning(env).catch(() => {})); },
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
