@@ -134,6 +134,8 @@ body.started .empty{display:none}
 .vwin{position:relative;width:min(240px,62vw);aspect-ratio:1;border-radius:22px;overflow:hidden;background:#8d9299;border:1px solid var(--line);cursor:pointer}
 .vwin[hidden]{display:none}
 .vwin video{width:100%;height:100%;object-fit:cover;display:block}
+/* 30.12.2026 (Игорь, телефон): ролик кончился — чёрный экран на iPhone. Конец показываем картинкой, video.load() не зовём. */
+.vwin{background-size:cover;background-position:center}.vwin.done video{opacity:0}
 .vwin{transition:width .45s cubic-bezier(.2,.8,.2,1),border-radius .45s}
 .vwin.big{width:min(460px,46vw,62dvh)}
 @media (max-width:860px){.vwin.big{width:min(330px,84vw,44dvh)}}
@@ -416,8 +418,8 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   var src='/avatar/v/intro-'+LANG+'.mp4';
   fetch(src,{method:'HEAD'}).then(function(r){
    if(!r.ok||!/video/.test(r.headers.get('content-type')||''))return;
-   vid.poster='/avatar/v/intro-poster.jpg';vid.src=src;vwin.hidden=false;$('vnote').hidden=false;B.classList.add('hasvid');
-   vid.addEventListener('ended',function(){vid.load();vid.dataset.done='1';vlabel()});
+   vid.poster='/avatar/v/intro-poster.jpg';vwin.style.backgroundImage='url(/avatar/v/intro-poster.jpg)';vid.addEventListener('playing',function(){vwin.classList.remove('done')});vid.src=src;vwin.hidden=false;$('vnote').hidden=false;B.classList.add('hasvid');
+   vid.addEventListener('ended',function(){vwin.classList.add('done');vid.dataset.done='1';vlabel()});
    vid.addEventListener('playing',function(){if(vid.currentTime<.5)vtype(((vid.duration||12)-1)*1000)});
    vwin.addEventListener('click',function(){
     if(vid.ended||vid.paused){delete vid.dataset.done;UMUTE=false;vid.muted=false;vid.currentTime=0;vid.play();gpaint();track('avatar_chat_video',{act:'sound'})}
@@ -551,7 +553,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
  // Видео Залов (07.12.2026, решение Игоря): вошёл в Зал — Аватар говорит с лицом, окно большое; договорил — маленькое.
  // Без «привет» (приветствие только во вступлении). Текст ролика идёт строкой; в зале «Свой Аватар» — серия из четырёх роликов кнопками.
  // Ролика на язык нет — зал работает как раньше, ответом Аватара.
- var HV={};['hub','apo','bib','own1','own2','own3','own4'].forEach(function(k){if(!L['hv_'+k])return;fetch('/avatar/v/'+k+'-'+LANG+'.mp4',{method:'HEAD'}).then(function(r){if(r.ok&&/video/.test(r.headers.get('content-type')||''))HV[k]=1}).catch(function(){})});
+ var HV={},HVN={};['hub','apo','bib','own1','own2','own3','own4'].forEach(function(k){if(!L['hv_'+k])return;fetch('/avatar/v/'+k+'-'+LANG+'.mp4',{method:'HEAD'}).then(function(r){if(r.ok&&/video/.test(r.headers.get('content-type')||''))HV[k]=1;HVN[k]=1}).catch(function(){HVN[k]=1})});
  function hallVideo(k,room,from){
   if(busy||B.classList.contains('closed'))return;nav(false);if(room)setRoom(room);start();
   if(sayNow)try{sayNow.pause()}catch(e){}
@@ -560,7 +562,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   box.innerHTML='<div class="vwin big"><video playsinline preload="auto" poster="/avatar/v/'+(k==='apo'?'apo':'intro')+'-poster.jpg"></video></div><div class="hvt"></div><div class="hvn"></div>';
   d.appendChild(box);log.appendChild(d);
   var v=box.querySelector('video'),w=box.querySelector('.vwin'),tx=box.querySelector('.hvt'),nx=box.querySelector('.hvn'),S=L['hv_'+k],tt=null,typed=false;
-  var lab=vctl(w,v);
+  var lab=vctl(w,v);w.style.backgroundImage='url('+v.getAttribute('poster')+')';
   v.addEventListener('hvfull',function(){full()});
   // Текст ролика (07.12.2026, проверка Игоря на телефоне): строка не поднимает видео — бежит вниз и уходит в невидимую часть.
   // Ролик закончился — касание текста открывает его целиком (видео уходит вверх), второе касание возвращает видео.
@@ -573,12 +575,12 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   function type(){if(typed)return;typed=true;var n=0,step=Math.max(16,((v.duration||25)-1)*1000/S.length);tt=setInterval(function(){n++;tx.textContent=S.slice(0,n);if(n>=S.length)clearInterval(tt);fit();if(!v.paused)pin()},step)}
   function full(){clearInterval(tt);tx.textContent=S;fit()}
   function mode(){var on=!v.paused&&!v.ended;d.classList.toggle('play',on)}
-  v.addEventListener('playing',function(){w.classList.add('big');tx.classList.remove('open');type();mode();lab();settle()});
+  v.addEventListener('playing',function(){w.classList.remove('done');w.classList.add('big');tx.classList.remove('open');type();mode();lab();settle()});
   v.addEventListener('pause',function(){w.classList.remove('big');if(!v.ended&&d.nextSibling)full();mode();lab();settle()});
-  v.addEventListener('ended',function(){full();w.classList.remove('big');v.load();mode();lab();settle()});
+  v.addEventListener('ended',function(){full();w.classList.remove('big');w.classList.add('done');mode();lab();settle()});
   w.addEventListener('click',function(){if(v.paused){v.muted=UMUTE;v.currentTime=0;v.play()}else if(v.muted)soundOn();else soundOff()});
   // Кнопка-ссылка в сам Зал (07.12.2026, вопрос Игоря): после рассказа гость одним нажатием открывает Хаб, Библиотеку или страницу проекта.
-  var GO={hub:'/hub/?lang='+LANG,apo:'https://painel.seedwave.pt/'+LANG+'/',bib:'/biblioteca/'+(LANG==='pt'?'':LANG+'/'),own:'/avatar/'+LANG+'/about/'}[room];
+  var GO={hub:'/hub/?lang='+LANG,apo:'https://painel.seedwave.pt/'+(LANG==='pt'?'':LANG+'/'),bib:'/biblioteca/'+(LANG==='pt'?'':LANG+'/'),own:'/avatar/'+LANG+'/about/'}[room];
   if(GO&&L['go_'+room]){var ga=document.createElement('a');ga.href=GO;ga.target='_blank';ga.rel='noopener';ga.textContent=L['go_'+room];ga.addEventListener('click',function(){track('avatar_chat_hallgo',{room:room})});nx.appendChild(ga)}
   if(room==='own'&&k==='own1')['own2','own3','own4'].forEach(function(q){if(!HV[q])return;var b=document.createElement('button');b.type='button';b.textContent=L['ht_'+q];b.addEventListener('click',function(){hallVideo(q,'own',b)});nx.appendChild(b)});
   v.src='/avatar/v/'+k+'-'+LANG+'.mp4';v.volume=VOL;v.muted=UMUTE;lab();
@@ -637,7 +639,7 @@ body.fresh .box{animation:glow 2.2s ease-in-out infinite}
   IQ.es.fit='¿Qué ayuda encaja con mis planes?';IQ.es.own='Quiero abrir un negocio en Madeira. ¿Por dónde empiezo?';IQ.es.date='¿Qué plazos me afectan?';IQ.es.any='Tengo una idea. Quiero contarla: pregúntame lo esencial.';
   IQ.de.fit='Welche Förderung passt zu meinen Plänen?';IQ.de.own='Ich möchte auf Madeira ein Geschäft eröffnen. Womit fange ich an?';IQ.de.date='Welche Fristen gelten für mich?';IQ.de.any='Ich habe eine Idee. Ich möchte davon erzählen: Frag mich nach dem Wichtigsten.';
   var iq='';try{iq=((IQ[LANG]||IQ.en)[new URLSearchParams(location.search).get('idea')||'']||'')}catch(e){}
-  setTimeout(function(){vstop();if(r==='lis')ask(L.h_lis_q,'lis');else if(r==='hub'&&typeof iq==='string'&&iq)ask(iq,'hub');else if(r==='hub'&&pn)ask((PQ[LANG]||PQ.en).replace('%',pn),'hub');else{var hb=document.querySelector('.hall[data-room="'+r+'"]');if(hb)hb.click()}},400)})();
+  setTimeout(function(){vstop();if(r==='lis')ask(L.h_lis_q,'lis');else if(r==='hub'&&typeof iq==='string'&&iq)ask(iq,'hub');else if(r==='hub'&&pn)ask((PQ[LANG]||PQ.en).replace('%',pn),'hub');else{var hk=r==='own'?'own1':r,hn=0;(function go(){if(L['hv_'+hk]&&!HVN[hk]&&hn++<40){setTimeout(go,100);return}if(started)return;var hb=document.querySelector('.hall[data-room="'+r+'"]');if(hb)hb.click()})()}},400)})();
  // Карточка «большего» (решение Игоря 07.12.2026): Аватар контакт не просит — гость сам оставляет адрес доставки.
  // 27.12.2026 (решение Игоря): «услышан» — подтверждение идеи и продолжение в Telegram или WhatsApp с номером разговора: повторять ничего не нужно.
  var HT=({ru:{ok:'Твоя идея записана',p:'Игорь прочитает её и ответит за два дня. Куда ответить?',m:'На почту',c:'Удобнее в мессенджере? Разговор перейдёт с тобой:',t:'Продолжаем разговор №'},
