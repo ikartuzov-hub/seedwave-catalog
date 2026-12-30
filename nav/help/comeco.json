@@ -22,7 +22,7 @@
   },
   {
    "q": "Суммы точные?",
-   "a": "Нет, это «до»: считаем от минимальной зарплаты Мадейры (980 € в 2026) по правилам программы. Окончательно решает IEM."
+   "a": "Нет, это «до»: считаем от минимальной зарплаты Мадейры (980 €; с 01.01.2027 предложено 1 050 €, ещё не принято) по правилам программы. Окончательно решает IEM."
   },
   {
    "q": "Мои ответы куда-то уходят?",
@@ -44,7 +44,7 @@
   },
   {
    "q": "Os valores são exatos?",
-   "a": "Não, são «até»: calculados a partir do salário mínimo da Madeira (980 € em 2026) segundo as regras do programa. Decide o IEM."
+   "a": "Não, são «até»: calculados a partir do salário mínimo da Madeira (980 €; proposta de 1 050 € a partir de 01.01.2027, ainda por aprovar) segundo as regras do programa. Decide o IEM."
   },
   {
    "q": "As minhas respostas são enviadas?",
@@ -66,7 +66,7 @@
   },
   {
    "q": "Are the amounts exact?",
-   "a": "No, they are «up to»: based on Madeira's minimum wage (980 € in 2026) and the programme rules. The IEM decides."
+   "a": "No, they are «up to»: based on Madeira's minimum wage (980 €; 1 050 € proposed from 01.01.2027, not yet approved) and the programme rules. The IEM decides."
   },
   {
    "q": "Are my answers sent anywhere?",
@@ -88,7 +88,7 @@
   },
   {
    "q": "¿Las cuantías son exactas?",
-   "a": "No, son «hasta»: calculadas con el salario mínimo de Madeira (980 € en 2026) y las reglas del programa. Decide el IEM."
+   "a": "No, son «hasta»: calculadas con el salario mínimo de Madeira (980 €; propuesta de 1 050 € desde el 01.01.2027, aún sin aprobar) y las reglas del programa. Decide el IEM."
   },
   {
    "q": "¿Se envían mis respuestas?",
@@ -110,7 +110,7 @@
   },
   {
    "q": "Sind die Beträge genau?",
-   "a": "Nein, «bis zu»: berechnet aus dem Mindestlohn auf Madeira (980 € in 2026) und den Programmregeln. Es entscheidet das IEM."
+   "a": "Nein, «bis zu»: berechnet aus dem Mindestlohn auf Madeira (980 €; ab 01.01.2027 sind 1 050 € vorgeschlagen, noch nicht beschlossen) und den Programmregeln. Es entscheidet das IEM."
   },
   {
    "q": "Werden meine Antworten gesendet?",

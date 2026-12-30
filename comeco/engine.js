@@ -121,7 +121,7 @@
     let c = { t: T.criee_t, src: R.src.criee };
     if (reg) {
       c.st = 'ok'; c.amt = cm * m + inv;
-      c.p = fill(T.criee_ok, { mult: cm, rmmg: m, inv: invTxt('criee_inv') }) + (A.iem === 'y6' && cm === R.criee.base ? T.criee_long : '') + (A.subs === 'yes' ? T.criee_sub : '');
+      c.p = fill(T.criee_ok, { mult: cm, rmmg: m, inv: invTxt('criee_inv') }) + (A.iem === 'y6' && cm === R.criee.base ? T.criee_long : '') + (A.subs === 'yes' ? T.criee_sub : '') + (R.rmmgNext ? fill(T.criee_next, { next: NF.format(R.rmmgNext) }) : '');
     } else if (unemp && A.iem === 'no') { c.st = 'wait'; c.p = T.criee_noreg; }
     else if (unemp && A.iem === 'vol') { c.st = 'wait'; c.p = T.criee_vol; }
     else if (emp) { c.st = 'no'; c.p = T.criee_emp; }
