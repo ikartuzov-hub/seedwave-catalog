@@ -102,7 +102,7 @@ def page(l):
 <meta property="og:url" content="{url(l)}"><meta property="og:locale" content="{LOC[l]}"><meta property="og:image" content="{B}og-{l}.jpg?v={V}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(t["t"])}">
 <meta name="twitter:card" content="summary_large_image">
 {FONT}
-<script>try{{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('cerebro.theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}}catch(e){{}}</script>
+<script>try{{document.documentElement.dataset.theme={{night:'dark',dark:'dark',day:'light',light:'light'}}[new URLSearchParams(location.search).get('theme')]||localStorage.getItem('cerebro.theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}}catch(e){{}}</script>
 <style>{CSS}</style>
 <script type="application/ld+json">{ld}</script>
 </head>
