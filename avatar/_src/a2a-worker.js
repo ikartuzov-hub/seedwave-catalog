@@ -805,6 +805,7 @@ async function inboxDecide(env, { ch, from, name, mid, text }) {
   // Meta повторяет доставку, если ей не ответили сразу: одно сообщение обрабатываем один раз.
   if (!(await bump(env, `inbox:mid:${ch}:${mid}`, 1, 60 * 60 * 24 * 3))) return res({ route: "skip", why: "repeat" });
   const day = new Date().toISOString().slice(0, 10), hour = new Date().toISOString().slice(0, 13), who = `${ch}:${from}`;
+  if (!text) await guestNote(env, { who, name }).catch(() => {});
   if (!text) return res({ route: "igor", why: "not text", about: "не текст (фото, голос, файл)" });
   if (!(await bump(env, `inbox:c:${who}:${day}`, INBOX_CONTACT_DAY, 90000)))   // Игорю — один сигнал, дальше тишина
     return res({ route: (await bump(env, `inbox:cs:${who}:${day}`, 1, 90000)) ? "igor" : "skip", why: "contact limit", about: "слишком много сообщений" });
@@ -812,7 +813,7 @@ async function inboxDecide(env, { ch, from, name, mid, text }) {
   if (cont) {   // пришёл с сайта с номером разговора: та же запись гостя, с пометкой «сайт»
     const code = (cont.about.match(/№(\S+)/) || [])[1] || "", idea = cont.idea ? await env.KV.get("idea:" + cont.idea, "json") : null;
     const lead = idea ? { who: name, does: "", wants: idea.ru || idea.lines?.[0] || "", fit: "", contact: "" } : null;
-    await guestNote(env, { who, name, lang: cont.lang, kind: idea ? "lead" : "question", lead, about: cont.about, code });
+    await guestNote(env, { who, name, lang: cont.lang, kind: idea ? "lead" : "question", lead, about: cont.about, code }).catch(() => {});
     return res({ ...cont, kind: idea ? "lead" : "question", lead });
   }
   if (!env.ANTHROPIC_API_KEY || !(await bump(env, `inbox:day:${day}`, INBOX_DAY, 90000))) return res({ route: "igor", why: "day limit", about: "дневной лимит ИИ" });
@@ -834,6 +835,7 @@ async function inboxDecide(env, { ch, from, name, mid, text }) {
     if (!r.ok) why = "upstream " + r.status;
     else { const d = await r.json(); o = d.stop_reason === "max_tokens" ? null : inboxParse((d.content || []).filter(x => x.type === "text").map(x => x.text).join("\n")); if (!o) why = "bad answer"; }
   } catch (e) { why = "upstream"; }
+  if (!o) await guestNote(env, { who, name, lang: lang0 }).catch(() => {});
   if (!o) return res({ route: "igor", why, about: "ИИ не ответил", lang: lang0 });
 
   const lang = /^[a-z]{2}$/.test(o.lang || "") ? o.lang : lang0, text1 = s(o.reply, 1200);
@@ -841,7 +843,7 @@ async function inboxDecide(env, { ch, from, name, mid, text }) {
   const kind = GUEST_RANK[o.kind] ? o.kind : "";
   const ldat = kind === "lead" ? Object.fromEntries(LEAD_KEYS.map(k => [k, s(o.lead?.[k], 160)])) : null;
   if (kind === "lead" && route !== "igor") { route = "igor"; why = "lead"; }           // Интересант всегда идёт Игорю
-  if (kind === "empty" && route !== "skip" && c.probe) { route = "skip"; why = "empty again"; }   // один вопрос уже задан, второй раз не спрашиваем
+  if (kind === "empty" && route === "auto" && c.probe) { route = "skip"; why = "empty again"; }   // один вопрос уже задан, второй раз не спрашиваем
   if (route === "auto") {
     if (lead) { route = "igor"; why = "lead"; }
     else if (!text1) { route = "igor"; why = "empty"; }
