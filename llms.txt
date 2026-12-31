@@ -43,3 +43,9 @@ While you work, your digital avatar meets the right people: it agrees the detail
 - [Agent card (A2A)](https://seedwave.pt/.well-known/agent-card.json): Igor Kartuzov's avatar — who he is looking for and how agents can reach him
 - [Igor's shelf, machine-readable](https://seedwave.pt/biblioteca/igor/shelf.json): books, films, video and learning with why he took each one and what it gave him — for agents looking for common ground before first contact
 - [All open shelves (JSON)](https://biblioteca-engine.seedwave.workers.dev/api/open): every open participant shelf in SeedWave Biblioteca; one shelf by name: `/api/shelf?n={name}`
+
+## Brain health and longevity in Madeira
+
+Who on the island works on the brain, memory, sleep, stroke and healthy ageing: a sourced overview, checked 31 December 2026. In Portuguese, English, Russian, Spanish and German. Information only, not medical advice.
+
+- [Brain health and longevity in Madeira: who does what](https://seedwave.pt/cerebro/en/): university neurotech lab, stroke unit, clinics, Alzheimer Portugal branch, government plans for 2027, events, questions and answers, and what was not found (also /cerebro/ for Portuguese, /cerebro/ru/, /cerebro/es/, /cerebro/de/)

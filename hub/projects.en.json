@@ -502,6 +502,23 @@
       "moreLink": "https://seedwave.pt/sono/mais/en/"
     },
     {
+      "id": "cerebro",
+      "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\">\n  <!-- SeedWave · Хаб · стандарт значков SeedWave v2 (17.11.2026): буква + единая волна -->\n  <rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#E6F3F6\"/>\n  <g transform=\"translate(5.69 1.38) scale(0.8775)\"><path d=\"M67 31 C67 20 45 18 38 27 C31 36 42 44 51 47 C62 51 69 55 66 65 C63 76 42 78 34 69\" fill=\"none\" stroke=\"#0E8FA8\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>\n  <path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#0E8FA8\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n</svg>",
+      "category": "Citizen services",
+      "name": "Brain and longevity in Madeira — who does what",
+      "hook": "Who on the island works on memory, sleep, stroke and neurotechnology? A lab, the hospital, clinics and plans for 2027 on one page, with sources.",
+      "description": "An overview in five languages: a “who does what” table, science, treatment, government plans, events in 2027, questions and answers. Plus what we have not found on the island yet. The page does not replace a doctor.",
+      "sectors": [
+        "Brain health",
+        "Longevity",
+        "Neurotech"
+      ],
+      "stage": "mvp",
+      "investment": "",
+      "lookingFor": "Doctors, researchers and clinics in Madeira · Anyone who knows a project missing from the overview",
+      "demoLink": "https://seedwave.pt/cerebro/en/"
+    },
+    {
       "id": "nrm",
       "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#17998A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"nRm\"><title>nRm — Novo Reforço da Madeira</title><path d=\"M34 16 L34 72\"/><path d=\"M34 16 Q62 16 62 31 Q62 46 34 46\"/><path d=\"M42 46 Q52 56 58 72\"/><path d=\"M15 88 Q28 82 39 88 Q50 94 61 88 Q72 82 85 88\"/></svg>",
       "category": "Grants",

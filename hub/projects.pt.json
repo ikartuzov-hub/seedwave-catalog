@@ -502,6 +502,23 @@
       "moreLink": "https://seedwave.pt/sono/mais/"
     },
     {
+      "id": "cerebro",
+      "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\">\n  <!-- SeedWave · Хаб · стандарт значков SeedWave v2 (17.11.2026): буква + единая волна -->\n  <rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#E6F3F6\"/>\n  <g transform=\"translate(5.69 1.38) scale(0.8775)\"><path d=\"M67 31 C67 20 45 18 38 27 C31 36 42 44 51 47 C62 51 69 55 66 65 C63 76 42 78 34 69\" fill=\"none\" stroke=\"#0E8FA8\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>\n  <path d=\"M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80\" fill=\"none\" stroke=\"#0E8FA8\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n</svg>",
+      "category": "Serviços ao cidadão",
+      "name": "Cérebro e longevidade na Madeira — quem faz o quê",
+      "hook": "Quem trabalha na ilha com memória, sono, AVC e neurotecnologia? Laboratório, hospital, clínicas e planos para 2027 numa só página, com fontes.",
+      "description": "Síntese em cinco línguas: tabela «quem faz o quê», ciência, tratamento, planos do Governo Regional, agenda de 2027, perguntas e respostas. À parte, o que ainda não encontrámos na ilha. A página não substitui o médico.",
+      "sectors": [
+        "Saúde do cérebro",
+        "Longevidade",
+        "Neurotecnologia"
+      ],
+      "stage": "mvp",
+      "investment": "",
+      "lookingFor": "Médicos, investigadores e clínicas da Madeira · Quem conhece projetos que faltam na síntese",
+      "demoLink": "https://seedwave.pt/cerebro/"
+    },
+    {
       "id": "nrm",
       "icon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#17998A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"nRm\"><title>nRm — Novo Reforço da Madeira</title><path d=\"M34 16 L34 72\"/><path d=\"M34 16 Q62 16 62 31 Q62 46 34 46\"/><path d=\"M42 46 Q52 56 58 72\"/><path d=\"M15 88 Q28 82 39 88 Q50 94 61 88 Q72 82 85 88\"/></svg>",
       "category": "Apoios",

@@ -78,7 +78,7 @@ def body(l):
 <section id="faq" class="band"><h2>{e(t["h8"])}</h2><div class="faq">{"".join(f'<div class="qa"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in t["q"])}</div><p class="sm" style="margin-top:28px">{m(t["qs"])}</p></section>
 <section id="sobre"><h2>{e(t["h9"])}</h2><p>{m(t["who"])}</p><p class="fut"><small>{e(t["fut"])}</small><a data-door="futuro" href="{fut}">{e(t["futl"])}</a></p><button id="share" type="button">{e(t["sh"])}</button></section>
 </main>
-<footer><span><a href="https://seedwave.pt/hub/?lang={l}">SeedWave</a> · <a data-mad href="https://seedwave.pt/madeira/?lang={l}&amp;utm_source=cerebro&amp;utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/" target="_blank" rel="noopener">Igor Kartuzov</a></span><br>© <span id="year">2026</span>
+<footer><span><a href="https://seedwave.pt/hub/?lang={l}">SeedWave.pt</a> · <a data-mad href="https://seedwave.pt/madeira/?lang={l}&amp;utm_source=cerebro&amp;utm_medium=footer">Madeira</a> · <a href="https://www.linkedin.com/in/igor-kartuzov/" target="_blank" rel="noopener">Igor Kartuzov</a></span><br>© <span id="year">2026</span>
 <p class="entity-card">{e(ent)}</p></footer>
 <div class="toast" id="toast" role="status">{e(t["cp"])}</div>"""
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;600;700&amp;display=swap" rel="stylesheet">'
@@ -98,7 +98,7 @@ def page(l):
 <link rel="canonical" href="{url(l)}">
 {alt}
 <link rel="icon" type="image/svg+xml" href="/hub/icon.svg"><meta name="theme-color" content="#071e29">
-<meta property="og:site_name" content="SeedWave"><meta property="og:type" content="article"><meta property="og:title" content="{e(t["t"])}"><meta property="og:description" content="{e(t["d"])}">
+<meta property="og:site_name" content="SeedWave.pt"><meta property="og:type" content="article"><meta property="og:title" content="{e(t["t"])}"><meta property="og:description" content="{e(t["d"])}">
 <meta property="og:url" content="{url(l)}"><meta property="og:locale" content="{LOC[l]}"><meta property="og:image" content="{B}og-{l}.jpg?v={V}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(t["t"])}">
 <meta name="twitter:card" content="summary_large_image">
 {FONT}
