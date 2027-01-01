@@ -27,17 +27,18 @@ START, END = "<!--HUB-STATIC-START-->", "<!--HUB-STATIC-END-->"
 HEAD_START, HEAD_END = "<!--HUB-HEAD-START-->", "<!--HUB-HEAD-END-->"
 
 # Заголовки и описания: что такое SeedWave — одной строкой, без «Deal Flow».
+# Имя — всегда «SeedWave.pt» (_standards/NAMING.md).
 META = {
-    "pt": ("SeedWave — guias gratuitos e projetos na Madeira",
-           "SeedWave — estúdio de Igor Kartuzov no Funchal (Madeira): guias gratuitos sobre prazos, apoios e serviços públicos em Portugal e assistentes de IA para pequenos negócios, em 5 línguas."),
-    "en": ("SeedWave — free guides and projects in Madeira",
-           "SeedWave — Igor Kartuzov's studio in Funchal, Madeira: free guides to deadlines, subsidies and public services in Portugal, and AI assistants for small businesses, in 5 languages."),
-    "ru": ("SeedWave — бесплатные гиды и проекты на Мадейре",
-           "SeedWave — студия Игоря Картузова в Фуншале (Мадейра): бесплатные гиды по срокам, субсидиям и госуслугам Португалии и ИИ-помощники для малого бизнеса, на 5 языках."),
-    "es": ("SeedWave — guías gratuitas y proyectos en Madeira",
-           "SeedWave — el estudio de Igor Kartuzov en Funchal (Madeira): guías gratuitas sobre plazos, ayudas y servicios públicos en Portugal y asistentes de IA para pequeños negocios, en 5 idiomas."),
-    "de": ("SeedWave — kostenlose Ratgeber und Projekte auf Madeira",
-           "SeedWave — das Studio von Igor Kartuzov in Funchal (Madeira): kostenlose Ratgeber zu Fristen, Förderungen und Behördengängen in Portugal und KI-Assistenten für kleine Unternehmen, in 5 Sprachen."),
+    "pt": ("SeedWave.pt — guias gratuitos e projetos na Madeira",
+           "SeedWave.pt — estúdio de Igor Kartuzov no Funchal (Madeira): guias gratuitos sobre prazos, apoios e serviços públicos em Portugal e assistentes de IA para pequenos negócios, em 5 línguas."),
+    "en": ("SeedWave.pt — free guides and projects in Madeira",
+           "SeedWave.pt — Igor Kartuzov's studio in Funchal, Madeira: free guides to deadlines, subsidies and public services in Portugal, and AI assistants for small businesses, in 5 languages."),
+    "ru": ("SeedWave.pt — бесплатные гиды и проекты на Мадейре",
+           "SeedWave.pt — студия Игоря Картузова в Фуншале (Мадейра): бесплатные гиды по срокам, субсидиям и госуслугам Португалии и ИИ-помощники для малого бизнеса, на 5 языках."),
+    "es": ("SeedWave.pt — guías gratuitas y proyectos en Madeira",
+           "SeedWave.pt — el estudio de Igor Kartuzov en Funchal (Madeira): guías gratuitas sobre plazos, ayudas y servicios públicos en Portugal y asistentes de IA para pequeños negocios, en 5 idiomas."),
+    "de": ("SeedWave.pt — kostenlose Ratgeber und Projekte auf Madeira",
+           "SeedWave.pt — das Studio von Igor Kartuzov in Funchal (Madeira): kostenlose Ratgeber zu Fristen, Förderungen und Behördengängen in Portugal und KI-Assistenten für kleine Unternehmen, in 5 Sprachen."),
 }
 
 esc = lambda s: html.escape(str(s or ""), quote=True)
@@ -78,7 +79,6 @@ def static_block(code, ui, projects, codes):
 
 def head_block(code, codes, canonical, default):
     title, desc = META[code]
-    title = title.replace("SeedWave —", "SeedWave.pt —", 1)  # в поиске и превью имя сайта — SeedWave.pt
     alts = "".join(f'<link rel="alternate" hreflang="{c}" href="{lang_url(c)}">' for c in codes)
     alts += f'<link rel="alternate" hreflang="x-default" href="{lang_url(default)}">'
     return (

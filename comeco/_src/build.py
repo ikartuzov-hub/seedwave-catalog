@@ -8,6 +8,7 @@ import html, json, pathlib, re, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LANGS = ["pt", "en", "ru", "es", "de"]
+STUDIO = {"pt": "SeedWave.pt — estúdio de Igor Kartuzov no Funchal (Madeira): guias gratuitos sobre prazos, apoios e serviços públicos em Portugal e assistentes de IA para pequenos negócios, em 5 línguas.", "en": "SeedWave.pt — Igor Kartuzov's studio in Funchal, Madeira: free guides to deadlines, subsidies and public services in Portugal, and AI assistants for small businesses, in 5 languages.", "ru": "SeedWave.pt — студия Игоря Картузова в Фуншале (Мадейра): бесплатные гиды по срокам, субсидиям и госуслугам Португалии и ИИ-помощники для малого бизнеса, на 5 языках.", "es": "SeedWave.pt — el estudio de Igor Kartuzov en Funchal (Madeira): guías gratuitas sobre plazos, ayudas y servicios públicos en Portugal y asistentes de IA para pequeños negocios, en 5 idiomas.", "de": "SeedWave.pt — das Studio von Igor Kartuzov in Funchal (Madeira): kostenlose Ratgeber zu Fristen, Förderungen und Behördengängen in Portugal und KI-Assistenten für kleine Unternehmen, in 5 Sprachen."}  # карточка студии — та же фраза, что в _src/prerender_hub.py
 AV_ALT = {"pt": "Avatar do Igor Kartuzov, assistente de IA da SeedWave.pt", "en": "Igor Kartuzov’s Avatar, AI assistant at SeedWave.pt", "ru": "Аватар Игоря Картузова, ИИ-помощник SeedWave.pt", "es": "Avatar de Igor Kartuzov, asistente de IA de SeedWave.pt", "de": "Avatar von Igor Kartuzov, KI-Assistent von SeedWave.pt"}  # подпись к фото Аватара
 LOCALE = {"pt": "pt_PT", "en": "en_GB", "ru": "ru_RU", "es": "es_ES", "de": "de_DE"}
 BASE = "https://seedwave.pt/comeco/"
@@ -86,6 +87,7 @@ for lang in LANGS:
         out = out.replace("{{" + k + "}}", v)
     for key in STATIC:
         out = out.replace("{{" + key + "}}", html.escape(T[key], quote=True))
+    out = out.replace("{{studio}}", html.escape(STUDIO[lang], quote=False))
     out = out.replace("{{avAlt}}", html.escape(AV_ALT[lang], quote=True))
     assert "{{" not in out, f"незаполненный ключ в {lang}: " + out[out.index("{{"):out.index("{{") + 30]
     dest = ROOT / ("index.html" if lang == "pt" else f"{lang}/index.html")
