@@ -32,7 +32,7 @@ META = {
     "pt": ("SeedWave.pt — guias gratuitos e projetos na Madeira",
            "SeedWave.pt — estúdio de Igor Kartuzov no Funchal (Madeira): guias gratuitos sobre prazos, apoios e serviços públicos em Portugal e assistentes de IA para pequenos negócios, em 5 línguas."),
     "en": ("SeedWave.pt — free guides and projects in Madeira",
-           "SeedWave.pt — Igor Kartuzov's studio in Funchal, Madeira: free guides to deadlines, subsidies and public services in Portugal, and AI assistants for small businesses, in 5 languages."),
+           "SeedWave.pt — Igor Kartuzov’s studio in Funchal, Madeira: free guides to deadlines, subsidies and public services in Portugal, and AI assistants for small businesses, in 5 languages."),
     "ru": ("SeedWave.pt — бесплатные гиды и проекты на Мадейре",
            "SeedWave.pt — студия Игоря Картузова в Фуншале (Мадейра): бесплатные гиды по срокам, субсидиям и госуслугам Португалии и ИИ-помощники для малого бизнеса, на 5 языках."),
     "es": ("SeedWave.pt — guías gratuitas y proyectos en Madeira",

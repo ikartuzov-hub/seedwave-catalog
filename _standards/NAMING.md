@@ -12,7 +12,8 @@
 - Текст на странице — на языке этой страницы, включая карточку студии внизу.
 
 ## Карточка студии
-Одна фраза на 5 языках, источник — `META` в `_src/prerender_hub.py`.
+Одна фраза на 5 языках, источник — поле `entity` в `hub/ui.{язык}.json` (та же фраза — в `META` файла `_src/prerender_hub.py` и в `llms.txt`).
+После любой сборки страниц запускать `python3 _src/entity_footer.py`: он ставит карточку на языке страницы. Библиотека делает это сама.
 
 ## Подпись к фото Аватара (alt)
 PT: «Avatar do Igor Kartuzov, assistente de IA da SeedWave.pt». Остальные языки — `AV_ALT` в `comeco/_src/build.py`.
