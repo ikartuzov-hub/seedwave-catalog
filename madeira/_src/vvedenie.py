@@ -81,7 +81,7 @@ def build(lang):
 <meta name="description" content="{e(U["desc"])}">
 <link rel="canonical" href="{url}">
 {alt}
-<link rel="alternate" hreflang="x-default" href="{abs_url(page_path("ru"))}">
+<link rel="alternate" hreflang="x-default" href="{abs_url(page_path("en"))}">
 <link rel="icon" type="image/svg+xml" href="/madeira/madeira-icon.svg">
 <link rel="apple-touch-icon" href="/madeira/apple-touch-icon.png">
 <link rel="manifest" href="/madeira/m/madeira-{lang}.webmanifest">

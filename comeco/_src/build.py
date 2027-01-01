@@ -8,6 +8,7 @@ import html, json, pathlib, re, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LANGS = ["pt", "en", "ru", "es", "de"]
+AV_ALT = {"pt": "Avatar do Igor Kartuzov, assistente de IA da SeedWave", "en": "Igor Kartuzov’s Avatar, SeedWave’s AI assistant", "ru": "Аватар Игоря Картузова, ИИ-помощник SeedWave", "es": "Avatar de Igor Kartuzov, asistente de IA de SeedWave", "de": "Avatar von Igor Kartuzov, KI-Assistent von SeedWave"}  # подпись к фото Аватара
 LOCALE = {"pt": "pt_PT", "en": "en_GB", "ru": "ru_RU", "es": "es_ES", "de": "de_DE"}
 BASE = "https://seedwave.pt/comeco/"
 url = lambda l: BASE if l == "pt" else f"{BASE}{l}/"
@@ -85,6 +86,7 @@ for lang in LANGS:
         out = out.replace("{{" + k + "}}", v)
     for key in STATIC:
         out = out.replace("{{" + key + "}}", html.escape(T[key], quote=True))
+    out = out.replace("{{avAlt}}", html.escape(AV_ALT[lang], quote=True))
     assert "{{" not in out, f"незаполненный ключ в {lang}: " + out[out.index("{{"):out.index("{{") + 30]
     dest = ROOT / ("index.html" if lang == "pt" else f"{lang}/index.html")
     dest.parent.mkdir(parents=True, exist_ok=True)

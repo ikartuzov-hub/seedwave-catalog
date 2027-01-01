@@ -7,6 +7,7 @@ import html, json, pathlib
 from urllib.parse import quote
 R = pathlib.Path(__file__).resolve().parents[1]; REPO = R.parent; V = "20261226a"
 L = ["pt", "en", "ru", "es", "de"]; LOC = dict(pt="pt_PT", en="en_GB", ru="ru_RU", es="es_ES", de="de_DE")
+AV_ALT = {"pt": "Avatar do Igor Kartuzov, assistente de IA da SeedWave", "en": "Igor Kartuzov’s Avatar, SeedWave’s AI assistant", "ru": "Аватар Игоря Картузова, ИИ-помощник SeedWave", "es": "Avatar de Igor Kartuzov, asistente de IA de SeedWave", "de": "Avatar von Igor Kartuzov, KI-Assistent von SeedWave"}  # подпись к фото Аватара
 VID = dict(pt="pt", en="en", ru="ru", es="es", de="en")
 B = "https://seedwave.pt/ideia/"; url = lambda l: B if l == "pt" else f"{B}{l}/"
 come = lambda l: "https://seedwave.pt/comeco/" + ("" if l == "pt" else l + "/")
@@ -120,7 +121,7 @@ for l in L:
 <main>
 <div class="film"><video id="film" playsinline muted preload="auto" poster="/ideia/poster-{v}.jpg?v={V}" src="/ideia/ideia-{v}.mp4?v={V}"></video><button class="snd" id="snd" type="button">🔊 {e(t["snd"])}</button></div>
 <h1>{e(t["h"])}<span>{e(t["q"])}</span></h1>
-<section class="idea"><h2><img src="/nav/avatar-face.jpg" alt="" width="44" height="44">{e(t["ih"])}</h2><p>{e(t["ip"])}</p>
+<section class="idea"><h2><img src="/nav/avatar-face.jpg" alt="{e(AV_ALT[l])}" width="44" height="44">{e(t["ih"])}</h2><p>{e(t["ip"])}</p>
 <div class="ch">{chips}</div>
 <div class="ms"><span>{e(t["im"])}</span><a data-idea="whatsapp" href="https://wa.me/{WA}?text={quote(t["iw"])}" target="_blank" rel="noopener">WhatsApp</a><a data-idea="telegram" href="https://t.me/{TG}?text={quote(t["iw"])}" target="_blank" rel="noopener">Telegram</a></div></section>
 <p class="hint">{e(t["hint"])}</p>

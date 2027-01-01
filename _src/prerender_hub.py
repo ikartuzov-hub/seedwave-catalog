@@ -78,6 +78,7 @@ def static_block(code, ui, projects, codes):
 
 def head_block(code, codes, canonical, default):
     title, desc = META[code]
+    title = title.replace("SeedWave —", "SeedWave.pt —", 1)  # в поиске и превью имя сайта — SeedWave.pt
     alts = "".join(f'<link rel="alternate" hreflang="{c}" href="{lang_url(c)}">' for c in codes)
     alts += f'<link rel="alternate" hreflang="x-default" href="{lang_url(default)}">'
     return (

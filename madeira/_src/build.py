@@ -85,7 +85,7 @@ for lang in LANGS:
     road = "".join(f'<li><b>{html.escape(a)}</b><span>{html.escape(b)}</span></li>' for a, b in T["road"])
     alt = f'<p class="note alt">{e("alt")} <a href="{TG}" target="_blank" rel="noopener" data-sub="tg">Telegram</a> · <a href="{path(lang)}feed.xml">RSS</a></p>' if T["alt"] else ""
     hreflang = "\n".join([f'<link rel="alternate" hreflang="{l}" href="{url(l)}">' for l in LANGS]
-                         + [f'<link rel="alternate" hreflang="x-default" href="{url("ru")}">'])
+                         + [f'<link rel="alternate" hreflang="x-default" href="{url("en")}">'])
     menu = "".join(f'<a href="{path(l)}" hreflang="{l}"{" aria-current=\"true\"" if l == lang else ""}>{l.upper()}</a>' for l in LANGS)
     og = "og-image.png" if lang == "ru" else f"og-{lang}.png"
     # ?lang=xx на русской странице → нужный язык (подвалы продуктов передают язык читателя)

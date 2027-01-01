@@ -11,10 +11,10 @@
   ],
   "languages": [
     {
-      "code": "ru",
-      "label": "Русский",
-      "flag": "🇷🇺",
-      "ui": "ui.ru.json",
+      "code": "pt",
+      "label": "Português",
+      "flag": "🇵🇹",
+      "ui": "ui.pt.json",
       "dir": "ltr",
       "live": true
     },
@@ -27,10 +27,10 @@
       "live": true
     },
     {
-      "code": "pt",
-      "label": "Português",
-      "flag": "🇵🇹",
-      "ui": "ui.pt.json",
+      "code": "ru",
+      "label": "Русский",
+      "flag": "🇷🇺",
+      "ui": "ui.ru.json",
       "dir": "ltr",
       "live": true
     },
