@@ -1130,11 +1130,27 @@ async function waIn(req, env) {
   return json({ ok: true, route: "igor", ack: !!ack });
 }
 
+// ───────── Закрытые документы по ссылке (решение Игоря 01.01.2027) ─────────
+// GET /d/<ключ из 32 знаков>. Документ лежит в KV "doc:<ключ>" как {title, html, lang}; без точного ключа — 404.
+// Ссылку знают только двое и их ИИ: поисковикам страница закрыта заголовком, браузер её не хранит.
+const DOC_HEAD = { "x-robots-tag": "noindex, nofollow, noarchive", "cache-control": "private, no-store", "referrer-policy": "no-referrer" };
+const DOC_CSS = "body{margin:0;font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f7f5f2;color:#0E1725}main{max-width:720px;margin:0 auto;padding:24px 20px 48px}header{display:flex;align-items:center;gap:12px;margin-bottom:8px}header svg{width:40px;height:40px;flex:none}header span{font-size:14px;opacity:.7}h1{font-size:28px;line-height:1.2;margin:16px 0}h2{font-size:21px;margin:32px 0 8px;padding-top:16px;border-top:1px solid rgba(128,128,128,.3)}h3{font-size:18px;margin:24px 0 4px;color:#c9682f}a{color:#c9682f}li{margin:4px 0}.note{font-size:14px;opacity:.8;background:rgba(240,147,90,.12);border-radius:12px;padding:10px 14px}footer{margin-top:40px;padding-top:16px;border-top:1px solid rgba(128,128,128,.3);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}@media(prefers-color-scheme:dark){body{background:#0E1725;color:#eef1f5}h3,a{color:#F0935A}}";
+const DOC_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0E1725" stroke="#F0935A" stroke-width="2"/><g transform="translate(7.55 5.54) scale(0.8491)"><path d="M29 63 L50 17 L71 63 M38 46 H62" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M20 80 Q30 74 40 80 Q50 86 60 80 Q70 74 80 80" fill="none" stroke="#F0935A" stroke-width="7" stroke-linecap="round"/></svg>';
+async function docPage(url, env) {
+  const m = url.pathname.match(/^\/d\/([A-Za-z0-9]{32})$/), d = m ? await env.KV.get("doc:" + m[1], "json") : null;
+  if (!d || !d.html) return new Response("Not found", { status: 404, headers: DOC_HEAD });
+  const title = String(d.title || "SeedWave").replace(/[<>&"]/g, "");
+  const page = '<!doctype html><html lang="' + (d.lang === "pt" || d.lang === "en" ? d.lang : "ru") + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>' + title + "</title><style>" + DOC_CSS + "</style></head><body><main><header>" + DOC_ICON + "<span>Avatar · SeedWave.pt · закрытая ссылка</span></header>" + d.html
+    + '<footer><a href="https://seedwave.pt/">SeedWave.pt</a><a href="https://seedwave.pt/madeira/">Madeira</a><a href="https://www.linkedin.com/in/igor-kartuzov/">Igor Kartuzov</a></footer></main></body></html>';
+  return new Response(page, { headers: { ...DOC_HEAD, "content-type": "text/html; charset=utf-8" } });
+}
+
 export default {
   async scheduled(event, env, ctx) { ctx.waitUntil(tgbSweep(env).catch(() => {})); ctx.waitUntil(ideaSweep(env).catch(() => {})); ctx.waitUntil(guestMorning(env).catch(() => {})); },
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+    if (url.pathname.startsWith("/d/")) return req.method === "GET" ? docPage(url, env) : json({ error: "use GET" }, 405);
     if (url.pathname === "/inbox") return req.method === "POST" ? inbox(req, env, ctx) : json({ error: "use POST" }, 405);
     if (url.pathname === "/tgb/hook") return req.method === "POST" ? tgbHook(req, env, ctx) : json({ error: "use POST" }, 405);
     if (url.pathname === "/tgb/setup") return tgbSetup(req, url, env);
