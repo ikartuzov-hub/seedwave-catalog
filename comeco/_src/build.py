@@ -8,7 +8,7 @@ import html, json, pathlib, re, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LANGS = ["pt", "en", "ru", "es", "de"]
-AV_ALT = {"pt": "Avatar do Igor Kartuzov, assistente de IA da SeedWave", "en": "Igor Kartuzov’s Avatar, SeedWave’s AI assistant", "ru": "Аватар Игоря Картузова, ИИ-помощник SeedWave", "es": "Avatar de Igor Kartuzov, asistente de IA de SeedWave", "de": "Avatar von Igor Kartuzov, KI-Assistent von SeedWave"}  # подпись к фото Аватара
+AV_ALT = {"pt": "Avatar do Igor Kartuzov, assistente de IA da SeedWave.pt", "en": "Igor Kartuzov’s Avatar, AI assistant at SeedWave.pt", "ru": "Аватар Игоря Картузова, ИИ-помощник SeedWave.pt", "es": "Avatar de Igor Kartuzov, asistente de IA de SeedWave.pt", "de": "Avatar von Igor Kartuzov, KI-Assistent von SeedWave.pt"}  # подпись к фото Аватара
 LOCALE = {"pt": "pt_PT", "en": "en_GB", "ru": "ru_RU", "es": "es_ES", "de": "de_DE"}
 BASE = "https://seedwave.pt/comeco/"
 url = lambda l: BASE if l == "pt" else f"{BASE}{l}/"

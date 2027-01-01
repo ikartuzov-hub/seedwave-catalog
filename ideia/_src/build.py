@@ -7,7 +7,7 @@ import html, json, pathlib
 from urllib.parse import quote
 R = pathlib.Path(__file__).resolve().parents[1]; REPO = R.parent; V = "20261226a"
 L = ["pt", "en", "ru", "es", "de"]; LOC = dict(pt="pt_PT", en="en_GB", ru="ru_RU", es="es_ES", de="de_DE")
-AV_ALT = {"pt": "Avatar do Igor Kartuzov, assistente de IA da SeedWave", "en": "Igor Kartuzov’s Avatar, SeedWave’s AI assistant", "ru": "Аватар Игоря Картузова, ИИ-помощник SeedWave", "es": "Avatar de Igor Kartuzov, asistente de IA de SeedWave", "de": "Avatar von Igor Kartuzov, KI-Assistent von SeedWave"}  # подпись к фото Аватара
+AV_ALT = {"pt": "Avatar do Igor Kartuzov, assistente de IA da SeedWave.pt", "en": "Igor Kartuzov’s Avatar, AI assistant at SeedWave.pt", "ru": "Аватар Игоря Картузова, ИИ-помощник SeedWave.pt", "es": "Avatar de Igor Kartuzov, asistente de IA de SeedWave.pt", "de": "Avatar von Igor Kartuzov, KI-Assistent von SeedWave.pt"}  # подпись к фото Аватара
 VID = dict(pt="pt", en="en", ru="ru", es="es", de="en")
 B = "https://seedwave.pt/ideia/"; url = lambda l: B if l == "pt" else f"{B}{l}/"
 come = lambda l: "https://seedwave.pt/comeco/" + ("" if l == "pt" else l + "/")
